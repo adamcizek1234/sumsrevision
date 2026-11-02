@@ -27,8 +27,11 @@ QUIZ_FILES = {  # the page stores each quiz question as an array; content/quiz/ 
     "lad": ("ladders.json", ["id", "lo", "title", "steps", "lvl", "whys", "decoys"]),
     "list": ("lists.json", ["id", "lo", "title", "items", "ordered", "lvl", "hint", "why", "also", "labels"]),
 }
+ROW_FILES = [  # top-level lists the page stores as arrays; content/ names the fields, as for the quiz
+    ("conds", "conditions.json", ["id", "name", "group", "syn", "keys"]),
+]
 AS_IS_FILES = [("icmSys", "icm-pages.json")]  # kept in content/ exactly as the page stores them
-TOP_KEYS = [k for k, _ in WEEK_SECTIONS] + ["drugs", "quiz"] + [k for k, _ in AS_IS_FILES]
+TOP_KEYS = [k for k, _ in WEEK_SECTIONS] + ["drugs", "quiz"] + [k for k, _, _ in ROW_FILES] + [k for k, _ in AS_IS_FILES]
 
 # claude.ai wraps the published page in this. build/preview.html adds the same wrapper, so a browser shows the page
 # exactly as the artifact does.
@@ -141,6 +144,13 @@ def load_content():
                                  f"expected the fields {', '.join(fields)}")
             items.append([q[f] for f in fields])
         data["quiz"][key] = items
+    for key, name, fields in ROW_FILES:
+        rows = read_json(CONTENT / name)
+        for i, row in enumerate(rows):
+            if set(row) != set(fields):
+                raise BuildError(f"content/{name}, entry {i + 1} ({row.get('id', 'no id')}): "
+                                 f"expected the fields {', '.join(fields)}")
+        data[key] = [[row[f] for f in fields] for row in rows]
     for key, name in AS_IS_FILES:
         data[key] = read_json(CONTENT / name)
     check_content(data)
@@ -193,6 +203,11 @@ def save_content(data):
             if len(q) != len(fields):
                 raise BuildError(f"quiz.{key} question {i + 1} has {len(q)} parts; the build expects {len(fields)}")
         write_json(CONTENT / "quiz" / name, [dict(zip(fields, q)) for q in data["quiz"][key]])
+    for key, name, fields in ROW_FILES:
+        for i, row in enumerate(data[key]):
+            if len(row) != len(fields):
+                raise BuildError(f"{key} entry {i + 1} has {len(row)} parts; the build expects {len(fields)}")
+        write_json(CONTENT / name, [dict(zip(fields, row)) for row in data[key]])
     for key, name in AS_IS_FILES:
         write_json(CONTENT / name, data[key])
 
@@ -281,7 +296,7 @@ def import_page(path):
     course = json.loads(data.group(1))
     if list(course) != TOP_KEYS:
         raise BuildError(f"the course data has the sections {list(course)}; tools/build.py knows {TOP_KEYS}. "
-                         "Add the new ones to WEEK_SECTIONS or AS_IS_FILES first.")
+                         "Add the new ones to WEEK_SECTIONS, ROW_FILES or AS_IS_FILES first.")
 
     SRC.mkdir(exist_ok=True)
     (SRC / "index.html").write_text(shell, encoding="utf-8")

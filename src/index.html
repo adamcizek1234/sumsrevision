@@ -13,7 +13,7 @@
       <div class="brand"><h1>LO Revision</h1><span>Swansea GEM</span><button class="homebtn" id="go-home" aria-pressed="false" title="Home dashboard" aria-label="Home dashboard"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H9.5V10h-3v3.5H3a.5.5 0 0 1-.5-.5z"/></svg></button></div>
       <label class="search">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>
-        <input id="q" type="search" placeholder="Search LOs and drugs (e.g. Virchow, warfarin)" autocomplete="off" aria-label="Search all learning outcomes">
+        <input id="q" type="search" placeholder="Search LOs, drugs and notes" autocomplete="off" aria-label="Search learning outcomes, drugs and your notes">
       </label>
       <div class="years" role="group" aria-label="Section">
         <button id="yr-y1" data-year="y1" aria-pressed="false"><b>Year 1</b><small data-prog="y1" data-pk="pct"></small><span data-prog="y1" data-pk="bar"></span></button>
@@ -22,6 +22,11 @@
         <button id="yr-icm" data-year="icm" aria-pressed="false"><b>ICM</b><small data-prog="icm" data-pk="pct"></small><span data-prog="icm" data-pk="bar"></span></button>
         <button id="yr-drugs" data-year="drugs" aria-pressed="false"><b>Drugs</b><small data-prog="drugs" data-pk="pct"></small><span data-prog="drugs" data-pk="bar"></span></button>
         <button id="yr-quiz" data-year="quiz" aria-pressed="false"><b>Quiz</b><small data-prog="quiz" data-pk="pct"></small><span data-prog="quiz" data-pk="bar"></span></button>
+      </div>
+      <div class="minebar">
+        <button id="yr-mine" aria-pressed="false" title="Your quick notes, sorted by condition"><span>My notes</span><small id="mine-count"></small></button>
+        <button id="yr-myq" aria-pressed="false" title="Questions made from your quick notes"><span>My questions</span><small id="myq-count"></small></button>
+        <button id="qn-open" title="Quick note (N or Cmd+N)" aria-label="Quick note"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span>Quick note</span></button>
       </div>
     </div>
     <ul class="weeks" id="weeks" role="tablist" aria-label="Learning weeks"></ul>
@@ -37,6 +42,19 @@
   <button id="nav-back" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Back</span></button>
   <button id="nav-fwd" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
 </nav>
+
+<div class="qn-wrap" id="qn" hidden>
+  <div class="qn-back" id="qn-back"></div>
+  <section class="qn-panel" role="dialog" aria-modal="true" aria-labelledby="qn-h">
+    <header class="qn-head"><h2 id="qn-h">Quick note</h2><button class="qn-x" id="qn-close" aria-label="Close (your draft is kept)">&times;</button></header>
+    <textarea id="qn-text" rows="5" placeholder="What did you get wrong, or want to remember? e.g. Wells over 4: go straight to CTPA, not a D-dimer"></textarea>
+    <div class="qn-file"><span class="lbl">File under</span><div class="chips" id="qn-sugg"></div></div>
+    <div class="qn-other" id="qn-otherbox" hidden><input id="qn-cond" list="qn-list" placeholder="Type a condition from the MLA map, or a new heading" autocomplete="off" aria-label="Heading"><datalist id="qn-list"></datalist></div>
+    <div class="qn-dup" id="qn-dup" role="alert" hidden></div>
+    <footer class="qn-foot"><button class="btn pri" id="qn-save">Save note</button><span class="lvhint">Cmd or Ctrl + Enter saves · Esc closes and keeps your draft</span></footer>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script id="lo-data" type="application/json">{{ content }}</script>
 <script>

@@ -78,13 +78,29 @@
 
   function renderNav() {
     for (const b of document.querySelectorAll(".years button")) b.setAttribute("aria-pressed", b.dataset.year === state.year);
+    updateMineCount();
     const ul = $("#weeks");
+    if (state.year === "mine") {
+      const heads = [...noteHeads().values()], sel = state.query.trim() ? "-" : state.mcond || "";
+      const li = (id, name, n) => `<li><button role="tab" data-mcond="${id}" aria-selected="${sel === id}"><span class="wk-num">${n}</span><span class="wk-title">${esc(name)}</span></button></li>`;
+      const cur = sel && sel !== "-" && !heads.some(h => h.id === sel) && headById(sel);
+      ul.innerHTML = li("", "All notes", liveNotes().length || "") + (cur ? li(sel, cur.name, "") : "")
+        + headGroups(heads).map(([g, hs]) => `<li class="wk-group">${esc(g)}</li>` + hs.map(h => li(h.id, h.name, h.notes.length)).join("")).join("");
+      const s2 = ul.querySelector('[aria-selected="true"]'); if (s2) s2.scrollIntoView({ block: "nearest", inline: "center" });
+      return;
+    }
+    if (state.year === "myq") {
+      const heads = [...myqHeads().values()], all = state.query.trim() ? "-" : "";
+      const li = (id, name, n) => `<li><button role="tab" data-myqh="${id}" aria-selected="${all === id}"><span class="wk-num">${n}</span><span class="wk-title">${esc(name)}</span></button></li>`;
+      ul.innerHTML = li("", "All questions", liveQs().length || "") + headGroups(heads).map(([g, hs]) => `<li class="wk-group">${esc(g)}</li>` + hs.map(h => li(h.id, h.name, h.qs.length)).join("")).join("");
+      return;
+    }
     $("#go-home").setAttribute("aria-pressed", state.year === "home" && !state.query.trim());
     $("#go-mastered").setAttribute("aria-pressed", state.year === "mastered" && !state.query.trim());
     if (state.year === "quiz") {
       const s = stats(), cur = state.query.trim() ? "" : state.qscreen === "session" ? (QS ? QS.mode : "") : state.qscreen;
       const sel = GMODE[cur] ? GMODE[cur][0] : cur === "custom" && state.qscreen === "custom" && qcfg.scope === "search" ? "search" : cur;
-      const modes = [["home", "Quiz home", ""], ["daily", "Daily 10", s.doneToday ? "✓" : "10"], ["cont", "Continue learning", ""], "Practise", ["due", "Review due", s.due], ["shaky", "Drill shaky LOs", shakyLos().size], ["sprint", "60-second sprint", "60s"], "Choose your own", ["custom", "Custom quiz", ""], ["search", "Search quiz", ""], ["hist", "Quiz history", histList().length || ""], "By subject", ["anat", "Anatomy quiz", gStats("anat").doneToday ? "✓" : ""], ["icm", "ICM quiz", gStats("icm").doneToday ? "✓" : ""]];
+      const modes = [["home", "Quiz home", ""], ["daily", "Daily 10", s.doneToday ? "✓" : "10"], ["cont", "Continue learning", ""], "Practise", ["due", "Review due", s.due], ["shaky", "Drill shaky LOs", shakyLos().size], ["sprint", "60-second sprint", "60s"], "Choose your own", ["custom", "Custom quiz", ""], ["search", "Search quiz", ""], ["hist", "Quiz history", histList().length || ""], ["snoozed", "Snoozed", snzActive().size || ""], "By subject", ["anat", "Anatomy quiz", gStats("anat").doneToday ? "✓" : ""], ["icm", "ICM quiz", gStats("icm").doneToday ? "✓" : ""]];
       ul.innerHTML = modes.map(m => typeof m === "string" ? `<li class="wk-group">${m}</li>` : `<li><button role="tab" data-qmode="${m[0]}" aria-selected="${sel === m[0]}"><span class="wk-num">${m[2]}</span><span class="wk-title">${m[1]}</span></button></li>`).join("");
       return;
     }
@@ -224,12 +240,13 @@
     if (drugId) { const el = document.getElementById("drug-" + drugId); if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); } }
   }
 
-  function openDrugs(catId, drugId) {
+  function openDrugs(catId, drugId, terms) {
     state.year = "drugs"; state.cat = catById[catId] ? catId : (store.get("last-drugs", null) in catById ? store.get("last-drugs", null) : DRUGS[0].id);
     state.query = ""; state.drug = drugId || null; $("#q").value = "";
     store.set("last-drugs", state.cat);
     if (location.hash !== "#drugs-" + state.cat) history.replaceState(null, "", "#drugs-" + state.cat);
     renderNav(); renderDrugs(drugId);
+    if (terms) showTerms(document.getElementById("drug-" + drugId), terms);
   }
 
   function renderSearch() {
@@ -247,24 +264,45 @@
     const drugHits = [];
     for (const c of DRUGS) for (const d of c.items) if (terms.every(t => d.search.includes(t))) drugHits.push(d);
     const drugGroup = drugHits.length ? `<div class="res-group"><h3>Drugs</h3>${drugHits.slice(0, 15).map(d => `<button class="res" data-opendrug="${d.id}"><b>${mark(d.name)}${d.ex ? ` <span style="font-weight:400;color:var(--muted)">${mark(d.ex)}</span>` : ""}</b><small>${esc(catById[d.cat].title)}</small></button>`).join("")}</div>` : "";
-    const total = hits.length + drugHits.length;
+    const noteHits = liveNotes().map(x => ({ ...x, hd: headOf(x.h) })).filter(x => { const hay = (x.text + " " + x.hd.name + " " + x.hd.syn.join(" ")).toLowerCase(); return terms.every(t => hay.includes(t)); }).sort((a, b) => b.t - a.t);
+    const nsnip = t => { const s = t.replace(/^\s*[-•*]\s+/gm, "").replace(/\s*\n\s*/g, " · ").trim(), low = s.toLowerCase(), i = Math.min(...terms.map(x => low.indexOf(x)).filter(i => i >= 0)); if (!isFinite(i)) return s.slice(0, 150) + (s.length > 150 ? "…" : ""); const a = Math.max(0, i - 60); return (a ? "…" : "") + s.slice(a, i + 110) + (i + 110 < s.length ? "…" : ""); };
+    const noteGroup = noteHits.length ? `<div class="res-group"><h3>My notes</h3>${noteHits.slice(0, 25).map(x => `<button class="res" data-mcond="${x.hd.id}" data-mnote="${x.id}"><b>${mark(x.hd.name)} <span style="font-weight:400;color:var(--muted)">${dShort(x.at)}</span></b><small>${mark(nsnip(x.text))}</small></button>`).join("")}</div>` : "";
+    const total = hits.length + drugHits.length + noteHits.length;
     $("#view").innerHTML = `<header class="week-head"><div class="eyebrow">Search</div><h2>${total} match${total === 1 ? "" : "es"} for “${esc(state.query.trim())}”</h2></header>
-      <div class="results">${drugGroup}${hits.length ? Object.values(groups).slice(0, 60).map(g => `<div class="res-group"><h3>${YEAR_LABEL[g[0].w.year]} · ${g[0].w.num} ${esc(g[0].w.title)}</h3>${g.slice(0, 12).map(({ w, lo }) => `<button class="res" data-goto="${lo.key}" data-week="${w.id}"><b>${mark(lo.text)}</b><small>${mark(snippet(lo))}</small></button>`).join("")}</div>`).join("") : (drugHits.length ? "" : '<p class="empty">Nothing matches. Try a shorter term, a drug class or an eponym.</p>')}</div>`;
+      <div class="results">${noteGroup}${drugGroup}${hits.length ? Object.values(groups).slice(0, 60).map(g => `<div class="res-group"><h3>${YEAR_LABEL[g[0].w.year]} · ${g[0].w.num} ${esc(g[0].w.title)}</h3>${g.slice(0, 12).map(({ w, lo }) => `<button class="res" data-goto="${lo.key}" data-week="${w.id}"><b>${mark(lo.text)}</b><small>${mark(snippet(lo))}</small></button>`).join("")}</div>`).join("") : (drugHits.length || noteHits.length ? "" : '<p class="empty">Nothing matches. Try a shorter term, a drug class or an eponym.</p>')}</div>`;
     $("#main").scrollTop = 0;
     logView();
   }
 
-  function render() { renderNav(); state.query.trim() ? renderSearch() : state.year === "drugs" ? renderDrugs() : state.year === "quiz" ? renderQuiz() : state.year === "progress" ? renderProgress() : state.year === "home" ? renderHome() : state.year === "mastered" ? renderMastered() : renderWeek(); }
+  // The words in the search box. Opening a result highlights them there (single letters only when that's all you
+  // searched for) until the page is redrawn, and scrolls to the first one if it's off screen.
+  const searchTerms = () => state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  function showTerms(root, terms, focus) {
+    const ts = (terms || []).length > 1 ? terms.filter(t => t.length > 1) : terms || [];
+    if (!root || !ts.length) return;
+    const re = new RegExp([...new Set(ts)].sort((a, b) => b.length - a.length).map(reEsc).join("|"), "gi");
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [], marks = [];
+    for (let n; (n = walk.nextNode());) if (n.data.search(re) >= 0 && !n.parentElement.closest("mark, .lo-foot, .drug-foot, .mfoot, .mdel, .lotag")) nodes.push(n);
+    for (const n of nodes) {
+      const f = document.createDocumentFragment(); let at = 0;
+      for (const m of n.data.matchAll(re)) { const k = document.createElement("mark"); k.className = "shl"; k.textContent = m[0]; f.append(n.data.slice(at, m.index), k); marks.push(k); at = m.index + m[0].length; }
+      f.append(n.data.slice(at)); n.replaceWith(f);
+    }
+    const seen = x => x.getClientRects().length > 0, first = (focus && marks.find(x => focus.contains(x) && seen(x))) || marks.find(seen);
+    if (first) { const r = first.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight - 24) first.scrollIntoView({ block: "center" }); }
+  }
 
-  function openWeek(id, loKey) {
+  function render() { renderNav(); state.query.trim() ? renderSearch() : state.year === "mine" ? renderMine() : state.year === "myq" ? renderMyq() : state.year === "drugs" ? renderDrugs() : state.year === "quiz" ? renderQuiz() : state.year === "progress" ? renderProgress() : state.year === "home" ? renderHome() : state.year === "mastered" ? renderMastered() : renderWeek(); }
+
+  function openWeek(id, loKey, terms) {
     const w = weeksById[id]; if (!w) return;
-    if (w.hidden) { const pg = visibleWeek(id); return pg && pg !== w ? openWeek(pg.id, loKey) : undefined; }  // an old ICM week link
+    if (w.hidden) { const pg = visibleWeek(id); return pg && pg !== w ? openWeek(pg.id, loKey, terms) : undefined; }  // an old ICM week link
     state.year = w.year; state.week = id; state.query = ""; $("#q").value = "";
     if (loKey) state.filter = "All";
     store.set("last", id); noteSeen(id);
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     render();
-    if (loKey) { const el = document.getElementById("lo-" + loKey); if (el) { el.classList.remove("closed", "reveal-hint"); el.scrollIntoView({ block: "start" }); el.classList.add("flash"); } }
+    if (loKey) { const el = document.getElementById("lo-" + loKey); if (el) { el.classList.remove("closed", "reveal-hint"); el.scrollIntoView({ block: "start" }); el.classList.add("flash"); showTerms(el, terms); } }
   }
 
   /* ---------------- Editable notes ---------------- */
@@ -666,8 +704,8 @@
   }
   async function pull() {
     sync.lastPull = Date.now();
-    const [s, r] = await Promise.all([docRef("state").get(), docRef("srs").get()]);
-    const sd = s.exists ? s.data() : {}, rd = r.exists ? r.data() : {};
+    const [s, r, mn] = await Promise.all([docRef("state").get(), docRef("srs").get(), docRef("mynotes").get()]);
+    const sd = s.exists ? s.data() : {}, rd = r.exists ? r.data() : {}, md = mn.exists ? mn.data() : {};
     const a = mergeMap(confT, sd.conf || {}, 1), b = mergeMap(srs, rd.items || {}, 4);
     let metaChanged = false, metaBehind = !sd.meta;
     if (sd.meta) {
@@ -696,12 +734,19 @@
     const pk = mergeMap(pickT, sd.picks || {}, 1);
     if (pk.localChanged) store.set("picks", pickT);
     if (pk.remoteBehind) schedulePush("state", 300);
+    const sz = mergeMap(snzT, sd.snz || {}, 1);
+    if (sz.localChanged) { snzC = null; store.set("snooze", snzT); }
+    if (sz.remoteBehind) schedulePush("state", 300);
+    const my = mergeMap(myT, md.items || {}, 3), mq = mergeMap(myQ, md.qs || {}, 6);
+    if (my.localChanged) { store.set("mynotes", myT); myIdx = null; }
+    if (my.localChanged || mq.localChanged) { if (ensureQs()) schedulePush("mynotes", 300); store.set("myq", myQ); buildMyPool(true); }
+    if (my.remoteBehind || mq.remoteBehind) schedulePush("mynotes", 300);
     if (a.localChanged) { rebuildConf(); store.set("conf", confT); }
     if (b.localChanged) store.set("srs", srs);
     if (metaChanged) store.set("qmeta", meta);
     if (a.remoteBehind || metaBehind) schedulePush("state", 300);
     if (b.remoteBehind) schedulePush("srs", 300);
-    return a.localChanged || b.localChanged || metaChanged || notesChanged || ac.localChanged;
+    return a.localChanged || b.localChanged || metaChanged || notesChanged || ac.localChanged || sz.localChanged || my.localChanged || mq.localChanged;
   }
   function schedulePush(name, delay = 1500) {
     if (sync.mode !== "synced") return;
@@ -715,7 +760,7 @@
       if (name === "notes") {  // each edited note is its own document; the index in the state document follows
         for (const k of [...sync.noteQ]) { const e = notesT[k]; if (e) await docRef("note-" + k).set({ v: 1, html: e[0], t: e[1], base: e[2] }); sync.noteQ.delete(k); }
         schedulePush("state", 200);
-      } else await docRef(name).set(name === "srs" ? { v: 1, items: srs } : { v: 1, conf: confT, meta, notes: noteIndex(), acc: accT, picks: pickT });
+      } else await docRef(name).set(name === "srs" ? { v: 1, items: srs } : name === "mynotes" ? { v: 1, items: myT, qs: myQ } : { v: 1, conf: confT, meta, notes: noteIndex(), acc: accT, picks: pickT, snz: snzT });
     }
     catch (e) {
       const code = e && e.code;
@@ -746,7 +791,9 @@
     pull().then(c => { if (autoRateAll().length || c) refreshAfterSync(); }).catch(() => {});
   });
   function refreshAfterSync() {
-    updateProgressUI();
+    updateProgressUI(); updateMineCount();
+    if (state.year === "mine" && (state.mdel || document.activeElement && document.activeElement.id === "mn-find")) return;
+    if (state.year === "myq" && (state.qedit || state.qdel)) return;
     if (state.query.trim() || state.year === "drugs" || ED.key) return;
     if (state.year === "quiz") { renderNav(); if (state.qscreen !== "session" || !QS || QS.done) renderQuiz(); return; }
     const m = $("#main").scrollTop, y = window.scrollY; render(); $("#main").scrollTop = m; window.scrollTo(0, y);
@@ -905,11 +952,27 @@
     if (d.ci.some(x => x.why && x.x && x.x.length === 3)) addItem({ ...base, id: "d:" + d.id + ":w", t: "dwhy", los: ciK, lvl: yearOf(ciK) });
   }
 
+  /* ----- Snooze: questions put away for a while ----- */
+  // {key: [until, time]}: key is a question id, or "lo:<LO key>" / "drug:<id>" for every question on that LO or drug.
+  // until is the day number it's back on, -1 = until you turn it back on, 0 = turned back on (kept so the change
+  // syncs). A snoozed question stays out of every quiz, the Daily 10, Review due and their counts. Synced with progress.
+  let snzT = store.get("snooze", {}), snzC = null;
+  const topicKey = it => it.drug ? "drug:" + it.drug.id : it.lo ? "lo:" + it.lo : null;
+  const topicItems = k => k.startsWith("lo:") ? BY_LO[k.slice(3)] || [] : POOL.filter(it => it.drug && "drug:" + it.drug.id === k);
+  function snzActive() {
+    if (!snzC || Date.now() - snzC.at > 60000) { const T = dayNum(); snzC = { at: Date.now(), s: new Set(Object.keys(snzT).filter(k => snzT[k][0] === -1 || snzT[k][0] > T)) }; }
+    return snzC.s;
+  }
+  const isSnoozed = it => { const s = snzActive(); return s.size > 0 && (s.has(it.id) || s.has(it.tk === undefined ? (it.tk = topicKey(it)) : it.tk)); };
+  function saveSnz() { snzC = null; store.set("snooze", snzT); schedulePush("state"); }
+  function setSnooze(k, days) { snzT[k] = [days < 0 ? -1 : dayNum() + days, nowS()]; saveSnz(); }
+  function wake(k) { if (snzT[k]) { snzT[k] = [0, nowS()]; saveSnz(); } }
+
   /* ----- Levels: the year of knowledge each question expects ----- */
   const LEVEL_LABEL = { 1: "Year 1", 2: "Year 2", 3: "Stretch" };
   const LEVEL_HINT = "Year 1 and Year 2: expected by the end of that year · Stretch: finals-level detail";
   if (!Array.isArray(qcfg.levels) || !qcfg.levels.length) qcfg.levels = [1, 2, 3];
-  const inLevel = it => qcfg.levels.includes(it.lvl);
+  const inLevel = it => qcfg.levels.includes(it.lvl) && !isSnoozed(it);  // snoozed questions are out everywhere
   function levelPicker(counts) {
     return `<div class="levels"><div class="chips" role="group" aria-label="Level">${[1, 2, 3].map(l => `<button class="chip" data-qlevel="${l}" aria-pressed="${qcfg.levels.includes(l)}">${LEVEL_LABEL[l]} <span class="ct">${counts[l]}</span></button>`).join("")}</div><span class="lvhint">${LEVEL_HINT}</span></div>`;
   }
@@ -966,6 +1029,7 @@
   }
   const works = d => `${dname(d)} ${isPl(d) ? "work" : "works"}`;
   function inst(it, S) {
+    if (it.my) return myInst(it);
     const d = it.drug, src = it.lo ? loTag(it.lo) : d ? catById[it.cat].title : "";
     switch (it.t) {
       case "sa": return { kind: "typed", tag: "Short answer", src, prompt: esc(it.q), lo: it.lo, answerText: it.model, answerHTML: () => esc(it.model) + mineHTML(it.id), why: esc(it.why || ""),
@@ -1082,7 +1146,8 @@
     let total = 0;
     for (const g of acc.split(" + ")) {
       let best = 0;
-      for (const alt of g.split(" / ")) { const n = norm(alt); if (n.length > best && (altMatch(n, A) || altMatch(joinLD(n), AJ))) best = n.length; }
+      // a wording given exactly (or as the start of a word) beats one only accepted as a near-miss of the same length
+      for (const alt of g.split(" / ")) { const n = norm(alt); if (n.length > best && (altMatch(n, A) || altMatch(joinLD(n), AJ))) best = n.length - (A.s === n || (" " + A.s + " ").includes(" " + n) ? 0 : 0.5); }
       if (!best) return 0; total += best;
     }
     return total;
@@ -1593,7 +1658,8 @@
   /* ----- Sessions ----- */
   let QS = null, tick = null;
   function startSession(o) {
-    if (!o.items.length) { state.qnote = o.empty || "No questions match that yet."; state.qscreen = o.back || "home"; return showQuiz(true); }
+    const had = o.items.length; o.items = o.items.filter(it => !isSnoozed(it));
+    if (!o.items.length) { state.qnote = had ? "Everything here is snoozed. Bring questions back from Quiz → Snoozed." : o.empty || "No questions match that yet."; state.qscreen = o.back || "home"; return showQuiz(true); }
     stopTimer();
     if (QS && !QS.done && !QS.timed && QS.n > 0) addHistory(QS, snapSession(QS), true);  // keep the unfinished round to carry on later
     QS = { mcq: false, focus: null, ...o, queue: o.items.slice(), n: 0, right: 0, results: [], requeued: new Set(), done: false, cur: null, past: [], view: null, uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), started: Date.now() };
@@ -1603,9 +1669,10 @@
   }
   function nextQuestion() {
     if (QS.cur && QS.cur.answered) QS.past.push(QS.cur);
-    QS.cur = null; QS.view = null;  // so finish() doesn't add the last card twice
+    QS.cur = null; QS.view = null; QS.lastSnz = null; QS.snzOpen = false;  // so finish() doesn't add the last card twice
     if (QS.timed && Date.now() >= QS.end) { QS.cur = null; return finish(); }
-    const it = QS.queue.shift();
+    let it = QS.queue.shift();
+    while (it && isSnoozed(it)) it = QS.queue.shift();
     if (!it) return finish();
     const seed = (Math.random() * 2147483647) | 0;
     QS.cur = { it, seed, q: instSeeded(it, QS, seed), answered: false, placed: [], again: QS.requeued.has(it.id) };
@@ -1631,6 +1698,59 @@
     if (!ok || c.hinted) requeue(c);
     if (QS.timed) setTimeout(() => { if (QS && QS.cur === c && !QS.done) { nextQuestion(); if (state.year === "quiz" && state.qscreen === "session") renderQuiz(); } }, ok ? 300 : 1100);
     renderQuiz();
+  }
+  // Snooze from a round: the question (or every question on its LO or drug) leaves this round at once; an unanswered one
+  // goes without counting. Undo puts it all back while the next question is still unanswered.
+  function snoozeCur(days) {
+    const c = QS && QS.cur; if (!c || QS.done) return;
+    const tk = topicKey(c.it), key = QS.snzScope === "t" && tk ? tk : c.it.id, before = snzT[key] ? snzT[key].slice() : null;
+    setSnooze(key, days);
+    const out = QS.queue.filter(isSnoozed), live = c.answered ? null : c;
+    QS.queue = QS.queue.filter(it => !isSnoozed(it));
+    if (live) QS.cur = null;
+    QS.snzScope = "q";
+    nextQuestion();
+    if (!QS.done) QS.lastSnz = { key, before, out, live, days, n: key === c.it.id ? 1 : topicItems(key).length };
+    saveRound(); renderNav(); renderQuiz(true);
+  }
+  function undoSnooze() {
+    const u = QS && QS.lastSnz, showing = QS && QS.cur; if (!u || QS.done || !showing || showing.answered) return;
+    snzT[u.key] = [u.before ? u.before[0] : 0, nowS()]; saveSnz();  // a fresh time, so the undo wins when it syncs
+    QS.queue = (u.live ? [showing.it] : []).concat(u.out, QS.queue);
+    if (u.live) QS.cur = u.live;
+    QS.lastSnz = null; saveRound(); renderNav(); renderQuiz(true);
+  }
+  const snzFor = d => d < 0 ? "until you turn it back on" : d === 7 ? "for a week" : "for a month";
+  function snoozeBoxHTML(c) {
+    const tk = topicKey(c.it), n = tk ? topicItems(tk).length : 0, scope = n > 1 && QS.snzScope === "t" ? "t" : "q", h = c.it.lo && loByKey[c.it.lo];
+    const all = tk && tk.startsWith("drug:") ? `All ${n} on ${esc(c.it.drug.name)}` : `All ${n} on this LO`;
+    return `<section class="snzbox" aria-label="Snooze">
+      <div class="snzrow"><span class="lbl">Snooze</span>${n > 1 ? `<div class="seg" role="group">${[["q", "This question"], ["t", all]].map(([v, l]) => `<button data-snzscope="${v}" aria-pressed="${scope === v}">${l}</button>`).join("")}</div>` : `<span>This question</span>`}</div>
+      ${scope === "t" && h ? `<p class="snzlo">${esc(h.lo.text)}</p>` : ""}
+      <div class="snzrow"><span class="lbl">For</span><div class="snzfor">${[[7, "1 week"], [30, "1 month"], [-1, "Until I turn it back on"]].map(([d, l]) => `<button class="btn" data-snz="${d}">${l}</button>`).join("")}<button class="linkbtn" id="q-snzcancel">Cancel</button></div></div>
+      <p class="lvhint">Snoozed questions stay out of every quiz, the Daily 10 and Review due. Bring them back from Quiz → Snoozed.</p>
+    </section>`;
+  }
+  function snzMsgHTML(u) {
+    const what = u.key.startsWith("lo:") ? `all ${u.n} questions on that LO` : u.key.startsWith("drug:") ? `all ${u.n} questions on that drug` : "that question";
+    return `<p class="snzmsg" role="status">Snoozed ${what} ${snzFor(u.days)}. <button class="linkbtn" id="q-unsnz">Undo</button></p>`;
+  }
+  // Snoozed (Quiz menu): everything snoozed now, newest first, with when it's back.
+  const itemText = it => (it.q || it.title || (it.drug ? `${it.drug.name}: ${{ duse: "what it's used for", dhow: "how it works", dse: "side effects", dci: "contraindications", dwhy: "why it's avoided" }[it.t] || "drug drill"}` : it.id)).replace(/<[^>]+>/g, "");
+  function snoozedHTML() {
+    const T = dayNum(), on = Object.entries(snzT).filter(([, e]) => e[0] === -1 || e[0] > T).sort((a, b) => b[1][1] - a[1][1]);
+    const when = e => e[0] === -1 ? "Until you turn it back on" : "Back on " + new Date(e[0] * 86400000).toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
+    const row = ([k, e]) => {
+      let t, sub;
+      if (k.startsWith("lo:")) { const h = loByKey[k.slice(3)]; if (!h) return ""; t = `All ${topicItems(k).length} questions on this LO`; sub = `${loTagOf(h)}: ${h.lo.text}`; }
+      else if (k.startsWith("drug:")) { const d = drugById[k.slice(5)]; if (!d) return ""; t = `All ${topicItems(k).length} questions on ${d.name}`; sub = catById[d.cat] ? catById[d.cat].title : ""; }
+      else { const it = ITEM[k]; if (!it) return ""; t = itemText(it); const h = it.lo && loByKey[it.lo]; sub = h ? loTagOf(h) : it.drug ? "Drug drill" : ""; }
+      return `<li><div><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}<span class="when">${when(e)}</span></div><button class="btn" data-wake="${esc(k)}">Bring back</button></li>`;
+    };
+    const rows = on.map(row).filter(Boolean);
+    return `<div class="qz"><header class="week-head"><div class="eyebrow">Quiz</div><h2>Snoozed</h2><div class="meta"><span>${rows.length ? `${rows.length} snoozed. They stay out of every quiz, the Daily 10 and Review due until they're back.` : "Nothing snoozed."}</span></div></header>
+      ${rows.length ? `${rows.length > 1 ? `<div class="fb-actions"><button class="btn ghost" id="q-wakeall">Bring them all back</button></div>` : ""}<ul class="snzlist">${rows.join("")}</ul>` : `<p class="pending-note">Use <b>Snooze</b> at the top of any question to put it away for a week, a month, or until you bring it back. You can snooze one question or every question on its LO.</p>`}
+    </div>`;
   }
   function requeue(c) {
     if (QS.timed || QS.requeued.has(c.it.id)) return;
@@ -1718,6 +1838,8 @@
       case "week": return { focus: k => weekOf(k) === sp.w || LINK.anat[k] === sp.w || LINK.icm[k] === sp.w, more: () => startWeekQuiz(sp.w) };
       case "lo": return { focus: k => k === sp.key, more: () => startLoQuiz(sp.key) };
       case "drug": return { more: () => startDrugQuiz(sp.id) };
+      case "cond": return { more: () => startCondQuiz(sp.id) };
+      case "myq": return { more: () => startMyqQuiz(sp.id) };
       case "sprint": return { more: startSprint };
       case "mastered": return { more: startMasteredQuiz };
       case "iexam": { const keys = examKeys(sp.cfg); return { focus: k => keys.has(k), more: () => startExamQuiz(sp.cfg) }; }
@@ -2052,7 +2174,7 @@
   };
   function poolForG(g, cfg) {
     const fams = new Set(cfg.fams), cats = cfg.cats || cfg.regions || [];
-    let items = POOL.filter(it => inG(it, g) && fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl));
+    let items = POOL.filter(it => inG(it, g) && fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && !isSnoozed(it));
     if (cfg.scope === "weeks") { const ws = new Set(cfg.weeks); items = items.filter(it => it.gw[g].some(w => ws.has(w))); }
     else if (cfg.scope === "cats" || cfg.scope === "regions") { const cs = CATS[g].filter(c => cats.includes(c.id)); items = items.filter(it => cs.some(c => c.test(it))); }
     return byStatus(items, cfg);
@@ -2071,7 +2193,7 @@
   function gCustomHTML(g) {
     const G = GRP[g], cfg = { ...GCFG[g], levels: qcfg.levels }, fams = new Set(cfg.fams), match = poolForG(g, cfg).length;
     const n = cfg.n === "all" ? match : Math.min(cfg.n, match), note = state.qnote; state.qnote = "";
-    const cnt = pred => POOL.filter(it => inG(it, g) && fams.has(it.fam) && cfg.levels.includes(it.lvl) && pred(it)).length;
+    const cnt = pred => POOL.filter(it => inG(it, g) && fams.has(it.fam) && cfg.levels.includes(it.lvl) && !isSnoozed(it) && pred(it)).length;
     const b = (k, v, pressed, label, cls = "") => `<button${cls ? ` class="${cls}"` : ""} data-g="${g}" data-gk="${k}" data-gv="${v}"${pressed == null ? "" : ` aria-pressed="${pressed}"`}>${label}</button>`;
     const seg = (k, cur, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => b(k, v, String(cur) === String(v), l)).join("")}</div>`;
     let scope = "";
@@ -2098,7 +2220,7 @@
   function examKeys(cfg) { return new Set(EXAMS.filter(e => cfg.exams.includes(e.id)).flatMap(e => [...e.keys])); }
   function examPool(cfg) {
     const fams = new Set(cfg.fams), keys = examKeys(cfg), lv = cfg.levels || [1, 2, 3];
-    return byStatus(POOL.filter(it => fams.has(it.fam) && lv.includes(it.lvl) && it.los.some(k => keys.has(k))), cfg);
+    return byStatus(POOL.filter(it => fams.has(it.fam) && lv.includes(it.lvl) && !isSnoozed(it) && it.los.some(k => keys.has(k))), cfg);
   }
   function examTitle(cfg) {
     const names = EXAMS.filter(e => cfg.exams.includes(e.id)).map(e => e.title.replace(/ \(.*\)$/, ""));
@@ -2112,7 +2234,7 @@
   function examHTML() {
     const cfg = { ...xcfg, levels: qcfg.levels }, fams = new Set(cfg.fams), match = examPool(cfg).length, n = cfg.n === "all" ? match : Math.min(cfg.n, match), note = state.qnote; state.qnote = "";
     const b = (k, v, pressed, label, cls = "") => `<button${cls ? ` class="${cls}"` : ""} data-xk="${k}" data-xv="${v}"${pressed == null ? "" : ` aria-pressed="${pressed}"`}>${label}</button>`;
-    const cnt = e => POOL.filter(it => fams.has(it.fam) && cfg.levels.includes(it.lvl) && it.los.some(k => e.keys.has(k))).length;
+    const cnt = e => POOL.filter(it => fams.has(it.fam) && cfg.levels.includes(it.lvl) && !isSnoozed(it) && it.los.some(k => e.keys.has(k))).length;
     const groups = EXAM_GROUPS.map(([gid, gtitle]) => `<div><h3>${gtitle}${b("all", gid, null, "All")}${b("none", gid, null, "None")}</h3><div class="chips">${EXAMS.filter(e => e.group === gid).map(e => b("exam", e.id, cfg.exams.includes(e.id), `${esc(e.title)} <span class="ct">${cnt(e)}</span>`, "chip")).join("")}</div></div>`).join("");
     const famN = f => POOL.filter(it => it.fam === f && it.los.some(k => ALL_EXAM_KEYS.has(k))).length;
     const why = match ? "" : !cfg.exams.length ? " · pick at least one examination" : statusPick(cfg).length && examPool(noStatus(cfg)).length ? " · none of these match your review choice" : "";
@@ -2232,11 +2354,11 @@
   // A Year 2 week stands for its medicine only: its anatomy questions belong to the Year 2 anatomy week instead.
   const inWeeks = (it, ws) => it.weeks.some(w => ws.has(w) && !(it.gw.anat.length && weeksById[w] && weeksById[w].year === "y2")) || it.gw.anat.some(w => ws.has(w)) || it.gw.icm.some(w => ws.has(w));
   // The groups of the custom quiz's Weeks picker: each year's medicine and anatomy separately, then ICM.
-  const weekGroups = () => [["y1", "Year 1", DATA.y1], ["anat1", "Year 1 anatomy", DATA.anat.filter(w => yrOf(w) === 1)],
+  const weekGroups = () => [["y1", "Year 1 medicine", DATA.y1], ["anat1", "Year 1 anatomy", DATA.anat.filter(w => yrOf(w) === 1)],
     ["y2", "Year 2 medicine", DATA.y2], ["anat2", "Year 2 anatomy", DATA.anat.filter(w => yrOf(w) === 2)], ["icm", "ICM", DATA.icm || []]];
   function poolFor(cfg) {
     const fams = new Set(cfg.scope === "drugs" ? ["drug"] : cfg.fams);
-    let items = POOL.filter(it => fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && (cfg.scope === "weeks" || cfg.scope === "search" || !it.sep));
+    let items = POOL.filter(it => fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && !isSnoozed(it) && (cfg.scope === "weeks" || cfg.scope === "search" || !it.sep));
     if (cfg.scope === "search") { const t = termTest(cfg.term); items = t ? items.filter(t) : []; }
     else if (cfg.scope === "weeks") { const ws = new Set(cfg.weeks); items = items.filter(it => inWeeks(it, ws)); }
     else if (cfg.scope === "systems") { const ss = SYSTEMS.filter(s => cfg.systems.includes(s.id)); items = items.filter(it => ss.some(s => inSystem(it, s))); }
@@ -2327,13 +2449,15 @@
     const why = match ? "" : cfg.scope === "search" && !term ? " · type a term" : statusPick(cfg).length && poolFor(noStatus(cfg)).length ? " · none of these match your review choice" : cfg.scope !== "all" ? (cfg.scope === "search" ? " · try another word or fewer filters" : " · pick at least one") : "";
     let found = "";
     if (cfg.scope === "search") {
-      if (!term) found = "Type a word or phrase, e.g. <b>cranial nerves</b>, <b>warfarin</b> or <b>Virchow</b>. Every question that mentions it, or whose learning outcome does, is included: Years 1 and 2, Anatomy, ICM and drugs. Press Enter to start.";
+      if (!term) found = "Type a word or phrase, e.g. <b>cranial nerves</b>, <b>warfarin</b> or <b>Virchow</b>. Every question that mentions it, or whose learning outcome does, is included: Years 1 and 2 (medicine and anatomy), ICM and drugs. Press Enter to start.";
       else {
         const items = poolFor(cfg), by = {};
-        for (const it of items) { const h = !it.drug && loByKey[it.los[0]], area = it.drug ? "Drugs" : h ? YEAR_LABEL[h.w.year] : "Other"; by[area] = (by[area] || 0) + 1; }
+        // each year's medicine and anatomy counted apart, as in the Weeks picker
+        const areaOf = (it, y) => y === "y1" ? "Year 1 medicine" : y === "anat" ? "Year 1 anatomy" : y === "y2" ? (it.gw.anat.length ? "Year 2 anatomy" : "Year 2 medicine") : YEAR_LABEL[y];
+        for (const it of items) { const h = !it.drug && loByKey[it.los[0]], area = it.drug ? "Drugs" : h ? areaOf(it, h.w.year) : "Other"; by[area] = (by[area] || 0) + 1; }
         const los = new Set(items.flatMap(it => it.drug ? [] : it.los)).size;
         const also = searchAlso(term);
-        found = items.length ? `<b>${items.length}</b> question${items.length === 1 ? "" : "s"} on “${esc(term)}”${also.length ? ` (also ${also.slice(0, 4).join(", ")}${also.length > 4 ? ` and ${also.length - 4} more` : ""})` : ""}: ${["Year 1", "Year 2", "Anatomy", "ICM", "Drugs", "Other"].filter(a => by[a]).map(a => `${by[a]} ${a}`).join(" · ")}${los ? ` · from ${los} learning outcome${los === 1 ? "" : "s"}` : ""}. Press Enter to start.` : `No questions match “${esc(term)}” with these settings. Try a shorter word, another spelling, or turn off some filters.`;
+        found = items.length ? `<b>${items.length}</b> question${items.length === 1 ? "" : "s"} on “${esc(term)}”${also.length ? ` (also ${also.slice(0, 4).join(", ")}${also.length > 4 ? ` and ${also.length - 4} more` : ""})` : ""}: ${["Year 1 medicine", "Year 1 anatomy", "Year 2 medicine", "Year 2 anatomy", "ICM", "Drugs", "Other"].filter(a => by[a]).map(a => `${by[a]} ${a}`).join(" · ")}${los ? ` · from ${los} learning outcome${los === 1 ? "" : "s"}` : ""}. Press Enter to start.` : `No questions match “${esc(term)}” with these settings. Try a shorter word, another spelling, or turn off some filters.`;
       }
     }
     return {
@@ -2349,7 +2473,7 @@
   }
   function customHTML() {
     const cfg = qcfg, fams = new Set(cfg.scope === "drugs" ? ["drug"] : cfg.fams), bits = customBits(cfg);
-    const cnt = pred => POOL.filter(it => fams.has(it.fam) && pred(it)).length;
+    const cnt = pred => POOL.filter(it => fams.has(it.fam) && !isSnoozed(it) && pred(it)).length;
     const seg = (attr, cur, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-${attr}="${v}" aria-pressed="${String(cur) === String(v)}">${l}</button>`).join("")}</div>`;
     let scope = "";
     if (cfg.scope === "weeks") scope = weekGroups().map(([y, label, weeks]) => {
@@ -2387,6 +2511,8 @@
     const links = [];
     if (q.lo && loByKey[q.lo]) links.push(loLink("Open the notes", q.lo, "linkbtn lolink"));
     if (q.drug) links.push(`<button class="linkbtn" data-qdrug="${q.drug.id}">Open ${esc(q.drug.name)}</button>`);
+    if (q.note) links.push(`<button class="linkbtn" data-mcond="${q.note.cond}" data-mnote="${q.note.id}">Open your note</button>`);
+    if (!review) links.push(`<button class="linkbtn" data-qnopen>Quick note</button>`);
     const verdict = q.kind === "list" ? listVerdict(c) : ok ? (c.overridden ? "Marked right" : c.hinted ? "Right, with a hint" : "Right") : c.skipped ? "Here's the answer" : c.overridden ? "Marked wrong" : "Not quite";
     const later = review ? "" : c.requeuedNow ? (ok ? " · it'll come back this round and sooner than usual" : " · it'll come back this round") : ok && c.hinted ? " · it'll come back sooner than usual" : "";
     return `<div class="fb ${ok ? "ok" : "no"}"><div class="verdict">${verdict}${later}</div>${body}
@@ -2401,7 +2527,7 @@
     const back = canLookBack() && (!review || QS.view > 0) ? `<button class="linkbtn qprev" id="q-prev">‹ Previous</button>` : "";
     const head = review
       ? `<div class="qhead"><div class="qbar"><span class="eyebrow">${esc(QS.title)}</span><span class="count looking">Looking back: question ${QS.view + 1} of ${QS.past.length}</span>${back}<button class="linkbtn" id="q-current">${QS.done ? "Back to results" : "Back to current question"}</button></div></div>`
-      : `<div class="qhead"><div class="qbar"><span class="eyebrow">${esc(QS.title)}</span>${QS.timed ? `<span class="count" id="qsecs">${Math.ceil(left / 1000)}s left</span>` : `<span class="count">${pos} of ${total}</span>`}<span class="count">${QS.right} right</span>${back}<button class="linkbtn" id="q-end">End</button></div>
+      : `<div class="qhead"><div class="qbar"><span class="eyebrow">${esc(QS.title)}</span>${QS.timed ? `<span class="count" id="qsecs">${Math.ceil(left / 1000)}s left</span>` : `<span class="count">${pos} of ${total}</span>`}<span class="count">${QS.right} right</span>${back}${QS.timed ? "" : `<button class="linkbtn" id="q-snooze" aria-expanded="${!!QS.snzOpen}">Snooze</button>`}<button class="linkbtn" id="q-end">End</button></div>
       ${QS.timed ? `<div class="timer"><i id="qtimer" style="width:${left / (QS.timed * 1000) * 100}%"></i></div>` : `<div class="bar thin" aria-hidden="true"><i class="b-ok" style="width:${QS.n / total * 100}%"></i></div>`}</div>`;
     if (review) return `<div class="qz">${head}<article class="qcard reviewing">${cardInner(c, q)}${feedbackHTML(c, true)}</article></div>`;
     let body = "";
@@ -2415,7 +2541,8 @@
         ${rest.length ? `<div class="steps-pick"><span class="hint">Tap the ${c.placed.length ? "next" : "first"} step${c.placed.length ? " (tap a placed step to take it back)" : ""}</span>${rest.map((i, k) => `<button class="step" data-step="${i}"><kbd>${k + 1}</kbd><span>${esc(q.steps[i])}</span></button>`).join("")}</div>` : ""}
         <div class="fb-actions"><button class="btn pri" id="q-check"${rest.length ? " disabled" : ""}>Check order</button>${c.hinted ? "" : `<button class="btn ghost hintbtn" id="q-hint"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5h4M6.5 14.5h3M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.2v.6h4v-.6c0-.5.2-.9.6-1.2A4.5 4.5 0 0 0 8 1.5z"/></svg>Hint</button>`}${c.placed.length ? `<button class="btn ghost" id="q-reset">Start again</button>` : ""}</div>`;
     }
-    return `<div class="qz">${head}<article class="qcard">${cardInner(c, q)}${body}${c.answered && !QS.timed ? feedbackHTML(c) : ""}</article></div>`;
+    const snz = QS.timed ? "" : QS.snzOpen ? snoozeBoxHTML(c) : QS.lastSnz && !c.answered ? snzMsgHTML(QS.lastSnz) : "";
+    return `<div class="qz">${head}${snz}<article class="qcard">${cardInner(c, q)}${body}${c.answered && !QS.timed ? feedbackHTML(c) : ""}</article></div>`;
   }
   function cardInner(c, q) {
     const opts = c.answered && q.kind === "mcq" && QS.view != null ? `<div class="opts">${q.opts.map((h, i) => `<button class="opt${i === q.right ? " right" : i === c.choice ? " wrong" : " dim"}" disabled><kbd>${i + 1}</kbd><span>${h}</span></button>`).join("")}</div>` : "";
@@ -2460,6 +2587,7 @@
     else if (GMODE[state.qscreen] && GMODE[state.qscreen][1] === "due") v.innerHTML = dueHTML(GMODE[state.qscreen][0]);
     else if (state.qscreen === "hist") v.innerHTML = histHTML();
     else if (state.qscreen === "histone") v.innerHTML = histOneHTML();
+    else if (state.qscreen === "snoozed") v.innerHTML = snoozedHTML();
     else { state.qscreen = "home"; v.innerHTML = homeHTML(); }
     logView(); saveRound();
     if (top) { $("#main").scrollTop = 0; if (window.innerWidth <= 860) window.scrollTo(0, 0); }
@@ -2468,6 +2596,8 @@
     if (!c.answered && (c.q.kind === "typed" || c.q.kind === "list")) { const inp = $("#qans") || $("#qlist"); if (inp) inp.focus({ preventScroll: !top }); }
     else if (c.answered && !QS.timed) { const nb = $("#q-next"); if (nb) nb.focus({ preventScroll: true }); const fb = $(".fb"); if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: "nearest" }); }
   }
+  // Redraw the quiz without losing what's typed in the answer box.
+  function renderKeep() { const inp = $("#qans") || $("#qlist"), typed = inp ? inp.value : null; renderQuiz(); const again = $("#qans") || $("#qlist"); if (again && typed != null) again.value = typed; }
   function saveCfg() { store.set("qcfg", qcfg); store.set("acfg", acfg); store.set("icfg", icfg); store.set("xcfg", xcfg); const m = $("#main").scrollTop, y = window.scrollY; renderQuiz(); $("#main").scrollTop = m; window.scrollTo(0, y); return true; }
   const toggleIn = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); };
 
@@ -2493,8 +2623,15 @@
     const ln = t.closest("[data-lxnote]"); if (ln) { listXnote(+ln.dataset.lxnote); return true; }
     const lu = t.closest("[data-lalias-undo]"); if (lu) { listAliasUndo(+lu.dataset.laliasUndo); return true; }
     const ls = t.closest("[data-lunsave]"); if (ls) { const [w, j] = ls.dataset.lunsave.split(":"); listUnsave(w, +j); return true; }
+    const sz = t.closest("[data-snz]"); if (sz) { snoozeCur(+sz.dataset.snz); return true; }
+    const ss = t.closest("[data-snzscope]"); if (ss) { QS.snzScope = ss.dataset.snzscope; renderKeep(); return true; }
+    const wk0 = t.closest("[data-wake]"); if (wk0) { wake(wk0.dataset.wake); renderNav(); renderQuiz(); return true; }
     const b = t.closest("button[id]");
     switch (b && b.id) {
+      case "q-snooze": QS.snzOpen = !QS.snzOpen; renderKeep(); return true;
+      case "q-snzcancel": QS.snzOpen = false; renderKeep(); return true;
+      case "q-unsnz": undoSnooze(); return true;
+      case "q-wakeall": for (const k of Object.keys(snzT)) if (snzT[k][0]) snzT[k] = [0, nowS()]; saveSnz(); renderNav(); renderQuiz(); return true;
       case "q-listdone": submit({ list: true }); return true;
       case "q-check": if (QS.cur.placed.length === QS.cur.q.steps.length) submit({ order: QS.cur.placed }); return true;
       case "q-reset": QS.cur.placed = []; renderQuiz(); return true;
@@ -2563,6 +2700,521 @@
     }
   });
 
+
+  /* ---------------- My notes ---------------- */
+  // Quick notes (say from Quesmed) filed under a heading: a condition from the GMC's MLA content map (DATA.conds, by
+  // body system), a heading of your own, or Unsorted. myT = {id: [heading, text, created, time]}: heading "" = Unsorted,
+  // "~Name" = your own, otherwise a condition id; a deleted note keeps [null, "", created, time] so the deletion syncs.
+  // Saved locally and, when synced, as one private db document.
+  // A new note's heading is suggested from what it says: a heading it names (its name or a synonym) scores 10, a keyword
+  // 3 shared between the headings that list it, and words from your notes already under a heading up to 4 more.
+  // Every heading a note names is linked; a heading's page lists the ones its notes mention and the ones whose notes
+  // mention it, and quizzes you on the app's questions that name it.
+  const CONDS = (DATA.conds || []).map(([id, name, group, syn, keys]) => ({ id, name, group, syn, keys }));
+  const condById = Object.fromEntries(CONDS.map(c => [c.id, c]));
+  const GROUPS = [...new Set(CONDS.map(c => c.group))];
+  let myT = store.get("mynotes", {}), myIdx = null;
+  const QN = { open: false, pick: null, auto: null, other: false, edit: null, ctx: "", back: null, dup: null };
+  const mslug = t => fold(t).trim().replace(/ /g, "-");
+  function headOf(h) {
+    if (!h) return { id: "unsorted", name: "Unsorted", group: "Unsorted", syn: [], keys: [], key: "" };
+    if (h[0] === "~") return { id: "x-" + mslug(h.slice(1)), name: h.slice(1), group: "My own headings", syn: [], keys: [], key: h, own: true };
+    const c = condById[h]; return c ? { ...c, key: c.id } : headOf("");
+  }
+  const liveNotes = () => Object.entries(myT).filter(([, n]) => Array.isArray(n) && n[0] != null).map(([id, n]) => ({ id, h: n[0], text: n[1], at: n[2], t: n[3] }));
+  function noteHeads() {  // headings that have notes: id -> heading with its notes, oldest first
+    const m = new Map();
+    for (const n of liveNotes().sort((a, b) => a.at - b.at)) { const h = headOf(n.h), e = m.get(h.id) || { ...h, notes: [] }; e.notes.push(n); m.set(h.id, e); }
+    return m;
+  }
+  const headById = id => id === "unsorted" ? headOf("") : condById[id] ? headOf(id) : noteHeads().get(id) || null;
+  const keyOfId = id => condById[id] ? id : id === "unsorted" ? "" : (noteHeads().get(id) || { key: "" }).key;
+  const groupRank = g => g === "Unsorted" ? -1 : g === "My own headings" ? 900 : GROUPS.indexOf(g);
+  function headGroups(heads) {
+    const m = new Map();
+    for (const h of heads) { if (!m.has(h.group)) m.set(h.group, []); m.get(h.group).push(h); }
+    for (const l of m.values()) l.sort((a, b) => a.name.localeCompare(b.name));
+    return [...m].sort((a, b) => groupRank(a[0]) - groupRank(b[0]));
+  }
+  function updateMineCount() {
+    const n = liveNotes().length, el = $("#mine-count"), q = liveQs().length, qe = $("#myq-count"); if (el) el.textContent = n || ""; if (qe) qe.textContent = q || "";
+    $("#yr-mine").setAttribute("aria-pressed", state.year === "mine" && !state.query.trim()); $("#yr-myq").setAttribute("aria-pressed", state.year === "myq" && !state.query.trim());
+  }
+  function saveMy() { store.set("mynotes", myT); myIdx = null; schedulePush("mynotes"); updateMineCount(); }
+
+  // Mentions: where a text names a heading. A 2-letter capitals abbreviation (PE, AF), or a longer one that's an
+  // ordinary word (ALL, PAD), only matches in capitals; anything else ignores case and accents, allows a plural or 's,
+  // and never matches inside a longer or hyphenated word.
+  const COMMON_ABBR = new Set("all pad pea aids cap ten pop prom honk men man top cad ace tag apt".split(" "));
+  const nfc = t => String(t).normalize("NFC").replace(/[’‘]/g, "'");
+  const plainA = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const wordRe = (alts, flags) => alts.length ? new RegExp("(?<![A-Za-z0-9]|[A-Za-z0-9]-)(" + [...new Set(alts)].sort((a, b) => b.length - a.length).map(reEsc).join("|") + ")(?:'s|s|es)?(?![A-Za-z0-9]|-[A-Za-z0-9])", flags) : null;
+  const STOPW = new Set("this that with from have been were what when then than they them there their which while would should could about after before because between into over under also only just more most less least very much many some such each other these those your dont doesnt isnt cant wont think remember always never often usually first second third line give given gives take takes used uses using need needs make made like know right wrong answer answers question questions quesmed patient patients treatment treat management manage diagnosis diagnose investigation investigations test tests sign signs symptom symptoms cause causes caused present presents presentation common rare high higher raised normal level levels dose doses days weeks months years year week month hours hour daily side effect effects risk factor factors type types acute chronic severe mild disease syndrome condition note notes check".split(" "));
+  const noteWords = t => new Set(fold(t).split(" ").filter(w => w.length >= 4 && !STOPW.has(w)));
+  function mynIndex() {
+    if (myIdx) return myIdx;
+    const ci = new Map(), cs = new Map(), kw = new Map(), words = new Map(), heads = noteHeads();
+    const all = CONDS.map(c => ({ id: c.id, names: [c.name, ...c.syn], keys: c.keys }));
+    for (const h of heads.values()) if (h.own) all.push({ id: h.id, names: [h.name], keys: [] });
+    for (const h of all) {
+      for (const t0 of h.names) for (const t of new Set([nfc(t0), plainA(nfc(t0))])) {
+        const letters = t.replace(/[^A-Za-z]/g, ""), abbr = letters && t === t.toUpperCase() && letters.length <= 5;
+        if (abbr && (letters.length <= 2 || COMMON_ABBR.has(t.toLowerCase()))) { if (!cs.has(t)) cs.set(t, h.id); }
+        else if (!ci.has(t.toLowerCase())) ci.set(t.toLowerCase(), h.id);
+      }
+      for (const k of h.keys) { if (!kw.has(k)) kw.set(k, new Set()); kw.get(k).add(h.id); }
+    }
+    for (const h of heads.values()) if (h.id !== "unsorted") for (const w of noteWords(h.notes.map(n => n.text).join(" "))) { if (!words.has(w)) words.set(w, new Set()); words.get(w).add(h.id); }
+    return myIdx = { ci, cs, kw, words, cire: wordRe([...ci.keys()], "gi"), csre: wordRe([...cs.keys()], "g"), kwre: wordRe([...kw.keys()], "gi") };
+  }
+  function mentionsIn(t) {
+    const X = mynIndex(), s = nfc(t), out = [];
+    for (const [re, map, low] of [[X.cire, X.ci, true], [X.csre, X.cs, false]]) if (re) for (const m of s.matchAll(re)) { const id = map.get(low ? m[1].toLowerCase() : m[1]); if (id) out.push({ i: m.index, j: m.index + m[0].length, id }); }
+    out.sort((a, b) => a.i - b.i || b.j - a.j);
+    const kept = []; let end = -1;
+    for (const m of out) if (m.i >= end) { kept.push(m); end = m.j; }
+    return kept;
+  }
+  function suggestHeads(text, n = 3) {
+    const X = mynIndex(), s = nfc(text), score = new Map(), add = (id, v) => score.set(id, (score.get(id) || 0) + v);
+    for (const id of new Set(mentionsIn(s).map(m => m.id))) add(id, 10);
+    if (X.kwre) { const seen = new Set(); for (const m of s.matchAll(X.kwre)) { const k = m[1].toLowerCase(); if (seen.has(k)) continue; seen.add(k); const ids = X.kw.get(k); if (ids) for (const id of ids) add(id, 3 / ids.size); } }
+    const own = new Map();
+    for (const w of noteWords(text)) { const ids = X.words.get(w); if (ids) for (const id of ids) own.set(id, Math.min(4, (own.get(id) || 0) + 1.5 / ids.size)); }
+    for (const [id, v] of own) add(id, v);
+    return [...score].filter(([, v]) => v >= 1).sort((a, b) => b[1] - a[1]).slice(0, n).map(([id]) => id);
+  }
+  // A note as HTML: other headings it names become links; "- " lines become a list.
+  function noteHTML(text, self) {
+    const s = nfc(text);
+    let out = "", at = 0;
+    for (const m of mentionsIn(s)) { if (m.id === self) continue; out += esc(s.slice(at, m.i)) + `<a href="#mine-${m.id}" data-mcond="${m.id}">${esc(s.slice(m.i, m.j))}</a>`; at = m.j; }
+    out += esc(s.slice(at));
+    let html = "", ul = false;
+    for (const l of out.split("\n")) {
+      const b = /^\s*[-•*]\s+/.exec(l);
+      if (b) { if (!ul) { html += "<ul>"; ul = true; } html += `<li>${l.slice(b[0].length)}</li>`; continue; }
+      if (ul) { html += "</ul>"; ul = false; }
+      if (l.trim()) html += `<p>${l}</p>`;
+    }
+    return html + (ul ? "</ul>" : "");
+  }
+  function condLinks(id) {
+    const heads = noteHeads(), self = heads.get(id), out = new Set(), inn = new Set();
+    if (self) for (const n of self.notes) for (const m of mentionsIn(n.text)) if (m.id !== id) out.add(m.id);
+    for (const h of heads.values()) if (h.id !== id && h.notes.some(n => mentionsIn(n.text).some(m => m.id === id))) inn.add(h.id);
+    return { out: [...out], inn: [...inn] };
+  }
+  // Quiz this condition: the app's questions whose question, answers, hint or explanation name the heading or one of
+  // its synonyms (not just their LO), and drug drills for drugs used for it.
+  const QUIZ_SKIP = new Set(["ms", "me", "cf", "mr", "ar", "tr", "all", "pad", "pea", "aids", "top", "ten", "hypo"]);
+  const condHay = it => it.chay || (it.chay = fold([it.q, it.acc, it.model, it.hint, it.why, it.shown, it.title, ...(it.steps || []), ...(it.whys || []), ...(it.items || []).map(x => x[0]), ...(it.drug ? [it.drug.name, ...it.drug.uses.map(u => u.t)] : [])].filter(x => typeof x === "string").join(" ")));
+  const CQ = {};
+  function condItems(id) {
+    if (CQ[id]) return CQ[id];
+    const h = headById(id); if (!h || id === "unsorted") return [];
+    const ps = [...new Set([h.name, ...h.syn].map(t => fold(t)).filter(p => p.trim().length > 1 && !QUIZ_SKIP.has(p.trim())))];
+    return CQ[id] = POOL.filter(it => { if (it.my && headOf(myT[it.my.note][0]).id === id) return true; const hay = condHay(it); return ps.some(p => hay.includes(p) || (p.length > 5 && hay.includes(p.slice(0, -1) + "s "))); });  // plural only for words, not PE
+  }
+  function startCondQuiz(id) {
+    const h = headById(id); if (!h) return;
+    startSession({ mode: "cond", title: h.name, items: choose(condItems(id).filter(it => !isSnoozed(it)), 20), spec: { k: "cond", id }, more: () => startCondQuiz(id), empty: `No questions in the bank name ${h.name} yet.` });
+  }
+
+  // Duplicates: before a new note is saved, the closest note you already have, if it's the same or much like it.
+  // Compared on words (folded; common words dropped; -s, -es, -ed, -ing ignored on longer ones): the same text, or
+  // all of it (2+ words) inside an older note, is the same. Under the same heading (or Unsorted), 3+ shared words that
+  // make up nearly half of both notes, 60% of the new one or three quarters of the shorter one is similar; under
+  // different headings it takes 4+ words, 70% of both or 85% of the new one (so hyper- and hypokalaemia ECG notes differ).
+  const SIMSTOP = new Set("the and for are was not but can may any its has had how why who you our out per via due use get gets got go goes is it in on of to if as at by an or be do does did done mean means otherwise else instead want must will let".split(" "));
+  const stem = w => w.length > 4 ? w.replace(/(ing|ed|es|s)$/, "") : w;
+  const simWords = t => new Set(fold(t).trim().split(" ").filter(w => w.length > 1 && !STOPW.has(w) && !SIMSTOP.has(w)).map(stem));
+  function similarNote(text, head, except) {
+    const ft = fold(text), A = simWords(text); let best = null;
+    for (const n of liveNotes()) {
+      if (n.id === except) continue;
+      const fn = fold(n.text), B = simWords(n.text), shared = new Set([...A].filter(w => B.has(w)));
+      const same = ft === fn || (A.size >= 2 && fn.includes(ft)), k = shared.size;
+      const dice = 2 * k / Math.max(1, A.size + B.size), cont = k / Math.max(1, Math.min(A.size, B.size));
+      const near = head == null || !head || !n.h || n.h === head, ofNew = k / Math.max(1, A.size);
+      if (!same && !(near ? k >= 3 && (dice >= .45 || ofNew >= .6 || cont >= .75) : k >= 4 && (dice >= .7 || ofNew >= .85))) continue;
+      const score = same ? 9 : dice + cont / 10;
+      if (!best || score > best.score) best = { ...n, same, score, shared };
+    }
+    return best;
+  }
+  // Merging adds the new note's lines that the old one doesn't already have (one containing the other keeps the longer).
+  function mergeText(old, add) {
+    const fo = fold(old), fa = fold(add);
+    if (fo.includes(fa)) return old;
+    if (fa.includes(fo)) return add;
+    const extra = add.split("\n").filter(l => fold(l).trim() && !fo.includes(fold(l)));
+    return extra.length ? old.replace(/\s+$/, "") + "\n" + extra.join("\n") : old;
+  }
+  function showDup(d) {
+    QN.dup = d; const h = headOf(d.h), box = $("#qn-dup");
+    const marked = d.text.split(/([A-Za-zÀ-ÿ0-9]+)/).map((p, i) => i % 2 && d.shared.has(stem(fold(p).trim())) ? `<mark>${esc(p)}</mark>` : esc(p)).join("");
+    box.innerHTML = `<p class="qn-dupmsg"><b>${d.same ? "You already have this note" : "This looks like a note you already have"}</b>, under ${esc(h.name)} (${dShort(d.at)}):</p>
+      <div class="qn-old">${marked}</div>
+      <div class="qn-dupacts">${d.same ? `<button class="btn pri" data-qndup="old">Don't save it again</button><button class="btn" data-qndup="both">Save it anyway</button>`
+        : `<button class="btn pri" data-qndup="merge">Merge them</button><button class="btn" data-qndup="new">Keep only the new one</button><button class="btn" data-qndup="old">Keep only the old one</button><button class="btn" data-qndup="both">Keep both</button>`}<button class="linkbtn" data-qndup="back">Back to editing</button></div>`;
+    box.hidden = false; $(".qn-panel").classList.add("dup");
+    box.querySelector(".btn.pri").focus();
+  }
+  function hideDup() { QN.dup = null; $("#qn-dup").hidden = true; $(".qn-panel").classList.remove("dup"); }
+
+  /* ---------------- My questions ---------------- */
+  // Each quick note makes a few questions for the bank (Daily 10, Review due, custom and search quizzes, Quiz this
+  // condition) in your own wording: "which condition is this?" with the heading's names blanked out of the note (MLA
+  // headings only), and up to three fill-the-gaps, one per line or sentence, blanking its key term. The term is picked
+  // by kind (an MLA keyword, then a drug or another condition, then a short answer after a colon, then a number, then
+  // an abbreviation), scoring higher later in the sentence and after an arrow, lower before a colon or arrow (that's
+  // the subject) or in brackets; the heading itself is never blanked and the gap keeps a few words of context. A gap
+  // question starts with the heading's name unless the sentence names it or starts with its own "Topic:". Editing a note remakes
+  // the questions you haven't edited (any that come out the same keep their progress), merging adds up to three,
+  // deleting the note deletes them, and a question you delete stays deleted. Notes without any (older ones, or from
+  // another device) get theirs when the app opens or syncs.
+  // myQ = {id: [noteId, question, answer, [also accept], kind, created, time, edited]}; a deletion is
+  // [null, "", "", [], kind, created, time, 0, noteId]. Synced in the "mynotes" document.
+  let myQ = store.get("myq", {}), drugTermRe;
+  const GAP = "_____";
+  const ORD = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"];
+  const NUMRE = /(?<![\w.\/-])\d+(?:\.\d+)?(?:st|nd|rd|th)?(?:\s?(?:%|mg|mcg|micrograms?|g|ml|mL|L|mmol\/L|mmol|mmHg|kPa|hours?|hrs?|days?|weeks?|months?|years?|mins?|minutes?|seconds?|cm|mm|kg|units?))?(?![\w%])/g;
+  const liveQs = () => Object.entries(myQ).filter(([, x]) => Array.isArray(x) && x[0] != null && myT[x[0]] && myT[x[0]][0] != null).map(([id, x]) => ({ id, note: x[0], q: x[1], a: x[2], also: x[3] || [], kind: x[4], at: x[5], t: x[6], ed: x[7] }));
+  const qsOf = noteId => Object.entries(myQ).filter(([, x]) => Array.isArray(x) && (x[0] === noteId || x[8] === noteId));
+  function drugTerms() {
+    if (drugTermRe !== undefined) return drugTermRe;
+    const ts = [];
+    for (const c of DRUGS) for (const d of c.items) for (const t of [d.name, ...(d.ex || "").split(/,|\band\b|\bor\b/)]) { const v = t.replace(/\(.*?\)/g, "").trim(); if (v.length >= 4 && !/\d/.test(v)) ts.push(v); }
+    return drugTermRe = wordRe(ts, "gi");
+  }
+  // A note's lines and sentences, each with what it's about: the "Heading:" line over a bullet list, or the "Topic:"
+  // that starts a sentence split by semicolons.
+  function noteStatements(text) {
+    const out = []; let head = "";
+    for (const raw of nfc(text).split("\n")) {
+      const bullet = /^\s*[-•*]\s+/.test(raw), l = raw.replace(/^\s*[-•*]\s+/, "").replace(/\s+/g, " ").trim();
+      if (!l) continue;
+      if (!bullet) { head = /:$/.test(l) ? l.slice(0, -1).trim() : ""; if (head) continue; }
+      for (const sen of l.split(/(?<=[.!?])\s+(?=[A-Z0-9])/)) {
+        const parts = sen.split(/;\s+/).map(x => x.replace(/[.;\s]+$/, "").trim()).filter(Boolean), topic = (/^([^:]{2,40}):\s+\S/.exec(parts[0] || "") || [])[1] || "";
+        parts.forEach((x, i) => out.push({ s: x, pre: bullet && head ? head : i && topic ? topic : "" }));
+      }
+    }
+    return out;
+  }
+  // The terms in a sentence worth blanking, best first, none overlapping.
+  function gapCands(s, own) {
+    const X = mynIndex(), out = [], ownM = mentionsIn(s).filter(m => m.id === own.id), ownN = new Set([own.name, ...own.syn].map(fold)), arrow = s.search(/→|->|=>|⇒/), colon = s.indexOf(": ");
+    const add = (i, j, kind, score, also = []) => {
+      const t = s.slice(i, j).replace(/[\s.,;:()]+$/, ""); j = i + t.length;
+      if (t.length < 2 || t.length > 48 || ownM.some(m => i < m.j && m.i < j) || ownN.has(fold(t))) return;
+      const side = arrow >= 0 ? (i > arrow ? .5 : -.5) : colon >= 0 && i < colon ? -1 : 0, aside = (s.slice(0, i).match(/\(/g) || []).length > (s.slice(0, i).match(/\)/g) || []).length ? -.6 : 0;
+      out.push({ i, j, t, kind, also, score: score + .4 * i / s.length + side + aside });
+    };
+    const cm = /^[^:]{2,60}:\s+([^:,;]{2,48})$/.exec(s);
+    if (cm && cm[1].trim().split(" ").length <= 4 && /[A-Za-z]/.test(cm[1])) add(s.length - cm[1].length, s.length, "colon", 2.9);
+    for (const m of mentionsIn(s)) if (m.id !== own.id) { const h = headOf(m.id); add(m.i, m.j, "cond", 3, [h.name, ...h.syn.filter(x => /^[A-Z0-9]{2,6}$/.test(x))]); }  // its name or abbreviation, not its subtypes
+    if (X.kwre) for (const m of s.matchAll(X.kwre)) add(m.index, m.index + m[0].length, "kw", 3.2);
+    const dr = drugTerms(); if (dr) for (const m of s.matchAll(dr)) add(m.index, m.index + m[0].length, "drug", 3);
+    for (const m of s.matchAll(NUMRE)) { const n = m[0].match(/\d+(?:\.\d+)?/)[0]; add(m.index, m.index + m[0].length, "num", 2.4, [n, /\d(st|nd|rd|th)\b/.test(m[0]) && ORD[+n] || ""].filter(Boolean)); }
+    for (const m of s.matchAll(/(?<![\w-])[A-Z][A-Z0-9]{1,5}s?(?![\w-])/g)) add(m.index, m.index + m[0].length, "abbr", 1.6);
+    out.sort((a, b) => b.score - a.score || b.t.length - a.t.length);
+    return out.filter((x, k) => !out.slice(0, k).some(y => x.i < y.j && y.i < x.j));
+  }
+  const blankOut = (s, t) => s.replace(new RegExp("(?<![A-Za-z0-9])" + reEsc(t) + "(?:'s|s|es)?(?![A-Za-z0-9])", "gi"), GAP);
+  const ctxWords = s => s.split(GAP).join(" ").split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
+  const contentN = s => fold(s.split(GAP).join(" ")).trim().split(" ").filter(w => w.length > 2 && !STOPW.has(w) && !SIMSTOP.has(w)).length;
+  // The questions a note makes: [{kind, q, a, also}]. o.which = false skips "which condition"; o.max caps the gaps;
+  // o.asked = answers (folded) not to ask again.
+  function genQs(text, head, o = {}) {
+    const own = headOf(head), out = [], asked = new Set(o.asked || []), max = o.max || 3;
+    if (o.which !== false && condById[head]) {
+      let s = nfc(text).split("\n").map(l => l.replace(/^\s*[-•*]\s+/, "").trim()).filter(Boolean).join(" · ");
+      for (const m of mentionsIn(s).filter(m => m.id === own.id).reverse()) s = s.slice(0, m.i) + GAP + s.slice(m.j);
+      if (s.length > 320) s = s.slice(0, 320).replace(/\s+\S*$/, "") + "…";
+      if (contentN(s) >= 4) { out.push({ kind: "which", q: `Which condition is this? “${s}”`, a: own.name, also: own.syn.filter(x => x.length > 1) }); asked.add(fold(own.name)); }
+    }
+    let gaps = 0;
+    for (const st of noteStatements(text)) {
+      if (gaps >= max) break;
+      for (const g of gapCands(st.s, own)) {
+        if (asked.has(fold(g.t))) continue;
+        const named = mentionsIn(st.s).some(m => m.id === own.id) || fold(st.s).includes(fold(own.name)) || /^[^:]{2,40}:\s/.test(st.s);
+        const ctx = blankOut(st.s, g.t), pre = st.pre || (own.id !== "unsorted" && !named ? own.name : "");
+        if (!ctx.includes(GAP) || ctxWords(ctx) < 3 || contentN(ctx) < 1) continue;
+        asked.add(fold(g.t)); gaps++;
+        out.push({ kind: "gap", q: (pre ? blankOut(pre, g.t) + ": " : "") + ctx, a: g.t, also: [...new Set(g.also)].filter(x => fold(x) !== fold(g.t)) });
+        break;
+      }
+    }
+    return out;
+  }
+  const qIdOf = (noteId, g) => "mq" + hashStr(noteId + "|" + g.q + "|" + g.a);
+  // Make (or remake) a note's questions; add = only add up to three new ones (after a merge). Returns how many are new.
+  function makeQs(noteId, add, at) {
+    const n = myT[noteId]; if (!n || n[0] == null) return 0;
+    const t = at || nowS(), mine = qsOf(noteId), keep = new Set(); let made = 0;
+    for (const g of genQs(n[1], n[0], add ? { which: false, asked: mine.filter(([, x]) => x[0] != null).map(([, x]) => fold(x[2])) } : {})) {
+      const id = qIdOf(noteId, g); keep.add(id);
+      if (!myQ[id]) { myQ[id] = [noteId, g.q, g.a, g.also, g.kind, t, t, 0]; made++; }  // made before, or deleted by you: left as it is
+    }
+    if (!add) for (const [id, x] of mine) if (x[0] != null && !x[7] && !keep.has(id)) myQ[id] = [null, "", "", [], x[4], x[5], t, 0, noteId];
+    return made;
+  }
+  function dropQs(noteId) { const t = nowS(); for (const [id, x] of qsOf(noteId)) if (x[0] != null) myQ[id] = [null, "", "", [], x[4], x[5], t, 0, noteId]; }
+  function ensureQs() { let made = 0; for (const n of liveNotes()) if (!qsOf(n.id).length) made += makeQs(n.id, false, n.t); return made; }
+  // Your questions as quiz items: short answers marked like the bank's, or with all the answer's key words in any order.
+  function buildMyPool(refresh) {
+    for (let i = POOL.length - 1; i >= 0; i--) if (POOL[i].my) { delete ITEM[POOL[i].id]; FAMN[POOL[i].fam]--; POOL.splice(i, 1); }
+    for (const x of liveQs()) addItem({ id: x.id, t: "sa", my: x, q: x.q, model: x.a, acc: [x.a, ...x.also].map(a => String(a).replace(/\s+[\/+]\s+/g, " ").trim()).filter(Boolean).join(" / "), grp: x.id, lvl: 2 });
+    if (refresh) { for (const k in CQ) delete CQ[k]; for (const k in QUIZ_SCOPE) delete QUIZ_SCOPE[k]; }
+  }
+  function saveMyQ() { store.set("myq", myQ); buildMyPool(true); schedulePush("mynotes"); updateMineCount(); }
+  const myGrade = (a, acc) => { const A = keyToks(a); return A.length > 0 && acc.split(" / ").some(alt => { const K = keyToks(alt); return K.length > 0 && K.every(k => A.some(x => near(k, x))); }); };
+  function myInst(it) {
+    const x = it.my, h = headOf((myT[x.note] || [""])[0]);
+    return { kind: "typed", tag: x.kind === "which" ? "Which condition" : "Fill the gap", src: "My notes · " + h.name, prompt: esc(it.q), lo: null, note: { id: x.note, cond: h.id },
+      answerText: it.model, answerHTML: () => esc(it.model) + mineHTML(it.id),
+      why: x.kind === "gap" && it.q.includes(GAP) ? "From your note: " + it.q.split(GAP).map(esc).join(`<b>${esc(it.model)}</b>`) : "",
+      grade: a => { if (gradeSA(a, it.acc) || myGrade(a, it.acc)) return { ok: true }; const m = mineMatch(it, a); return { ok: m >= 0, mine: m }; },
+      hint: { text: `It starts with “${it.model.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)}…”.` } };
+  }
+  const myqItems = id => POOL.filter(it => it.my && (!id || headOf(myT[it.my.note][0]).id === id));
+  function startMyqQuiz(id) {
+    const h = id && headById(id);
+    startSession({ mode: "myq", title: h ? `My questions: ${h.name}` : "My questions", items: choose(myqItems(id).filter(it => !isSnoozed(it)), 20), spec: { k: "myq", id: id || null }, more: () => startMyqQuiz(id), empty: "No questions from your notes yet: save a quick note and they're made for you." });
+  }
+  if (ensureQs()) store.set("myq", myQ);
+  buildMyPool(false);
+
+  // The quick note panel (N, or Quick note in the side bar). A new note's draft is kept on this device until it's saved.
+  let qnT = null, toastT = null;
+  function toast(msg, act = "") { const el = $("#toast"); el.innerHTML = `<span>${msg}</span>${act}`; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 6000); }
+  function qnCtx() { const c = state.year === "quiz" && state.qscreen === "session" && QS && shownCard(); return c ? { ctx: `${c.q.prompt} ${c.q.answerText || ""}`.replace(/<[^>]+>/g, " ") } : {}; }
+  function openQN(o = {}) {
+    if (QN.open) { $("#qn-text").focus(); return; }
+    QN.open = true; QN.edit = o.edit && myT[o.edit] && myT[o.edit][0] != null ? o.edit : null; QN.other = false; QN.ctx = o.ctx || ""; QN.back = document.activeElement; hideDup();
+    QN.pick = QN.edit ? myT[QN.edit][0] : o.head != null ? o.head : null;
+    const ta = $("#qn-text");
+    ta.value = QN.edit ? myT[QN.edit][1] : store.get("qndraft", "");
+    $("#qn-h").textContent = QN.edit ? "Edit note" : "Quick note";
+    $("#qn-save").textContent = QN.edit ? "Save changes" : "Save note";
+    $("#qn-otherbox").hidden = true; $("#qn-cond").value = "";
+    const own = [...noteHeads().values()].filter(h => h.own).map(h => h.name);
+    $("#qn-list").innerHTML = CONDS.flatMap(c => [c.name, ...c.syn]).concat(own).map(t => `<option value="${esc(t)}">`).join("");
+    $("#qn").hidden = false; qnSuggest();
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  }
+  function closeQN() { QN.open = false; $("#qn").hidden = true; if (QN.back && QN.back.focus && document.contains(QN.back)) QN.back.focus({ preventScroll: true }); }
+  function resolveHead(t) {
+    const v = nfc(t).replace(/\s+/g, " ").trim(); if (!v) return null;
+    const low = plainA(v).toLowerCase();
+    for (const c of CONDS) if ([c.name, ...c.syn].some(x => plainA(nfc(x)).toLowerCase() === low)) return c.id;
+    if (low === "unsorted") return "";
+    for (const h of noteHeads().values()) if (h.own && h.name.toLowerCase() === low) return h.key;
+    return "~" + v.slice(0, 80);
+  }
+  function qnSuggest() {
+    const text = $("#qn-text").value;
+    let ids = suggestHeads(text);
+    if (!ids.length && QN.ctx) ids = suggestHeads(QN.ctx);
+    const keys = ids.map(keyOfId);
+    QN.auto = keys.length ? keys[0] : null;
+    const cur = QN.pick != null ? QN.pick : QN.auto, list = [...new Set([...(cur != null ? [cur] : []), ...keys])].slice(0, 4);
+    const chip = k => { const h = headOf(k); return `<button class="chip" data-qnh="${esc(k)}" aria-pressed="${k === cur}" title="${esc(h.group)}">${esc(h.name)}</button>`; };
+    $("#qn-sugg").innerHTML = (list.length ? list.map(chip).join("") : `<span class="qn-none">${text.trim() ? "No match yet: keep typing or pick one, or it goes in Unsorted." : "Suggestions appear as you type."}</span>`)
+      + `<button class="chip" data-qnother aria-pressed="${QN.other}">Other…</button>`;
+  }
+  // Save, after checking a new note against the ones you have. how = your answer to a match: "merge" (into the old
+  // note, under its heading), "new" (delete the old one), "old" (don't save this one) or "both".
+  function saveQN(how) {
+    const text = $("#qn-text").value.replace(/\s+$/, "").replace(/^(\s*\n)+/, "");
+    if (!text.trim()) { $("#qn-text").focus(); return; }
+    if (QN.other && $("#qn-cond").value.trim()) QN.pick = resolveHead($("#qn-cond").value);
+    const h = QN.pick != null ? QN.pick : QN.auto != null ? QN.auto : "", t = nowS(), was = QN.edit;
+    if (!was && !how) { const d = similarNote(text, h); if (d) { showDup(d); return; } }
+    const d = how && how !== "both" && QN.dup && myT[QN.dup.id] && myT[QN.dup.id][0] != null ? QN.dup : null, done = (msg, hd, id) => {
+      if (!was) store.set("qndraft", "");
+      saveMy(); closeQN();
+      toast(msg, `<button data-mcond="${hd.id}" data-mnote="${id}">Open</button>`);
+      if (state.year === "mine" && !state.query.trim()) renderMineKeep();
+    };
+    if (d && how === "old") return done(`Not saved: you have it under <b>${esc(headOf(d.h).name)}</b>`, headOf(d.h), d.id);
+    const qn = k => k ? ` · ${k} question${k === 1 ? "" : "s"} ${how === "merge" ? "added" : "made"}` : "";
+    myIdx = null;
+    if (d && how === "merge") { const o = myT[d.id]; myT[d.id] = [o[0], mergeText(o[1], text), o[2], t]; const k = makeQs(d.id, true); saveMyQ(); return done(`Merged into your note under <b>${esc(headOf(o[0]).name)}</b>${qn(k)}`, headOf(o[0]), d.id); }
+    if (d && how === "new") { myT[d.id] = [null, "", myT[d.id][2], t]; dropQs(d.id); }
+    let id = was;
+    if (was) myT[id] = [h, text, myT[id][2], t];
+    else { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); myT[id] = [h, text, t, t]; }
+    const k = makeQs(id); saveMyQ();
+    const hd = headOf(h);
+    done(`${was ? "Saved" : "Filed"} under <b>${esc(hd.name)}</b>${d && how === "new" ? "; the old note is deleted" : ""}${was ? "" : qn(k)}`, hd, id);
+  }
+
+  // The My notes tab: every heading with notes by body system and a finder; or one heading's page.
+  const dShort = t => new Date(t * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const firstLine = t => t.split("\n").map(l => l.replace(/^\s*[-•*]\s+/, "").trim()).find(Boolean) || "";
+  const noteRow = x => { const h = headOf(x.h); return `<button class="mrow" data-mcond="${h.id}" data-mnote="${x.id}"><b>${esc(h.name)}</b><small>${dShort(x.at)}</small><span class="msnip">${esc(firstLine(x.text))}</span></button>`; };
+  function mineHomeHTML() {
+    const heads = [...noteHeads().values()], all = liveNotes(), n = all.length;
+    const row = h => `<button class="mrow" data-mcond="${h.id}"><b>${esc(h.name)}</b><small>${h.notes.length} note${h.notes.length === 1 ? "" : "s"} · last added ${dShort(Math.max(...h.notes.map(x => x.at)))}</small><span class="msnip">${esc(firstLine(h.notes[h.notes.length - 1].text))}</span></button>`;
+    return `<div class="mine">
+      <header class="week-head"><div class="eyebrow">My notes</div><h2>My notes</h2><div class="meta"><span>${n ? `<b>${n}</b> note${n === 1 ? "" : "s"} under <b>${heads.length}</b> heading${heads.length === 1 ? "" : "s"}` : "No notes yet"}</span><span>Headings from the GMC's MLA content map, by body system</span></div></header>
+      <div class="mine-actions"><button class="btn pri" data-qnopen>+ Quick note</button></div>
+      <label class="mfind"><span class="lbl">Find</span><input id="mn-find" type="search" placeholder="A condition, or anything in your notes" autocomplete="off"></label>
+      <div class="mres" id="mn-res"></div>
+      <div class="mres" id="mn-body">${n ? `${headGroups(heads).map(([g, hs]) => `<section class="mngroup"><h3>${esc(g)}</h3><div class="mrows">${hs.map(row).join("")}</div></section>`).join("")}`
+        : `<p class="pending-note">Got a Quesmed question wrong? Press <b>N</b> or <b>Cmd+N</b> (or <b>+ Quick note</b>), write what you learned, and it's filed under the right condition from the MLA content map. Notes on the same condition build up together, every condition a note mentions is linked, each note makes a few questions for the quiz bank (see My questions), and each condition has a quiz of the app's questions on it.</p>`}</div>
+    </div>`;
+  }
+  function mineFind(q) {
+    const res = $("#mn-res"), body = $("#mn-body"); if (!res) return;
+    const t = plainA(nfc(q)).toLowerCase().trim(); body.hidden = !!t;
+    if (!t) { res.innerHTML = ""; return; }
+    const heads = noteHeads(), hit = x => plainA(nfc(x)).toLowerCase().includes(t);
+    const hs = CONDS.filter(c => hit(c.name) || c.syn.some(hit)).map(c => headOf(c.id)).concat([...heads.values()].filter(h => h.own && hit(h.name)))
+      .sort((a, b) => (heads.has(b.id) - heads.has(a.id)) || a.name.localeCompare(b.name));
+    const ns = liveNotes().filter(x => hit(x.text)).sort((a, b) => b.at - a.at).slice(0, 30);
+    res.innerHTML = `${hs.length ? `<section class="mngroup"><h3>Headings</h3><div class="chips">${hs.slice(0, 24).map(h => `<button class="chip" data-mcond="${h.id}">${esc(h.name)}${heads.has(h.id) ? ` <span class="ct">${heads.get(h.id).notes.length}</span>` : ""}</button>`).join("")}</div></section>` : ""}
+      ${ns.length ? `<section class="mngroup"><h3>In your notes</h3><div class="mrows">${ns.map(noteRow).join("")}</div></section>` : ""}
+      ${!hs.length && !ns.length ? `<p class="empty prac">Nothing matches “${esc(q.trim())}”.</p>` : ""}`;
+  }
+  function condPageHTML(id) {
+    const h = headById(id), heads = noteHeads(), e = heads.get(id), notes = e ? e.notes : [], L = condLinks(id);
+    const nq = id === "unsorted" ? 0 : condItems(id).filter(it => !isSnoozed(it)).length, myqN = myqItems(id).length;
+    const chips = ids => ids.map(x => { const hh = headById(x); return hh ? `<button class="chip" data-mcond="${x}">${esc(hh.name)}${heads.has(x) ? ` <span class="ct">${heads.get(x).notes.length}</span>` : ""}</button>` : ""; }).join("");
+    const note = n => `<li class="mnote" id="mn-${n.id}"><div class="mtext">${noteHTML(n.text, id)}</div>${state.mdel === n.id
+      ? `<div class="mdel">Delete this note? <button class="btn" data-mdelyes="${n.id}">Delete</button><button class="btn ghost" data-mdelno>Keep it</button></div>`
+      : `<div class="mfoot"><time>${dShort(n.at)}${n.t - n.at > 60 ? ` · edited ${dShort(n.t)}` : ""}</time><button class="linkbtn" data-medit="${n.id}">Edit or move</button><button class="linkbtn" data-mdel="${n.id}">Delete</button></div>`}</li>`;
+    return `<div class="mine">
+      <header class="week-head">${histBackLink({ v: "mine", cond: id }, ["mine", "myq", "quiz", "week", "search", "drugs"])}<div class="eyebrow">My notes · ${esc(h.group)}</div><h2>${esc(h.name)}</h2>${h.syn.length ? `<p class="minc">Includes ${esc(h.syn.slice(0, 10).join(", "))}${h.syn.length > 10 ? "…" : ""}</p>` : ""}</header>
+      <div class="mine-actions"><button class="btn pri" data-qnadd="${esc(h.key)}">+ Add a note</button>${id === "unsorted" ? "" : `<button class="btn" data-quizcond="${id}"${nq ? "" : " disabled"}>${nq ? `Quiz this condition · ${nq}` : "No questions on this yet"}</button>`}${myqN ? `<button class="btn" data-myqopen="${id}">Questions from these notes · ${myqN}</button>` : ""}</div>
+      ${notes.length ? `<ol class="mnotes">${notes.map(note).join("")}</ol>` : `<p class="pending-note">No notes on ${esc(h.name)} yet. Add one here, or press <b>N</b> any time.</p>`}
+      ${L.out.length || L.inn.length ? `<section class="mlinks"><h3 class="subhead">Linked conditions</h3>${L.out.length ? `<div><span class="lbl">These notes mention</span><div class="chips">${chips(L.out)}</div></div>` : ""}${L.inn.length ? `<div><span class="lbl">Mentioned in your notes on</span><div class="chips">${chips(L.inn)}</div></div>` : ""}</section>` : ""}
+    </div>`;
+  }
+  function renderMine() {
+    if (state.mcond && !headById(state.mcond)) state.mcond = null;
+    $("#view").innerHTML = state.mcond ? condPageHTML(state.mcond) : mineHomeHTML();
+    $("#main").scrollTop = 0; if (window.innerWidth <= 860) window.scrollTo(0, 0);
+    updateMineCount(); logView();
+  }
+  function renderMineKeep() { const m = $("#main").scrollTop, y = window.scrollY; renderNav(); renderMine(); $("#main").scrollTop = m; window.scrollTo(0, y); }
+  function openMine(id, noteId, terms) {
+    state.year = "mine"; state.mcond = id || null; state.mdel = null; state.query = ""; $("#q").value = "";
+    $("#toast").hidden = true;
+    render();
+    if (noteId) { const el = document.getElementById("mn-" + noteId); if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("flash"); showTerms(el.closest(".mnotes"), terms, el); } }
+  }
+  // The My questions tab: your questions by MLA body system and heading, each editable.
+  function myqHeads() {
+    const m = new Map(), order = { which: 0, gap: 1 };
+    for (const x of liveQs().sort((a, b) => a.at - b.at || (a.note < b.note ? -1 : a.note > b.note ? 1 : 0) || order[a.kind] - order[b.kind])) { const h = headOf(myT[x.note][0]), e = m.get(h.id) || { ...h, qs: [] }; e.qs.push(x); m.set(h.id, e); }
+    return m;
+  }
+  function myqRow(x) {
+    if (state.qedit === x.id) return `<li class="mq editing" id="mq-${x.id}">
+      <label class="mqf"><span class="lbl">Question</span><textarea id="mqe-q" rows="3">${esc(x.q)}</textarea></label>
+      <label class="mqf"><span class="lbl">Answer</span><input id="mqe-a" value="${esc(x.a)}" autocomplete="off"></label>
+      <label class="mqf"><span class="lbl">Also accept <small>(separate with commas)</small></span><input id="mqe-also" value="${esc(x.also.join(", "))}" autocomplete="off"></label>
+      <div class="mqacts"><button class="btn pri" data-mqsave="${x.id}">Save</button><button class="btn ghost" data-mqcancel>Cancel</button><span class="lvhint">Cmd or Ctrl + Enter saves · Esc cancels</span></div></li>`;
+    const e = srs[x.id], st = !e ? "not tried yet" : e[0] >= 4 ? "mastered" : "learning", h = headOf(myT[x.note][0]);
+    return `<li class="mq" id="mq-${x.id}"><div class="mqq">${esc(x.q)}</div>
+      <div class="mqa"><span class="lbl">Answer</span><b>${esc(x.a)}</b>${x.also.length ? `<span class="mqalso">also accepts ${esc(x.also.slice(0, 6).join(", "))}${x.also.length > 6 ? "…" : ""}</span>` : ""}</div>
+      ${state.qdel === x.id ? `<div class="mdel">Delete this question? <button class="btn" data-mqdelyes="${x.id}">Delete</button><button class="btn ghost" data-mqdelno>Keep it</button></div>`
+        : `<div class="mfoot"><span>${x.kind === "which" ? "Which condition" : "Fill the gap"}${x.ed ? " · edited" : ""} · ${st}</span><button class="linkbtn" data-mqedit="${x.id}">Edit</button><button class="linkbtn" data-mqdel="${x.id}">Delete</button><button class="linkbtn" data-mcond="${h.id}" data-mnote="${x.note}">Open the note</button></div>`}</li>`;
+  }
+  function myqHTML() {
+    const heads = [...myqHeads().values()], n = heads.reduce((a, h) => a + h.qs.length, 0), notes = new Set(liveQs().map(x => x.note)).size;
+    return `<div class="mine">
+      <header class="week-head"><div class="eyebrow">My questions</div><h2>My questions</h2><div class="meta"><span>${n ? `<b>${n}</b> question${n === 1 ? "" : "s"} from <b>${notes}</b> note${notes === 1 ? "" : "s"}` : "No questions yet"}</span><span>Made from your quick notes, by the GMC's MLA content map</span></div></header>
+      ${n ? `<div class="mine-actions"><button class="btn pri" data-myqquiz="">Quiz all · ${n}</button></div>
+      ${headGroups(heads).map(([g, hs]) => `<section class="mngroup"><h3>${esc(g)}</h3>${hs.map(h => `<div class="mqh" id="mqh-${h.id}"><div class="mqh-top"><button class="mqh-name" data-mcond="${h.id}" title="Open your notes on ${esc(h.name)}">${esc(h.name)}</button><span class="ct">${h.qs.length}</span><button class="linkbtn" data-myqquiz="${h.id}">Quiz these</button></div><ol class="mqs">${h.qs.map(myqRow).join("")}</ol></div>`).join("")}</section>`).join("")}`
+        : `<p class="pending-note">Every quick note you save (press <b>N</b> or <b>Cmd+N</b>) makes a few questions from what you wrote: which condition it describes, and fill-the-gaps on its key terms. They join the quiz bank (Daily 10, Review due, custom quizzes and Quiz this condition) and appear here, sorted by the MLA content map, where you can edit or delete any of them.</p>`}
+    </div>`;
+  }
+  function renderMyq() {
+    $("#view").innerHTML = myqHTML();
+    $("#main").scrollTop = 0; if (window.innerWidth <= 860) window.scrollTo(0, 0);
+    updateMineCount(); logView();
+  }
+  function renderMyqKeep() { const m = $("#main").scrollTop, y = window.scrollY; renderNav(); renderMyq(); $("#main").scrollTop = m; window.scrollTo(0, y); }
+  function openMyq(headId) {
+    state.year = "myq"; state.qedit = null; state.qdel = null; state.query = ""; $("#q").value = "";
+    $("#toast").hidden = true;
+    render();
+    if (headId) { const el = document.getElementById("mqh-" + headId); if (el) el.scrollIntoView({ block: "start" }); }
+  }
+  function saveQEdit(id) {
+    const x = myQ[id]; if (!x || x[0] == null) return;
+    const q = $("#mqe-q").value.replace(/\s+/g, " ").trim(), a = $("#mqe-a").value.replace(/\s+/g, " ").trim();
+    if (!q) return $("#mqe-q").focus(); if (!a) return $("#mqe-a").focus();
+    myQ[id] = [x[0], q, a, $("#mqe-also").value.split(",").map(v => v.trim()).filter(Boolean), x[4], x[5], nowS(), 1];
+    state.qedit = null; saveMyQ(); renderMyqKeep();
+    const el = document.getElementById("mq-" + id); if (el) el.classList.add("flash");
+  }
+  function myqClick(t) {
+    if (t.closest("#yr-myq")) { openMyq(); return true; }
+    const mo = t.closest("[data-myqopen]"); if (mo) { openMyq(mo.dataset.myqopen); return true; }
+    const mh = t.closest("[data-myqh]"); if (mh) {
+      for (const b of document.querySelectorAll("[data-myqh]")) b.setAttribute("aria-selected", b === mh);
+      const el = mh.dataset.myqh && document.getElementById("mqh-" + mh.dataset.myqh); if (el) el.scrollIntoView({ block: "start" }); else setScroll(0);
+      return true;
+    }
+    const mz = t.closest("[data-myqquiz]"); if (mz) { startMyqQuiz(mz.dataset.myqquiz || null); return true; }
+    const me = t.closest("[data-mqedit]"); if (me) { state.qedit = me.dataset.mqedit; state.qdel = null; renderMyqKeep(); const ta = $("#mqe-q"); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } return true; }
+    if (t.closest("[data-mqcancel]")) { state.qedit = null; renderMyqKeep(); return true; }
+    const ms = t.closest("[data-mqsave]"); if (ms) { saveQEdit(ms.dataset.mqsave); return true; }
+    const md = t.closest("[data-mqdel]"); if (md) { state.qdel = md.dataset.mqdel; state.qedit = null; renderMyqKeep(); return true; }
+    const my = t.closest("[data-mqdelyes]"); if (my) { const x = myQ[my.dataset.mqdelyes]; if (x && x[0] != null) myQ[my.dataset.mqdelyes] = [null, "", "", [], x[4], x[5], nowS(), 0, x[0]]; state.qdel = null; saveMyQ(); renderMyqKeep(); toast("Question deleted"); return true; }
+    if (t.closest("[data-mqdelno]")) { state.qdel = null; renderMyqKeep(); return true; }
+    return false;
+  }
+  // Clicks and keys for My notes and the quick note panel; runs before the other handlers.
+  function mineClick(e) {
+    const t = e.target;
+    if (t.closest("#qn-back, #qn-close")) { closeQN(); return true; }
+    if (t.closest("#qn-save")) { saveQN(); return true; }
+    const qd = t.closest("[data-qndup]"); if (qd) { if (qd.dataset.qndup === "back") { hideDup(); $("#qn-text").focus(); } else saveQN(qd.dataset.qndup); return true; }
+    const qh = t.closest("[data-qnh]"); if (qh) { QN.pick = qh.dataset.qnh; QN.other = false; $("#qn-otherbox").hidden = true; qnSuggest(); return true; }
+    if (t.closest("[data-qnother]")) { QN.other = !QN.other; $("#qn-otherbox").hidden = !QN.other; qnSuggest(); if (QN.other) $("#qn-cond").focus(); return true; }
+    if (t.closest("#qn-open, [data-qnopen]")) { openQN(qnCtx()); return true; }
+    const qa = t.closest("[data-qnadd]"); if (qa) { openQN({ head: qa.dataset.qnadd }); return true; }
+    if (t.closest("#yr-mine")) { openMine(); return true; }
+    if (myqClick(t)) return true;
+    const mc = t.closest("[data-mcond]"); if (mc) { e.preventDefault(); openMine(mc.dataset.mcond, mc.dataset.mnote, mc.closest(".results") ? searchTerms() : mc.closest("#mn-res") ? [$("#mn-find").value.trim().toLowerCase()].filter(Boolean) : null); return true; }
+    const qc = t.closest("[data-quizcond]"); if (qc) { startCondQuiz(qc.dataset.quizcond); return true; }
+    const me = t.closest("[data-medit]"); if (me) { openQN({ edit: me.dataset.medit }); return true; }
+    const md = t.closest("[data-mdel]"); if (md) { state.mdel = md.dataset.mdel; renderMineKeep(); return true; }
+    const my = t.closest("[data-mdelyes]"); if (my) { const n = myT[my.dataset.mdelyes]; if (n) { myT[my.dataset.mdelyes] = [null, "", n[2], nowS()]; dropQs(my.dataset.mdelyes); } state.mdel = null; saveMy(); saveMyQ(); renderMineKeep(); toast("Note deleted, with its questions"); return true; }
+    if (t.closest("[data-mdelno]")) { state.mdel = null; renderMineKeep(); return true; }
+    return false;
+  }
+  let mfT = null;
+  document.addEventListener("input", e => {
+    const id = e.target.id;
+    if (id === "qn-text") { if (QN.dup) hideDup(); clearTimeout(qnT); qnT = setTimeout(qnSuggest, 150); if (!QN.edit) store.set("qndraft", e.target.value); }
+    else if (id === "qn-cond") { const k = resolveHead(e.target.value); if (k != null && k[0] !== "~") { QN.pick = k; qnSuggest(); } }
+    else if (id === "mn-find") { clearTimeout(mfT); mfT = setTimeout(() => mineFind(e.target.value), 120); }
+  });
+  document.addEventListener("change", e => { if (e.target.id === "qn-cond" && e.target.value.trim()) { QN.pick = resolveHead(e.target.value); qnSuggest(); } });
+  document.addEventListener("keydown", e => {
+    if (QN.open) {
+      if (e.key === "Escape") { e.preventDefault(); if (QN.dup) { hideDup(); $("#qn-text").focus(); } else closeQN(); }
+      else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveQN(); }
+      else if (e.key === "Enter" && e.target.id === "qn-cond") { e.preventDefault(); if (e.target.value.trim()) { QN.pick = resolveHead(e.target.value); qnSuggest(); } $("#qn-text").focus(); }
+      return;
+    }
+    if (state.qedit && e.target.closest && e.target.closest(".mq.editing")) {
+      if (e.key === "Escape") { e.preventDefault(); state.qedit = null; renderMyqKeep(); return; }
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveQEdit(state.qedit); return; }
+    }
+    if ((e.key === "n" || e.key === "N") && (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey) { e.preventDefault(); openQN(qnCtx()); return; }  // Cmd/Ctrl+N (the apps' menus send it too)
+    if ((e.key === "n" || e.key === "N") && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.isContentEditable && !(e.target.closest && e.target.closest("input, textarea, select"))) { e.preventDefault(); openQN(qnCtx()); }
+  }, true);
 
   /* ---------------- Progress ---------------- */
   // Every bar, ring and percentage comes from progressOf(scope). Ratings (LOs and drugs): Confident = 1, Shaky = ½,
@@ -2862,11 +3514,13 @@
     if (state.year === "mastered") return { v: "mastered", tab: state.mtab || "los" };
     if (state.year === "drugs") return { v: "drugs", cat: state.cat, drug: state.drug || null };
     if (state.year === "quiz") return { v: "quiz", screen: state.qscreen, hist: state.histUid };
+    if (state.year === "mine") return { v: "mine", cond: state.mcond || null };
+    if (state.year === "myq") return { v: "myq" };
     return { v: "week", week: state.week, filter: state.filter };
   }
   function sameView(a, b) {
     if (!a || !b || a.v !== b.v) return false;
-    return a.v === "search" || a.v === "progress" || a.v === "home" || a.v === "mastered" || (a.v === "drugs" ? a.cat === b.cat : a.v === "quiz" ? a.screen === b.screen : a.week === b.week);
+    return a.v === "search" || a.v === "progress" || a.v === "home" || a.v === "mastered" || a.v === "myq" || (a.v === "drugs" ? a.cat === b.cat : a.v === "quiz" ? a.screen === b.screen : a.v === "mine" ? a.cond === b.cond : a.week === b.week);
   }
   const curScroll = () => window.innerWidth <= 860 ? window.scrollY : $("#main").scrollTop;
   function setScroll(y) { if (window.innerWidth <= 860) window.scrollTo(0, y); else $("#main").scrollTop = y; }
@@ -2875,8 +3529,10 @@
     if (e.v === "progress") return "Progress";
     if (e.v === "home") return "Home";
     if (e.v === "mastered") return "Mastered";
+    if (e.v === "mine") { const h = e.cond && headById(e.cond); return h ? h.name : "My notes"; }
+    if (e.v === "myq") return "My questions";
     if (e.v === "drugs") return e.drug && drugById[e.drug] ? drugById[e.drug].name : (catById[e.cat] || DRUGS[0]).title;
-    if (e.v === "quiz") return e.screen === "session" && QS ? "Quiz: " + QS.title + (QS.done ? " (results)" : "") : { custom: "Custom quiz", sprint: "60-second sprint", anat: "Anatomy quiz", acustom: "Custom anatomy quiz", due: "Review due", adue: "Anatomy review due", icm: "ICM quiz", icustom: "Custom ICM quiz", iexam: "ICM examination quiz", idue: "ICM review due", hist: "Quiz history", histone: "Quiz history" }[e.screen] || "Quiz home";
+    if (e.v === "quiz") return e.screen === "session" && QS ? "Quiz: " + QS.title + (QS.done ? " (results)" : "") : { custom: "Custom quiz", sprint: "60-second sprint", anat: "Anatomy quiz", acustom: "Custom anatomy quiz", due: "Review due", adue: "Anatomy review due", icm: "ICM quiz", icustom: "Custom ICM quiz", iexam: "ICM examination quiz", idue: "ICM review due", hist: "Quiz history", histone: "Quiz history", snoozed: "Snoozed questions" }[e.screen] || "Quiz home";
     const w = weeksById[e.week]; return w ? `${w.num} ${w.title}` : "Back";
   }
   // Where Back would go from `view`, whether or not `view` has been recorded yet.
@@ -2886,7 +3542,7 @@
     return t && kinds.includes(t.v) ? `<button class="backlink" data-histback>← Back to ${esc(entryLabel(t))}</button>` : "";
   }
   function syncHash(s) {
-    const h = s.v === "week" ? "#" + s.week : s.v === "drugs" ? "#drugs-" + s.cat : s.v === "quiz" ? "#quiz" : s.v === "progress" ? "#progress" : s.v === "home" ? "#home" : s.v === "mastered" ? "#mastered" : null;
+    const h = s.v === "week" ? "#" + s.week : s.v === "drugs" ? "#drugs-" + s.cat : s.v === "quiz" ? "#quiz" : s.v === "progress" ? "#progress" : s.v === "home" ? "#home" : s.v === "mastered" ? "#mastered" : s.v === "mine" ? "#mine" + (s.cond ? "-" + s.cond : "") : s.v === "myq" ? "#myq" : null;
     if (h && location.hash !== h) history.replaceState(null, "", h);
   }
   function logView() {
@@ -2915,6 +3571,8 @@
       else if (e.v === "progress") openProgress();
       else if (e.v === "home") openHome();
       else if (e.v === "mastered") openMastered(e.tab);
+      else if (e.v === "mine") openMine(e.cond);
+      else if (e.v === "myq") openMyq();
       else if (e.v === "quiz") { state.qscreen = e.screen === "session" && !QS ? "home" : e.screen; if (e.hist) state.histUid = e.hist; showQuiz(false); }
       else { state.filter = e.filter || "All"; openWeek(e.week); }
     } finally { hist.restoring = false; }
@@ -2939,6 +3597,7 @@
 
   document.addEventListener("click", e => {
     if (editClick(e)) return;
+    if (mineClick(e)) return;
     if (e.target.closest("#nav-back, [data-histback]")) { go(-1); return; }
     if (e.target.closest("#nav-fwd")) { go(1); return; }
     const golo = e.target.closest("[data-golo]");
@@ -2959,7 +3618,7 @@
     const dlink = e.target.closest("[data-drug]");
     if (dlink) { e.preventDefault(); const el = document.getElementById("drug-" + dlink.dataset.drug); if (el) { el.scrollIntoView({ block: "start" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } return; }
     const od = e.target.closest("[data-opendrug]");
-    if (od) { const d = drugById[od.dataset.opendrug]; if (d) openDrugs(d.cat, d.id); return; }
+    if (od) { const d = drugById[od.dataset.opendrug]; if (d) openDrugs(d.cat, d.id, od.closest(".results") ? searchTerms() : null); return; }
     const cbtn = e.target.closest(".weeks button[data-cat]");
     if (cbtn) { openDrugs(cbtn.dataset.cat); return; }
     const yb = e.target.closest(".years button");
@@ -2987,7 +3646,7 @@
     if (e.target.closest("#hide-notes")) { state.hideNotes = !state.hideNotes; store.set("hide", state.hideNotes); renderWeek(); return; }
     if (e.target.closest("#open-all")) { for (const c of document.querySelectorAll(".lo")) { c.classList.remove("closed", "reveal-hint"); c.querySelector("[data-toggle]").setAttribute("aria-expanded", true); } return; }
     const res = e.target.closest(".res");
-    if (res) { openWeek(res.dataset.week, res.dataset.goto); return; }
+    if (res) { openWeek(res.dataset.week, res.dataset.goto, searchTerms()); return; }
   });
 
   let qt;
@@ -2999,6 +3658,8 @@
     if (id === "progress") { if (state.year !== "progress") openProgress(); return; }
     if (id === "home") { if (state.year !== "home") openHome(); return; }
     if (id === "mastered") { if (state.year !== "mastered") openMastered(); return; }
+    if (id === "mine" || id.startsWith("mine-")) { const c = id.slice(5) || null; if (state.year !== "mine" || c !== state.mcond) openMine(c); return; }
+    if (id === "myq") { if (state.year !== "myq") openMyq(); return; }
     if (id.startsWith("drugs")) { const c = id.slice(6); if (state.year !== "drugs" || c !== state.cat) openDrugs(c); return; }
     if (weeksById[id] && id !== state.week) openWeek(id);
   });
@@ -3011,6 +3672,8 @@
   if (fromHash === "quiz") { showQuiz(true); return; }
   if (fromHash === "progress") { openProgress(); return; }
   if (fromHash === "mastered") { openMastered(); return; }
+  if (fromHash === "mine" || fromHash.startsWith("mine-")) { openMine(fromHash.slice(5) || null); return; }
+  if (fromHash === "myq") { openMyq(); return; }
   if (fromHash.startsWith("drugs") && DRUGS.length) { openDrugs(fromHash.slice(6)); return; }
   if (weeksById[fromHash]) openWeek(fromHash); else openHome();
 })();

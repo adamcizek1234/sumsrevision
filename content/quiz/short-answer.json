@@ -70,16 +70,6 @@
     "why": "It lies behind the free edge of the lesser omentum with the IVC behind it and is the only communication between the lesser sac and the rest of the peritoneal cavity."
   },
   {
-    "id": "sf94d694e",
-    "lo": "a-102-3",
-    "q": "Which three structures run in the free edge of the lesser omentum?",
-    "acc": "bile / cbd + artery + portal",
-    "model": "Common bile duct, hepatic artery proper and portal vein (the portal triad).",
-    "lvl": 1,
-    "hint": "The same triad found at the corner of every liver lobule.",
-    "why": "The hepatoduodenal ligament forms the free edge; clamping it (Pringle manoeuvre) stops hepatic inflow during liver bleeding."
-  },
-  {
     "id": "s9f774271",
     "lo": "a-102-3",
     "q": "Why is pain from the parietal peritoneum well localised?",
@@ -300,16 +290,6 @@
     "why": "The posterior mediastinum lies behind the pericardium and in front of T5–T12, a pathway for structures running between neck and abdomen."
   },
   {
-    "id": "s3f2de946",
-    "lo": "a-103-2",
-    "q": "Which ribs are \"floating\"?",
-    "acc": "11 + 12",
-    "model": "Ribs 11 and 12.",
-    "lvl": 1,
-    "hint": "The last two.",
-    "why": "Their cartilages end in the abdominal wall muscles with no anterior attachment to the sternum or other cartilages."
-  },
-  {
     "id": "sac8c9535",
     "lo": "a-103-2",
     "q": "What type of joint is the manubriosternal joint?",
@@ -338,16 +318,6 @@
     "lvl": 1,
     "hint": "The side away from the head.",
     "why": "The groove shelters the intercostal vein, artery and nerve, which is why needles go just above a rib."
-  },
-  {
-    "id": "s48a33c00",
-    "lo": "a-103-3",
-    "q": "Name the bony boundaries of the superior thoracic aperture.",
-    "acc": "t1 + first rib / 1st rib / ribs + manubrium / jugular notch",
-    "model": "T1 vertebra, the first ribs and their cartilages, and the upper border of the manubrium.",
-    "lvl": 1,
-    "hint": "One vertebra, a pair of curved bones and the top of the breastbone.",
-    "why": "The inlet slopes down anteriorly; the lung apices and cervical pleura bulge up through it above the clavicle."
   },
   {
     "id": "sa924e94e",
@@ -770,16 +740,6 @@
     "why": "Elevation tucks the larynx under the tongue base so the epiglottis tips over the inlet, and opens the upper oesophageal sphincter."
   },
   {
-    "id": "sd0bd3d15",
-    "lo": "a-104-2",
-    "q": "Which cranial nerves give sensation and motor supply to the pharynx during swallowing?",
-    "acc": "ix + x / glossopharyngeal + vagus",
-    "model": "Glossopharyngeal (IX, sensory) and vagus (X, motor).",
-    "lvl": 1,
-    "hint": "Two adjacent lower cranial nerves.",
-    "why": "IX carries sensation from the oropharynx that triggers the reflex; X supplies the constrictors, palate and larynx."
-  },
-  {
     "id": "s80d1f51e",
     "lo": "a-104-3",
     "q": "At which vertebral level does the pylorus lie?",
@@ -788,16 +748,6 @@
     "lvl": 1,
     "hint": "The level named after it.",
     "why": "The transpyloric plane is named after it; the pylorus moves with posture and stomach filling."
-  },
-  {
-    "id": "sdceaec69",
-    "lo": "a-104-3",
-    "q": "Which arteries supply the lesser curvature of the stomach?",
-    "acc": "left + right + gastric",
-    "model": "The left and right gastric arteries.",
-    "lvl": 1,
-    "hint": "A pair named for opposite sides, one straight off the coeliac trunk.",
-    "why": "The left gastric comes straight off the coeliac trunk and the right gastric from the hepatic artery; they anastomose along the lesser curvature."
   },
   {
     "id": "sacec5a9b",
@@ -1180,16 +1130,6 @@
     "why": "They lift the ribs in inspiration; the internal and innermost layers run at right angles, down and back."
   },
   {
-    "id": "scf33c3d8",
-    "lo": "a-106-3",
-    "q": "Between which two intercostal layers does the neurovascular bundle run?",
-    "acc": "internal + innermost",
-    "model": "Between the internal and innermost intercostals.",
-    "lvl": 1,
-    "hint": "The middle and deepest layers.",
-    "why": "The bundle lies in the costal groove deep to the internal intercostals, so a needle above the rib below avoids it."
-  },
-  {
     "id": "sbfdfac70",
     "lo": "a-106-4",
     "q": "Which artery gives the anterior intercostal arteries of the upper six spaces?",
@@ -1480,16 +1420,6 @@
     "why": "When it tears along with the AC ligament the clavicle rides up, giving a step deformity."
   },
   {
-    "id": "se55c5c45",
-    "lo": "a-107-5",
-    "q": "Which two muscles form the posterior axillary fold?",
-    "acc": "latissimus + teres major",
-    "model": "Latissimus dorsi and teres major.",
-    "lvl": 1,
-    "hint": "A broad back muscle and the larger teres.",
-    "why": "The anterior fold is pectoralis major; these folds help orient you when examining the axilla."
-  },
-  {
     "id": "sa14373d2",
     "lo": "a-107-5",
     "q": "Which muscle runs from ribs 1–8 to the medial border of the scapula?",
@@ -1538,16 +1468,6 @@
     "lvl": 1,
     "hint": "A branch from the C5 root to the back of the scapula.",
     "why": "It comes straight off the C5 root and runs along the medial border of the scapula."
-  },
-  {
-    "id": "s46bd7d76",
-    "lo": "a-107-6",
-    "q": "Which two muscles together rotate the scapula upwards to raise the arm above the head?",
-    "acc": "trapezius + serratus",
-    "model": "Trapezius and serratus anterior.",
-    "lvl": 1,
-    "hint": "A big back muscle and the boxer's muscle.",
-    "why": "Upper and lower trapezius with serratus turn the glenoid upwards for abduction above 90°."
   },
   {
     "id": "se9579c73",
@@ -1618,16 +1538,6 @@
     "lvl": 1,
     "hint": "The cuff muscle above the spine of the scapula.",
     "why": "Deltoid takes over from about 15–90°, then scapular rotation by trapezius and serratus."
-  },
-  {
-    "id": "sd052bec6",
-    "lo": "a-107-8",
-    "q": "Which two rotator cuff muscles laterally rotate the shoulder?",
-    "acc": "infraspinatus + teres minor",
-    "model": "Infraspinatus and teres minor.",
-    "lvl": 1,
-    "hint": "The two cuff muscles on the back below the spine.",
-    "why": "Subscapularis is the medial rotator; supraspinatus abducts."
   },
   {
     "id": "sb457f60b",
@@ -1760,16 +1670,6 @@
     "why": "It is made of all three posterior divisions and supplies the posterior (extensor) muscles."
   },
   {
-    "id": "s4d1e0710",
-    "lo": "a-107-11",
-    "q": "Which two cords contribute to the median nerve?",
-    "acc": "lateral + medial",
-    "model": "The lateral and medial cords.",
-    "lvl": 1,
-    "hint": "All but the posterior cord.",
-    "why": "Their contributions join in front of the axillary artery in an M-shape with the musculocutaneous and ulnar nerves."
-  },
-  {
     "id": "sb149e126",
     "lo": "a-107-11",
     "q": "What are the cords of the brachial plexus named after?",
@@ -1780,16 +1680,6 @@
     "why": "Behind pectoralis minor the lateral, medial and posterior cords lie on those sides of the second part of the axillary artery."
   },
   {
-    "id": "s67109b41",
-    "lo": "a-107-12",
-    "q": "Which roots are damaged in Erb's palsy?",
-    "acc": "c5 + c6 / 6",
-    "model": "C5 and C6 (upper trunk).",
-    "lvl": 1,
-    "hint": "The roots of the upper trunk.",
-    "why": "Head and shoulder forced apart stretch the upper trunk, giving the \"waiter's tip\" posture."
-  },
-  {
     "id": "sc1872673",
     "lo": "a-107-12",
     "q": "Describe the arm posture in Erb's palsy.",
@@ -1798,16 +1688,6 @@
     "lvl": 1,
     "hint": "Think of someone asking discreetly for a tip.",
     "why": "Deltoid, supraspinatus, infraspinatus, biceps and brachialis are lost, so unopposed muscles pull the limb that way."
-  },
-  {
-    "id": "s33775f51",
-    "lo": "a-107-12",
-    "q": "Which roots are damaged in Klumpke's palsy?",
-    "acc": "c8 + t1 / 1",
-    "model": "C8 and T1 (lower trunk).",
-    "lvl": 1,
-    "hint": "The roots of the lower trunk.",
-    "why": "Upward traction on the arm stretches the lower trunk, paralysing small hand muscles (claw hand), sometimes with Horner's syndrome."
   },
   {
     "id": "s05639b44",
@@ -2188,16 +2068,6 @@
     "lvl": 1,
     "hint": "Think about where parasympathetic fibres actually reach.",
     "why": "Parasympathetic fibres richly supply the nodes and atria but sparsely the ventricles."
-  },
-  {
-    "id": "s367f4a4e",
-    "lo": "a-108-7",
-    "q": "Which two kinds of autonomic fibres does the cardiac plexus contain?",
-    "acc": "sympathetic + parasympathetic / vagus / vagal",
-    "model": "Sympathetic and parasympathetic (vagal) fibres.",
-    "lvl": 1,
-    "hint": "Both arms of the autonomic system.",
-    "why": "Sympathetic cardiac nerves come from the cervical and upper thoracic ganglia; parasympathetic from vagal cardiac branches."
   },
   {
     "id": "sd77da0ed",
@@ -2610,16 +2480,6 @@
     "why": "Preganglionic neurons sit in the lateral horn only at these levels."
   },
   {
-    "id": "s4e2d52df",
-    "lo": "a-109-7",
-    "q": "Name the four cranial nerves with parasympathetic outflow.",
-    "acc": "iii / 3 / oculomotor + vii / 7 / facial + ix / 9 / glossopharyngeal + x / 10 / vagus",
-    "model": "III, VII, IX and X (plus S2–4 from the sacral cord).",
-    "lvl": 1,
-    "hint": "Four cranial nerves.",
-    "why": "Parasympathetic outflow is craniosacral."
-  },
-  {
     "id": "s6e7582a2",
     "lo": "a-109-8",
     "q": "Is the knee-jerk reflex monosynaptic or polysynaptic?",
@@ -2740,16 +2600,6 @@
     "why": "Two germ layers (epiblast, hypoblast), two cavities (amniotic, yolk sac) and two trophoblast layers."
   },
   {
-    "id": "s239210d6",
-    "lo": "a-110-1",
-    "q": "What are the three germ layers formed in gastrulation?",
-    "acc": "ectoderm + mesoderm + endoderm",
-    "model": "Ectoderm, mesoderm and endoderm.",
-    "lvl": 1,
-    "hint": "Outer, middle and inner skin.",
-    "why": "All tissues derive from them; the epiblast gives rise to all three."
-  },
-  {
     "id": "sef14e02a",
     "lo": "a-110-1",
     "q": "Which germ layer forms the nervous system?",
@@ -2848,16 +2698,6 @@
     "lvl": 1,
     "hint": "It normally becomes the median umbilical ligament.",
     "why": "The urachus joins the bladder apex to the umbilicus and normally becomes the median umbilical ligament."
-  },
-  {
-    "id": "s75b23751",
-    "lo": "a-111-2",
-    "q": "Name the three narrowings of the ureter where stones lodge.",
-    "acc": "pelviureteric / pelvi ureteric / puj + brim + vesicoureteric / vesico ureteric / vuj",
-    "model": "The pelviureteric junction, the pelvic brim and the vesicoureteric junction.",
-    "lvl": 1,
-    "hint": "Top, middle and bottom of the ureter.",
-    "why": "The VUJ is the narrowest; on X-ray the ureter runs over the transverse processes, the sacroiliac joint and the ischial spine."
   },
   {
     "id": "s2c6ee556",
@@ -2978,16 +2818,6 @@
     "lvl": 1,
     "hint": "Its name means triangle.",
     "why": "Its corners are the two ureteric orifices and the internal urethral orifice; unlike the rest of the lining, it doesn't fold or stretch."
-  },
-  {
-    "id": "s04fc823e",
-    "lo": "a-111-5",
-    "q": "Which openings form the three corners of the trigone?",
-    "acc": "ureter + urethra",
-    "model": "The two ureteric orifices and the internal urethral orifice.",
-    "lvl": 1,
-    "hint": "Two inlets and one outlet.",
-    "why": "Inflammation here (trigonitis) gives intense urgency."
   },
   {
     "id": "s388a4b2b",
@@ -3280,16 +3110,6 @@
     "why": "It works best with the elbow flexed (screwdriver action), so supination is stronger than pronation."
   },
   {
-    "id": "s432df063",
-    "lo": "a-113-2",
-    "q": "Name the two pronator muscles.",
-    "acc": "teres + quadratus",
-    "model": "Pronator teres and pronator quadratus.",
-    "lvl": 1,
-    "hint": "One round, one square.",
-    "why": "Pronator teres is supplied by the median nerve, pronator quadratus by its anterior interosseous branch."
-  },
-  {
     "id": "sde720124",
     "lo": "a-113-2",
     "q": "Which nerve supplies supinator?",
@@ -3320,16 +3140,6 @@
     "why": "Radial palsy gives wrist drop and a weak grip."
   },
   {
-    "id": "s64d49003",
-    "lo": "a-113-3",
-    "q": "Which two muscles produce ulnar deviation at the wrist?",
-    "acc": "fcu / flexor carpi ulnaris + ecu / extensor carpi ulnaris",
-    "model": "FCU and ECU.",
-    "lvl": 1,
-    "hint": "A flexor and an extensor on the medial side.",
-    "why": "A flexor and an extensor on the same side work together; ulnar deviation has the greater range."
-  },
-  {
     "id": "s2ff1483b",
     "lo": "a-113-4",
     "q": "Which nerve passes through the carpal tunnel?",
@@ -3358,16 +3168,6 @@
     "lvl": 1,
     "hint": "The branch to the palm skin takes a different route.",
     "why": "Numb palm skin points to a lesion higher up the median nerve."
-  },
-  {
-    "id": "s9b5962c1",
-    "lo": "a-113-4",
-    "q": "Which tendons are inflamed in de Quervain's tenosynovitis?",
-    "acc": "apl / abductor pollicis longus + epb / extensor pollicis brevis",
-    "model": "APL and EPB (first extensor compartment).",
-    "lvl": 1,
-    "hint": "The first extensor compartment.",
-    "why": "Finkelstein's test (ulnar deviation with the thumb tucked in) is painful."
   },
   {
     "id": "sb2d60953",
@@ -3468,16 +3268,6 @@
     "lvl": 1,
     "hint": "The lowest root of the brachial plexus.",
     "why": "The interossei are supplied by the ulnar nerve from T1 (C8)."
-  },
-  {
-    "id": "s35f33f8f",
-    "lo": "a-113-7",
-    "q": "Opposition of the thumb combines which three movements?",
-    "acc": "flex + abduct + rotat",
-    "model": "Flexion, abduction and medial rotation.",
-    "lvl": 1,
-    "hint": "Bring the thumb pulp to the little finger pulp.",
-    "why": "It brings the thumb pulp onto the finger pulps, needed for a precision grip."
   },
   {
     "id": "s2fba4079",
@@ -3610,16 +3400,6 @@
     "why": "It usually pulls the ring and little fingers into flexion at the MCP and PIP joints."
   },
   {
-    "id": "s80017fa4",
-    "lo": "a-113-10",
-    "q": "Which pulleys of the fibrous flexor sheath must be kept to prevent bowstringing?",
-    "acc": "a2 + a4",
-    "model": "A2 and A4.",
-    "lvl": 1,
-    "hint": "The even-numbered annular pulleys.",
-    "why": "They lie over the shafts of the proximal and middle phalanges."
-  },
-  {
     "id": "sc5cd6345",
     "lo": "a-113-10",
     "q": "Trigger finger occurs where the tendon catches at which pulley?",
@@ -3698,16 +3478,6 @@
     "lvl": 1,
     "hint": "It supplies the skin of the first web space only.",
     "why": "It supplies skin over the lateral dorsum of the hand and first web space; a tight cast causes numbness without weakness."
-  },
-  {
-    "id": "s4e780272",
-    "lo": "a-113-13",
-    "q": "Which two carpal bones border Guyon's canal?",
-    "acc": "pisiform + hamate",
-    "model": "The pisiform and the hook of the hamate.",
-    "lvl": 1,
-    "hint": "A pea-shaped bone and the bone with a hook-like process.",
-    "why": "The canal lies superficial to the flexor retinaculum and carries the ulnar nerve and artery into the hand."
   },
   {
     "id": "s01edd187",
@@ -3850,16 +3620,6 @@
     "why": "Compress both arteries, let the hand blanch, then release the ulnar; colour should return within about 10 seconds."
   },
   {
-    "id": "s5ac285bb",
-    "lo": "a-113-17",
-    "q": "Which tendons form the lateral border of the anatomical snuffbox?",
-    "acc": "apl / abductor pollicis longus + epb / extensor pollicis brevis",
-    "model": "APL and EPB.",
-    "lvl": 1,
-    "hint": "The tendons of the first extensor compartment.",
-    "why": "These are the same tendons inflamed in de Quervain's tenosynovitis."
-  },
-  {
     "id": "s0e888af5",
     "lo": "a-113-17",
     "q": "Which tendon forms the medial border of the anatomical snuffbox?",
@@ -3868,16 +3628,6 @@
     "lvl": 1,
     "hint": "A long thumb extensor.",
     "why": "It hooks round Lister's tubercle on the back of the radius."
-  },
-  {
-    "id": "sc97ec24c",
-    "lo": "a-113-17",
-    "q": "Which bones form the floor of the anatomical snuffbox?",
-    "acc": "scaphoid + trapezium",
-    "model": "The scaphoid and trapezium.",
-    "lvl": 1,
-    "hint": "A boat-shaped bone and the bone the thumb sits on.",
-    "why": "Tenderness here after a fall suggests a scaphoid fracture."
   },
   {
     "id": "s5e9c1448",
@@ -3928,16 +3678,6 @@
     "lvl": 1,
     "hint": "It sits behind the pubic symphysis.",
     "why": "The vesicouterine pouch lies between them; the deep rectouterine pouch lies behind the uterus."
-  },
-  {
-    "id": "s77df0506",
-    "lo": "a-114-2",
-    "q": "Describe the usual position of the uterus.",
-    "acc": "antevert + anteflex",
-    "model": "Anteverted and anteflexed.",
-    "lvl": 1,
-    "hint": "Tilted and bent forwards.",
-    "why": "The cervix tilts forward on the vagina and the body bends forward on the cervix; about 20% are retroverted."
   },
   {
     "id": "sf5d23d77",
@@ -4038,36 +3778,6 @@
     "lvl": 1,
     "hint": "In males it guides the testis down.",
     "why": "In males it guides the testis into the scrotum."
-  },
-  {
-    "id": "s42d23bae",
-    "lo": "a-114-5",
-    "q": "Name the three cervical ligaments formed from endopelvic fascia.",
-    "acc": "cardinal / transverse cervical + uterosacral / utero sacral + pubocervical / pubo cervical",
-    "model": "Cardinal (transverse cervical), uterosacral and pubocervical ligaments.",
-    "lvl": 1,
-    "hint": "A lateral, a posterior and an anterior one.",
-    "why": "Together with levator ani they hold the cervix and upper vagina up."
-  },
-  {
-    "id": "se505f0db",
-    "lo": "a-114-6",
-    "q": "What are the most important supports of the uterus?",
-    "acc": "levator / pelvic floor / pelvic diaphragm + fascia / cardinal / uterosacral",
-    "model": "Levator ani and the endopelvic fascia (cardinal and uterosacral ligaments).",
-    "lvl": 1,
-    "hint": "A muscle sheet and condensed connective tissue.",
-    "why": "Damage to these in childbirth leads to prolapse."
-  },
-  {
-    "id": "se450981e",
-    "lo": "a-114-6",
-    "q": "Which two ligaments are NOT important supports of the uterus?",
-    "acc": "round + broad",
-    "model": "The round and broad ligaments.",
-    "lvl": 1,
-    "hint": "One named after a shape, one after a width.",
-    "why": "The round ligament helps keep the uterus anteverted but bears little load."
   },
   {
     "id": "s60780912",
@@ -4178,16 +3888,6 @@
     "lvl": 1,
     "hint": "Hair-bearing folds.",
     "why": "Both come from the labioscrotal swellings."
-  },
-  {
-    "id": "s96bc3dfd",
-    "lo": "a-114-10",
-    "q": "The superficial perineal pouch lies between which two layers?",
-    "acc": "perineal membrane + colles / superficial perineal fascia",
-    "model": "Between the perineal membrane and the superficial perineal (Colles') fascia.",
-    "lvl": 1,
-    "hint": "A membrane above and a fascia below.",
-    "why": "The deep pouch lies above the perineal membrane and holds the external urethral sphincter."
   },
   {
     "id": "sbe24e3ef",
@@ -4410,16 +4110,6 @@
     "why": "A blow to the outside of the knee opens the medial side."
   },
   {
-    "id": "s7fc9d50a",
-    "lo": "a-115-5",
-    "q": "Name the \"unhappy triad\" of knee injury.",
-    "acc": "acl / anterior cruciate + mcl / medial collateral / tibial collateral + medial meniscus",
-    "model": "ACL, MCL and medial meniscus.",
-    "lvl": 1,
-    "hint": "A cruciate, a collateral and a meniscus.",
-    "why": "A valgus and rotational blow to the planted leg (e.g. a tackle) tears all three."
-  },
-  {
     "id": "s180d7db1",
     "lo": "a-115-6",
     "q": "Which nerve supplies quadriceps femoris?",
@@ -4438,16 +4128,6 @@
     "lvl": 1,
     "hint": "The largest nerve in the body.",
     "why": "Only the short head of biceps femoris is from the common fibular part."
-  },
-  {
-    "id": "s26560e23",
-    "lo": "a-115-6",
-    "q": "Which three muscles insert at the pes anserinus?",
-    "acc": "sartorius + gracilis + semitendinosus",
-    "model": "Sartorius, gracilis and semitendinosus.",
-    "lvl": 1,
-    "hint": "\"Say Grace before Tea\".",
-    "why": "Each is from a different compartment and nerve (femoral, obturator, sciatic); bursitis here causes medial knee pain."
   },
   {
     "id": "s1402c9ac",
@@ -4498,16 +4178,6 @@
     "lvl": 1,
     "hint": "Tethered above and below the knee.",
     "why": "It is tethered above and below the knee, so check pulses and ABPI in every dislocation."
-  },
-  {
-    "id": "s4011f535",
-    "lo": "a-115-8",
-    "q": "A Baker's cyst arises from the bursa between which two muscles?",
-    "acc": "semimembranosus + gastrocnemius",
-    "model": "Semimembranosus and gastrocnemius (medial head).",
-    "lvl": 1,
-    "hint": "A hamstring and a calf muscle.",
-    "why": "It connects with the joint, so an effusion fills it; rupture mimics DVT."
   },
   {
     "id": "s4d7ba414",
@@ -5040,16 +4710,6 @@
     "why": "The caudate and thalamus lie medial to the internal capsule."
   },
   {
-    "id": "s616a09a2",
-    "lo": "a-125-1",
-    "q": "Which three bones fuse to form the acetabulum?",
-    "acc": "ilium + ischium + pubis",
-    "model": "The ilium, ischium and pubis.",
-    "lvl": 1,
-    "hint": "The three parts of the hip bone.",
-    "why": "They meet at the Y-shaped triradiate cartilage, which fuses at about 15–17 years."
-  },
-  {
     "id": "s7fe3bfa4",
     "lo": "a-125-1",
     "q": "What type of synovial joint is the hip?",
@@ -5140,16 +4800,6 @@
     "why": "Body weight pushes the hip into extension, so the iliofemoral ligament takes the load with little muscle work."
   },
   {
-    "id": "s0f165eb0",
-    "lo": "a-125-3",
-    "q": "In which position is the hip most easily dislocated?",
-    "acc": "flex + adduct",
-    "model": "Flexed and adducted.",
-    "lvl": 1,
-    "hint": "Sitting in a car with the knees together.",
-    "why": "A knee hitting the dashboard drives the femoral head out backwards, putting the sciatic nerve at risk."
-  },
-  {
     "id": "sbce7a8c2",
     "lo": "a-125-3",
     "q": "Which artery is the main supply to the femoral head in adults?",
@@ -5208,16 +4858,6 @@
     "lvl": 1,
     "hint": "Away from the sciatic nerve.",
     "why": "The sciatic nerve lies below a line from the PSIS to the greater trochanter."
-  },
-  {
-    "id": "sa3a3c6d6",
-    "lo": "a-125-5",
-    "q": "The sciatic nerve runs midway between which two bony landmarks?",
-    "acc": "greater trochanter + ischial tuberosity",
-    "model": "The greater trochanter and the ischial tuberosity.",
-    "lvl": 1,
-    "hint": "One on the femur, one you sit on.",
-    "why": "It lies deep to gluteus maximus before entering the back of the thigh."
   },
   {
     "id": "s9fe065bf",
@@ -5408,16 +5048,6 @@
     "lvl": 1,
     "hint": "An eponymous line.",
     "why": "It runs smoothly along the underside of the femoral neck and the top of the obturator foramen."
-  },
-  {
-    "id": "s7cb46cbe",
-    "lo": "a-125-11",
-    "q": "How does the leg lie in a displaced neck of femur fracture?",
-    "acc": "shorten + external / lateral / outward",
-    "model": "Shortened and externally rotated.",
-    "lvl": 1,
-    "hint": "Look at the length and the foot position.",
-    "why": "The muscles pull the distal fragment up and iliopsoas rotates it outwards."
   },
   {
     "id": "s1b1431a4",
@@ -5690,16 +5320,6 @@
     "why": "The thyroid cartilage lies at C4–5."
   },
   {
-    "id": "s40157341",
-    "lo": "a-127-1",
-    "q": "Name the lower bony boundaries of the neck.",
-    "acc": "jugular notch / suprasternal / manubrium / sternum + clavicle",
-    "model": "The jugular notch of the manubrium and the clavicles (to the acromion and C7).",
-    "lvl": 1,
-    "hint": "The top of the breastbone and the collarbones.",
-    "why": "The upper boundary is the mandible, mastoid process and superior nuchal line."
-  },
-  {
     "id": "sbd372715",
     "lo": "a-127-2",
     "q": "Which space between the pharynx and prevertebral fascia can become infected in children?",
@@ -5738,26 +5358,6 @@
     "lvl": 1,
     "hint": "It surrounds the whole neck.",
     "why": "It forms the roof of both neck triangles."
-  },
-  {
-    "id": "saa0b4ed2",
-    "lo": "a-127-3",
-    "q": "What are the three boundaries of the anterior triangle of the neck?",
-    "acc": "sternocleidomastoid / scm + midline / middle + mandible / jaw",
-    "model": "Anterior border of SCM, midline of the neck, lower border of the mandible.",
-    "lvl": 1,
-    "hint": "A muscle, an imaginary vertical line and a bone.",
-    "why": "It contains the carotid sheath, thyroid, larynx and submandibular gland."
-  },
-  {
-    "id": "s9653c112",
-    "lo": "a-127-4",
-    "q": "Name the three main contents of the carotid sheath.",
-    "acc": "carotid + jugular / ijv + vagus / x",
-    "model": "The common/internal carotid artery, internal jugular vein and vagus nerve.",
-    "lvl": 1,
-    "hint": "An artery, a vein and a cranial nerve.",
-    "why": "The sympathetic trunk lies behind the sheath, not in it."
   },
   {
     "id": "s5dd35731",
@@ -5828,16 +5428,6 @@
     "lvl": 1,
     "hint": "It enters the skull through the carotid canal.",
     "why": "Its first branch is the ophthalmic artery inside the skull."
-  },
-  {
-    "id": "sc1c090ac",
-    "lo": "a-127-6",
-    "q": "What are the two terminal branches of the external carotid artery?",
-    "acc": "maxillary + superficial temporal",
-    "model": "The maxillary and superficial temporal arteries.",
-    "lvl": 1,
-    "hint": "The last two in \"Some Anatomists Like Freaking Out Poor Medical Students\".",
-    "why": "They split behind the neck of the mandible within the parotid gland."
   },
   {
     "id": "s5d078fc5",
@@ -5940,16 +5530,6 @@
     "why": "It pierces the deep fascia just above the clavicle."
   },
   {
-    "id": "s0c4d1d71",
-    "lo": "a-127-10",
-    "q": "What are the boundaries of the posterior triangle?",
-    "acc": "sternocleidomastoid / scm + trapezius + clavicle",
-    "model": "Posterior border of SCM, anterior border of trapezius and the middle third of the clavicle.",
-    "lvl": 1,
-    "hint": "Two muscles and a bone.",
-    "why": "Its floor is prevertebral fascia over the scalenes, levator scapulae and splenius capitis."
-  },
-  {
     "id": "s3dce1608",
     "lo": "a-127-10",
     "q": "Which muscle divides the posterior triangle into occipital and supraclavicular parts?",
@@ -5988,16 +5568,6 @@
     "lvl": 1,
     "hint": "The highest rib.",
     "why": "It separates the subclavian vein (in front) from the subclavian artery (behind)."
-  },
-  {
-    "id": "s62eac9c1",
-    "lo": "a-127-11",
-    "q": "Which structures emerge between scalenus anterior and medius?",
-    "acc": "brachial plexus + subclavian artery",
-    "model": "The brachial plexus roots and the subclavian artery.",
-    "lvl": 1,
-    "hint": "A nerve network and a major artery.",
-    "why": "A cervical rib can compress them here (thoracic outlet syndrome)."
   },
   {
     "id": "s84ddb429",
@@ -6130,16 +5700,6 @@
     "why": "The left gastric vein (portal) meets oesophageal veins (azygos), forming varices in portal hypertension."
   },
   {
-    "id": "se4fe7853",
-    "lo": "a-127-16",
-    "q": "Name the three branches of the arch of the aorta.",
-    "acc": "brachiocephalic + left common carotid + left subclavian",
-    "model": "Brachiocephalic trunk, left common carotid and left subclavian arteries.",
-    "lvl": 1,
-    "hint": "Right to left: one trunk, then two arteries on the left.",
-    "why": "The brachiocephalic trunk divides into the right subclavian and right common carotid."
-  },
-  {
     "id": "s411c161b",
     "lo": "a-127-16",
     "q": "An aberrant right subclavian artery passing behind the oesophagus causes what?",
@@ -6158,16 +5718,6 @@
     "lvl": 1,
     "hint": "Where the 2nd costal cartilage meets the sternum.",
     "why": "The trachea also bifurcates around this level."
-  },
-  {
-    "id": "sd6515dd2",
-    "lo": "a-127-17",
-    "q": "Which two veins join to form each brachiocephalic vein?",
-    "acc": "internal jugular / ijv + subclavian",
-    "model": "The internal jugular and subclavian veins.",
-    "lvl": 1,
-    "hint": "One from the head, one from the arm.",
-    "why": "They join behind each sternoclavicular joint."
   },
   {
     "id": "s24c2ca34",
@@ -6470,16 +6020,6 @@
     "why": "Fat in the duodenum releases it; it also relaxes the sphincter of Oddi, so fatty meals trigger biliary colic."
   },
   {
-    "id": "s5bec954d",
-    "lo": "a-132-2",
-    "q": "Which two ducts join to form the common bile duct?",
-    "acc": "cystic + common hepatic / hepatic",
-    "model": "The cystic duct and the common hepatic duct.",
-    "lvl": 1,
-    "hint": "One from the gallbladder, one from the liver.",
-    "why": "The right and left hepatic ducts first join to form the common hepatic duct."
-  },
-  {
     "id": "sf0bed36f",
     "lo": "a-132-2",
     "q": "Into which part of the duodenum does bile enter?",
@@ -6560,16 +6100,6 @@
     "why": "Cancer of the pancreatic head blocks it, causing painless obstructive jaundice."
   },
   {
-    "id": "s8133bfdf",
-    "lo": "a-132-4",
-    "q": "Which large vessels lie directly behind the pancreas?",
-    "acc": "ivc / inferior vena cava / aorta / sma / superior mesenteric / portal",
-    "model": "The IVC, aorta, SMA/SMV and portal vein.",
-    "lvl": 1,
-    "hint": "The great vessels of the posterior abdominal wall.",
-    "why": "Invasion of these vessels decides whether a pancreatic cancer can be removed."
-  },
-  {
     "id": "scc0db4d7",
     "lo": "a-132-5",
     "q": "What is the commonest cause of acute pancreatitis in the UK?",
@@ -6638,16 +6168,6 @@
     "lvl": 1,
     "hint": "Not the major one.",
     "why": "It lies about 2 cm above the major papilla; in pancreas divisum most juice drains this way."
-  },
-  {
-    "id": "s295ba235",
-    "lo": "a-132-7",
-    "q": "Which two arteries form the anastomosis supplying the head of the pancreas?",
-    "acc": "superior pancreaticoduodenal / gastroduodenal + inferior pancreaticoduodenal / sma / superior mesenteric",
-    "model": "The superior pancreaticoduodenal (from the gastroduodenal) and inferior pancreaticoduodenal (from the SMA).",
-    "lvl": 1,
-    "hint": "One from the coeliac side, one from the midgut artery.",
-    "why": "The head sits where foregut and midgut supplies meet, so it gets both."
   },
   {
     "id": "s59304b8e",
@@ -6730,16 +6250,6 @@
     "why": "So a cord lesion causes loss of pain and temperature on the opposite side."
   },
   {
-    "id": "s501a557b",
-    "lo": "a-133-1",
-    "q": "Which sensations are lost on the opposite side in Brown-Séquard syndrome?",
-    "acc": "pain + temperature",
-    "model": "Pain and temperature.",
-    "lvl": 1,
-    "hint": "The spinothalamic modalities.",
-    "why": "The spinothalamic tract has already crossed; weakness and loss of proprioception are on the same side."
-  },
-  {
     "id": "s5f26427e",
     "lo": "a-133-1",
     "q": "Anterior spinal artery occlusion spares which sensations?",
@@ -6778,16 +6288,6 @@
     "lvl": 1,
     "hint": "Mealtimes: breakfast, lunch and dinner.",
     "why": "Plus 5 fused sacral and 3–5 coccygeal."
-  },
-  {
-    "id": "sd0eec9dc",
-    "lo": "a-133-2",
-    "q": "Which curves of the spine are primary curves present at birth?",
-    "acc": "thoracic + sacral",
-    "model": "The thoracic and sacral kyphoses.",
-    "lvl": 1,
-    "hint": "The curves that are concave forwards.",
-    "why": "The cervical and lumbar lordoses develop with head holding and walking."
   },
   {
     "id": "s430d4d1e",
@@ -6948,16 +6448,6 @@
     "lvl": 1,
     "hint": "Cervical roots exit above their vertebra.",
     "why": "Cervical roots exit above their numbered vertebra; the patient has a numb thumb and weak biceps."
-  },
-  {
-    "id": "s568504ec",
-    "lo": "a-133-6",
-    "q": "What are the key features of cauda equina syndrome?",
-    "acc": "saddle / retention / incontinence / bilateral",
-    "model": "Saddle anaesthesia, urinary retention or incontinence, bilateral leg symptoms.",
-    "lvl": 1,
-    "hint": "Perianal numbness and bladder problems.",
-    "why": "It needs emergency MRI and decompression."
   },
   {
     "id": "s8004fda4",
@@ -7420,16 +6910,6 @@
     "why": "It is a blind pocket bounded by the pulmonary veins and IVC."
   },
   {
-    "id": "s68bfd8c4",
-    "lo": "a-134-7",
-    "q": "What is Beck's triad in cardiac tamponade?",
-    "acc": "hypotension / low bp / low blood pressure + jvp / jugular / distended neck + muffled / quiet / soft",
-    "model": "Hypotension, raised JVP and muffled heart sounds.",
-    "lvl": 1,
-    "hint": "Pressure, neck veins and heart sounds.",
-    "why": "The heart can't fill because the fibrous pericardium can't stretch."
-  },
-  {
     "id": "s79a6f941",
     "lo": "a-134-7",
     "q": "Why can a small rapid effusion cause tamponade while a large slow one may not?",
@@ -7630,16 +7110,6 @@
     "why": "The IVC lies on the right of the aorta."
   },
   {
-    "id": "sefd13b18",
-    "lo": "a-135-5",
-    "q": "Which veins drain into the left renal vein but not the right?",
-    "acc": "gonadal / testicular / ovarian + suprarenal / adrenal",
-    "model": "The left gonadal and left suprarenal veins.",
-    "lvl": 1,
-    "hint": "One from the gonad, one from the gland above the kidney.",
-    "why": "On the right they drain straight into the IVC; a left renal tumour can cause a left varicocele."
-  },
-  {
     "id": "s3a907015",
     "lo": "a-135-5",
     "q": "To which nodes does the kidney drain lymph?",
@@ -7800,16 +7270,6 @@
     "why": "About the level of the umbilicus and iliac crests."
   },
   {
-    "id": "s89fd11c2",
-    "lo": "a-135-10",
-    "q": "Name the three unpaired gut branches of the abdominal aorta with their levels.",
-    "acc": "coeliac / celiac + superior mesenteric / sma + inferior mesenteric / ima",
-    "model": "Coeliac trunk (T12), SMA (L1), IMA (L3).",
-    "lvl": 1,
-    "hint": "One for each part of the gut.",
-    "why": "They supply the foregut, midgut and hindgut."
-  },
-  {
     "id": "sd4559e07",
     "lo": "a-135-10",
     "q": "At what level do the gonadal arteries arise?",
@@ -7908,16 +7368,6 @@
     "lvl": 1,
     "hint": "The side with the liver.",
     "why": "The liver pushes it down."
-  },
-  {
-    "id": "s08615b9f",
-    "lo": "a-135-13",
-    "q": "What is the renal angle?",
-    "acc": "12th rib + erector spinae / spine / paraspinal",
-    "model": "The angle between the 12th rib and the lateral border of erector spinae.",
-    "lvl": 1,
-    "hint": "Between a rib and a back muscle.",
-    "why": "Tenderness there suggests pyelonephritis."
   },
   {
     "id": "sf00c8918",
@@ -8090,16 +7540,6 @@
     "why": "Below it the temporal fossa continues into the infratemporal fossa."
   },
   {
-    "id": "s26028644",
-    "lo": "a-136-5",
-    "q": "Which four bones meet at the pterion?",
-    "acc": "frontal + parietal + temporal + sphenoid",
-    "model": "Frontal, parietal, temporal and sphenoid.",
-    "lvl": 1,
-    "hint": "The H-shaped junction on the side of the skull.",
-    "why": "It is the thinnest part of the skull."
-  },
-  {
     "id": "s55261ab3",
     "lo": "a-136-5",
     "q": "Which artery lies under the pterion?",
@@ -8198,16 +7638,6 @@
     "lvl": 1,
     "hint": "Its fibres fan out over the side of the head.",
     "why": "Its horizontal posterior fibres pull the coronoid backwards."
-  },
-  {
-    "id": "sb8da077d",
-    "lo": "a-136-8",
-    "q": "Which three muscles close the jaw?",
-    "acc": "temporalis + masseter + medial pterygoid",
-    "model": "Temporalis, masseter and medial pterygoid.",
-    "lvl": 1,
-    "hint": "All muscles of mastication except one.",
-    "why": "All are supplied by V3."
   },
   {
     "id": "sd660d72f",
@@ -8430,26 +7860,6 @@
     "why": "V1 uses the superior orbital fissure and V3 the foramen ovale."
   },
   {
-    "id": "sc0470320",
-    "lo": "a-136-14",
-    "q": "Which cranial nerves pass through the internal acoustic meatus?",
-    "acc": "vii / 7 / facial + viii / 8 / vestibulocochlear",
-    "model": "VII and VIII.",
-    "lvl": 1,
-    "hint": "The nerve of expression and the nerve of hearing and balance.",
-    "why": "A vestibular schwannoma here can affect both."
-  },
-  {
-    "id": "s77e7c87a",
-    "lo": "a-136-14",
-    "q": "What passes through the optic canal?",
-    "acc": "optic + ophthalmic",
-    "model": "The optic nerve (II) and ophthalmic artery.",
-    "lvl": 1,
-    "hint": "A nerve and an artery to the eye.",
-    "why": "The ophthalmic veins pass through the superior orbital fissure instead."
-  },
-  {
     "id": "sc85694ee",
     "lo": "a-136-14",
     "q": "What passes through the hypoglossal canal?",
@@ -8518,16 +7928,6 @@
     "lvl": 1,
     "hint": "It also carries general sensation from the front of the tongue.",
     "why": "It is often numbed with an inferior alveolar block because it lies nearby."
-  },
-  {
-    "id": "s1d2cdf68",
-    "lo": "a-139-1",
-    "q": "Which bones form the hard palate?",
-    "acc": "maxilla + palatine",
-    "model": "The palatine processes of the maxillae and the horizontal plates of the palatine bones.",
-    "lvl": 1,
-    "hint": "The upper jaw bone and a bone named after the palate.",
-    "why": "The maxillae form the front two-thirds, the palatine bones the back third."
   },
   {
     "id": "safb46e0f",
@@ -8690,16 +8090,6 @@
     "why": "Enlarged adenoids can also block the tube."
   },
   {
-    "id": "sa9c35ade",
-    "lo": "a-139-7",
-    "q": "Name the three pharyngeal constrictor muscles.",
-    "acc": "superior + middle + inferior",
-    "model": "Superior, middle and inferior constrictors.",
-    "lvl": 1,
-    "hint": "Upper, mid and lower.",
-    "why": "They overlap like stacked cups and insert into the pharyngeal raphe."
-  },
-  {
     "id": "s22820569",
     "lo": "a-139-7",
     "q": "Where do the pharyngeal constrictors insert?",
@@ -8760,16 +8150,6 @@
     "why": "It withstands friction from swallowed food; the nasopharynx has respiratory epithelium."
   },
   {
-    "id": "s0a8b0142",
-    "lo": "a-139-9",
-    "q": "Which nerves form the pharyngeal plexus?",
-    "acc": "glossopharyngeal / ix + vagus / x",
-    "model": "The glossopharyngeal and vagus nerves (plus sympathetic fibres).",
-    "lvl": 1,
-    "hint": "Two cranial nerves leaving through the jugular foramen.",
-    "why": "IX is mainly sensory and X motor."
-  },
-  {
     "id": "sa460e91c",
     "lo": "a-139-9",
     "q": "Which nerve supplies sensation to the oropharynx?",
@@ -8798,16 +8178,6 @@
     "lvl": 1,
     "hint": "A sensory branch of the superior laryngeal nerve.",
     "why": "It passes through the gap between the middle and inferior constrictors."
-  },
-  {
-    "id": "s94f8e50b",
-    "lo": "a-139-10",
-    "q": "Which structures pass above the superior constrictor?",
-    "acc": "auditory / eustachian + levator",
-    "model": "The auditory tube and levator veli palatini.",
-    "lvl": 1,
-    "hint": "A tube and a palate muscle.",
-    "why": "The superior constrictor stops short of the skull base."
   },
   {
     "id": "s518d5298",
@@ -8858,16 +8228,6 @@
     "lvl": 1,
     "hint": "About the length of a pencil.",
     "why": "Useful for endoscopy; the lower sphincter is about 40 cm from the teeth."
-  },
-  {
-    "id": "sd08e636c",
-    "lo": "a-139-12",
-    "q": "Name the four parts of Waldeyer's ring.",
-    "acc": "pharyngeal / adenoid + tubal + palatine + lingual",
-    "model": "Pharyngeal (adenoids), tubal, palatine and lingual tonsils.",
-    "lvl": 1,
-    "hint": "Nasopharynx roof, tube openings, oropharynx, tongue.",
-    "why": "The ring guards the entrance to the airway and gut."
   },
   {
     "id": "s3b266ff8",
@@ -8960,16 +8320,6 @@
     "why": "It marks the start of the trachea and oesophagus."
   },
   {
-    "id": "scfb05362",
-    "lo": "a-139-15",
-    "q": "Which muscles close the laryngeal inlet?",
-    "acc": "aryepiglottic / oblique arytenoid / thyroepiglottic",
-    "model": "The aryepiglottic and oblique arytenoid muscles (sphincter of the inlet).",
-    "lvl": 1,
-    "hint": "They run in the folds from the arytenoids to the epiglottis.",
-    "why": "They draw the aryepiglottic folds together in swallowing."
-  },
-  {
     "id": "s24d862c5",
     "lo": "a-139-15",
     "q": "Name a group of muscles that elevates the larynx in swallowing.",
@@ -9018,16 +8368,6 @@
     "lvl": 1,
     "hint": "Think of straining against a closed airway.",
     "why": "The same effort closure helps coughing, defecation and childbirth."
-  },
-  {
-    "id": "sed773b4b",
-    "lo": "a-139-17",
-    "q": "Name the three chambers of the larynx.",
-    "acc": "vestibule / supraglottis + ventricle / sinus + infraglottic / subglottis",
-    "model": "Vestibule, ventricle and infraglottic cavity.",
-    "lvl": 1,
-    "hint": "Above, between and below the folds.",
-    "why": "They are divided by the vestibular folds and vocal folds."
   },
   {
     "id": "sa7626a70",
@@ -9350,16 +8690,6 @@
     "why": "The testis drains to para-aortic nodes instead."
   },
   {
-    "id": "s0c4a1ee7",
-    "lo": "a-141-7",
-    "q": "Which nerves supply the front of the scrotum?",
-    "acc": "ilioinguinal / genitofemoral",
-    "model": "The ilioinguinal and the genital branch of the genitofemoral nerves (L1).",
-    "lvl": 1,
-    "hint": "L1 branches of the lumbar plexus.",
-    "why": "The back is supplied by the pudendal (S3) and posterior femoral cutaneous nerves."
-  },
-  {
     "id": "s400fe760",
     "lo": "a-141-7",
     "q": "How does the pampiniform plexus help sperm production?",
@@ -9660,16 +8990,6 @@
     "why": "It raises cGMP; sildenafil blocks PDE5 so cGMP stays high."
   },
   {
-    "id": "s79342f97",
-    "lo": "a-141-16",
-    "q": "Which two ducts join to form the ejaculatory duct?",
-    "acc": "vas + seminal vesicle",
-    "model": "The vas deferens and the duct of the seminal vesicle.",
-    "lvl": 1,
-    "hint": "One from the testis, one from a gland behind the bladder.",
-    "why": "It runs through the prostate to open on the seminal colliculus."
-  },
-  {
     "id": "sbb19b334",
     "lo": "a-141-16",
     "q": "Into which part of the urethra do the ejaculatory ducts open?",
@@ -9798,16 +9118,6 @@
     "lvl": 1,
     "hint": "The upper vein of the orbit.",
     "why": "It drains to the cavernous sinus, a route for infection."
-  },
-  {
-    "id": "s39eba127",
-    "lo": "a-142-2",
-    "q": "Between which two parts of the sphenoid is the superior orbital fissure?",
-    "acc": "greater + lesser",
-    "model": "Between the greater and lesser wings.",
-    "lvl": 1,
-    "hint": "The two wings.",
-    "why": "The optic canal lies in the lesser wing just above it."
   },
   {
     "id": "sfec1256f",
@@ -10008,16 +9318,6 @@
     "lvl": 1,
     "hint": "It supplies lateral rectus.",
     "why": "It is often the first nerve affected by cavernous sinus disease."
-  },
-  {
-    "id": "s795a3933",
-    "lo": "a-142-8",
-    "q": "Name the nerves in the lateral wall of the cavernous sinus.",
-    "acc": "iii / 3 / oculomotor + iv / 4 / trochlear + v1 / ophthalmic + v2 / maxillary",
-    "model": "III, IV, V1 and V2.",
-    "lvl": 1,
-    "hint": "Four nerves, top to bottom.",
-    "why": "VI and the ICA lie inside the sinus."
   },
   {
     "id": "s30f1c56f",
@@ -10750,16 +10050,6 @@
     "why": "Confirm with an ECG."
   },
   {
-    "id": "s11d9c715",
-    "lo": "i-104-13",
-    "q": "Which ACVPU levels suggest a GCS of 8 or less?",
-    "acc": "p + u / pain + unresponsive",
-    "model": "P (pain) or U (unresponsive).",
-    "lvl": 1,
-    "hint": "The two lowest levels.",
-    "why": "The airway is at risk; get senior help."
-  },
-  {
     "id": "s39eca35d",
     "lo": "i-104-14",
     "q": "What does a unilateral fixed dilated pupil suggest in a drowsy patient?",
@@ -11210,16 +10500,6 @@
     "why": "Wider QRS suggests bundle branch block or ventricular origin."
   },
   {
-    "id": "s8f709e0c",
-    "lo": "i-108-4",
-    "q": "Which ECG leads show an inferior STEMI?",
-    "acc": "ii + iii + avf",
-    "model": "II, III and aVF.",
-    "lvl": 1,
-    "hint": "The leads looking up from below.",
-    "why": "Usually the right coronary artery."
-  },
-  {
     "id": "sf7a3d82b",
     "lo": "i-109-1",
     "q": "Which reflex has the root value C7?",
@@ -11488,16 +10768,6 @@
     "lvl": 1,
     "hint": "A two-digit number.",
     "why": "Increased over consolidation, reduced over effusion or pneumothorax."
-  },
-  {
-    "id": "s8e5951bc",
-    "lo": "i-111-4",
-    "q": "Which three signs at the right base together suggest right lower lobe consolidation?",
-    "acc": "dull + bronchial",
-    "model": "Dull percussion, bronchial breathing and coarse crackles (or increased vocal resonance).",
-    "lvl": 1,
-    "hint": "Percussion note and breath sounds.",
-    "why": "Link signs into one diagnosis when presenting."
   },
   {
     "id": "sd706838f",
@@ -11830,16 +11100,6 @@
     "why": "Protect key parts with a non-touch technique."
   },
   {
-    "id": "sa089a6d6",
-    "lo": "i-113-1",
-    "q": "Which joints does rheumatoid arthritis typically affect in the hand?",
-    "acc": "mcp + pip",
-    "model": "MCP and PIP joints (sparing DIPs).",
-    "lvl": 1,
-    "hint": "The two proximal finger joints.",
-    "why": "Symmetrical small joint synovitis."
-  },
-  {
     "id": "s0d253d1c",
     "lo": "i-113-1",
     "q": "What are Heberden's nodes?",
@@ -11918,16 +11178,6 @@
     "lvl": 1,
     "hint": "A tunnel at the wrist.",
     "why": "Median nerve compression at the wrist."
-  },
-  {
-    "id": "s546b896c",
-    "lo": "i-113-4",
-    "q": "What hand features suggest psoriatic arthritis?",
-    "acc": "dip / pitting / dactylitis",
-    "model": "DIP involvement, nail pitting and dactylitis.",
-    "lvl": 1,
-    "hint": "Look at the nails.",
-    "why": "Look for psoriasis elsewhere."
   },
   {
     "id": "sda5a65eb",
@@ -12160,16 +11410,6 @@
     "why": "It's lost early in adhesive capsulitis."
   },
   {
-    "id": "sbbceb32e",
-    "lo": "i-115-3",
-    "q": "What finishing steps would you mention for an abdominal examination?",
-    "acc": "hernia / genital / dre / rectal / urine",
-    "model": "Hernial orifices, external genitalia, DRE and urine dip.",
-    "lvl": 1,
-    "hint": "Things below the abdomen.",
-    "why": "Say you would do them."
-  },
-  {
     "id": "sd40da3cf",
     "lo": "i-115-4",
     "q": "What is a \"dinner fork\" deformity of the wrist?",
@@ -12218,16 +11458,6 @@
     "lvl": 1,
     "hint": "A macrolide.",
     "why": "It inhibits CYP3A4."
-  },
-  {
-    "id": "s02711937",
-    "lo": "i-116-2",
-    "q": "What is the \"triple whammy\"?",
-    "acc": "nsaid + ace / nsaid + arb",
-    "model": "NSAID + ACE inhibitor (or ARB) + diuretic.",
-    "lvl": 1,
-    "hint": "Three drugs that damage the kidneys together.",
-    "why": "Together they cause acute kidney injury."
   },
   {
     "id": "se8e55277",
@@ -12660,16 +11890,6 @@
     "why": "Know team roles."
   },
   {
-    "id": "sbc02472a",
-    "lo": "i-120-18",
-    "q": "What must every entry in the notes include?",
-    "acc": "date + time / signature / name",
-    "model": "Date, time, name, role and signature.",
-    "lvl": 1,
-    "hint": "When and who.",
-    "why": "Notes must be legible, accurate and contemporaneous."
-  },
-  {
     "id": "s39b6fa44",
     "lo": "i-120-19",
     "q": "How do you check understanding after explaining something?",
@@ -12950,16 +12170,6 @@
     "why": "It's attached to the foramen caecum via the thyroglossal duct remnant."
   },
   {
-    "id": "s82711a00",
-    "lo": "i-126-1",
-    "q": "Which eye signs are specific to Graves' disease?",
-    "acc": "exophthalmos / proptosis / ophthalmoplegia",
-    "model": "Exophthalmos (proptosis) and ophthalmoplegia.",
-    "lvl": 1,
-    "hint": "Bulging eyes.",
-    "why": "Lid lag and retraction occur in any hyperthyroidism."
-  },
-  {
     "id": "s586f2731",
     "lo": "i-126-1",
     "q": "What reflex change occurs in hypothyroidism?",
@@ -13010,16 +12220,6 @@
     "why": "Prompt urgent assessment."
   },
   {
-    "id": "sd7901a4c",
-    "lo": "i-126-4",
-    "q": "What are the \"take 3\" of the Sepsis Six?",
-    "acc": "cultures + lactate + urine",
-    "model": "Blood cultures, lactate, urine output.",
-    "lvl": 1,
-    "hint": "Bottles, a blood gas value and a measurement.",
-    "why": "\"Give 3\" = oxygen, antibiotics, fluids."
-  },
-  {
     "id": "sf82f9dbc",
     "lo": "i-126-4",
     "q": "What lactate level suggests septic shock?",
@@ -13058,16 +12258,6 @@
     "lvl": 1,
     "hint": "Not fibrillation.",
     "why": "Often 2:1 block with a rate of 150."
-  },
-  {
-    "id": "s7ae4aa6b",
-    "lo": "i-127-1",
-    "q": "What ECG features suggest hyperkalaemia?",
-    "acc": "tented / peaked / tall t",
-    "model": "Tall tented T waves, flat P waves, broad QRS.",
-    "lvl": 1,
-    "hint": "Look at the T waves.",
-    "why": "Emergency: calcium gluconate to protect the heart."
   },
   {
     "id": "sfb67cf58",
@@ -13890,16 +13080,6 @@
     "why": "Flow ∝ radius⁴."
   },
   {
-    "id": "sf95b18ac",
-    "lo": "i-135-2",
-    "q": "What is the \"lethal triad\" in haemorrhage?",
-    "acc": "hypothermia + acidosis + coagulopathy",
-    "model": "Hypothermia, acidosis and coagulopathy.",
-    "lvl": 1,
-    "hint": "Cold, acid and…",
-    "why": "Each worsens the others."
-  },
-  {
     "id": "sb23e7e2e",
     "lo": "i-135-2",
     "q": "Within what time should tranexamic acid be given in trauma?",
@@ -13928,16 +13108,6 @@
     "lvl": 1,
     "hint": "Body compartments.",
     "why": "Plus external loss."
-  },
-  {
-    "id": "s7241f22d",
-    "lo": "i-135-8",
-    "q": "What is the usual MSK exam structure?",
-    "acc": "look + feel + move",
-    "model": "Look, feel, move (then special tests and neurovascular).",
-    "lvl": 1,
-    "hint": "Three verbs.",
-    "why": "Then examine the joint above and below."
   },
   {
     "id": "sd65c1e1c",
@@ -14280,16 +13450,6 @@
     "why": "Practise them alongside A–E and the core examinations."
   },
   {
-    "id": "s72c6934b",
-    "lo": "i-140-2",
-    "q": "Name the two shockable cardiac arrest rhythms.",
-    "acc": "vf / ventricular fibrillation + vt / ventricular tachycardia",
-    "model": "VF and pulseless VT.",
-    "lvl": 1,
-    "hint": "Both ventricular.",
-    "why": "Asystole and PEA are non-shockable."
-  },
-  {
     "id": "s6ec8f8ec",
     "lo": "i-140-2",
     "q": "When is adrenaline first given in a shockable arrest?",
@@ -14318,16 +13478,6 @@
     "lvl": 1,
     "hint": "Reversible causes beginning with T.",
     "why": "The reversible causes alongside the 4 Hs."
-  },
-  {
-    "id": "s9f46a69e",
-    "lo": "i-140-3",
-    "q": "Where do the defibrillator pads go?",
-    "acc": "clavicle + axilla / clavicle + midaxillary / apex",
-    "model": "One below the right clavicle, one in the left midaxillary line (V6 position).",
-    "lvl": 1,
-    "hint": "Upper right and lower left.",
-    "why": "Current passes through the heart."
   },
   {
     "id": "s82657dd5",
@@ -14428,16 +13578,6 @@
     "lvl": 1,
     "hint": "Twisting.",
     "why": "Emergency surgery within 6 hours."
-  },
-  {
-    "id": "sc56da46e",
-    "lo": "i-141-2",
-    "q": "How do you test the accessory nerve (XI)?",
-    "acc": "shrug / trapezius + turn / sternocleidomastoid / rotat",
-    "model": "Shrug the shoulders and turn the head against resistance.",
-    "lvl": 1,
-    "hint": "Two movements of the neck and shoulders.",
-    "why": "Tests trapezius and sternocleidomastoid."
   },
   {
     "id": "scc640bc2",
@@ -14990,16 +14130,6 @@
     "why": "Without the inhibitor, damage hits whole acini evenly and is worst where blood flow is greatest (the bases); smoking damage starts centrally in the upper lobes."
   },
   {
-    "id": "s642ccbfe",
-    "lo": "y1-103-4",
-    "q": "Which two inhaler classes are combined at step 2 in COPD without asthmatic features?",
-    "acc": "laba + lama",
-    "model": "LABA + LAMA.",
-    "lvl": 1,
-    "hint": "Two long-acting bronchodilators.",
-    "why": "When one long-acting bronchodilator isn't enough and there are no asthmatic features, NICE adds the other class (LABA plus LAMA) rather than a steroid."
-  },
-  {
     "id": "s40291ff9",
     "lo": "y1-103-4",
     "q": "Which inhaled drug class raises pneumonia risk in COPD?",
@@ -15080,26 +14210,6 @@
     "why": "Only air reaching the alveoli takes part in gas exchange, so the dead-space portion of each breath is subtracted before multiplying by the rate."
   },
   {
-    "id": "sb07211d2",
-    "lo": "y1-103-10",
-    "q": "Name the three levels of prevention.",
-    "acc": "primary + secondary + tertiary",
-    "model": "Primary (prevent), secondary (screen/detect early), tertiary (reduce impact).",
-    "lvl": 1,
-    "hint": "Before disease, early detection, limiting harm.",
-    "why": "Primary prevention stops disease starting (vaccines), secondary finds it early (screening), tertiary limits harm once established (rehab)."
-  },
-  {
-    "id": "s21031873",
-    "lo": "y1-104-1",
-    "q": "Name the two main causes of peptic ulcer disease.",
-    "acc": "pylori + nsaid / aspirin",
-    "model": "H. pylori and NSAIDs/aspirin.",
-    "lvl": 1,
-    "hint": "One bacterium and one class of painkiller.",
-    "why": "H. pylori damages the mucosa and raises acid; NSAIDs block the prostaglandins that maintain mucus, bicarbonate and blood flow."
-  },
-  {
     "id": "sefff7079",
     "lo": "y1-104-1",
     "q": "Name a non-invasive test for H. pylori.",
@@ -15118,16 +14228,6 @@
     "lvl": 1,
     "hint": "It damages the antral D cells that act as a brake.",
     "why": "Antral infection kills somatostatin-producing D cells, removing the brake on gastrin; more gastrin means more acid pouring into the duodenum."
-  },
-  {
-    "id": "s11ca057a",
-    "lo": "y1-104-3",
-    "q": "What is UK first-line H. pylori eradication therapy?",
-    "acc": "ppi + amoxicillin + clarithromycin / metronidazole",
-    "model": "7 days of PPI + amoxicillin + clarithromycin or metronidazole.",
-    "lvl": 1,
-    "hint": "Triple therapy for 7 days.",
-    "why": "A PPI raises gastric pH so the antibiotics work better, and two antibiotics reduce resistance; clarithromycin or metronidazole is chosen by allergy and previous use."
   },
   {
     "id": "s466e8c86",
@@ -15250,16 +14350,6 @@
     "why": "T cells are selected in the thymus: positive selection keeps those that recognise self-MHC, negative selection deletes strongly self-reactive ones."
   },
   {
-    "id": "se7e667c5",
-    "lo": "y1-105-6",
-    "q": "Which organism causes most cellulitis and impetigo?",
-    "acc": "staph / streptococcus / strep / aureus / pyogenes",
-    "model": "Staphylococcus aureus and Streptococcus pyogenes.",
-    "lvl": 1,
-    "hint": "Gram-positive cocci in clusters or chains.",
-    "why": "Both are skin-colonising Gram-positive cocci; impetigo is often Staph aureus, cellulitis usually Strep pyogenes."
-  },
-  {
     "id": "s0f0f39d6",
     "lo": "y1-105-7",
     "q": "What is first-pass metabolism?",
@@ -15318,16 +14408,6 @@
     "lvl": 1,
     "hint": "The terminal complement components assemble into it.",
     "why": "The terminal components C5b–C9 assemble into a pore that lets water in and lyses the cell; deficiency predisposes to Neisseria infection."
-  },
-  {
-    "id": "s43414538",
-    "lo": "y1-105-12",
-    "q": "Name the three complement pathways.",
-    "acc": "classical + lectin + alternative",
-    "model": "Classical, lectin, alternative.",
-    "lvl": 1,
-    "hint": "One antibody-triggered, one sugar-binding, one always ticking over.",
-    "why": "Classical is triggered by antibody–antigen complexes, lectin by mannose-binding lectin on microbial sugars, alternative by spontaneous C3 activation on surfaces."
   },
   {
     "id": "sd0ead8ee",
@@ -15460,16 +14540,6 @@
     "why": "Losing proteoglycans means cartilage holds less water and loses its springiness; the surface then splits (fibrillation) and wears down."
   },
   {
-    "id": "s2e8bf5fb",
-    "lo": "y1-107-4",
-    "q": "Name the four stages of fracture healing.",
-    "acc": "haematoma + soft + hard + remodel",
-    "model": "Haematoma/inflammation, soft callus, hard callus, remodelling.",
-    "lvl": 1,
-    "hint": "A blood clot, two kinds of callus, then reshaping.",
-    "why": "Bleeding forms a haematoma and inflammation, fibrocartilage forms a soft callus, woven bone makes a hard callus, then remodelling restores lamellar bone."
-  },
-  {
     "id": "s39e8da19",
     "lo": "y1-107-5",
     "q": "Which skin layer contains melanocytes and stem cells?",
@@ -15580,16 +14650,6 @@
     "why": "HCN channels open at negative voltages and let in a slow inward Na⁺ current, so the membrane drifts up to threshold automatically; ivabradine blocks it."
   },
   {
-    "id": "se928a637",
-    "lo": "y1-108-7",
-    "q": "Where are the arterial baroreceptors?",
-    "acc": "carotid sinus + aortic arch",
-    "model": "Carotid sinus (IX) and aortic arch (X).",
-    "lvl": 1,
-    "hint": "Two places: the carotid bifurcation and the top of the aorta.",
-    "why": "Carotid sinus receptors signal via the glossopharyngeal nerve and aortic arch receptors via the vagus to the medulla, adjusting heart rate and vascular tone."
-  },
-  {
     "id": "s9a16a125",
     "lo": "y1-108-8",
     "q": "When do neutrophils first infiltrate after an MI?",
@@ -15640,16 +14700,6 @@
     "why": "Albuminocytological dissociation: protein rises from nerve root inflammation while the cell count stays normal (often only after the first week)."
   },
   {
-    "id": "s909589c4",
-    "lo": "y1-109-3",
-    "q": "Acute treatment for a cluster headache attack?",
-    "acc": "oxygen + triptan / sumatriptan",
-    "model": "100% oxygen and SC/nasal sumatriptan.",
-    "lvl": 1,
-    "hint": "High-flow gas plus a subcutaneous drug.",
-    "why": "High-flow 100% oxygen and subcutaneous or nasal triptans work fast enough for short, intense attacks; oral drugs act too slowly."
-  },
-  {
     "id": "se9c10f5e",
     "lo": "y1-109-3",
     "q": "Name a migraine prophylactic drug.",
@@ -15668,16 +14718,6 @@
     "lvl": 1,
     "hint": "Its channels are blocked by local anaesthetics.",
     "why": "Voltage-gated Na⁺ channels open and sodium rushes in down its gradient, depolarising the membrane; K⁺ outflow then repolarises it."
-  },
-  {
-    "id": "s9a460e75",
-    "lo": "y1-109-5",
-    "q": "Which cranial nerves carry parasympathetic fibres?",
-    "acc": "iii / 3 + vii / 7 + ix / 9 + x / 10",
-    "model": "III, VII, IX and X (plus S2–4).",
-    "lvl": 1,
-    "hint": "The \"1973\" rule.",
-    "why": "Cranial parasympathetic outflow travels in III (pupil), VII (tears, saliva), IX (parotid) and X (thoracic and abdominal organs); sacral outflow is S2–4."
   },
   {
     "id": "s57daaa69",
@@ -15760,16 +14800,6 @@
     "why": "The UNCRC's four general principles are non-discrimination, best interests, the right to life and development, and the right to be heard."
   },
   {
-    "id": "sa307e913",
-    "lo": "y1-110-5",
-    "q": "What forms during gastrulation?",
-    "acc": "trilaminar / three germ / ectoderm / mesoderm / endoderm",
-    "model": "The trilaminar disc: ectoderm, mesoderm, endoderm.",
-    "lvl": 1,
-    "hint": "Three layers.",
-    "why": "Gastrulation turns the bilaminar disc into three germ layers: ectoderm (nervous system, skin), mesoderm (muscle, bone, blood) and endoderm (gut lining)."
-  },
-  {
     "id": "s06f438a0",
     "lo": "y1-110-5",
     "q": "Which structure induces neurulation?",
@@ -15818,16 +14848,6 @@
     "lvl": 1,
     "hint": "It triggers a two-week-wait referral.",
     "why": "Bladder cancer classically presents with painless visible haematuria, so adults are referred on a suspected cancer pathway even if the bleeding stops."
-  },
-  {
-    "id": "s21ffd687",
-    "lo": "y1-111-2",
-    "q": "Which two investigations make up a haematuria clinic assessment?",
-    "acc": "cystoscopy + ct / urogram / ultrasound / imaging",
-    "model": "Flexible cystoscopy and upper-tract imaging (CT urogram).",
-    "lvl": 1,
-    "hint": "Look inside the bladder, and image the upper tracts.",
-    "why": "Cystoscopy inspects the bladder lining directly, and CT urography images the kidneys and ureters for upper-tract tumours or stones."
   },
   {
     "id": "scd061ced",
@@ -15898,16 +14918,6 @@
     "lvl": 1,
     "hint": "In the thick ascending limb of the loop.",
     "why": "Loop diuretics block NKCC2 in the thick ascending limb, which reabsorbs about a quarter of filtered sodium, making them the most powerful diuretics."
-  },
-  {
-    "id": "se1d5550e",
-    "lo": "y1-111-7",
-    "q": "Name the three drugs in the \"triple whammy\" for AKI.",
-    "acc": "nsaid + ace / arb + diuretic",
-    "model": "NSAID + ACEi/ARB + diuretic.",
-    "lvl": 1,
-    "hint": "A painkiller, a RAAS blocker and a water tablet.",
-    "why": "NSAIDs constrict the afferent arteriole, ACEi/ARBs dilate the efferent, and diuretics reduce volume, so together they collapse glomerular filtration pressure."
   },
   {
     "id": "sd8a2ce8a",
@@ -16130,16 +15140,6 @@
     "why": "Expecting harm can produce real symptoms; telling patients about side effects can increase how often they're reported."
   },
   {
-    "id": "s7c0b2ad6",
-    "lo": "y1-113-6",
-    "q": "Name the four principles of medical ethics.",
-    "acc": "autonomy + beneficence + non-maleficence + justice",
-    "model": "Autonomy, beneficence, non-maleficence, justice.",
-    "lvl": 1,
-    "hint": "Beauchamp and Childress.",
-    "why": "Beauchamp and Childress's four principles: respect autonomy, do good (beneficence), avoid harm (non-maleficence), and be fair (justice)."
-  },
-  {
     "id": "s6d8c9e78",
     "lo": "y1-113-7",
     "q": "Which case set the standard for disclosure of material risks?",
@@ -16200,16 +15200,6 @@
     "why": "Magnesium sulfate prevents and treats eclamptic seizures better than antiepileptics; monitor reflexes, breathing and urine output for toxicity."
   },
   {
-    "id": "sc6a55186",
-    "lo": "y1-114-3",
-    "q": "Name the \"4 Ts\" of postpartum haemorrhage.",
-    "acc": "tone + trauma + tissue + thrombin",
-    "model": "Tone, Trauma, Tissue, Thrombin.",
-    "lvl": 1,
-    "hint": "Uterus, injury, retained products, clotting.",
-    "why": "Most PPH is from a uterus that doesn't contract (tone); the others are tears (trauma), retained placenta (tissue) and clotting problems (thrombin)."
-  },
-  {
     "id": "sc30e9e23",
     "lo": "y1-114-4",
     "q": "How many doctors must certify a termination under the Abortion Act?",
@@ -16238,16 +15228,6 @@
     "lvl": 1,
     "hint": "They're lipid-soluble, so they cross the membrane.",
     "why": "Steroids are lipid-soluble, so they cross the cell membrane and bind intracellular receptors that act as transcription factors, which is why their effects are slower."
-  },
-  {
-    "id": "s1c80753d",
-    "lo": "y1-114-7",
-    "q": "Which hormones does the posterior pituitary release?",
-    "acc": "adh / vasopressin + oxytocin",
-    "model": "ADH and oxytocin.",
-    "lvl": 1,
-    "hint": "Two peptides made in the hypothalamus.",
-    "why": "ADH and oxytocin are made in hypothalamic nuclei and transported down axons to the posterior pituitary, which stores and releases them."
   },
   {
     "id": "s954943e6",
@@ -16330,16 +15310,6 @@
     "why": "Methotrexate is the anchor DMARD, given once weekly with folic acid on a different day to reduce side effects; monitor FBC and LFTs."
   },
   {
-    "id": "sbc08ee0a",
-    "lo": "y1-115-4",
-    "q": "Which muscles stop the pelvis dropping in single-leg stance?",
-    "acc": "gluteus medius / glute / abductor",
-    "model": "Gluteus medius and minimus (hip abductors).",
-    "lvl": 1,
-    "hint": "Weakness causes a Trendelenburg gait.",
-    "why": "Gluteus medius and minimus abduct the hip and hold the pelvis level when standing on one leg; weakness causes a Trendelenburg sign."
-  },
-  {
     "id": "s58ddddec",
     "lo": "y1-115-5",
     "q": "Name the metaplasia in a smoker's bronchus.",
@@ -16358,16 +15328,6 @@
     "lvl": 1,
     "hint": "Isaacs' \"I\"s.",
     "why": "Isaacs' \"giants\" (immobility, instability/falls, incontinence, intellectual impairment/delirium, iatrogenesis) are common, have many causes and threaten independence."
-  },
-  {
-    "id": "s41158096",
-    "lo": "y1-116-3",
-    "q": "Name the five Fried frailty criteria.",
-    "acc": "weight loss + exhaustion + weak / grip + slow / walking + activity",
-    "model": "Weight loss, exhaustion, weakness, slow walking, low activity.",
-    "lvl": 3,
-    "hint": "Shrinking, tiredness and three more physical measures.",
-    "why": "Fried's frailty phenotype: unintentional weight loss, exhaustion, weak grip, slow walking and low activity; three or more means frail."
   },
   {
     "id": "sba23be51",
@@ -16570,16 +15530,6 @@
     "why": "Diuretics and low-dose aspirin reduce renal urate excretion, raising serum urate; ciclosporin does the same."
   },
   {
-    "id": "s88f88693",
-    "lo": "y1-125-2",
-    "q": "What crystals are seen in gout under polarised light?",
-    "acc": "needle + negative",
-    "model": "Needle-shaped, negatively birefringent urate crystals.",
-    "lvl": 1,
-    "hint": "Think shape and the sign of birefringence.",
-    "why": "Gout shows needle-shaped crystals that are negatively birefringent under polarised light; pseudogout shows rhomboid, weakly positive crystals."
-  },
-  {
     "id": "s42146dc7",
     "lo": "y1-125-2",
     "q": "When should serum urate be rechecked after a flare?",
@@ -16688,26 +15638,6 @@
     "lvl": 1,
     "hint": "A short synthetic ACTH stimulation test.",
     "why": "Synthetic ACTH (tetracosactide) should make the adrenals release cortisol; a poor rise confirms adrenal insufficiency."
-  },
-  {
-    "id": "s83c94f9d",
-    "lo": "y1-126-3",
-    "q": "Which electrolyte pattern does Addison's cause?",
-    "acc": "low sodium / hyponatraemia / low na + high potassium / hyperkalaemia / high k",
-    "model": "Hyponatraemia and hyperkalaemia.",
-    "lvl": 1,
-    "hint": "No aldosterone.",
-    "why": "Without aldosterone the kidney loses sodium and retains potassium; cortisol deficiency adds hypotension and hypoglycaemia."
-  },
-  {
-    "id": "s97781438",
-    "lo": "y1-126-4",
-    "q": "Two commonest causes of hypercalcaemia?",
-    "acc": "hyperparathyroidism / parathyroid + malignancy / cancer",
-    "model": "Primary hyperparathyroidism and malignancy.",
-    "lvl": 1,
-    "hint": "One gland and one disease.",
-    "why": "Outpatient hypercalcaemia is usually primary hyperparathyroidism, inpatient usually malignancy (bone metastases or PTH-related peptide)."
   },
   {
     "id": "s63e9930b",
@@ -16920,16 +15850,6 @@
     "why": "Lipid A in the lipopolysaccharide of the outer membrane triggers TLR4 on macrophages, releasing cytokines that cause vasodilation and shock."
   },
   {
-    "id": "s28832eab",
-    "lo": "y1-130-1",
-    "q": "Which cytokines reset the hypothalamic set point in fever?",
-    "acc": "il-1 / il1 / il-6 / tnf / pge2 / prostaglandin",
-    "model": "IL-1, IL-6, TNF-α → PGE2.",
-    "lvl": 1,
-    "hint": "Endogenous pyrogens from macrophages.",
-    "why": "Pyrogenic cytokines act on the hypothalamus to make prostaglandin E2, which raises the set point; that's why NSAIDs and paracetamol reduce fever."
-  },
-  {
     "id": "sfd99ebd9",
     "lo": "y1-130-2",
     "q": "Which antibiotic class causes tendon rupture?",
@@ -17080,26 +16000,6 @@
     "why": "Koplik spots are tiny white spots on the buccal mucosa that appear before the measles rash and are specific to it."
   },
   {
-    "id": "s0bcde6f9",
-    "lo": "y1-131-1",
-    "q": "Congenital rubella causes which triad?",
-    "acc": "deafness + cataract + heart / pda / cardiac",
-    "model": "Deafness, cataracts, heart defects (PDA).",
-    "lvl": 1,
-    "hint": "Three organs: two senses and a pump.",
-    "why": "Rubella in early pregnancy damages developing organs: deafness, cataracts and heart defects (PDA, pulmonary stenosis), which is why girls and women are vaccinated."
-  },
-  {
-    "id": "s64bc6166",
-    "lo": "y1-131-2",
-    "q": "Which cells present antigen to CD4 T cells on MHC class II?",
-    "acc": "dendritic / apc / macrophage / b cell",
-    "model": "Antigen-presenting cells (dendritic cells, macrophages, B cells).",
-    "lvl": 1,
-    "hint": "Professional antigen-presenting cells (three types).",
-    "why": "Professional APCs take up antigen, process it and present it on MHC class II to CD4 helper T cells; dendritic cells are the most potent."
-  },
-  {
     "id": "s6de1ccc4",
     "lo": "y1-131-3",
     "q": "Which hypersensitivity type is anaphylaxis?",
@@ -17188,26 +16088,6 @@
     "lvl": 1,
     "hint": "Inside lymphoid follicles.",
     "why": "In germinal centres B cells mutate their antibody genes (somatic hypermutation), and those binding antigen best are selected to survive."
-  },
-  {
-    "id": "s311825a8",
-    "lo": "y1-132-1",
-    "q": "Charcot's triad of ascending cholangitis?",
-    "acc": "fever + pain / ruq + jaundice",
-    "model": "Fever, RUQ pain, jaundice.",
-    "lvl": 1,
-    "hint": "Three classic features of an infected bile duct.",
-    "why": "Obstructed bile becomes infected, causing fever, right upper quadrant pain and jaundice; add hypotension and confusion for Reynolds' pentad."
-  },
-  {
-    "id": "s1736afb1",
-    "lo": "y1-132-1",
-    "q": "Two commonest causes of acute pancreatitis?",
-    "acc": "gallstones + alcohol",
-    "model": "Gallstones and alcohol.",
-    "lvl": 1,
-    "hint": "The first two letters of \"I GET SMASHED\".",
-    "why": "Gallstones block the pancreatic duct at the ampulla, and alcohol is directly toxic; together they cause about 80% of cases."
   },
   {
     "id": "s78267f40",
@@ -17360,16 +16240,6 @@
     "why": "The left internal mammary artery grafted to the LAD stays open for over 90% at 10 years, much better than vein grafts."
   },
   {
-    "id": "s9d08dcb0",
-    "lo": "y1-134-4",
-    "q": "Two drugs that must not be combined in angina because of heart block?",
-    "acc": "verapamil / diltiazem + beta / β",
-    "model": "Verapamil (or diltiazem) with a beta-blocker.",
-    "lvl": 1,
-    "hint": "Two rate-limiting drugs.",
-    "why": "Verapamil and diltiazem slow AV conduction, as do beta-blockers; combined they can cause severe bradycardia, heart block and heart failure."
-  },
-  {
     "id": "s76b78e17",
     "lo": "y1-134-4",
     "q": "How long is dual antiplatelet therapy after ACS?",
@@ -17490,16 +16360,6 @@
     "why": "ATN follows prolonged poor perfusion or toxins (contrast, aminoglycosides) damaging tubular cells; it's the commonest intrinsic cause of AKI in hospital."
   },
   {
-    "id": "s0f58aed7",
-    "lo": "y1-135-6",
-    "q": "Name the four types of shock.",
-    "acc": "hypovolaemic + cardiogenic + obstructive + distributive",
-    "model": "Hypovolaemic, cardiogenic, obstructive, distributive.",
-    "lvl": 1,
-    "hint": "Volume, pump, blockage, dilated vessels.",
-    "why": "Hypovolaemic (fluid or blood loss), cardiogenic (pump failure), obstructive (tamponade, PE, tension pneumothorax) and distributive (sepsis, anaphylaxis)."
-  },
-  {
     "id": "s92498bc0",
     "lo": "y1-135-7",
     "q": "Name a health belief model.",
@@ -17560,16 +16420,6 @@
     "why": "tTG-IgA is sensitive and specific; total IgA is checked too because IgA deficiency is commoner in coeliac disease and causes false negatives."
   },
   {
-    "id": "sc2a3c979",
-    "lo": "y1-138-1",
-    "q": "Which two natural anticoagulants inactivate factors Va and VIIIa?",
-    "acc": "protein c + protein s / s",
-    "model": "Activated protein C with protein S.",
-    "lvl": 1,
-    "hint": "A vitamin K–dependent pair.",
-    "why": "Thrombin bound to thrombomodulin activates protein C, which, with protein S, inactivates factors Va and VIIIa to switch coagulation off."
-  },
-  {
     "id": "s97790a47",
     "lo": "y1-138-1",
     "q": "Commonest inherited thrombophilia in Caucasians?",
@@ -17608,16 +16458,6 @@
     "lvl": 1,
     "hint": "Haemophilia B is factor IX.",
     "why": "X-linked deficiency of factor VIII (haemophilia B is factor IX) causes deep bleeding into joints and muscles with a prolonged APTT."
-  },
-  {
-    "id": "s5fe92dd2",
-    "lo": "y1-138-3",
-    "q": "Typical bloods in DIC?",
-    "acc": "low platelets / platelets + prolonged / pt / aptt + fibrinogen / d-dimer",
-    "model": "↓ platelets, prolonged PT/APTT, ↓ fibrinogen, ↑ D-dimer.",
-    "lvl": 1,
-    "hint": "Everything gets consumed.",
-    "why": "Widespread clotting uses up platelets and clotting factors (low platelets and fibrinogen, prolonged PT/APTT) while fibrinolysis raises D-dimer."
   },
   {
     "id": "s30d93861",
@@ -17740,36 +16580,6 @@
     "why": "Sulfonylureas close K_ATP channels and make beta cells release insulin whatever the glucose level, so hypoglycaemia is common, especially in older people."
   },
   {
-    "id": "s2d2d6c90",
-    "lo": "y1-140-1",
-    "q": "Name the reversible causes of cardiac arrest (4 Hs).",
-    "acc": "hypoxia + hypovolaemia + kalaemia / potassium / metabolic + hypothermia",
-    "model": "Hypoxia, Hypovolaemia, Hypo/hyperkalaemia and metabolic, Hypothermia.",
-    "lvl": 1,
-    "hint": "Oxygen, volume, electrolytes, temperature.",
-    "why": "Reversible causes of arrest: Hypoxia, Hypovolaemia, Hypo/hyperkalaemia (and metabolic), Hypothermia; plus the 4 Ts (thrombosis, tension, tamponade, toxins)."
-  },
-  {
-    "id": "s56a1c1a6",
-    "lo": "y1-140-2",
-    "q": "Name the three \"give\" steps of the Sepsis Six.",
-    "acc": "oxygen + antibiotics + fluids",
-    "model": "Oxygen, IV antibiotics, IV fluids.",
-    "lvl": 1,
-    "hint": "Gas, drugs, fluid.",
-    "why": "Oxygen corrects tissue hypoxia, antibiotics within the hour treat the source, and fluids restore perfusion."
-  },
-  {
-    "id": "sb1be0445",
-    "lo": "y1-140-2",
-    "q": "Name the three \"take\" steps of the Sepsis Six.",
-    "acc": "cultures + lactate + urine",
-    "model": "Blood cultures, lactate, urine output.",
-    "lvl": 1,
-    "hint": "Bottles, a blood gas marker, output.",
-    "why": "Cultures before antibiotics identify the organism, lactate measures tissue hypoperfusion, and urine output tracks end-organ perfusion."
-  },
-  {
     "id": "sfa4c551c",
     "lo": "y1-140-3",
     "q": "Where is IM adrenaline given in anaphylaxis?",
@@ -17850,16 +16660,6 @@
     "why": "5α-reductase inhibitors stop testosterone being converted to DHT, so the prostate shrinks slowly, over about 6 months."
   },
   {
-    "id": "s3f7f2d7a",
-    "lo": "y1-141-4",
-    "q": "Tumour markers for testicular cancer?",
-    "acc": "afp + hcg / β-hcg / beta",
-    "model": "AFP, β-hCG and LDH.",
-    "lvl": 1,
-    "hint": "One is also used in pregnancy tests.",
-    "why": "Seminomas may raise β-hCG; non-seminomas raise AFP and/or β-hCG; LDH reflects tumour bulk; all are used for diagnosis and follow-up."
-  },
-  {
     "id": "s6ae13f74",
     "lo": "y1-141-4",
     "q": "Surgical approach for removing a testicular cancer?",
@@ -17918,16 +16718,6 @@
     "lvl": 1,
     "hint": "A stroke of the eye.",
     "why": "Retinal artery occlusion makes the retina pale and swollen, while the thin fovea lets the choroid show through as a cherry-red spot."
-  },
-  {
-    "id": "s1606719a",
-    "lo": "y1-142-1",
-    "q": "Which blood tests if you suspect giant cell arteritis?",
-    "acc": "esr / crp",
-    "model": "ESR and CRP (start steroids urgently).",
-    "lvl": 1,
-    "hint": "Inflammatory markers.",
-    "why": "GCA causes very high ESR and CRP; start high-dose steroids before the biopsy because untreated GCA can cause permanent blindness."
   },
   {
     "id": "s945c1723",
@@ -18140,16 +16930,6 @@
     "why": "EBUS-guided needle aspiration samples mediastinal nodes through the airway wall, staging lung cancer without surgery."
   },
   {
-    "id": "sdcf9523c",
-    "lo": "y1-146-3",
-    "q": "Name the four anticipatory \"just in case\" drug groups.",
-    "acc": "opioid / morphine + midazolam / anxiolytic + antiemetic / levomepromazine / haloperidol + antisecret / secret / glycopyrronium / hyoscine",
-    "model": "Opioid, midazolam, antiemetic, antisecretory.",
-    "lvl": 1,
-    "hint": "Pain, agitation, sickness, rattle.",
-    "why": "Anticipatory medicines cover the common end-of-life symptoms of pain, agitation, nausea and noisy secretions, so they can be given promptly without waiting."
-  },
-  {
     "id": "s3fd91529",
     "lo": "y1-147-1",
     "q": "Murmur of aortic stenosis?",
@@ -18168,16 +16948,6 @@
     "lvl": 1,
     "hint": "Throughout systole, radiating to the axilla.",
     "why": "Blood leaks back into the left atrium throughout systole, giving a pansystolic murmur at the apex that radiates to the axilla."
-  },
-  {
-    "id": "s4f1cc64f",
-    "lo": "y1-147-2",
-    "q": "Triad of symptoms in aortic stenosis?",
-    "acc": "syncope + angina + breathless / dyspnoea / heart failure",
-    "model": "Exertional syncope, angina, breathlessness.",
-    "lvl": 1,
-    "hint": "SAD.",
-    "why": "A fixed outflow obstruction means cardiac output can't rise on exertion, causing syncope, angina (thick muscle, low coronary perfusion) and breathlessness."
   },
   {
     "id": "sf97bdadb",
@@ -18250,16 +17020,6 @@
     "why": "Aschoff bodies are granulomas with Anitschkow cells, characteristic of rheumatic carditis."
   },
   {
-    "id": "s29b6cba1",
-    "lo": "y2-201-1",
-    "q": "DALYs are the sum of which two measures?",
-    "acc": "yll / years of life lost / life lost + yld / years lived with disability / disability",
-    "model": "Years of life lost (YLL) + years lived with disability (YLD).",
-    "lvl": 2,
-    "hint": "One for dying early, one for living with illness.",
-    "why": "DALYs combine premature death (years of life lost compared with ideal life expectancy) and disability (years lived with a condition, weighted by severity), so one number captures both."
-  },
-  {
     "id": "sb1402ca5",
     "lo": "y2-201-1",
     "q": "Leading global risk factor for death?",
@@ -18278,16 +17038,6 @@
     "lvl": 2,
     "hint": "The first 28 days carry a big chunk.",
     "why": "As infections and malnutrition in older children fall, deaths concentrate in the first 28 days, from prematurity, birth asphyxia and neonatal sepsis."
-  },
-  {
-    "id": "s67811606",
-    "lo": "y2-201-3",
-    "q": "Name the two treatments for childhood diarrhoea in LMICs.",
-    "acc": "ors / oral rehydration + zinc",
-    "model": "Low-osmolarity ORS + zinc for 10–14 days.",
-    "lvl": 2,
-    "hint": "A drink and a mineral supplement.",
-    "why": "Low-osmolarity ORS replaces fluid and salts using the glucose–sodium cotransporter, and zinc shortens the episode and reduces recurrence."
   },
   {
     "id": "s77c605d0",
@@ -18348,16 +17098,6 @@
     "lvl": 2,
     "hint": "After delivery, the uterus doesn't contract.",
     "why": "Postpartum haemorrhage, mostly from uterine atony, kills fastest where there's no skilled birth attendant, oxytocin or blood transfusion."
-  },
-  {
-    "id": "s0f617b5b",
-    "lo": "y2-201-6",
-    "q": "Name the \"three delays\" model.",
-    "acc": "seek + reach + receiv",
-    "model": "Delays in deciding to seek, reaching, and receiving care.",
-    "lvl": 2,
-    "hint": "Deciding, getting there, getting care.",
-    "why": "Maternal deaths often stem from delays in deciding to seek care, reaching a facility, and receiving adequate treatment once there; each needs a different fix."
   },
   {
     "id": "s11e0c52c",
@@ -18458,16 +17198,6 @@
     "lvl": 2,
     "hint": "Rule out the deadliest cause first.",
     "why": "Falciparum malaria can kill within days and its symptoms are non-specific, so it must be excluded urgently in anyone back from an endemic area."
-  },
-  {
-    "id": "s9a7d61b3",
-    "lo": "y2-201-13",
-    "q": "Name the two malaria vaccines used in Africa.",
-    "acc": "rts + r21",
-    "model": "RTS,S and R21.",
-    "lvl": 3,
-    "hint": "Letters and numbers: one older, one from Oxford.",
-    "why": "RTS,S and R21 both target the circumsporozoite protein; R21 (from Oxford) is cheaper to produce and can be made at scale."
   },
   {
     "id": "s8c974177",
@@ -18700,16 +17430,6 @@
     "why": "GBS colonises the maternal genital tract and is passed on during birth; intrapartum antibiotics for colonised mothers reduce early-onset infection."
   },
   {
-    "id": "sc2454106",
-    "lo": "y2-202-12",
-    "q": "Empirical antibiotics for early-onset neonatal sepsis?",
-    "acc": "benzylpenicillin + gentamicin",
-    "model": "Benzylpenicillin + gentamicin.",
-    "lvl": 2,
-    "hint": "A penicillin plus an aminoglycoside.",
-    "why": "Benzylpenicillin covers GBS and gentamicin covers E. coli and other Gram-negatives, the main causes of early-onset sepsis."
-  },
-  {
     "id": "s9bbe97e1",
     "lo": "y2-202-13",
     "q": "Preterm birth is before how many weeks?",
@@ -18910,16 +17630,6 @@
     "why": "The MCA starts by assuming every adult has capacity unless it's shown otherwise; an unwise decision doesn't mean someone lacks capacity."
   },
   {
-    "id": "s60e9d11c",
-    "lo": "y2-203-8",
-    "q": "Name the four parts of the functional capacity test.",
-    "acc": "understand + retain + weigh / use + communicate",
-    "model": "Understand, retain, use/weigh, communicate.",
-    "lvl": 2,
-    "hint": "U, R, W, C.",
-    "why": "A person lacks capacity for a specific decision if, because of an impairment of the mind or brain, they can't understand, retain, use or weigh the information, or communicate a choice."
-  },
-  {
     "id": "s8b2508d2",
     "lo": "y2-203-9",
     "q": "Name a form of child exploitation in the UK.",
@@ -18960,16 +17670,6 @@
     "why": "Cases often think harder about past exposures than controls, so their recall differs systematically (recall bias)."
   },
   {
-    "id": "s7b3bc53c",
-    "lo": "y2-203-12",
-    "q": "Name the \"toxic trio\".",
-    "acc": "domestic abuse / violence + mental + substance / alcohol / drug",
-    "model": "Domestic abuse, parental mental illness, substance misuse.",
-    "lvl": 2,
-    "hint": "Three parental factors.",
-    "why": "Domestic abuse, parental mental illness and substance misuse together greatly increase the risk of harm to children and appear in many serious case reviews."
-  },
-  {
     "id": "sf7aecda6",
     "lo": "y2-203-13",
     "q": "Which agency leads child protection enquiries?",
@@ -18988,16 +17688,6 @@
     "lvl": 2,
     "hint": "Reclined, with the arm behind the head.",
     "why": "Lying at 45° with the hand behind the head spreads the breast tissue thinly over the chest wall, making lumps easier to feel."
-  },
-  {
-    "id": "sebb77082",
-    "lo": "y2-203-15",
-    "q": "Name the components of triple assessment.",
-    "acc": "examination / clinical + imaging / mammogram / ultrasound + biopsy",
-    "model": "Clinical exam, imaging, core biopsy.",
-    "lvl": 2,
-    "hint": "Examine, image, sample.",
-    "why": "Triple assessment combines clinical examination, imaging (mammogram and/or ultrasound) and core biopsy, which together give high diagnostic accuracy."
   },
   {
     "id": "s2c1db023",
@@ -19208,16 +17898,6 @@
     "lvl": 2,
     "hint": "Finding an effect that isn't there.",
     "why": "A type I error means concluding there's an effect when there isn't (a false positive); its probability is alpha, usually set at 0.05."
-  },
-  {
-    "id": "s57c2abc3",
-    "lo": "y2-204-11",
-    "q": "Which two leads determine the axis?",
-    "acc": "i + avf",
-    "model": "Lead I and aVF.",
-    "lvl": 2,
-    "hint": "One limb lead and one augmented lead.",
-    "why": "Lead I looks at the heart's left–right axis and aVF its up–down axis; both positive means normal axis."
   },
   {
     "id": "sba3ef71c",
@@ -19518,16 +18198,6 @@
     "lvl": 2,
     "hint": "A triazole with visual side effects.",
     "why": "Voriconazole has the best evidence for invasive aspergillosis; it causes visual disturbance, photosensitivity and many drug interactions."
-  },
-  {
-    "id": "sc59a5308",
-    "lo": "y2-205-5",
-    "q": "Which antibiotic class do ESBL organisms resist?",
-    "acc": "cephalosporin / penicillin",
-    "model": "Penicillins and cephalosporins (use a carbapenem).",
-    "lvl": 2,
-    "hint": "Extended-spectrum beta-lactamase.",
-    "why": "ESBL enzymes break down penicillins and cephalosporins, so carbapenems are usually needed for serious infections."
   },
   {
     "id": "s3073d6b9",
@@ -20050,16 +18720,6 @@
     "why": "Left lateral with knees to chest opens the buttocks and is comfortable and dignified; always offer a chaperone and get consent."
   },
   {
-    "id": "s0350f459",
-    "lo": "y2-206-25",
-    "q": "Name the four AXR densities.",
-    "acc": "gas + fat + soft tissue + bone",
-    "model": "Gas, fat, soft tissue, bone.",
-    "lvl": 2,
-    "hint": "Black to white.",
-    "why": "On X-ray gas is black, fat dark grey, soft tissue/fluid mid grey and bone white, because each absorbs X-rays differently."
-  },
-  {
     "id": "sf06f1615",
     "lo": "y2-206-26",
     "q": "Folds that cross the full width of the bowel?",
@@ -20160,16 +18820,6 @@
     "why": "McBurney's point is one-third of the way from the ASIS to the umbilicus, over the appendix base; tenderness there suggests appendicitis."
   },
   {
-    "id": "s860e401d",
-    "lo": "y2-206-34",
-    "q": "What runs in the pudendal (Alcock's) canal?",
-    "acc": "pudendal + internal pudendal / vessels",
-    "model": "The pudendal nerve and internal pudendal vessels.",
-    "lvl": 2,
-    "hint": "A nerve with its accompanying artery and vein.",
-    "why": "The pudendal nerve and internal pudendal vessels run in Alcock's canal on the lateral wall of the ischioanal fossa, to supply the perineum."
-  },
-  {
     "id": "s1d1f07c1",
     "lo": "y2-206-35",
     "q": "Space between rectum and uterus?",
@@ -20218,16 +18868,6 @@
     "lvl": 2,
     "hint": "Where portal blood meets systemic blood low in the gut.",
     "why": "Superior rectal veins drain into the portal system and middle and inferior rectal veins into the systemic system, so portal hypertension can cause rectal varices."
-  },
-  {
-    "id": "se2f26715",
-    "lo": "y2-206-40",
-    "q": "Positions of the anal cushions (lithotomy)?",
-    "acc": "3 + 7 + 11",
-    "model": "3, 7 and 11 o'clock.",
-    "lvl": 2,
-    "hint": "Three clock positions.",
-    "why": "The vascular anal cushions sit at 3, 7 and 11 o'clock with the patient in lithotomy, which is where haemorrhoids usually form."
   },
   {
     "id": "s8630ca88",
@@ -20360,16 +19000,6 @@
     "why": "The upper face gets input from both hemispheres; a lower motor neuron lesion (Bell's palsy) affects the whole half of the face."
   },
   {
-    "id": "s4bcecdb9",
-    "lo": "y2-219-30",
-    "q": "Name the two main sphincter muscles of the face.",
-    "acc": "orbicularis oculi + orbicularis oris",
-    "model": "Orbicularis oculi and orbicularis oris.",
-    "lvl": 2,
-    "hint": "Ring-shaped muscles round the eye and mouth.",
-    "why": "They close the eye and mouth; the dilators (e.g. zygomaticus, levators, depressors) open them."
-  },
-  {
     "id": "s32b591f8",
     "lo": "y2-219-30",
     "q": "Which facial muscle keeps food between the teeth while chewing?",
@@ -20438,16 +19068,6 @@
     "lvl": 2,
     "hint": "It crosses the eardrum.",
     "why": "It joins the lingual nerve; it also carries secretomotor fibres to the submandibular and sublingual glands."
-  },
-  {
-    "id": "s2d1f2906",
-    "lo": "y2-219-32",
-    "q": "Which salivary glands does the facial nerve supply?",
-    "acc": "submandibular + sublingual",
-    "model": "The submandibular and sublingual glands.",
-    "lvl": 2,
-    "hint": "Not the parotid.",
-    "why": "The parotid is supplied by the glossopharyngeal nerve via the otic ganglion."
   },
   {
     "id": "s58590f0c",
@@ -20550,16 +19170,6 @@
     "why": "It joins near the level of the hyoid, close to the upper jugular nodes."
   },
   {
-    "id": "s8dd15fd7",
-    "lo": "y2-219-36",
-    "q": "Name the five layers of the scalp.",
-    "acc": "skin + connective + aponeurosis + loose + pericranium",
-    "model": "Skin, dense connective tissue, aponeurosis, loose areolar tissue, pericranium.",
-    "lvl": 2,
-    "hint": "The letters of the word itself.",
-    "why": "SCALP; the loose layer is the \"danger layer\"."
-  },
-  {
     "id": "s15f6f960",
     "lo": "y2-219-36",
     "q": "Which scalp layer is the \"danger layer\"?",
@@ -20588,16 +19198,6 @@
     "lvl": 2,
     "hint": "Look at the second layer.",
     "why": "Control bleeding with pressure and sutures through the dense layer."
-  },
-  {
-    "id": "s455260ab",
-    "lo": "y2-219-37",
-    "q": "Which two scalp arteries come from the internal carotid system?",
-    "acc": "supraorbital + supratrochlear",
-    "model": "The supraorbital and supratrochlear arteries (from the ophthalmic).",
-    "lvl": 2,
-    "hint": "They emerge above the eye.",
-    "why": "The rest (superficial temporal, posterior auricular, occipital) come from the external carotid."
   },
   {
     "id": "s693fd831",
@@ -20700,16 +19300,6 @@
     "why": "Look for the zygomatic outline, orbital margins and sinus fluid levels; CT is now standard."
   },
   {
-    "id": "sb958b97b",
-    "lo": "y2-220-19",
-    "q": "Name the three articulations within the elbow joint capsule.",
-    "acc": "humero ulnar / humeroulnar + humero radial / humeroradial + radio ulnar / radioulnar",
-    "model": "Humero-ulnar, humero-radial and superior radio-ulnar joints.",
-    "lvl": 2,
-    "hint": "Humerus with each forearm bone, and the two forearm bones together.",
-    "why": "All share one capsule and synovial cavity."
-  },
-  {
     "id": "sec3b59d4",
     "lo": "y2-220-19",
     "q": "Which elbow ligament resists valgus stress?",
@@ -20768,16 +19358,6 @@
     "lvl": 2,
     "hint": "The odd one out among elbow flexors.",
     "why": "Although it flexes the elbow, it develops in the posterior compartment."
-  },
-  {
-    "id": "sdf103a8b",
-    "lo": "y2-220-21",
-    "q": "Name the boundaries of the cubital fossa.",
-    "acc": "epicondyle + brachioradialis + pronator teres",
-    "model": "A line between the epicondyles, brachioradialis (lateral) and pronator teres (medial).",
-    "lvl": 2,
-    "hint": "A line above, then one muscle on each side.",
-    "why": "The floor is brachialis and supinator; the roof includes the bicipital aponeurosis."
   },
   {
     "id": "s835fbcab",
@@ -20938,16 +19518,6 @@
     "lvl": 2,
     "hint": "A sensory branch to the back of the thumb.",
     "why": "It can be injured during cannulation at the \"houseman's vein\"."
-  },
-  {
-    "id": "sa622601e",
-    "lo": "y2-220-27",
-    "q": "Which vessels are joined to make a wrist arteriovenous fistula for dialysis?",
-    "acc": "radial + cephalic",
-    "model": "The radial artery and cephalic vein (Brescia–Cimino).",
-    "lvl": 2,
-    "hint": "The thumb-side artery and the thumb-side superficial vein.",
-    "why": "The arterialised vein enlarges and can be needled repeatedly."
   },
   {
     "id": "sce0f5b46",
@@ -21230,16 +19800,6 @@
     "why": "The pituitary stalk passes through it."
   },
   {
-    "id": "s75f0ac4a",
-    "lo": "y2-221-13",
-    "q": "Between which two layers of dura do the venous sinuses lie?",
-    "acc": "endosteal + meningeal",
-    "model": "Between the endosteal and meningeal layers.",
-    "lvl": 2,
-    "hint": "The bone layer and the brain layer.",
-    "why": "The layers separate to enclose the sinuses."
-  },
-  {
     "id": "s234dbec3",
     "lo": "y2-221-13",
     "q": "Which sinus runs in the free edge of the falx cerebri?",
@@ -21338,26 +19898,6 @@
     "lvl": 2,
     "hint": "Projections into the dural venous sinuses.",
     "why": "Scarring after meningitis or SAH causes communicating hydrocephalus."
-  },
-  {
-    "id": "sf645f3a8",
-    "lo": "y2-221-15",
-    "q": "What is the triad of normal pressure hydrocephalus?",
-    "acc": "gait + incontinence + dementia / cognitive / confusion",
-    "model": "Gait apraxia, urinary incontinence and dementia.",
-    "lvl": 2,
-    "hint": "\"Wet, wobbly and wacky\".",
-    "why": "\"Wet, wobbly and wacky\"; it can improve with a shunt."
-  },
-  {
-    "id": "s8e80ba88",
-    "lo": "y2-221-15",
-    "q": "Through which foramina does the 4th ventricle drain into the subarachnoid space?",
-    "acc": "magendie + luschka",
-    "model": "The median aperture (Magendie) and two lateral apertures (Luschka).",
-    "lvl": 2,
-    "hint": "One median and two lateral apertures, both eponymous.",
-    "why": "Blockage (e.g. Dandy–Walker) causes hydrocephalus."
   },
   {
     "id": "s247cd87d",
@@ -21540,16 +20080,6 @@
     "why": "It supplies serratus anterior and runs on the medial wall of the axilla."
   },
   {
-    "id": "s91f762f5",
-    "lo": "y2-228-24",
-    "q": "Besides the breast, which regions drain to the axillary nodes?",
-    "acc": "upper limb / arm + trunk / chest / back",
-    "model": "The whole upper limb and the skin of the trunk above the umbilicus.",
-    "lvl": 2,
-    "hint": "A limb and the skin above the umbilicus.",
-    "why": "An enlarged axillary node can come from an arm infection or a trunk melanoma."
-  },
-  {
     "id": "s7b580bfe",
     "lo": "y2-228-25",
     "q": "Which imaging is first-line for a breast lump in a woman under 40?",
@@ -21588,16 +20118,6 @@
     "lvl": 2,
     "hint": "Fluid looks this way on ultrasound.",
     "why": "Solid suspicious masses are irregular, taller than wide, with posterior shadowing."
-  },
-  {
-    "id": "s7c9088c1",
-    "lo": "y2-228-25",
-    "q": "What are the three parts of triple assessment for a breast lump?",
-    "acc": "examination / clinical + imaging / mammo / ultrasound + biopsy",
-    "model": "Clinical examination, imaging and biopsy.",
-    "lvl": 2,
-    "hint": "Feel it, image it, sample it.",
-    "why": "All three are done in a one-stop breast clinic."
   },
   {
     "id": "sab35a952",
@@ -21680,16 +20200,6 @@
     "why": "Used to control bleeding in liver trauma or surgery."
   },
   {
-    "id": "s0b6895d1",
-    "lo": "y2-229-19",
-    "q": "Which two veins join to form the portal vein?",
-    "acc": "superior mesenteric / smv + splenic",
-    "model": "The superior mesenteric and splenic veins.",
-    "lvl": 2,
-    "hint": "One from the midgut, one from the spleen.",
-    "why": "They join behind the neck of the pancreas at L1."
-  },
-  {
     "id": "sa0f05a3b",
     "lo": "y2-229-19",
     "q": "Name the portosystemic anastomosis that causes life-threatening bleeding in portal hypertension.",
@@ -21768,16 +20278,6 @@
     "lvl": 2,
     "hint": "An eponymous sign.",
     "why": "Blood irritates the diaphragm, whose phrenic supply (C4) refers pain to the shoulder."
-  },
-  {
-    "id": "s2b0f3ae8",
-    "lo": "y2-229-21",
-    "q": "Which vaccinations are needed after splenectomy?",
-    "acc": "pneumococc + meningococc + haemophilus / hib",
-    "model": "Pneumococcal, meningococcal and Hib vaccines (plus yearly flu).",
-    "lvl": 2,
-    "hint": "The encapsulated bacteria.",
-    "why": "The spleen clears encapsulated bacteria."
   },
   {
     "id": "s3046f7c7",
@@ -21910,16 +20410,6 @@
     "why": "Also oesophageal branches of the left gastric vessels."
   },
   {
-    "id": "s01bb6c01",
-    "lo": "y2-229-25",
-    "q": "Which structures pass through the aortic hiatus?",
-    "acc": "aorta + thoracic duct",
-    "model": "The aorta, thoracic duct and azygos vein.",
-    "lvl": 2,
-    "hint": "An artery, a lymph duct and a vein.",
-    "why": "It lies behind the median arcuate ligament at T12."
-  },
-  {
     "id": "s6c8b862d",
     "lo": "y2-229-25",
     "q": "Through which gap do the superior epigastric vessels pass?",
@@ -22000,16 +20490,6 @@
     "why": "The line runs from the gallbladder fossa to the IVC."
   },
   {
-    "id": "s61984b04",
-    "lo": "y2-230-13",
-    "q": "Which two nuclei make up the striatum?",
-    "acc": "caudate + putamen",
-    "model": "The caudate nucleus and putamen.",
-    "lvl": 2,
-    "hint": "The C-shaped nucleus and the outer part of the lentiform nucleus.",
-    "why": "It is the input nucleus of the basal ganglia."
-  },
-  {
     "id": "s3321fdb7",
     "lo": "y2-230-13",
     "q": "Which neurotransmitter is lost from the substantia nigra in Parkinson's disease?",
@@ -22038,16 +20518,6 @@
     "lvl": 2,
     "hint": "It bulges into the lateral ventricle.",
     "why": "It causes chorea, cognitive decline and psychiatric problems."
-  },
-  {
-    "id": "saac9de27",
-    "lo": "y2-230-13",
-    "q": "Through which thalamic nuclei do the basal ganglia project to the motor cortex?",
-    "acc": "va / vl / ventral anterior / ventral lateral",
-    "model": "The ventral anterior and ventral lateral (VA/VL) nuclei.",
-    "lvl": 2,
-    "hint": "The ventral motor relay nuclei.",
-    "why": "The basal ganglia have no direct spinal output."
   },
   {
     "id": "s67f37c3b",
@@ -22620,16 +21090,6 @@
     "why": "It runs on the lateral pelvic wall next to the ovarian fossa."
   },
   {
-    "id": "s536a4c79",
-    "lo": "y2-239-27",
-    "q": "Which supports, weakened by childbirth, allow uterovaginal prolapse?",
-    "acc": "levator / pelvic floor + fascia / cardinal / uterosacral",
-    "model": "Levator ani and the endopelvic fascia (cardinal and uterosacral ligaments).",
-    "lvl": 2,
-    "hint": "A muscle sheet and condensed connective tissue.",
-    "why": "Stretching of the pudendal nerve adds to the weakness."
-  },
-  {
     "id": "s0fe41773",
     "lo": "y2-240-22",
     "q": "What protein forms neurofibrillary tangles in Alzheimer's disease?",
@@ -22758,26 +21218,6 @@
     "lvl": 2,
     "hint": "A ligament running from the bladder apex to the umbilicus.",
     "why": "A patent urachus leaks urine from the umbilicus."
-  },
-  {
-    "id": "sc68ec158",
-    "lo": "y2-202-7",
-    "q": "What does the mesonephric (Wolffian) duct form in males?",
-    "acc": "epididymis / vas / seminal / ejaculatory",
-    "model": "The epididymis, vas deferens, seminal vesicles and ejaculatory duct.",
-    "lvl": 2,
-    "hint": "The male sperm ducts.",
-    "why": "Testosterone from Leydig cells keeps it from regressing."
-  },
-  {
-    "id": "s044290d5",
-    "lo": "y2-202-7",
-    "q": "What do the paramesonephric (Müllerian) ducts form in females?",
-    "acc": "uterine tube / fallopian / uterus / cervix / vagina",
-    "model": "The uterine tubes, uterus, cervix and upper vagina.",
-    "lvl": 2,
-    "hint": "The female internal genital tract.",
-    "why": "Without AMH they persist; the lower vagina comes from the urogenital sinus."
   },
   {
     "id": "s68591bda",
@@ -22968,16 +21408,6 @@
     "lvl": 2,
     "hint": "Something happens to the cheek skin when eating.",
     "why": "Parasympathetic fibres in the auriculotemporal nerve regrow into sweat glands."
-  },
-  {
-    "id": "s25b8a3df",
-    "lo": "y2-204-29",
-    "q": "What does the facial nerve divide the parotid gland into?",
-    "acc": "superficial + deep",
-    "model": "Superficial and deep lobes.",
-    "lvl": 2,
-    "hint": "Two lobes.",
-    "why": "It is the surgical plane for a superficial parotidectomy."
   },
   {
     "id": "s31100a58",
@@ -23180,16 +21610,6 @@
     "why": "It links the colic arteries, so the colon can survive if one feeding artery is tied."
   },
   {
-    "id": "s6bd22e74",
-    "lo": "y2-206-32",
-    "q": "Which parts of the colon are retroperitoneal?",
-    "acc": "ascending + descending",
-    "model": "The ascending and descending colon.",
-    "lvl": 2,
-    "hint": "The two vertical parts.",
-    "why": "The transverse and sigmoid colon have mesenteries and are mobile."
-  },
-  {
     "id": "sb0f8aff7",
     "lo": "y2-206-32",
     "q": "Midgut pain is felt around the umbilicus. Where is hindgut pain felt?",
@@ -23248,16 +21668,6 @@
     "lvl": 2,
     "hint": "Which part of the gut does the appendix come from?",
     "why": "Once the parietal peritoneum is inflamed, the pain localises to the right iliac fossa."
-  },
-  {
-    "id": "sd9c0a202",
-    "lo": "y2-206-34",
-    "q": "What are the boundaries of the ischioanal fossa?",
-    "acc": "levator / obturator internus + skin / perineum",
-    "model": "Lateral: obturator internus; medial: levator ani and external anal sphincter; floor: perianal skin.",
-    "lvl": 2,
-    "hint": "A wedge between the pelvic wall muscle and the pelvic floor.",
-    "why": "It is filled with fat and lets the anal canal distend."
   },
   {
     "id": "s58f95948",
@@ -23378,16 +21788,6 @@
     "lvl": 2,
     "hint": "Distension of the rectum triggers one sphincter to open.",
     "why": "It lets the anal canal sample the contents (gas versus stool) while the external sphincter holds."
-  },
-  {
-    "id": "sbcc574a0",
-    "lo": "y2-206-37",
-    "q": "Which three structures maintain faecal continence?",
-    "acc": "internal + external + puborectalis",
-    "model": "The internal sphincter, external sphincter and puborectalis (plus the anal cushions).",
-    "lvl": 2,
-    "hint": "Two sphincters and a sling.",
-    "why": "Sphincter injury in childbirth is a common cause of incontinence."
   },
   {
     "id": "sfe2b75d8",
@@ -23550,16 +21950,6 @@
     "why": "Septal haematoma after trauma must be drained to prevent cartilage necrosis."
   },
   {
-    "id": "s056df23f",
-    "lo": "y2-207-11",
-    "q": "Which bones form the nasal septum?",
-    "acc": "ethmoid + vomer",
-    "model": "The perpendicular plate of the ethmoid and the vomer (plus septal cartilage).",
-    "lvl": 2,
-    "hint": "A perpendicular plate and a ploughshare-shaped bone.",
-    "why": "A deviated septum can block airflow."
-  },
-  {
     "id": "s12e768a8",
     "lo": "y2-207-11",
     "q": "Which bone forms the inferior concha?",
@@ -23578,16 +21968,6 @@
     "lvl": 2,
     "hint": "The sieve-like bone.",
     "why": "Its labyrinth contains the ethmoid air cells."
-  },
-  {
-    "id": "s9c3a9f6b",
-    "lo": "y2-207-12",
-    "q": "Which arteries form Kiesselbach's plexus?",
-    "acc": "sphenopalatine / greater palatine / anterior ethmoidal / superior labial / facial",
-    "model": "The sphenopalatine, greater palatine, anterior ethmoidal and superior labial arteries.",
-    "lvl": 2,
-    "hint": "Four arteries meeting on the front of the septum.",
-    "why": "It sits on the anterior septum (Little's area) and causes most nosebleeds."
   },
   {
     "id": "s7f9b2b03",
@@ -23960,16 +22340,6 @@
     "why": "The medial two-thirds is cartilage, opening into the nasopharynx."
   },
   {
-    "id": "sd3a694b0",
-    "lo": "y2-208-26",
-    "q": "Which paranasal sinuses are present at birth?",
-    "acc": "maxillary + ethmoid",
-    "model": "The maxillary and ethmoid sinuses.",
-    "lvl": 2,
-    "hint": "Two of the four.",
-    "why": "The sphenoid and frontal sinuses develop later in childhood."
-  },
-  {
     "id": "s51b92c38",
     "lo": "y2-208-26",
     "q": "How do the paranasal sinuses form?",
@@ -23988,16 +22358,6 @@
     "lvl": 2,
     "hint": "Think about what happens to the skull through childhood.",
     "why": "The maxillary sinus expands into the space left as teeth move down."
-  },
-  {
-    "id": "s7eaa625c",
-    "lo": "y2-208-27",
-    "q": "How does the auditory tube change from childhood to adulthood?",
-    "acc": "longer + angle / steeper / vertical / slope",
-    "model": "It becomes longer and more steeply angled.",
-    "lvl": 2,
-    "hint": "Compare a child's tube with an adult's.",
-    "why": "This improves drainage and reduces middle ear infections."
   },
   {
     "id": "sf97459be",
@@ -24280,16 +22640,6 @@
     "why": "Aneurysms here compress VI first; a tear causes a carotid–cavernous fistula."
   },
   {
-    "id": "s81fa285c",
-    "lo": "y2-209-29",
-    "q": "Occlusion of the middle cerebral artery causes weakness of which body parts most?",
-    "acc": "face + arm",
-    "model": "The contralateral face and arm (more than the leg).",
-    "lvl": 2,
-    "hint": "The lateral motor homunculus.",
-    "why": "The MCA supplies the lateral cortex where face and arm are represented."
-  },
-  {
     "id": "s4ce67cd5",
     "lo": "y2-209-29",
     "q": "Occlusion of the posterior cerebral artery gives which visual problem?",
@@ -24390,16 +22740,6 @@
     "why": "It enters through the foramen spinosum."
   },
   {
-    "id": "sd569599a",
-    "lo": "y2-209-32",
-    "q": "Between which layers does an extradural haematoma collect?",
-    "acc": "skull + dura / bone + dura",
-    "model": "Between the skull and the dura.",
-    "lvl": 2,
-    "hint": "Outside the outermost meningeal layer.",
-    "why": "Arterial bleeding strips the dura off the bone; it is limited by the sutures."
-  },
-  {
     "id": "sf51ff190",
     "lo": "y2-209-32",
     "q": "What is the treatment for an expanding extradural haematoma?",
@@ -24418,16 +22758,6 @@
     "lvl": 2,
     "hint": "The large vein in the neck.",
     "why": "At the jugular foramen."
-  },
-  {
-    "id": "s5aa73634",
-    "lo": "y2-209-33",
-    "q": "What are the typical features of cerebral venous sinus thrombosis?",
-    "acc": "headache / seizure / papilloedema / raised icp",
-    "model": "Headache, seizures, focal deficits and signs of raised ICP (papilloedema).",
-    "lvl": 2,
-    "hint": "Think of raised pressure plus irritation of the cortex.",
-    "why": "Risk factors: pregnancy, the pill, dehydration, thrombophilia."
   },
   {
     "id": "s83091470",
@@ -24570,16 +22900,6 @@
     "why": "The retinacular vessels from the medial circumflex run up the neck inside the capsule."
   },
   {
-    "id": "sa5cf4d31",
-    "lo": "y2-210-51",
-    "q": "How does the leg lie in a posterior hip dislocation?",
-    "acc": "shorten + internal / medial / adduct",
-    "model": "Shortened, flexed, adducted and internally rotated.",
-    "lvl": 2,
-    "hint": "Compare with a hip fracture.",
-    "why": "A neck of femur fracture causes external rotation instead."
-  },
-  {
     "id": "s837c9309",
     "lo": "y2-210-51",
     "q": "Which fracture classification is used for intracapsular neck of femur fractures?",
@@ -24700,26 +23020,6 @@
     "why": "Branches leave the pelvis above or below it."
   },
   {
-    "id": "s233c5b4b",
-    "lo": "y2-210-55",
-    "q": "Between which two bony landmarks does the sciatic nerve run in the buttock?",
-    "acc": "greater trochanter + ischial tuberosity",
-    "model": "Midway between the greater trochanter and the ischial tuberosity.",
-    "lvl": 2,
-    "hint": "A bump on the femur and the bone you sit on.",
-    "why": "It is the largest nerve in the body; injections go in the upper outer quadrant to avoid it."
-  },
-  {
-    "id": "s18150c82",
-    "lo": "y2-210-55",
-    "q": "Into which two nerves does the sciatic nerve divide?",
-    "acc": "tibial + common fibular / common peroneal",
-    "model": "The tibial and common fibular (peroneal) nerves.",
-    "lvl": 2,
-    "hint": "One goes to the calf, one round the fibular neck.",
-    "why": "Usually at the top of the popliteal fossa, but sometimes higher."
-  },
-  {
     "id": "s1b66fbb9",
     "lo": "y2-210-55",
     "q": "Which hamstring is supplied by the common fibular part of the sciatic nerve?",
@@ -24728,16 +23028,6 @@
     "lvl": 2,
     "hint": "The only hamstring not crossing the hip.",
     "why": "All the other hamstrings come from the tibial part."
-  },
-  {
-    "id": "s43d5b928",
-    "lo": "y2-210-56",
-    "q": "From which roots does the coccygeal plexus arise?",
-    "acc": "s4 / s5 / co1 / coccygeal",
-    "model": "S4, S5 and Co1.",
-    "lvl": 2,
-    "hint": "The lowest roots.",
-    "why": "It supplies coccygeus, part of levator ani and the skin over the coccyx."
   },
   {
     "id": "s84f5f960",
@@ -24930,16 +23220,6 @@
     "why": "It becomes dorsalis pedis in front of the ankle."
   },
   {
-    "id": "s6d67228b",
-    "lo": "y2-210-62",
-    "q": "Which arteries supply the gluteal region?",
-    "acc": "superior + inferior + gluteal",
-    "model": "The superior and inferior gluteal arteries (from the internal iliac).",
-    "lvl": 2,
-    "hint": "Named after the region.",
-    "why": "They leave above and below piriformis."
-  },
-  {
     "id": "s3e37db9d",
     "lo": "y2-210-63",
     "q": "Name the anastomosis around the knee.",
@@ -24980,16 +23260,6 @@
     "why": "Feel it with the knee flexed to relax the fascia; an easily felt one suggests an aneurysm."
   },
   {
-    "id": "s39324088",
-    "lo": "y2-210-64",
-    "q": "What are the six Ps of acute limb ischaemia?",
-    "acc": "pain + pallor + pulseless + paraesthesia + paralysis + perishing / poikilothermia / cold",
-    "model": "Pain, pallor, pulselessness, paraesthesia, paralysis, perishingly cold.",
-    "lvl": 2,
-    "hint": "All start with P.",
-    "why": "Paralysis and paraesthesia are late, limb-threatening signs."
-  },
-  {
     "id": "se6f10133",
     "lo": "y2-210-65",
     "q": "To which nodes does the superficial lymph of most of the lower limb drain?",
@@ -25028,16 +23298,6 @@
     "lvl": 2,
     "hint": "An arc on the AP pelvis film.",
     "why": "It runs along the underside of the femoral neck and the top of the obturator foramen."
-  },
-  {
-    "id": "s1cc4a62c",
-    "lo": "y2-210-66",
-    "q": "Which X-ray views are needed for a suspected hip fracture?",
-    "acc": "ap + lateral",
-    "model": "AP pelvis and a lateral of the hip.",
-    "lvl": 2,
-    "hint": "Two views at right angles.",
-    "why": "Fractures can be invisible on one view; MRI if still suspected."
   },
   {
     "id": "s1080a3a8",
@@ -25170,26 +23430,6 @@
     "why": "Swelling after fractures, crush or reperfusion raises the pressure."
   },
   {
-    "id": "s91ea90f4",
-    "lo": "y2-211-13",
-    "q": "Which bones form the ankle mortise?",
-    "acc": "tibia + fibula + talus",
-    "model": "The tibia and fibula (malleoli), holding the talus.",
-    "lvl": 2,
-    "hint": "Two leg bones gripping one foot bone.",
-    "why": "The talus is wider in front, so the joint is most stable in dorsiflexion."
-  },
-  {
-    "id": "s0bb28e7d",
-    "lo": "y2-211-13",
-    "q": "Name the three parts of the lateral ankle ligament.",
-    "acc": "anterior talofibular + calcaneofibular + posterior talofibular",
-    "model": "Anterior talofibular, calcaneofibular, posterior talofibular.",
-    "lvl": 2,
-    "hint": "Named after the bones each one joins.",
-    "why": "The anterior talofibular is the weakest and most often torn."
-  },
-  {
     "id": "sd731df54",
     "lo": "y2-211-13",
     "q": "Which rules decide whether an ankle injury needs an X-ray?",
@@ -25270,16 +23510,6 @@
     "why": "It is strong, so eversion injuries often fracture the medial malleolus instead."
   },
   {
-    "id": "s8c0b7bd1",
-    "lo": "y2-211-16",
-    "q": "Name the arches of the foot.",
-    "acc": "medial longitudinal + lateral longitudinal + transverse",
-    "model": "Medial longitudinal, lateral longitudinal and transverse arches.",
-    "lvl": 2,
-    "hint": "Two lengthwise, one across.",
-    "why": "They spread weight, absorb shock and act as a spring in walking."
-  },
-  {
     "id": "s7c2aea15",
     "lo": "y2-211-16",
     "q": "Which tendon supports the medial longitudinal arch?",
@@ -25318,16 +23548,6 @@
     "lvl": 2,
     "hint": "Below the talus.",
     "why": "The ankle joint only dorsiflexes and plantarflexes."
-  },
-  {
-    "id": "s7d3a524b",
-    "lo": "y2-211-17",
-    "q": "Name the main invertors of the foot.",
-    "acc": "tibialis posterior + tibialis anterior",
-    "model": "Tibialis posterior and tibialis anterior.",
-    "lvl": 2,
-    "hint": "The two tibialis muscles.",
-    "why": "Tibialis posterior is supplied by the tibial nerve, tibialis anterior by the deep fibular nerve."
   },
   {
     "id": "sb0a04628",
@@ -25448,16 +23668,6 @@
     "lvl": 2,
     "hint": "Two tendons crossing from the leg.",
     "why": "They support the arches from below."
-  },
-  {
-    "id": "sad514b93",
-    "lo": "y2-212-31",
-    "q": "Which bones form each hip bone?",
-    "acc": "ilium + ischium + pubis",
-    "model": "The ilium, ischium and pubis.",
-    "lvl": 2,
-    "hint": "Three bones.",
-    "why": "They meet at the acetabulum."
   },
   {
     "id": "s45803eca",
@@ -25610,16 +23820,6 @@
     "why": "The urogenital triangle is in front, the anal triangle behind."
   },
   {
-    "id": "s58384c1a",
-    "lo": "y2-212-36",
-    "q": "What are the boundaries of the perineum?",
-    "acc": "pubic symphysis + ischial tuberosit + coccyx",
-    "model": "Pubic symphysis, ischiopubic rami, ischial tuberosities, sacrotuberous ligaments and coccyx.",
-    "lvl": 2,
-    "hint": "A diamond shape below the pelvic floor.",
-    "why": "It is diamond-shaped below the pelvic floor."
-  },
-  {
     "id": "se2711822",
     "lo": "y2-212-36",
     "q": "Which fossa lies on each side of the anal canal in the anal triangle?",
@@ -25650,16 +23850,6 @@
     "why": "The sacral plexus lies on it."
   },
   {
-    "id": "s434e3648",
-    "lo": "y2-212-37",
-    "q": "Which parts make up levator ani?",
-    "acc": "pubococcygeus + iliococcygeus + puborectalis",
-    "model": "Pubococcygeus, iliococcygeus and puborectalis.",
-    "lvl": 2,
-    "hint": "Named after where they run.",
-    "why": "With coccygeus they form the pelvic diaphragm."
-  },
-  {
     "id": "s2c1ecb3a",
     "lo": "y2-212-38",
     "q": "From which ligament do the abdominal obliques gain their lower attachment?",
@@ -25668,16 +23858,6 @@
     "lvl": 2,
     "hint": "The groin ligament.",
     "why": "It runs from the ASIS to the pubic tubercle."
-  },
-  {
-    "id": "s9d359f35",
-    "lo": "y2-212-38",
-    "q": "Where does levator ani attach at the back?",
-    "acc": "coccyx + anococcygeal / anococcygeal / coccyx",
-    "model": "The coccyx and anococcygeal body (raphe).",
-    "lvl": 2,
-    "hint": "The bottom of the spine.",
-    "why": "The two sides meet in the midline."
   },
   {
     "id": "sae091ece",
@@ -25940,16 +24120,6 @@
     "why": "It can cause sudden collapse and death."
   },
   {
-    "id": "s266935ef",
-    "lo": "y2-213-20",
-    "q": "What supplies each bronchopulmonary segment?",
-    "acc": "segmental bronchus + artery",
-    "model": "Its own segmental bronchus and branch of the pulmonary artery.",
-    "lvl": 2,
-    "hint": "Two tubes each.",
-    "why": "Veins run between segments."
-  },
-  {
     "id": "s40b1fb59",
     "lo": "y2-213-20",
     "q": "How many bronchopulmonary segments are in the left lung?",
@@ -26090,16 +24260,6 @@
     "why": "Major surgery hits all three."
   },
   {
-    "id": "s8dcab780",
-    "lo": "y2-213-25",
-    "q": "What is the classic triad of fat embolism syndrome?",
-    "acc": "respiratory + neuro / confusion + rash / petechia",
-    "model": "Respiratory distress, neurological symptoms and a petechial rash.",
-    "lvl": 2,
-    "hint": "Lungs, brain and skin.",
-    "why": "It occurs 1–3 days after long bone fractures."
-  },
-  {
     "id": "sd95eb232",
     "lo": "y2-213-25",
     "q": "Which embolism can occur during childbirth?",
@@ -26188,16 +24348,6 @@
     "lvl": 2,
     "hint": "A dental film that sweeps round the head.",
     "why": "Used for mandibular fractures and dental problems."
-  },
-  {
-    "id": "s6943e34f",
-    "lo": "y2-220-24",
-    "q": "Which artery's branches join the scapular anastomosis from the subclavian side?",
-    "acc": "suprascapular / dorsal scapular / transverse cervical",
-    "model": "The suprascapular and dorsal scapular arteries.",
-    "lvl": 2,
-    "hint": "Named after the bone they run over.",
-    "why": "They link with the subscapular branches of the axillary artery."
   },
   {
     "id": "s5fd2d002",
@@ -26490,16 +24640,6 @@
     "why": "Olfactory nerve fibres pass through the holes of the cribriform plate to the olfactory bulb, so fractures here can cause anosmia."
   },
   {
-    "id": "see20599c",
-    "lo": "y2-207-17",
-    "q": "Which divisions of the trigeminal nerve give general sensation to the nasal cavity?",
-    "acc": "v1 + v2 / ophthalmic + maxillary",
-    "model": "V1 (ophthalmic) and V2 (maxillary).",
-    "lvl": 2,
-    "hint": "The upper two.",
-    "why": "V1 (via the anterior ethmoidal nerve) supplies the front and roof, V2 the rest; this explains referred pain from the nose."
-  },
-  {
     "id": "s7019794e",
     "lo": "y2-207-18",
     "q": "Standard X-ray view for the paranasal sinuses?",
@@ -26740,16 +24880,6 @@
     "why": "A button battery stuck in the oesophagus causes rapid electrical and chemical burns within hours, risking perforation and fistula; it needs urgent removal."
   },
   {
-    "id": "sfa3fca8b",
-    "lo": "y2-208-9",
-    "q": "First aid for epistaxis?",
-    "acc": "pinch + forward",
-    "model": "Pinch the soft nose 10–15 min, lean forward.",
-    "lvl": 2,
-    "hint": "The soft part of the nose, lean...",
-    "why": "Pinching the soft part of the nose compresses Little's area; leaning forward stops blood being swallowed or inhaled."
-  },
-  {
     "id": "s6503f285",
     "lo": "y2-208-10",
     "q": "What is a systematic review?",
@@ -26880,16 +25010,6 @@
     "why": "The auricle has a helix (outer rim), antihelix, tragus and antitragus, concha (bowl) and lobule; it collects and funnels sound."
   },
   {
-    "id": "s354dfdca",
-    "lo": "y2-208-22",
-    "q": "Name the three ossicles.",
-    "acc": "malleus + incus + stapes",
-    "model": "Malleus, incus, stapes.",
-    "lvl": 2,
-    "hint": "Hammer, anvil, stirrup.",
-    "why": "The malleus, incus and stapes transmit vibration from the drum to the oval window and amplify pressure."
-  },
-  {
     "id": "s0063494b",
     "lo": "y2-208-23",
     "q": "Which nerve does the chorda tympani join?",
@@ -26900,16 +25020,6 @@
     "why": "The chorda tympani crosses the middle ear and joins the lingual nerve to supply taste to the anterior two-thirds of the tongue."
   },
   {
-    "id": "sfec28a70",
-    "lo": "y2-208-23",
-    "q": "Which glands get parasympathetic fibres from the chorda tympani?",
-    "acc": "submandibular / sublingual",
-    "model": "Submandibular and sublingual glands.",
-    "lvl": 2,
-    "hint": "The ones under the tongue and jaw.",
-    "why": "Parasympathetic fibres travel with the chorda tympani to the submandibular ganglion, then to the submandibular and sublingual glands."
-  },
-  {
     "id": "s11b0d183",
     "lo": "y2-208-24",
     "q": "Which cranial nerve forms the tympanic plexus?",
@@ -26918,16 +25028,6 @@
     "lvl": 2,
     "hint": "Jacobson's nerve.",
     "why": "The tympanic branch of IX (Jacobson's nerve) forms the tympanic plexus on the promontory, supplying middle ear sensation and parotid parasympathetic fibres."
-  },
-  {
-    "id": "s4f419760",
-    "lo": "y2-208-25",
-    "q": "What does the auditory tube connect?",
-    "acc": "middle ear + nasopharynx",
-    "model": "Middle ear to nasopharynx.",
-    "lvl": 2,
-    "hint": "Ear to throat.",
-    "why": "The auditory tube equalises middle ear pressure with the atmosphere and drains secretions into the nasopharynx."
   },
   {
     "id": "sb7c951d3",
@@ -26968,26 +25068,6 @@
     "lvl": 2,
     "hint": "Between the styloid and the mastoid.",
     "why": "The facial nerve exits through the stylomastoid foramen, protected in adults by the mastoid process; in babies it's superficial and easily injured."
-  },
-  {
-    "id": "sa8ab6cbb",
-    "lo": "y2-208-30",
-    "q": "Name the three segments of the facial nerve.",
-    "acc": "intracranial + intratemporal / infratemporal + extratemporal",
-    "model": "Intracranial, intratemporal, extratemporal.",
-    "lvl": 2,
-    "hint": "Inside the skull, within the bone, outside.",
-    "why": "The facial nerve runs intracranially from the pons to the internal acoustic meatus, through the temporal bone (intratemporal), and then out to the face (extratemporal)."
-  },
-  {
-    "id": "s70e67290",
-    "lo": "y2-208-31",
-    "q": "Name the five terminal branches of the facial nerve.",
-    "acc": "temporal + zygomatic + buccal + mandibular + cervical",
-    "model": "Temporal, zygomatic, buccal, marginal mandibular, cervical.",
-    "lvl": 2,
-    "hint": "\"To Zanzibar By Motor Car\".",
-    "why": "In the parotid, the facial nerve divides into temporal, zygomatic, buccal, marginal mandibular and cervical branches to the muscles of facial expression."
   },
   {
     "id": "scc981bac",
@@ -27150,16 +25230,6 @@
     "why": "Tau tangles start in the entorhinal cortex and spread to the hippocampus (Braak stages), explaining why memory is affected first."
   },
   {
-    "id": "s0fd0c85b",
-    "lo": "y2-209-6",
-    "q": "Two hallmark lesions of Alzheimer's?",
-    "acc": "plaques / amyloid + tangles / tau",
-    "model": "Amyloid plaques + neurofibrillary tangles.",
-    "lvl": 2,
-    "hint": "One outside cells, one inside.",
-    "why": "Extracellular amyloid-β plaques and intracellular neurofibrillary tangles of hyperphosphorylated tau are the defining pathology."
-  },
-  {
     "id": "s2c7d366c",
     "lo": "y2-209-6",
     "q": "Protein in Lewy bodies?",
@@ -27260,16 +25330,6 @@
     "why": "Depression, delirium, B12 deficiency, hypothyroidism, normal pressure hydrocephalus and subdural haematoma can all mimic dementia and many are reversible."
   },
   {
-    "id": "s536e450d",
-    "lo": "y2-209-11",
-    "q": "Triad of normal pressure hydrocephalus?",
-    "acc": "gait + incontinence / urinary + cognitive / dementia / confusion",
-    "model": "Gait apraxia, urinary incontinence, dementia.",
-    "lvl": 2,
-    "hint": "\"Wet, wobbly, wacky\".",
-    "why": "NPH causes gait apraxia, urinary incontinence and dementia from enlarged ventricles; it may improve after CSF drainage."
-  },
-  {
     "id": "sd5333cb4",
     "lo": "y2-209-12",
     "q": "Why take a third-party history in dementia?",
@@ -27328,16 +25388,6 @@
     "lvl": 2,
     "hint": "The middle third of abduction.",
     "why": "Between 60° and 120° of abduction the inflamed supraspinatus tendon is squeezed under the acromion, causing pain."
-  },
-  {
-    "id": "s921b4ad2",
-    "lo": "y2-209-16",
-    "q": "Name the rotator cuff muscles.",
-    "acc": "supraspinatus + infraspinatus + teres minor + subscapularis",
-    "model": "Supraspinatus, infraspinatus, teres minor, subscapularis.",
-    "lvl": 2,
-    "hint": "SITS.",
-    "why": "SITS: supraspinatus (abduction), infraspinatus and teres minor (external rotation), subscapularis (internal rotation)."
   },
   {
     "id": "s0d407c23",
@@ -27650,16 +25700,6 @@
     "why": "Amputation is indicated for a dead limb (gangrene), a dangerous one (spreading sepsis), or a \"damn nuisance\" (useless and painful)."
   },
   {
-    "id": "s60d85744",
-    "lo": "y2-210-7",
-    "q": "Name the six Ps of acute limb ischaemia.",
-    "acc": "pain + pallor + pulseless + paraesthesia + perishing / poikilothermia / cold + paralysis",
-    "model": "Pain, pallor, pulselessness, paraesthesia, perishing cold, paralysis.",
-    "lvl": 2,
-    "hint": "They all start with P.",
-    "why": "Acute ischaemia causes pain, pallor, pulselessness, paraesthesia, perishing cold and paralysis; paralysis and paraesthesia mean the limb is at immediate risk."
-  },
-  {
     "id": "s8f880d78",
     "lo": "y2-210-7",
     "q": "Sudden ischaemia in a patient in AF suggests what cause?",
@@ -27698,16 +25738,6 @@
     "lvl": 2,
     "hint": "The same as the referral threshold.",
     "why": "Rupture risk rises sharply above 5.5 cm, outweighing surgical risk; rapid growth or symptoms also prompt repair."
-  },
-  {
-    "id": "sc6c3aa94",
-    "lo": "y2-210-10",
-    "q": "Name the two types of AAA repair.",
-    "acc": "evar / endovascular + open",
-    "model": "EVAR and open repair.",
-    "lvl": 2,
-    "hint": "One through the groin, one through the abdomen.",
-    "why": "EVAR places a stent graft through the femoral arteries, while open repair replaces the aneurysm with a graft through the abdomen."
   },
   {
     "id": "s9942d42a",
@@ -27930,16 +25960,6 @@
     "why": "Decongestive therapy combines manual lymphatic drainage, compression bandaging, skin care and exercise to reduce swelling."
   },
   {
-    "id": "sf2afb314",
-    "lo": "y2-210-29",
-    "q": "Classic leg position in hip fracture?",
-    "acc": "shortened + externally rotated / external rotation",
-    "model": "Shortened and externally rotated.",
-    "lvl": 2,
-    "hint": "Shorter and turned out.",
-    "why": "Muscles pull the distal fragment up (shortening) and iliopsoas rotates it outwards."
-  },
-  {
     "id": "s115ab72e",
     "lo": "y2-210-29",
     "q": "Fixation for an extracapsular hip fracture?",
@@ -27998,16 +26018,6 @@
     "lvl": 2,
     "hint": "The day of or after admission.",
     "why": "Surgery within 36 hours (day of or after admission) reduces mortality and complications such as pneumonia and pressure sores."
-  },
-  {
-    "id": "s1f1e2792",
-    "lo": "y2-210-32",
-    "q": "Rule of twos for fracture X-rays?",
-    "acc": "view + joint",
-    "model": "Two views, two joints (two occasions, two sides in kids).",
-    "lvl": 2,
-    "hint": "Two of several things.",
-    "why": "Two views (fractures can hide on one), two joints (above and below), two occasions (some only show later) and, in children, comparison views."
   },
   {
     "id": "s013e3b4f",
@@ -28398,16 +26408,6 @@
     "lvl": 2,
     "hint": "Muscle squeeze.",
     "why": "Contracting calf muscles squeeze deep veins, and valves stop backflow, pumping blood towards the heart."
-  },
-  {
-    "id": "s4f0cef5a",
-    "lo": "y2-210-61",
-    "q": "Name the boundaries of the femoral triangle.",
-    "acc": "inguinal ligament + sartorius + adductor longus",
-    "model": "Inguinal ligament, sartorius, adductor longus.",
-    "lvl": 2,
-    "hint": "A ligament and two muscles.",
-    "why": "The femoral triangle lies between the inguinal ligament (above), sartorius (lateral) and adductor longus (medial)."
   },
   {
     "id": "sa1bf58c4",
@@ -28940,16 +26940,6 @@
     "why": "The Human Fertilisation and Embryology Authority licenses and regulates fertility clinics and embryo research."
   },
   {
-    "id": "sd53bdcde",
-    "lo": "y2-212-7",
-    "q": "Muscles forming the pelvic floor?",
-    "acc": "levator ani + coccygeus",
-    "model": "Levator ani and coccygeus.",
-    "lvl": 2,
-    "hint": "One big sheet plus a small posterior muscle.",
-    "why": "Levator ani (puborectalis, pubococcygeus, iliococcygeus) and coccygeus form the pelvic diaphragm that supports the pelvic organs."
-  },
-  {
     "id": "s7eb71509",
     "lo": "y2-212-8",
     "q": "Name the screening criteria.",
@@ -29140,16 +27130,6 @@
     "why": "Infection spreads to the liver capsule, causing right upper quadrant pain and \"violin-string\" adhesions (Fitz-Hugh–Curtis)."
   },
   {
-    "id": "sfe3a1d3d",
-    "lo": "y2-212-21",
-    "q": "Outpatient PID regimen (BASHH)?",
-    "acc": "ceftriaxone + doxycycline + metronidazole",
-    "model": "Ceftriaxone 1 g IM + doxycycline + metronidazole for 14 days.",
-    "lvl": 3,
-    "hint": "An IM injection plus two oral drugs for 14 days.",
-    "why": "Ceftriaxone covers gonorrhoea, doxycycline covers chlamydia and metronidazole covers anaerobes; 14 days treats upper genital tract infection."
-  },
-  {
     "id": "sa3420ffd",
     "lo": "y2-212-22",
     "q": "Device for endometrial biopsy in clinic?",
@@ -29300,16 +27280,6 @@
     "why": "Palpable landmarks (ASIS, iliac crest, pubic tubercle, ischial tuberosity, PSIS) guide examination and procedures."
   },
   {
-    "id": "s0f9463ae",
-    "lo": "y2-212-33",
-    "q": "Which ligaments create the greater and lesser sciatic foramina?",
-    "acc": "sacrospinous + sacrotuberous",
-    "model": "Sacrospinous and sacrotuberous ligaments.",
-    "lvl": 2,
-    "hint": "Two from the sacrum.",
-    "why": "Sacrospinous and sacrotuberous ligaments convert the sciatic notches into the greater and lesser sciatic foramina."
-  },
-  {
     "id": "s10e981ae",
     "lo": "y2-212-33",
     "q": "Type of joint at the pubic symphysis?",
@@ -29338,16 +27308,6 @@
     "lvl": 2,
     "hint": "Built for childbirth.",
     "why": "A wider subpubic angle (about 90°) and rounder inlet give more room for the baby's head during birth."
-  },
-  {
-    "id": "s4590e11e",
-    "lo": "y2-212-36",
-    "q": "The perineum divides into which two triangles?",
-    "acc": "urogenital + anal",
-    "model": "Urogenital and anal triangles.",
-    "lvl": 2,
-    "hint": "Front and back.",
-    "why": "A line between the ischial tuberosities divides the diamond-shaped perineum into the urogenital triangle in front and the anal triangle behind."
   },
   {
     "id": "s9b705c0e",
@@ -29800,16 +27760,6 @@
     "why": "The pulmonary trunk divides into right and left pulmonary arteries under the aortic arch, at about T4–5 (the level of the sternal angle)."
   },
   {
-    "id": "s38882c78",
-    "lo": "y2-213-22",
-    "q": "Name the two blood supplies of the lung.",
-    "acc": "pulmonary + bronchial",
-    "model": "Pulmonary and bronchial circulations.",
-    "lvl": 2,
-    "hint": "One for gas exchange, one systemic.",
-    "why": "The pulmonary circulation brings blood for gas exchange; the bronchial circulation (systemic) supplies the airways and lung tissue."
-  },
-  {
     "id": "s100e1411",
     "lo": "y2-213-23",
     "q": "Bronchial arteries usually arise from?",
@@ -29828,16 +27778,6 @@
     "lvl": 2,
     "hint": "Systemic pressure.",
     "why": "Bronchial arteries are at systemic pressure, so when they bleed (e.g. in bronchiectasis or TB) bleeding can be massive; they can be embolised."
-  },
-  {
-    "id": "s0d17057a",
-    "lo": "y2-213-24",
-    "q": "Name the three parts of Virchow's triad.",
-    "acc": "stasis + endothelial / vessel wall + hypercoagulab",
-    "model": "Stasis, endothelial injury, hypercoagulability.",
-    "lvl": 2,
-    "hint": "Flow, wall, blood.",
-    "why": "Virchow's triad: stasis (immobility), endothelial injury (surgery, trauma) and hypercoagulability (cancer, pregnancy, thrombophilia)."
   },
   {
     "id": "sff0d331e",
@@ -30100,16 +28040,6 @@
     "why": "Steroids reduce oedema around tumours, relieving capsular pain, nerve compression and raised ICP headache."
   },
   {
-    "id": "sc335879e",
-    "lo": "y2-219-8",
-    "q": "Name the four domains of holistic palliative care.",
-    "acc": "physical + psychological + social + spiritual",
-    "model": "Physical, psychological, social and spiritual.",
-    "lvl": 2,
-    "hint": "Body, mind, people and meaning.",
-    "why": "Holistic care addresses the whole person and their family, including practical needs like finances and carers, and spiritual concerns about meaning and faith."
-  },
-  {
     "id": "sde0da355",
     "lo": "y2-219-8",
     "q": "Who in the MDT usually provides spiritual support in hospital?",
@@ -30190,16 +28120,6 @@
     "why": "High-dose steroids reduce cord oedema while urgent whole-spine MRI (within 24 h) and radiotherapy or surgery are arranged."
   },
   {
-    "id": "s3ec56db3",
-    "lo": "y2-219-10",
-    "q": "How is hypercalcaemia of malignancy treated?",
-    "acc": "fluid + bisphosphonate / zoledron / pamidron",
-    "model": "IV fluids then an IV bisphosphonate (e.g. zoledronic acid).",
-    "lvl": 2,
-    "hint": "Rehydrate, then stop the bones releasing it.",
-    "why": "Rehydration lowers calcium and restores renal excretion; bisphosphonates reduce osteoclastic bone resorption."
-  },
-  {
     "id": "s2f9c89df",
     "lo": "y2-219-11",
     "q": "Which drug is used for terminal agitation?",
@@ -30268,16 +28188,6 @@
     "lvl": 2,
     "hint": "An outcome scale.",
     "why": "It covers physical symptoms, emotional concerns, information needs and practical problems."
-  },
-  {
-    "id": "s036856aa",
-    "lo": "y2-219-14",
-    "q": "What are the four parts of the capacity test under the Mental Capacity Act?",
-    "acc": "understand + retain + weigh + communicate",
-    "model": "Understand, retain, weigh up and communicate the decision.",
-    "lvl": 2,
-    "hint": "Four verbs.",
-    "why": "Capacity is decision-specific and presumed unless shown otherwise; failing any one of the four means lacking capacity for that decision."
   },
   {
     "id": "saa7cdb60",
@@ -30358,16 +28268,6 @@
     "lvl": 2,
     "hint": "The Achilles tendon.",
     "why": "S1 also causes weak plantarflexion and sensory loss on the lateral foot and sole."
-  },
-  {
-    "id": "s69b85e20",
-    "lo": "y2-219-17",
-    "q": "What examination findings suggest cord compression rather than root compression?",
-    "acc": "umn / upper motor / brisk / upgoing / sensory level / clonus",
-    "model": "UMN signs (brisk reflexes, upgoing plantars, clonus) and a sensory level.",
-    "lvl": 2,
-    "hint": "Central rather than peripheral signs.",
-    "why": "Root compression causes LMN signs in one myotome and dermatome."
   },
   {
     "id": "s0381b8b4",
@@ -30548,16 +28448,6 @@
     "lvl": 2,
     "hint": "It keeps working.",
     "why": "It continues background analgesia; the driver adds for extra needs (take specialist advice)."
-  },
-  {
-    "id": "sc36db833",
-    "lo": "y2-219-23",
-    "q": "What complications follow a \"long lie\" after a fall?",
-    "acc": "rhabdomyolysis / pressure / hypothermia / pneumonia / dehydration",
-    "model": "Rhabdomyolysis, pressure ulcers, hypothermia, dehydration, pneumonia.",
-    "lvl": 2,
-    "hint": "Muscle breakdown and skin damage.",
-    "why": "Lying on the floor for over an hour is a marker of frailty; check CK and renal function."
   },
   {
     "id": "s493864f6",
@@ -30778,16 +28668,6 @@
     "lvl": 2,
     "hint": "A dull colour.",
     "why": "Red cell casts suggest glomerulonephritis; white cell casts suggest interstitial nephritis or pyelonephritis."
-  },
-  {
-    "id": "sc4c22784",
-    "lo": "y2-220-5",
-    "q": "What urinary finding suggests glomerulonephritis?",
-    "acc": "red cell cast / blood + protein",
-    "model": "Blood and protein on dipstick (red cell casts on microscopy).",
-    "lvl": 2,
-    "hint": "Two things on the dipstick.",
-    "why": "GN needs urgent immunology (ANCA, anti-GBM, complement) and nephrology referral."
   },
   {
     "id": "s9aa5aaa2",
@@ -31290,16 +29170,6 @@
     "why": "Low CSF glucose suggests bacterial, TB or fungal infection."
   },
   {
-    "id": "s95490a90",
-    "lo": "y2-221-4",
-    "q": "What CSF finding suggests TB meningitis?",
-    "acc": "very high protein / low glucose + lymphocyte / high protein",
-    "model": "Lymphocytes with very high protein and very low glucose.",
-    "lvl": 2,
-    "hint": "Like viral cells, but the sugar is used up.",
-    "why": "TB meningitis is subacute, often with cranial nerve palsies; send AFB stain, culture and PCR."
-  },
-  {
     "id": "se7a67027",
     "lo": "y2-221-5",
     "q": "Which lobe does HSV encephalitis typically affect?",
@@ -31538,16 +29408,6 @@
     "lvl": 2,
     "hint": "A leg manoeuvre.",
     "why": "Stretching inflamed nerve roots causes meningeal irritation pain."
-  },
-  {
-    "id": "sd7bd56f6",
-    "lo": "y2-221-11",
-    "q": "Name the components of Cushing's triad.",
-    "acc": "hypertension + bradycardia + breathing / irregular",
-    "model": "Hypertension, bradycardia and irregular breathing.",
-    "lvl": 2,
-    "hint": "BP, pulse and respirations.",
-    "why": "A late sign of raised ICP and impending herniation."
   },
   {
     "id": "sb6078ca1",
@@ -32090,16 +29950,6 @@
     "why": "Start high-dose steroids immediately to prevent blindness."
   },
   {
-    "id": "s82467ee1",
-    "lo": "y2-221-28",
-    "q": "What headache features suggest raised intracranial pressure?",
-    "acc": "morning / lying / cough / strain / vomit",
-    "model": "Worse in the morning, lying down, coughing or straining, with vomiting.",
-    "lvl": 2,
-    "hint": "When does pressure rise?",
-    "why": "ICP rises when lying flat and with Valsalva."
-  },
-  {
     "id": "s0041923b",
     "lo": "y2-221-29",
     "q": "What causes medication overuse headache?",
@@ -32178,16 +30028,6 @@
     "lvl": 2,
     "hint": "Three days.",
     "why": "Prednisolone improves recovery; protect the eye."
-  },
-  {
-    "id": "s3bdf7052",
-    "lo": "y2-221-30",
-    "q": "What distinguishes MND from other weakness on examination?",
-    "acc": "mixed / umn + lmn / sensory",
-    "model": "Mixed UMN and LMN signs with no sensory loss.",
-    "lvl": 2,
-    "hint": "Both upper and lower signs.",
-    "why": "Eye movements and sphincters are usually spared."
   },
   {
     "id": "s4c1f5ebb",
@@ -32328,16 +30168,6 @@
     "lvl": 2,
     "hint": "The placenta separates early.",
     "why": "Bleeding may be concealed, so shock can be out of proportion to visible loss."
-  },
-  {
-    "id": "s03649eb0",
-    "lo": "y2-222-2",
-    "q": "What are the 4 Ts of postpartum haemorrhage?",
-    "acc": "tone + trauma + tissue + thrombin",
-    "model": "Tone, Trauma, Tissue, Thrombin.",
-    "lvl": 2,
-    "hint": "Four causes beginning with T.",
-    "why": "Uterine atony (tone) causes about 70%."
   },
   {
     "id": "sddbfea85",
@@ -32610,16 +30440,6 @@
     "why": "For children, the clock starts at 18."
   },
   {
-    "id": "s8d57aa46",
-    "lo": "y2-222-8",
-    "q": "What three measurements make up the combined test?",
-    "acc": "nuchal + hcg + papp",
-    "model": "Nuchal translucency, hCG and PAPP-A (with age).",
-    "lvl": 2,
-    "hint": "An ultrasound and two blood markers.",
-    "why": "Done at 11–14 weeks; gives a chance of trisomies."
-  },
-  {
     "id": "s117d3c69",
     "lo": "y2-222-8",
     "q": "What result counts as \"higher chance\" on Down syndrome screening?",
@@ -32638,16 +30458,6 @@
     "lvl": 2,
     "hint": "Positive results need confirmation.",
     "why": "Confined placental mosaicism causes false positives, so confirm with CVS or amniocentesis."
-  },
-  {
-    "id": "s46bfda4f",
-    "lo": "y2-222-8",
-    "q": "What combined-test pattern suggests Down syndrome?",
-    "acc": "high hcg + low papp / hcg + papp",
-    "model": "High hCG, low PAPP-A and increased nuchal translucency.",
-    "lvl": 2,
-    "hint": "One marker up, one down.",
-    "why": "In Edwards and Patau both hCG and PAPP-A are low."
   },
   {
     "id": "s20293cd8",
@@ -33400,16 +31210,6 @@
     "why": "Detects wrong-blood-in-tube errors before transfusion."
   },
   {
-    "id": "s2ceaa0b8",
-    "lo": "y2-226-10",
-    "q": "When should observations be taken during a transfusion?",
-    "acc": "15 / before + start + end",
-    "model": "Before, 15 minutes after starting each unit, and at the end.",
-    "lvl": 2,
-    "hint": "A quarter of an hour in.",
-    "why": "Severe reactions usually occur early."
-  },
-  {
     "id": "s9decb137",
     "lo": "y2-226-10",
     "q": "Why must blood samples be labelled at the bedside?",
@@ -33710,16 +31510,6 @@
     "why": "High = bleeding or haemolysis; low = production failure."
   },
   {
-    "id": "s597cedbc",
-    "lo": "y2-226-17",
-    "q": "Which investigation finds the cause of iron deficiency anaemia in a postmenopausal woman?",
-    "acc": "colonoscopy + ogd / endoscopy / ogd / colonoscopy / ct colonography",
-    "model": "Upper GI endoscopy (OGD) and colonoscopy (or CT colonography).",
-    "lvl": 2,
-    "hint": "Cameras at both ends.",
-    "why": "To exclude GI malignancy."
-  },
-  {
     "id": "s76dc77d1",
     "lo": "y2-227-1",
     "q": "What is the most common cancer in the UK?",
@@ -33798,16 +31588,6 @@
     "lvl": 2,
     "hint": "Weight, sugar, lipids and BP.",
     "why": "Systemic inflammation raises cardiovascular risk."
-  },
-  {
-    "id": "s7c9e69cf",
-    "lo": "y2-227-3",
-    "q": "What is the \"atopic march\"?",
-    "acc": "eczema + asthma / allergic / food allergy / hay fever",
-    "model": "Progression from eczema in infancy to food allergy, asthma and allergic rhinitis.",
-    "lvl": 2,
-    "hint": "Skin first, then airways and gut.",
-    "why": "A leaky skin barrier allows sensitisation through the skin."
   },
   {
     "id": "sb30c40a5",
@@ -34370,16 +32150,6 @@
     "why": "Rely on texture, warmth and comparison with the patient's normal skin."
   },
   {
-    "id": "s93943f19",
-    "lo": "y2-227-14",
-    "q": "What is the first-line topical treatment for chronic plaque psoriasis?",
-    "acc": "steroid + vitamin d / steroid + calcipotriol",
-    "model": "A potent topical steroid plus a vitamin D analogue (calcipotriol).",
-    "lvl": 2,
-    "hint": "Two ingredients combined.",
-    "why": "Once daily for up to 4 weeks."
-  },
-  {
     "id": "s08d74e2d",
     "lo": "y2-227-14",
     "q": "Name a drug that can trigger or worsen psoriasis.",
@@ -34720,16 +32490,6 @@
     "why": "The nose is the main carriage site."
   },
   {
-    "id": "s3f6cc381",
-    "lo": "y2-228-1",
-    "q": "Which receptor tests are done on a breast cancer biopsy?",
-    "acc": "er / oestrogen / her2 / progesterone",
-    "model": "Oestrogen receptor (ER), progesterone receptor (PR) and HER2.",
-    "lvl": 2,
-    "hint": "Hormone receptors and a growth factor receptor.",
-    "why": "Receptor status decides endocrine and HER2-targeted therapy; triple-negative tumours lack all three."
-  },
-  {
     "id": "s2a125dfd",
     "lo": "y2-228-1",
     "q": "What imaging is used first for a breast lump in a woman under 40?",
@@ -35060,16 +32820,6 @@
     "why": "Chronic inflammation leads to differentiated VIN and SCC."
   },
   {
-    "id": "sbf5fc277",
-    "lo": "y2-228-8",
-    "q": "Which HPV proteins inactivate p53 and Rb?",
-    "acc": "e6 + e7",
-    "model": "E6 (p53) and E7 (Rb).",
-    "lvl": 2,
-    "hint": "Early genes.",
-    "why": "Loss of tumour suppressors drives CIN to invasive cancer."
-  },
-  {
     "id": "sfa18ace7",
     "lo": "y2-228-8",
     "q": "Where does high-grade serous ovarian cancer often originate?",
@@ -35128,16 +32878,6 @@
     "lvl": 2,
     "hint": "Flat cells.",
     "why": "Arises at the transformation zone; adenocarcinoma is ~20%."
-  },
-  {
-    "id": "s39b43e3c",
-    "lo": "y2-228-9",
-    "q": "What is the standard surgery for early endometrial cancer?",
-    "acc": "hysterectomy + salpingo / bso / oophorectomy",
-    "model": "Total hysterectomy with bilateral salpingo-oophorectomy.",
-    "lvl": 2,
-    "hint": "Remove the womb, tubes and ovaries.",
-    "why": "Usually laparoscopic, ± node assessment and adjuvant radiotherapy."
   },
   {
     "id": "s735245db",
@@ -35228,16 +32968,6 @@
     "lvl": 2,
     "hint": "Abnormal muscle spasms.",
     "why": "Treat with procyclidine; limit to 5 days."
-  },
-  {
-    "id": "s5f10e82b",
-    "lo": "y2-228-10",
-    "q": "Which triple combination prevents nausea with highly emetogenic chemotherapy?",
-    "acc": "5 ht3 / 5ht3 / ondansetron + nk1 / aprepitant + dexamethasone",
-    "model": "A 5-HT3 antagonist (ondansetron), an NK1 antagonist (aprepitant) and dexamethasone.",
-    "lvl": 2,
-    "hint": "Three different targets.",
-    "why": "Evidence shows better complete response than single agents."
   },
   {
     "id": "sfb1f8c57",
@@ -35400,16 +33130,6 @@
     "why": "Cervical cancer must be excluded."
   },
   {
-    "id": "sbd093e3d",
-    "lo": "y2-228-16",
-    "q": "What is the empirical outpatient treatment for PID?",
-    "acc": "ceftriaxone + doxycycline + metronidazole",
-    "model": "Ceftriaxone IM plus doxycycline and metronidazole for 14 days.",
-    "lvl": 2,
-    "hint": "Three antibiotics.",
-    "why": "Covers chlamydia, gonorrhoea and anaerobes (BASHH)."
-  },
-  {
     "id": "sda0205a0",
     "lo": "y2-228-16",
     "q": "Thin grey fishy discharge with pH >4.5 suggests what?",
@@ -35548,16 +33268,6 @@
     "lvl": 2,
     "hint": "Supplies deltoid.",
     "why": "It wraps around the surgical neck; check the regimental badge area."
-  },
-  {
-    "id": "s597cb8f8",
-    "lo": "y2-228-20",
-    "q": "Which tendons are involved in de Quervain's tenosynovitis?",
-    "acc": "abductor pollicis longus / apl + extensor pollicis brevis / epb",
-    "model": "Abductor pollicis longus and extensor pollicis brevis.",
-    "lvl": 2,
-    "hint": "Two thumb tendons.",
-    "why": "First dorsal compartment; positive Finkelstein's test."
   },
   {
     "id": "sf0220428",
@@ -35700,16 +33410,6 @@
     "why": "Look for and treat the trigger."
   },
   {
-    "id": "saf5bd5b7",
-    "lo": "y2-229-3",
-    "q": "Which five features make up the Child–Pugh score?",
-    "acc": "bilirubin + albumin + inr + ascites + encephalopathy",
-    "model": "Bilirubin, albumin, INR (or PT), ascites, encephalopathy.",
-    "lvl": 2,
-    "hint": "Three blood tests, two clinical features.",
-    "why": "Grades cirrhosis severity (A–C)."
-  },
-  {
     "id": "s394629c4",
     "lo": "y2-229-3",
     "q": "Why do spider naevi and gynaecomastia occur in liver disease?",
@@ -35798,16 +33498,6 @@
     "lvl": 2,
     "hint": "A common myth.",
     "why": "NHS guidance: anyone can register without proof of address or ID."
-  },
-  {
-    "id": "s9d81d958",
-    "lo": "y2-229-5",
-    "q": "What is \"tri-morbidity\" in homeless health?",
-    "acc": "physical + mental + substance / drug / alcohol",
-    "model": "Coexisting physical illness, mental illness and substance misuse.",
-    "lvl": 2,
-    "hint": "Three kinds of illness together.",
-    "why": "Common in homeless people and needs joined-up care."
   },
   {
     "id": "sc8d2044b",
@@ -36010,16 +33700,6 @@
     "why": "Treat with IV antibiotics; give prophylaxis afterwards."
   },
   {
-    "id": "sa91c9336",
-    "lo": "y2-229-9",
-    "q": "Which clotting factors are vitamin K-dependent?",
-    "acc": "2 / ii + 7 / vii + 9 / ix + 10 / x",
-    "model": "II, VII, IX and X.",
-    "lvl": 2,
-    "hint": "The mnemonic is a year in the 1970s.",
-    "why": "The liver makes them; INR rises in liver failure and vitamin K deficiency."
-  },
-  {
     "id": "s6d000cd0",
     "lo": "y2-229-9",
     "q": "What does phase II drug metabolism do?",
@@ -36088,16 +33768,6 @@
     "lvl": 2,
     "hint": "Bile can't drain.",
     "why": "Conjugated bilirubin can't reach the gut; it's excreted in urine."
-  },
-  {
-    "id": "seec8ad5a",
-    "lo": "y2-229-10",
-    "q": "What is Charcot's triad?",
-    "acc": "fever + jaundice + pain / rigor + jaundice + ruq",
-    "model": "Fever (rigors), jaundice and RUQ pain.",
-    "lvl": 2,
-    "hint": "Three features of bile duct infection.",
-    "why": "Ascending cholangitis: an emergency needing antibiotics and biliary drainage."
   },
   {
     "id": "s079f02c9",
@@ -37030,16 +34700,6 @@
     "why": "Within 6 h, or up to 24 h if imaging shows salvageable brain."
   },
   {
-    "id": "saeb3370d",
-    "lo": "y2-231-1",
-    "q": "What antiplatelet regimen follows an ischaemic stroke?",
-    "acc": "aspirin + clopidogrel",
-    "model": "Aspirin 300 mg daily for 2 weeks, then clopidogrel 75 mg long term.",
-    "lvl": 2,
-    "hint": "One drug short term, another long term.",
-    "why": "Start once haemorrhage is excluded (24 h after thrombolysis)."
-  },
-  {
     "id": "s8b3befee",
     "lo": "y2-231-1",
     "q": "Within what time should a swallow screen be done after stroke?",
@@ -37088,16 +34748,6 @@
     "lvl": 2,
     "hint": "Four weeks.",
     "why": "DVLA rule for car licences; longer for HGV."
-  },
-  {
-    "id": "sfb94cd6f",
-    "lo": "y2-231-1",
-    "q": "How is warfarin reversed in intracerebral haemorrhage?",
-    "acc": "prothrombin complex / pcc / beriplex + vitamin k / vitamin k",
-    "model": "Prothrombin complex concentrate plus IV vitamin K.",
-    "lvl": 2,
-    "hint": "Concentrated clotting factors.",
-    "why": "Rapid reversal limits haematoma growth."
   },
   {
     "id": "sad893638",
@@ -37198,16 +34848,6 @@
     "lvl": 2,
     "hint": "Low sugar.",
     "why": "Always check glucose."
-  },
-  {
-    "id": "s2be01d2e",
-    "lo": "y2-231-3",
-    "q": "What are the three features of a TACS?",
-    "acc": "weakness + hemianopia + higher / hemiparesis + hemianopia + higher cortical",
-    "model": "Unilateral weakness/sensory loss, homonymous hemianopia and higher cortical dysfunction.",
-    "lvl": 2,
-    "hint": "Motor, visual and cortical.",
-    "why": "Oxford classification; all three = total anterior circulation stroke."
   },
   {
     "id": "s4d0c1e72",
@@ -37390,16 +35030,6 @@
     "why": "TNF blockade can reactivate TB; also check hepatitis B and C."
   },
   {
-    "id": "s3bb08a61",
-    "lo": "y2-237-2",
-    "q": "What triad defines Felty's syndrome?",
-    "acc": "splenomegaly + neutropenia",
-    "model": "RA, splenomegaly and neutropenia.",
-    "lvl": 2,
-    "hint": "An enlarged organ and low white cells.",
-    "why": "Risk of recurrent infections."
-  },
-  {
     "id": "s126a22f7",
     "lo": "y2-237-2",
     "q": "What X-ray finding is the earliest sign in RA?",
@@ -37438,16 +35068,6 @@
     "lvl": 2,
     "hint": "A bird's neck.",
     "why": "From tendon and ligament damage by synovitis."
-  },
-  {
-    "id": "se14f0277",
-    "lo": "y2-237-3",
-    "q": "What bone biochemistry is typical of osteomalacia?",
-    "acc": "low phosphate + high alp / alp + vitamin d",
-    "model": "Low or normal calcium, low phosphate, high ALP, low vitamin D, high PTH.",
-    "lvl": 2,
-    "hint": "Think mineralisation failure and a compensating gland.",
-    "why": "Vitamin D deficiency impairs mineralisation and triggers secondary hyperparathyroidism."
   },
   {
     "id": "se03056f7",
@@ -37590,16 +35210,6 @@
     "why": "ANA is sensitive but not specific; anti-dsDNA tracks activity."
   },
   {
-    "id": "s4880b230",
-    "lo": "y2-237-5",
-    "q": "What inflammatory marker pattern is typical of active SLE?",
-    "acc": "esr + crp / high esr + normal crp",
-    "model": "High ESR with normal CRP.",
-    "lvl": 2,
-    "hint": "One high, one normal.",
-    "why": "A raised CRP suggests infection or serositis."
-  },
-  {
     "id": "scae07373",
     "lo": "y2-237-5",
     "q": "Which drug should all SLE patients take unless contraindicated?",
@@ -37628,16 +35238,6 @@
     "lvl": 2,
     "hint": "Purple eyelids.",
     "why": "Screen for underlying cancer."
-  },
-  {
-    "id": "s16150f33",
-    "lo": "y2-237-5",
-    "q": "Which antibodies are found in Sjögren's syndrome?",
-    "acc": "ro + la / ssa / ssb",
-    "model": "Anti-Ro (SSA) and anti-La (SSB).",
-    "lvl": 2,
-    "hint": "Two short names.",
-    "why": "Anti-Ro in pregnancy risks congenital heart block."
   },
   {
     "id": "s913180f3",
@@ -37688,16 +35288,6 @@
     "lvl": 2,
     "hint": "Cytoplasmic.",
     "why": "MPA is usually p-ANCA (MPO)."
-  },
-  {
-    "id": "s26708786",
-    "lo": "y2-237-6",
-    "q": "Which organs does GPA classically affect?",
-    "acc": "upper airway + lung + kidney / sinus + lung + kidney",
-    "model": "Upper airway (sinuses, nose), lungs and kidneys.",
-    "lvl": 2,
-    "hint": "Saddle nose, haemoptysis, haematuria.",
-    "why": "Saddle nose, haemoptysis, rapidly progressive GN."
   },
   {
     "id": "se842cdbc",
@@ -38000,16 +35590,6 @@
     "why": "E.g. \"consistent with Achilles rupture; I'd refer to orthopaedics today\"."
   },
   {
-    "id": "sa72d8581",
-    "lo": "y2-238-1",
-    "q": "What are the three diagnostic criteria for DKA?",
-    "acc": "ketone + ph / bicarbonate / acidosis / acid",
-    "model": "Ketones ≥3 mmol/L, glucose >11 mmol/L (or known diabetes), and pH <7.3 and/or bicarbonate <15 mmol/L.",
-    "lvl": 2,
-    "hint": "Three biochemical abnormalities.",
-    "why": "JBDS criteria: ketonaemia, hyperglycaemia and acidosis."
-  },
-  {
     "id": "s468b2f44",
     "lo": "y2-238-1",
     "q": "What rate of fixed-rate IV insulin is used in DKA?",
@@ -38060,16 +35640,6 @@
     "why": "Glucose may be near-normal, so check ketones in unwell patients on these drugs."
   },
   {
-    "id": "s9cd835b6",
-    "lo": "y2-238-1",
-    "q": "What defines resolution of DKA?",
-    "acc": "ketone + ph / 0.6 + 7.3",
-    "model": "Ketones <0.6 mmol/L and pH >7.3.",
-    "lvl": 2,
-    "hint": "Two blood values back towards normal.",
-    "why": "Then switch to SC insulin with a meal."
-  },
-  {
     "id": "s6fe16f82",
     "lo": "y2-238-1",
     "q": "Which serious DKA complication mainly affects children?",
@@ -38098,16 +35668,6 @@
     "lvl": 2,
     "hint": "Time course.",
     "why": "Diagnose type 1 clinically and refer the same day."
-  },
-  {
-    "id": "s6783e534",
-    "lo": "y2-238-2",
-    "q": "Which antibodies support a type 1 diabetes diagnosis?",
-    "acc": "gad / ia 2 / znt8 / islet / insulin autoantibod",
-    "model": "GAD, IA-2, ZnT8 and insulin autoantibodies.",
-    "lvl": 2,
-    "hint": "Glutamic acid decarboxylase.",
-    "why": "Also low C-peptide; useful in atypical cases."
   },
   {
     "id": "s53fa9b6c",
@@ -38148,16 +35708,6 @@
     "lvl": 2,
     "hint": "Cell-mediated immunity.",
     "why": "Autoantibodies are markers rather than the main cause of damage."
-  },
-  {
-    "id": "sed5ed76d",
-    "lo": "y2-238-3",
-    "q": "Which HLA types increase type 1 diabetes risk?",
-    "acc": "dr3 / dr4",
-    "model": "HLA-DR3 and HLA-DR4.",
-    "lvl": 2,
-    "hint": "Two HLA-DR types.",
-    "why": "Genetic susceptibility plus environmental triggers."
   },
   {
     "id": "s8fac775a",
@@ -38568,16 +36118,6 @@
     "lvl": 2,
     "hint": "A day and a half.",
     "why": "Delays increase mortality."
-  },
-  {
-    "id": "s7f3e19de",
-    "lo": "y2-238-12",
-    "q": "How should a meniscal tear with an extension block be managed?",
-    "acc": "mri + orthopaed / urgent / mri",
-    "model": "Urgent MRI and orthopaedic referral.",
-    "lvl": 2,
-    "hint": "Imaging and surgeons.",
-    "why": "A bucket-handle tear may need early repair."
   },
   {
     "id": "s4d0e0120",
@@ -39060,16 +36600,6 @@
     "why": "Precipitated by dehydration, NSAIDs, ACE inhibitors and thiazides."
   },
   {
-    "id": "sd4691cb0",
-    "lo": "y2-239-11",
-    "q": "Which blood tests are monitored every 6 months on lithium?",
-    "acc": "u&e / egfr / renal / thyroid / tft / calcium",
-    "model": "Renal function (U&E/eGFR), thyroid function and calcium.",
-    "lvl": 2,
-    "hint": "Two organs lithium damages, plus a mineral.",
-    "why": "Lithium causes CKD, hypothyroidism and hyperparathyroidism."
-  },
-  {
     "id": "sc7e44f9b",
     "lo": "y2-239-11",
     "q": "What causes polyuria on lithium?",
@@ -39120,16 +36650,6 @@
     "why": "Usually 2–4 weeks; taper slowly to stop."
   },
   {
-    "id": "se8a80ea5",
-    "lo": "y2-239-11",
-    "q": "Which drugs increase lithium levels?",
-    "acc": "nsaid / ace / arb / thiazide / diuretic",
-    "model": "NSAIDs, ACE inhibitors, ARBs and thiazide diuretics.",
-    "lvl": 2,
-    "hint": "Common painkillers.",
-    "why": "They reduce renal lithium clearance."
-  },
-  {
     "id": "sa5825afb",
     "lo": "y2-239-11",
     "q": "Which section of the MHA covers irreversible treatments like psychosurgery?",
@@ -39138,16 +36658,6 @@
     "lvl": 2,
     "hint": "Fifty-seven.",
     "why": "Requires both consent and an independent second opinion."
-  },
-  {
-    "id": "sd259d095",
-    "lo": "y2-239-12",
-    "q": "Name the three components of anxiety.",
-    "acc": "physical + cognitive + behavioural",
-    "model": "Physical (autonomic), cognitive (worry) and behavioural (avoidance).",
-    "lvl": 2,
-    "hint": "Body, mind and actions.",
-    "why": "Each is a target for treatment."
   },
   {
     "id": "scdd2e061",
@@ -39510,26 +37020,6 @@
     "why": "It isn't a barrier to trauma-focused treatment."
   },
   {
-    "id": "s256a59f5",
-    "lo": "y2-239-23",
-    "q": "Name the three core symptom clusters of PTSD in ICD-11.",
-    "acc": "re experienc + avoid + threat / intrusion + avoidance + hyperarousal",
-    "model": "Re-experiencing, avoidance, and a sense of current threat (hyperarousal).",
-    "lvl": 2,
-    "hint": "Reliving, steering clear, staying alert.",
-    "why": "Lasting several weeks with functional impairment."
-  },
-  {
-    "id": "s25138bd2",
-    "lo": "y2-239-23",
-    "q": "What extra features define complex PTSD?",
-    "acc": "affect + self + relationship / dysregulation",
-    "model": "Affect dysregulation, negative self-concept and relationship difficulties.",
-    "lvl": 2,
-    "hint": "Three extra problems after prolonged trauma.",
-    "why": "Usually after prolonged or repeated trauma."
-  },
-  {
     "id": "s5ea5631c",
     "lo": "y2-239-24",
     "q": "What is first-line treatment for PTSD in adults?",
@@ -39708,16 +37198,6 @@
     "lvl": 2,
     "hint": "Around one in a hundred.",
     "why": "Diagnosed 3–4 times more often in boys; girls are under-recognised."
-  },
-  {
-    "id": "s3a6ae112",
-    "lo": "y2-240-3",
-    "q": "Name the two core domains of autism.",
-    "acc": "social + restrict / communication + repetitive",
-    "model": "Social communication/interaction difficulties and restricted, repetitive behaviours and interests.",
-    "lvl": 2,
-    "hint": "Interaction, and patterns of behaviour.",
-    "why": "Both must be present from early development."
   },
   {
     "id": "s7e748e94",
@@ -39938,16 +37418,6 @@
     "lvl": 2,
     "hint": "Fix it in place.",
     "why": "Prevent further slip; avoid weight-bearing."
-  },
-  {
-    "id": "sf2957b40",
-    "lo": "y2-240-8",
-    "q": "Which newborn tests screen for DDH?",
-    "acc": "barlow + ortolani",
-    "model": "Barlow and Ortolani tests.",
-    "lvl": 2,
-    "hint": "Two named manoeuvres.",
-    "why": "Ultrasound by 6 weeks if risk factors."
   },
   {
     "id": "s42d77a44",

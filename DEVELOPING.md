@@ -15,6 +15,7 @@ In this repo the page is split into files you can edit. A small Python script (P
 | `content/anatomy/` | One file per anatomy topic. |
 | `content/icm/` | One file per week of ICM learning outcomes. |
 | `content/icm-pages.json` | The pages the ICM tab shows, one per topic for each year, and which LOs go on each. |
+| `content/conditions.json` | The conditions from the GMC's MLA content map that quick notes are filed under in **My notes**. |
 | `content/drugs/` | One file per drug group. |
 | `content/quiz/` | `short-answer.json`, `numbers.json`, `ladders.json` (put-in-order questions) and `lists.json` (name everything on a list). |
 | `mac/` | The Mac app's fonts, icon, `Info.plist` and the "How to open" note that goes in the DMG. |
@@ -107,15 +108,19 @@ Every question has an `id` (unique, never reused, because people's quiz history 
 - **Ladders** (`ladders.json`): `title`, `steps` (in the right order), `whys` (one per step) and `decoys` (wrong next steps).
 - **Lists** (`lists.json`): `title` (the question), `hint`, `why`, and `items`, each `[as shown, accepted answers, note]` with alternatives separated by ` / `. `ordered` is `true` when the items must go in order, such as the steps of a routine. `also` lists other answers, separated by ` / `, that aren't on the list but aren't counted wrong either. For a list remembered by an acronym, `labels` gives each item's letter (for example `["S", "C", "R", "I", "P", "T", "+"]`); otherwise it's `null`.
 
+### Conditions for My notes
+
+`content/conditions.json` lists the headings people file their quick notes under, from the GMC's MLA content map. Each has `id` (never change it once in use: saved notes are filed by it), `name`, `group` (the body system it's listed under), `syn` (other names it goes by) and `keys` (words that suggest a note belongs under it). When someone writes a quick note, the app suggests a heading: naming a heading or one of its `syn` counts most, and `keys` words count for less.
+
 ### Generated fields
 
 The page's data also contains `plain` and `search` on each LO, `search` on each drug, and `hasNotes` on each week. `tools/build.py` works these out from the content, so they aren't in `content/` and never need editing.
 
 ## How the app saves progress
 
-Ratings, quiz history, edited notes and saved answers are stored in the browser's `localStorage`, under keys that start with `lorev:` (for example `lorev:conf` for ratings and `lorev:srs` for the quiz schedule). Nothing is sent anywhere.
+Ratings, quiz history, edited notes, saved answers, quick notes and the questions made from them are stored in the browser's `localStorage`, under keys that start with `lorev:` (for example `lorev:conf` for ratings and `lorev:srs` for the quiz schedule). Nothing is sent anywhere.
 
-When the page runs as a Claude artifact, `initSync()` in `app.js` also copies that progress to the viewer's Claude account, so it follows them between devices. Anywhere else, `window.claude` doesn't exist and that code does nothing. The Mac app sets `window.GEMREV_APP = true`, and a Windows build sets it to `"windows"`. The only effect is the wording on the quiz page: progress is saved "on this Mac" or "on this PC" instead of "in this browser".
+When the page runs as a Claude artifact, `initSync()` in `app.js` also copies that progress to the viewer's Claude account, so it follows them between devices. Anywhere else, `window.claude` doesn't exist and that code does nothing. The Mac app sets `window.GEMREV_APP = true`. The only effect is the wording on the quiz page: progress is saved "on this Mac" instead of "in this browser".
 
 ## Taking in a newer version of the artifact
 

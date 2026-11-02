@@ -1,0 +1,7008 @@
+[
+  {
+    "id": "abnormal-blood-film",
+    "name": "Abnormal blood film",
+    "group": "Blood and lymph",
+    "syn": [
+      "blood film"
+    ],
+    "keys": [
+      "target cells",
+      "schistocytes",
+      "spherocytes",
+      "bite cells",
+      "heinz bodies",
+      "howell-jolly bodies",
+      "teardrop cells",
+      "smudge cells",
+      "rouleaux",
+      "blasts"
+    ]
+  },
+  {
+    "id": "anaemia",
+    "name": "Anaemia",
+    "group": "Blood and lymph",
+    "syn": [
+      "iron deficiency anaemia",
+      "IDA",
+      "iron deficiency",
+      "anaemia of chronic disease",
+      "haemolytic anaemia",
+      "autoimmune haemolytic anaemia",
+      "AIHA",
+      "G6PD deficiency",
+      "hereditary spherocytosis"
+    ],
+    "keys": [
+      "ferritin",
+      "microcytic",
+      "macrocytic",
+      "normocytic",
+      "ferrous sulfate",
+      "ferrous fumarate",
+      "koilonychia",
+      "iv iron",
+      "reticulocytes",
+      "haptoglobin",
+      "direct antiglobulin test",
+      "coombs"
+    ]
+  },
+  {
+    "id": "coagulation-disorders",
+    "name": "Coagulation disorders",
+    "group": "Blood and lymph",
+    "syn": [
+      "haemophilia",
+      "haemophilia A",
+      "haemophilia B",
+      "von Willebrand disease",
+      "von Willebrand's disease",
+      "vWD",
+      "thrombophilia",
+      "factor V Leiden",
+      "protein C deficiency",
+      "protein S deficiency",
+      "antithrombin deficiency",
+      "antiphospholipid syndrome",
+      "APS"
+    ],
+    "keys": [
+      "factor viii",
+      "factor ix",
+      "haemarthrosis",
+      "prolonged aptt",
+      "desmopressin",
+      "lupus anticoagulant",
+      "anticardiolipin",
+      "vitamin k",
+      "prothrombin complex concentrate",
+      "inr"
+    ]
+  },
+  {
+    "id": "disseminated-intravascular-coagulation",
+    "name": "Disseminated intravascular coagulation",
+    "group": "Blood and lymph",
+    "syn": [
+      "DIC"
+    ],
+    "keys": [
+      "prolonged pt and aptt",
+      "low fibrinogen"
+    ]
+  },
+  {
+    "id": "haemoglobinopathies",
+    "name": "Haemoglobinopathies",
+    "group": "Blood and lymph",
+    "syn": [
+      "haemoglobinopathy",
+      "thalassaemia",
+      "beta thalassaemia",
+      "alpha thalassaemia"
+    ],
+    "keys": [
+      "hba2",
+      "iron chelation",
+      "desferrioxamine",
+      "haemoglobin electrophoresis"
+    ]
+  },
+  {
+    "id": "hyposplenism-splenectomy",
+    "name": "Hyposplenism / splenectomy",
+    "group": "Blood and lymph",
+    "syn": [
+      "hyposplenism",
+      "splenectomy",
+      "asplenia"
+    ],
+    "keys": [
+      "encapsulated organisms",
+      "pneumococcal vaccine",
+      "penicillin prophylaxis"
+    ]
+  },
+  {
+    "id": "idiopathic-thrombocytopenic-purpura",
+    "name": "Idiopathic thrombocytopenic purpura",
+    "group": "Blood and lymph",
+    "syn": [
+      "ITP",
+      "immune thrombocytopenia",
+      "immune thrombocytopenic purpura"
+    ],
+    "keys": [
+      "isolated thrombocytopenia"
+    ]
+  },
+  {
+    "id": "leukaemia",
+    "name": "Leukaemia",
+    "group": "Blood and lymph",
+    "syn": [
+      "acute myeloid leukaemia",
+      "AML",
+      "acute lymphoblastic leukaemia",
+      "ALL",
+      "chronic myeloid leukaemia",
+      "CML",
+      "chronic lymphocytic leukaemia",
+      "CLL"
+    ],
+    "keys": [
+      "auer rods",
+      "philadelphia chromosome",
+      "bcr-abl",
+      "imatinib",
+      "richter"
+    ]
+  },
+  {
+    "id": "lymphoma",
+    "name": "Lymphoma",
+    "group": "Blood and lymph",
+    "syn": [
+      "Hodgkin lymphoma",
+      "Hodgkin's lymphoma",
+      "non-Hodgkin lymphoma",
+      "NHL",
+      "diffuse large B-cell lymphoma",
+      "DLBCL",
+      "follicular lymphoma",
+      "Burkitt lymphoma"
+    ],
+    "keys": [
+      "reed-sternberg",
+      "alcohol-induced pain",
+      "abvd",
+      "b symptoms",
+      "r-chop",
+      "rituximab",
+      "starry sky"
+    ]
+  },
+  {
+    "id": "multiple-myeloma",
+    "name": "Multiple myeloma",
+    "group": "Blood and lymph",
+    "syn": [
+      "myeloma",
+      "MGUS",
+      "monoclonal gammopathy of undetermined significance"
+    ],
+    "keys": [
+      "crab",
+      "bence jones protein",
+      "paraprotein",
+      "serum electrophoresis",
+      "free light chains",
+      "lytic lesions",
+      "pepper-pot skull"
+    ]
+  },
+  {
+    "id": "myeloproliferative-disorders",
+    "name": "Myeloproliferative disorders",
+    "group": "Blood and lymph",
+    "syn": [
+      "essential thrombocythaemia",
+      "myelofibrosis",
+      "myelodysplastic syndrome",
+      "MDS"
+    ],
+    "keys": [
+      "jak2",
+      "dry tap"
+    ]
+  },
+  {
+    "id": "neutropenia",
+    "name": "Neutropenia",
+    "group": "Blood and lymph",
+    "syn": [
+      "neutropenic sepsis",
+      "febrile neutropenia"
+    ],
+    "keys": [
+      "neutrophils < 0.5",
+      "piperacillin with tazobactam",
+      "tazocin",
+      "g-csf"
+    ]
+  },
+  {
+    "id": "pancytopenia",
+    "name": "Pancytopenia",
+    "group": "Blood and lymph",
+    "syn": [
+      "aplastic anaemia",
+      "bone marrow failure"
+    ],
+    "keys": []
+  },
+  {
+    "id": "platelet-disorders",
+    "name": "Platelet disorders",
+    "group": "Blood and lymph",
+    "syn": [
+      "thrombocytosis",
+      "thrombocytopenia",
+      "thrombocytopaenia",
+      "low platelets",
+      "thrombotic thrombocytopenic purpura",
+      "TTP",
+      "haemolytic uraemic syndrome",
+      "HUS"
+    ],
+    "keys": [
+      "adamts13",
+      "plasma exchange",
+      "e. coli o157"
+    ]
+  },
+  {
+    "id": "polycythaemia",
+    "name": "Polycythaemia",
+    "group": "Blood and lymph",
+    "syn": [
+      "polycythaemia vera",
+      "polycythaemia rubra vera"
+    ],
+    "keys": [
+      "venesection",
+      "aquagenic pruritus",
+      "raised haematocrit"
+    ]
+  },
+  {
+    "id": "sickle-cell-disease",
+    "name": "Sickle cell disease",
+    "group": "Blood and lymph",
+    "syn": [
+      "sickle cell anaemia",
+      "sickle cell crisis",
+      "vaso-occlusive crisis",
+      "acute chest syndrome",
+      "sickle cell"
+    ],
+    "keys": [
+      "hbs",
+      "hydroxycarbamide",
+      "splenic sequestration",
+      "aplastic crisis"
+    ]
+  },
+  {
+    "id": "transfusion-reactions",
+    "name": "Transfusion reactions",
+    "group": "Blood and lymph",
+    "syn": [
+      "transfusion reaction",
+      "acute haemolytic transfusion reaction",
+      "TRALI",
+      "TACO",
+      "febrile non-haemolytic transfusion reaction",
+      "blood transfusion"
+    ],
+    "keys": [
+      "abo incompatibility",
+      "group and save",
+      "crossmatch",
+      "irradiated blood",
+      "ffp",
+      "cryoprecipitate",
+      "platelet transfusion"
+    ]
+  },
+  {
+    "id": "acne-vulgaris",
+    "name": "Acne vulgaris",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "acne"
+    ],
+    "keys": [
+      "comedones",
+      "benzoyl peroxide",
+      "topical retinoid",
+      "adapalene",
+      "lymecycline",
+      "isotretinoin",
+      "pregnancy prevention programme"
+    ]
+  },
+  {
+    "id": "atopic-dermatitis-eczema",
+    "name": "Atopic dermatitis / eczema",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "atopic dermatitis",
+      "eczema",
+      "atopic eczema",
+      "eczema herpeticum",
+      "seborrhoeic dermatitis",
+      "cradle cap"
+    ],
+    "keys": [
+      "emollients",
+      "topical steroids",
+      "flexural",
+      "fingertip unit",
+      "tacrolimus",
+      "punched-out erosions"
+    ]
+  },
+  {
+    "id": "benign-skin-lesion",
+    "name": "Benign skin lesion",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "melanocytic naevi",
+      "melanocytic naevus",
+      "mole",
+      "moles",
+      "epidermal cyst",
+      "epidermoid cyst",
+      "sebaceous cyst",
+      "dermatofibroma",
+      "seborrhoeic keratosis",
+      "seborrheic keratosis",
+      "seborrhoeic wart",
+      "actinic keratosis",
+      "solar keratosis"
+    ],
+    "keys": [
+      "stuck-on appearance",
+      "punctum",
+      "5-fluorouracil cream"
+    ]
+  },
+  {
+    "id": "burns",
+    "name": "Burns",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "burn"
+    ],
+    "keys": [
+      "parkland formula",
+      "rule of nines",
+      "lund and browder",
+      "full thickness",
+      "partial thickness",
+      "escharotomy"
+    ]
+  },
+  {
+    "id": "cellulitis",
+    "name": "Cellulitis",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "erysipelas"
+    ],
+    "keys": [
+      "flucloxacillin",
+      "eron classification",
+      "spreading erythema"
+    ]
+  },
+  {
+    "id": "contact-dermatitis",
+    "name": "Contact dermatitis",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "allergic contact dermatitis",
+      "irritant contact dermatitis"
+    ],
+    "keys": [
+      "patch testing"
+    ]
+  },
+  {
+    "id": "cutaneous-fungal-infection",
+    "name": "Cutaneous fungal infection",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "tinea",
+      "ringworm",
+      "tinea pedis",
+      "athlete's foot",
+      "tinea capitis",
+      "tinea corporis",
+      "onychomycosis",
+      "fungal nail infection",
+      "pityriasis versicolor"
+    ],
+    "keys": [
+      "terbinafine",
+      "skin scrapings",
+      "kerion"
+    ]
+  },
+  {
+    "id": "cutaneous-warts",
+    "name": "Cutaneous warts",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "warts",
+      "verruca",
+      "verrucae",
+      "viral warts",
+      "molluscum contagiosum",
+      "molluscum"
+    ],
+    "keys": [
+      "cryotherapy",
+      "salicylic acid",
+      "umbilicated papules"
+    ]
+  },
+  {
+    "id": "erythema-nodosum",
+    "name": "Erythema nodosum",
+    "group": "Skin and soft tissue",
+    "syn": [],
+    "keys": [
+      "tender red nodules on the shins"
+    ]
+  },
+  {
+    "id": "folliculitis-and-hidradenitis-suppurativa",
+    "name": "Folliculitis and hidradenitis suppurativa",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "folliculitis",
+      "hidradenitis suppurativa"
+    ],
+    "keys": []
+  },
+  {
+    "id": "haemangioma",
+    "name": "Haemangioma",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "infantile haemangioma",
+      "strawberry naevus"
+    ],
+    "keys": [
+      "propranolol for haemangioma"
+    ]
+  },
+  {
+    "id": "impetigo",
+    "name": "Impetigo",
+    "group": "Skin and soft tissue",
+    "syn": [],
+    "keys": [
+      "golden crust",
+      "honey-coloured crust",
+      "fusidic acid",
+      "hydrogen peroxide cream"
+    ]
+  },
+  {
+    "id": "lichen-planus",
+    "name": "Lichen planus",
+    "group": "Skin and soft tissue",
+    "syn": [],
+    "keys": [
+      "wickham's striae",
+      "purple polygonal papules"
+    ]
+  },
+  {
+    "id": "lipoma",
+    "name": "Lipoma",
+    "group": "Skin and soft tissue",
+    "syn": [],
+    "keys": [
+      "soft mobile lump"
+    ]
+  },
+  {
+    "id": "malignant-pre-malignant-skin-lesions",
+    "name": "Malignant / pre-malignant skin lesions",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "Bowen's disease",
+      "Bowen disease",
+      "malignant melanoma",
+      "melanoma",
+      "basal cell carcinoma",
+      "BCC",
+      "rodent ulcer",
+      "squamous cell carcinoma of the skin",
+      "cutaneous SCC",
+      "keratoacanthoma",
+      "skin cancer"
+    ],
+    "keys": [
+      "abcde",
+      "breslow thickness",
+      "7-point checklist",
+      "sentinel node",
+      "pearly",
+      "rolled edge",
+      "mohs surgery"
+    ]
+  },
+  {
+    "id": "necrotising-fasciitis",
+    "name": "Necrotising fasciitis",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "nec fasc"
+    ],
+    "keys": [
+      "pain out of proportion",
+      "crepitus",
+      "surgical debridement"
+    ]
+  },
+  {
+    "id": "pressure-sores",
+    "name": "Pressure sores",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "pressure ulcer",
+      "pressure ulcers",
+      "pressure sore",
+      "bed sore",
+      "bed sores"
+    ],
+    "keys": [
+      "waterlow",
+      "braden scale"
+    ]
+  },
+  {
+    "id": "psoriasis",
+    "name": "Psoriasis",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "plaque psoriasis",
+      "guttate psoriasis"
+    ],
+    "keys": [
+      "extensor surfaces",
+      "silvery scale",
+      "koebner",
+      "auspitz",
+      "calcipotriol",
+      "coal tar",
+      "phototherapy"
+    ]
+  },
+  {
+    "id": "rosacea",
+    "name": "Rosacea",
+    "group": "Skin and soft tissue",
+    "syn": [],
+    "keys": [
+      "flushing",
+      "ivermectin cream",
+      "brimonidine",
+      "rhinophyma"
+    ]
+  },
+  {
+    "id": "scabies",
+    "name": "Scabies",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "head lice",
+      "pediculosis"
+    ],
+    "keys": [
+      "burrows",
+      "permethrin",
+      "malathion",
+      "finger webs",
+      "treat the household",
+      "dimeticone"
+    ]
+  },
+  {
+    "id": "skin-manifestations-of-systemic-disease",
+    "name": "Skin manifestations of systemic disease",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "acanthosis nigricans",
+      "livedo reticularis",
+      "petechiae",
+      "purpura",
+      "pyoderma gangrenosum",
+      "erythema multiforme",
+      "dermatitis herpetiformis",
+      "pemphigus vulgaris",
+      "pemphigus",
+      "bullous pemphigoid",
+      "pemphigoid",
+      "vitiligo",
+      "pityriasis rosea"
+    ],
+    "keys": [
+      "target lesions",
+      "flaccid blisters",
+      "tense blisters",
+      "herald patch"
+    ]
+  },
+  {
+    "id": "skin-ulcers",
+    "name": "Skin ulcers",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "arterial ulcer",
+      "venous ulcer",
+      "venous leg ulcer",
+      "neuropathic ulcer",
+      "leg ulcer",
+      "diabetic foot ulcer"
+    ],
+    "keys": [
+      "gaiter area",
+      "compression bandaging",
+      "lipodermatosclerosis",
+      "haemosiderin"
+    ]
+  },
+  {
+    "id": "stevens-johnson-syndrome-toxic-epidermal-necrolysis",
+    "name": "Stevens-Johnson syndrome / toxic epidermal necrolysis",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "Stevens-Johnson syndrome",
+      "Stevens-Johnson",
+      "SJS",
+      "toxic epidermal necrolysis"
+    ],
+    "keys": [
+      "nikolsky's sign",
+      "mucosal involvement"
+    ]
+  },
+  {
+    "id": "urticaria",
+    "name": "Urticaria",
+    "group": "Skin and soft tissue",
+    "syn": [
+      "hives",
+      "angioedema"
+    ],
+    "keys": [
+      "wheals",
+      "non-sedating antihistamine",
+      "cetirizine",
+      "fexofenadine"
+    ]
+  },
+  {
+    "id": "acute-glaucoma",
+    "name": "Acute glaucoma",
+    "group": "Eye",
+    "syn": [
+      "acute angle-closure glaucoma",
+      "angle closure glaucoma",
+      "AACG"
+    ],
+    "keys": [
+      "fixed mid-dilated pupil",
+      "halos around lights",
+      "hazy cornea",
+      "pilocarpine",
+      "acetazolamide",
+      "laser iridotomy"
+    ]
+  },
+  {
+    "id": "benign-eyelid-disorders",
+    "name": "Benign eyelid disorders",
+    "group": "Eye",
+    "syn": [
+      "blepharitis",
+      "ectropion",
+      "entropion",
+      "chalazion",
+      "meibomian cyst",
+      "hordeolum",
+      "stye"
+    ],
+    "keys": [
+      "lid hygiene",
+      "warm compresses"
+    ]
+  },
+  {
+    "id": "cataracts",
+    "name": "Cataracts",
+    "group": "Eye",
+    "syn": [
+      "cataract"
+    ],
+    "keys": [
+      "lens opacity",
+      "glare",
+      "loss of red reflex",
+      "phacoemulsification"
+    ]
+  },
+  {
+    "id": "central-retinal-arterial-occlusion",
+    "name": "Central retinal arterial occlusion",
+    "group": "Eye",
+    "syn": [
+      "central retinal artery occlusion",
+      "CRAO",
+      "retinal artery occlusion"
+    ],
+    "keys": [
+      "cherry red spot",
+      "sudden painless visual loss"
+    ]
+  },
+  {
+    "id": "central-retinal-vein-occlusion",
+    "name": "Central retinal vein occlusion",
+    "group": "Eye",
+    "syn": [
+      "CRVO",
+      "retinal vein occlusion",
+      "branch retinal vein occlusion"
+    ],
+    "keys": [
+      "stormy sunset",
+      "blood and thunder"
+    ]
+  },
+  {
+    "id": "chronic-glaucoma",
+    "name": "Chronic glaucoma",
+    "group": "Eye",
+    "syn": [
+      "open-angle glaucoma",
+      "primary open-angle glaucoma",
+      "POAG",
+      "chronic open-angle glaucoma",
+      "glaucoma"
+    ],
+    "keys": [
+      "optic disc cupping",
+      "peripheral field loss",
+      "latanoprost",
+      "prostaglandin analogue drops",
+      "timolol",
+      "intraocular pressure"
+    ]
+  },
+  {
+    "id": "conjunctivitis",
+    "name": "Conjunctivitis",
+    "group": "Eye",
+    "syn": [
+      "bacterial conjunctivitis",
+      "viral conjunctivitis",
+      "allergic conjunctivitis"
+    ],
+    "keys": [
+      "sticky eye",
+      "chloramphenicol drops",
+      "adenovirus"
+    ]
+  },
+  {
+    "id": "corneal-ulcer-abrasion",
+    "name": "Corneal ulcer / abrasion",
+    "group": "Eye",
+    "syn": [
+      "corneal ulcer",
+      "corneal abrasion"
+    ],
+    "keys": [
+      "fluorescein"
+    ]
+  },
+  {
+    "id": "hypertensive-retinopathy",
+    "name": "Hypertensive retinopathy",
+    "group": "Eye",
+    "syn": [],
+    "keys": [
+      "av nipping",
+      "silver wiring",
+      "keith-wagener"
+    ]
+  },
+  {
+    "id": "infective-keratitis",
+    "name": "Infective keratitis",
+    "group": "Eye",
+    "syn": [
+      "keratitis",
+      "herpes simplex keratitis",
+      "dendritic ulcer",
+      "contact lens keratitis"
+    ],
+    "keys": [
+      "acanthamoeba"
+    ]
+  },
+  {
+    "id": "inflammatory-conditions-of-the-eye",
+    "name": "Inflammatory conditions of the eye",
+    "group": "Eye",
+    "syn": [
+      "scleritis",
+      "episcleritis",
+      "uveitis",
+      "anterior uveitis",
+      "iritis"
+    ],
+    "keys": [
+      "ciliary flush",
+      "hypopyon",
+      "irregular pupil",
+      "steroid drops",
+      "cycloplegic"
+    ]
+  },
+  {
+    "id": "macular-degeneration",
+    "name": "Macular degeneration",
+    "group": "Eye",
+    "syn": [
+      "age-related macular degeneration",
+      "AMD",
+      "ARMD",
+      "wet AMD",
+      "dry AMD"
+    ],
+    "keys": [
+      "drusen",
+      "anti-vegf",
+      "ranibizumab",
+      "amsler grid",
+      "metamorphopsia",
+      "central vision loss"
+    ]
+  },
+  {
+    "id": "optic-neuritis",
+    "name": "Optic neuritis",
+    "group": "Eye",
+    "syn": [],
+    "keys": [
+      "painful eye movements",
+      "red desaturation",
+      "rapd",
+      "relative afferent pupillary defect"
+    ]
+  },
+  {
+    "id": "papilloedema",
+    "name": "Papilloedema",
+    "group": "Eye",
+    "syn": [],
+    "keys": [
+      "swollen optic disc"
+    ]
+  },
+  {
+    "id": "periorbital-and-orbital-cellulitis",
+    "name": "Periorbital and orbital cellulitis",
+    "group": "Eye",
+    "syn": [
+      "periorbital cellulitis",
+      "orbital cellulitis",
+      "preseptal cellulitis"
+    ],
+    "keys": [
+      "proptosis",
+      "ophthalmoplegia",
+      "ct orbits"
+    ]
+  },
+  {
+    "id": "retinal-detachment",
+    "name": "Retinal detachment",
+    "group": "Eye",
+    "syn": [
+      "detached retina"
+    ],
+    "keys": [
+      "flashes and floaters",
+      "curtain over vision"
+    ]
+  },
+  {
+    "id": "subconjunctival-haemorrhage",
+    "name": "Subconjunctival haemorrhage",
+    "group": "Eye",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "visual-field-defects",
+    "name": "Visual field defects",
+    "group": "Eye",
+    "syn": [
+      "visual field defect",
+      "bitemporal hemianopia",
+      "homonymous hemianopia",
+      "quadrantanopia",
+      "scotoma"
+    ],
+    "keys": []
+  },
+  {
+    "id": "acromegaly",
+    "name": "Acromegaly",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "gigantism"
+    ],
+    "keys": [
+      "igf-1",
+      "growth hormone",
+      "octreotide",
+      "spade-like hands",
+      "prognathism"
+    ]
+  },
+  {
+    "id": "adrenal-insufficiency",
+    "name": "Adrenal insufficiency",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "primary adrenal insufficiency",
+      "secondary adrenal insufficiency",
+      "Addison's disease",
+      "Addison disease",
+      "Addison's",
+      "Addisonian crisis",
+      "adrenal crisis",
+      "congenital adrenal hyperplasia",
+      "CAH"
+    ],
+    "keys": [
+      "short synacthen test",
+      "hyperpigmentation",
+      "hydrocortisone",
+      "fludrocortisone",
+      "steroid sick day rules",
+      "21-hydroxylase"
+    ]
+  },
+  {
+    "id": "arginine-vasopressin-deficiency-resistance",
+    "name": "Arginine vasopressin deficiency / resistance",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "diabetes insipidus",
+      "cranial diabetes insipidus",
+      "nephrogenic diabetes insipidus",
+      "arginine vasopressin deficiency",
+      "arginine vasopressin resistance"
+    ],
+    "keys": [
+      "water deprivation test",
+      "desmopressin",
+      "polyuria polydipsia"
+    ]
+  },
+  {
+    "id": "cushing-syndrome",
+    "name": "Cushing syndrome",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "Cushing's syndrome",
+      "Cushing's disease",
+      "Cushing disease",
+      "Cushing's",
+      "hypercortisolism"
+    ],
+    "keys": [
+      "dexamethasone suppression test",
+      "24-hour urinary cortisol",
+      "moon face",
+      "buffalo hump",
+      "purple striae",
+      "acth"
+    ]
+  },
+  {
+    "id": "diabetes-mellitus",
+    "name": "Diabetes mellitus",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "diabetes",
+      "type 1 diabetes",
+      "T1DM",
+      "type 2 diabetes",
+      "T2DM",
+      "type 1 diabetes mellitus",
+      "type 2 diabetes mellitus"
+    ],
+    "keys": [
+      "metformin",
+      "hba1c",
+      "48 mmol",
+      "sglt2 inhibitor",
+      "dapagliflozin",
+      "empagliflozin",
+      "gliclazide",
+      "sulfonylurea",
+      "dpp-4 inhibitor",
+      "sitagliptin",
+      "glp-1",
+      "semaglutide",
+      "pioglitazone",
+      "ogtt",
+      "basal bolus",
+      "gad antibodies",
+      "c-peptide",
+      "insulin pump"
+    ]
+  },
+  {
+    "id": "diabetic-ketoacidosis",
+    "name": "Diabetic ketoacidosis",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "DKA"
+    ],
+    "keys": [
+      "ketones",
+      "fixed rate insulin",
+      "0.1 units/kg",
+      "kussmaul breathing",
+      "cerebral oedema"
+    ]
+  },
+  {
+    "id": "diabetic-nephropathy",
+    "name": "Diabetic nephropathy",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "diabetic kidney disease"
+    ],
+    "keys": []
+  },
+  {
+    "id": "diabetic-neuropathy",
+    "name": "Diabetic neuropathy",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "diabetic peripheral neuropathy",
+      "Charcot foot",
+      "diabetic foot"
+    ],
+    "keys": [
+      "monofilament"
+    ]
+  },
+  {
+    "id": "diabetic-retinopathy",
+    "name": "Diabetic retinopathy",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "diabetic maculopathy"
+    ],
+    "keys": [
+      "cotton wool spots",
+      "dot and blot haemorrhages",
+      "hard exudates",
+      "neovascularisation",
+      "panretinal photocoagulation"
+    ]
+  },
+  {
+    "id": "graves-disease",
+    "name": "Graves disease",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "Graves' disease",
+      "Graves",
+      "thyroid eye disease",
+      "Graves' ophthalmopathy"
+    ],
+    "keys": [
+      "tsh receptor antibodies",
+      "trab",
+      "exophthalmos",
+      "pretibial myxoedema"
+    ]
+  },
+  {
+    "id": "haemochromatosis",
+    "name": "Haemochromatosis",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "hereditary haemochromatosis"
+    ],
+    "keys": [
+      "transferrin saturation",
+      "hfe",
+      "c282y",
+      "venesection",
+      "bronze diabetes"
+    ]
+  },
+  {
+    "id": "hyperlipidaemia",
+    "name": "Hyperlipidaemia",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "hypercholesterolaemia",
+      "high cholesterol",
+      "familial hypercholesterolaemia",
+      "dyslipidaemia"
+    ],
+    "keys": [
+      "qrisk",
+      "qrisk3",
+      "atorvastatin",
+      "lipid profile",
+      "ldl",
+      "xanthelasma",
+      "tendon xanthoma",
+      "ezetimibe"
+    ]
+  },
+  {
+    "id": "hyperosmolar-hyperglycaemic-state",
+    "name": "Hyperosmolar hyperglycaemic state",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "HHS",
+      "HONK",
+      "hyperosmolar non-ketotic"
+    ],
+    "keys": [
+      "serum osmolality > 320"
+    ]
+  },
+  {
+    "id": "hyperparathyroidism-hypoparathyroidism",
+    "name": "Hyperparathyroidism / hypoparathyroidism",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "hyperparathyroidism",
+      "hypoparathyroidism",
+      "primary hyperparathyroidism",
+      "secondary hyperparathyroidism",
+      "tertiary hyperparathyroidism"
+    ],
+    "keys": [
+      "pth",
+      "parathyroid adenoma",
+      "parathyroidectomy",
+      "sestamibi"
+    ]
+  },
+  {
+    "id": "hyperprolactinaemia",
+    "name": "Hyperprolactinaemia",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "prolactinoma"
+    ],
+    "keys": [
+      "cabergoline",
+      "bromocriptine",
+      "galactorrhoea"
+    ]
+  },
+  {
+    "id": "hyperthyroidism-thyrotoxicosis",
+    "name": "Hyperthyroidism / thyrotoxicosis",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "hyperthyroidism",
+      "thyrotoxicosis",
+      "overactive thyroid",
+      "toxic multinodular goitre",
+      "thyroid storm"
+    ],
+    "keys": [
+      "carbimazole",
+      "propylthiouracil",
+      "radioiodine",
+      "agranulocytosis"
+    ]
+  },
+  {
+    "id": "hypoglycaemia",
+    "name": "Hypoglycaemia",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "hypo",
+      "low blood sugar"
+    ],
+    "keys": [
+      "glucogel",
+      "glucagon",
+      "hypoglycaemia unawareness"
+    ]
+  },
+  {
+    "id": "hypopituitarism",
+    "name": "Hypopituitarism",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "Sheehan's syndrome",
+      "Sheehan syndrome",
+      "pituitary apoplexy"
+    ],
+    "keys": []
+  },
+  {
+    "id": "hypothyroidism",
+    "name": "Hypothyroidism",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "underactive thyroid",
+      "Hashimoto's thyroiditis",
+      "Hashimoto's",
+      "myxoedema"
+    ],
+    "keys": [
+      "levothyroxine",
+      "raised tsh",
+      "anti-tpo",
+      "thyroid peroxidase",
+      "cold intolerance"
+    ]
+  },
+  {
+    "id": "metabolic-syndrome",
+    "name": "Metabolic syndrome",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "syndrome X"
+    ],
+    "keys": [
+      "insulin resistance",
+      "central obesity"
+    ]
+  },
+  {
+    "id": "phaeochromocytoma",
+    "name": "Phaeochromocytoma",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "phaeo",
+      "pheochromocytoma"
+    ],
+    "keys": [
+      "metanephrines",
+      "catecholamines",
+      "phenoxybenzamine",
+      "alpha before beta"
+    ]
+  },
+  {
+    "id": "pituitary-tumours",
+    "name": "Pituitary tumours",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "pituitary adenoma",
+      "pituitary tumour"
+    ],
+    "keys": [
+      "transsphenoidal"
+    ]
+  },
+  {
+    "id": "prediabetes",
+    "name": "Prediabetes",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "pre-diabetes",
+      "impaired fasting glucose",
+      "impaired glucose tolerance",
+      "non-diabetic hyperglycaemia"
+    ],
+    "keys": []
+  },
+  {
+    "id": "primary-aldosteronism",
+    "name": "Primary aldosteronism",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "Conn's syndrome",
+      "Conn syndrome",
+      "Conn's",
+      "primary hyperaldosteronism",
+      "hyperaldosteronism"
+    ],
+    "keys": [
+      "aldosterone renin ratio",
+      "adrenal adenoma"
+    ]
+  },
+  {
+    "id": "refeeding-syndrome",
+    "name": "Refeeding syndrome",
+    "group": "Endocrine and metabolic",
+    "syn": [],
+    "keys": [
+      "hypophosphataemia",
+      "pabrinex"
+    ]
+  },
+  {
+    "id": "syndrome-of-inappropriate-antidiuretic-hormone-secretion",
+    "name": "Syndrome of inappropriate antidiuretic hormone secretion",
+    "group": "Endocrine and metabolic",
+    "syn": [
+      "SIADH",
+      "syndrome of inappropriate ADH"
+    ],
+    "keys": [
+      "euvolaemic hyponatraemia",
+      "concentrated urine",
+      "tolvaptan",
+      "demeclocycline"
+    ]
+  },
+  {
+    "id": "acute-coronary-syndromes",
+    "name": "Acute coronary syndromes",
+    "group": "Heart and vasculature",
+    "syn": [
+      "acute coronary syndrome",
+      "ACS",
+      "myocardial infarction",
+      "MI",
+      "STEMI",
+      "NSTEMI",
+      "unstable angina",
+      "heart attack",
+      "ST elevation",
+      "ST depression"
+    ],
+    "keys": [
+      "troponin",
+      "primary pci",
+      "pci",
+      "thrombolysis",
+      "ticagrelor",
+      "prasugrel",
+      "grace score",
+      "crushing chest pain",
+      "dual antiplatelet",
+      "coronary angiography"
+    ]
+  },
+  {
+    "id": "aneurysms-ischaemic-limb-and-occlusions",
+    "name": "Aneurysms, ischaemic limb and occlusions",
+    "group": "Heart and vasculature",
+    "syn": [
+      "acute limb ischaemia",
+      "acute ischaemic limb",
+      "critical limb ischaemia",
+      "popliteal aneurysm"
+    ],
+    "keys": [
+      "6 ps",
+      "perishingly cold",
+      "embolectomy"
+    ]
+  },
+  {
+    "id": "aortic-aneurysm",
+    "name": "Aortic aneurysm",
+    "group": "Heart and vasculature",
+    "syn": [
+      "abdominal aortic aneurysm",
+      "AAA",
+      "ruptured AAA",
+      "thoracic aortic aneurysm"
+    ],
+    "keys": [
+      "pulsatile expansile mass",
+      "evar",
+      "aaa screening",
+      "5.5 cm"
+    ]
+  },
+  {
+    "id": "aortic-dissection",
+    "name": "Aortic dissection",
+    "group": "Heart and vasculature",
+    "syn": [
+      "dissection of the aorta"
+    ],
+    "keys": [
+      "tearing pain",
+      "radiating to the back",
+      "stanford",
+      "debakey",
+      "widened mediastinum",
+      "difference between arms"
+    ]
+  },
+  {
+    "id": "aortic-valve-disease",
+    "name": "Aortic valve disease",
+    "group": "Heart and vasculature",
+    "syn": [
+      "aortic stenosis",
+      "aortic regurgitation",
+      "AR",
+      "aortic incompetence"
+    ],
+    "keys": [
+      "ejection systolic murmur",
+      "slow rising pulse",
+      "narrow pulse pressure",
+      "tavi",
+      "savr",
+      "early diastolic murmur",
+      "collapsing pulse",
+      "wide pulse pressure",
+      "bicuspid aortic valve"
+    ]
+  },
+  {
+    "id": "arterial-thrombosis-embolism",
+    "name": "Arterial thrombosis / embolism",
+    "group": "Heart and vasculature",
+    "syn": [
+      "arterial thrombosis",
+      "arterial embolism"
+    ],
+    "keys": []
+  },
+  {
+    "id": "bradyarrhythmias",
+    "name": "Bradyarrhythmias",
+    "group": "Heart and vasculature",
+    "syn": [
+      "bradycardia",
+      "sinus bradycardia",
+      "sick sinus syndrome",
+      "heart block",
+      "AV block",
+      "atrioventricular block",
+      "first degree heart block",
+      "Mobitz",
+      "Wenckebach",
+      "complete heart block",
+      "third degree heart block",
+      "bundle branch block",
+      "LBBB",
+      "RBBB"
+    ],
+    "keys": [
+      "prolonged pr",
+      "dropped beats",
+      "pacemaker",
+      "atropine",
+      "transcutaneous pacing",
+      "av dissociation"
+    ]
+  },
+  {
+    "id": "cardiac-arrest",
+    "name": "Cardiac arrest",
+    "group": "Heart and vasculature",
+    "syn": [
+      "cardiopulmonary arrest",
+      "pulseless electrical activity",
+      "PEA",
+      "asystole"
+    ],
+    "keys": [
+      "advanced life support",
+      "cpr",
+      "shockable",
+      "non-shockable",
+      "4 hs and 4 ts",
+      "adrenaline 1 mg",
+      "rosc",
+      "30:2",
+      "defibrillation"
+    ]
+  },
+  {
+    "id": "cardiomyopathy",
+    "name": "Cardiomyopathy",
+    "group": "Heart and vasculature",
+    "syn": [
+      "hypertrophic cardiomyopathy",
+      "HCM",
+      "HOCM",
+      "dilated cardiomyopathy",
+      "DCM",
+      "restrictive cardiomyopathy",
+      "takotsubo cardiomyopathy"
+    ],
+    "keys": [
+      "septal hypertrophy",
+      "sudden cardiac death",
+      "young athlete"
+    ]
+  },
+  {
+    "id": "carotid-dissection",
+    "name": "Carotid dissection",
+    "group": "Heart and vasculature",
+    "syn": [
+      "carotid artery dissection",
+      "vertebral artery dissection"
+    ],
+    "keys": []
+  },
+  {
+    "id": "congenital-heart-disease",
+    "name": "Congenital heart disease",
+    "group": "Heart and vasculature",
+    "syn": [
+      "ventricular septal defect",
+      "VSD",
+      "atrial septal defect",
+      "patent ductus arteriosus",
+      "PDA",
+      "tetralogy of Fallot",
+      "transposition of the great arteries",
+      "coarctation of the aorta"
+    ],
+    "keys": [
+      "cyanotic",
+      "acyanotic",
+      "machinery murmur",
+      "boot-shaped heart",
+      "tet spells",
+      "eisenmenger"
+    ]
+  },
+  {
+    "id": "deep-vein-thrombosis",
+    "name": "Deep vein thrombosis",
+    "group": "Heart and vasculature",
+    "syn": [
+      "DVT",
+      "venous thromboembolism",
+      "VTE"
+    ],
+    "keys": [
+      "wells score",
+      "d-dimer",
+      "compression ultrasound",
+      "calf swelling",
+      "apixaban",
+      "rivaroxaban",
+      "provoked",
+      "unprovoked",
+      "thromboprophylaxis"
+    ]
+  },
+  {
+    "id": "gangrene",
+    "name": "Gangrene",
+    "group": "Heart and vasculature",
+    "syn": [
+      "wet gangrene",
+      "dry gangrene",
+      "gas gangrene"
+    ],
+    "keys": []
+  },
+  {
+    "id": "heart-failure",
+    "name": "Heart failure",
+    "group": "Heart and vasculature",
+    "syn": [
+      "HF",
+      "congestive cardiac failure",
+      "CCF",
+      "left ventricular failure",
+      "LVF",
+      "HFrEF",
+      "HFpEF",
+      "cardiac failure"
+    ],
+    "keys": [
+      "bnp",
+      "nt-probnp",
+      "ejection fraction",
+      "orthopnoea",
+      "paroxysmal nocturnal dyspnoea",
+      "pnd",
+      "sacubitril",
+      "entresto",
+      "cardiomegaly",
+      "kerley b lines",
+      "bat wing",
+      "pitting oedema"
+    ]
+  },
+  {
+    "id": "hypertension",
+    "name": "Hypertension",
+    "group": "Heart and vasculature",
+    "syn": [
+      "HTN",
+      "high blood pressure",
+      "essential hypertension",
+      "secondary hypertension",
+      "hypertensive emergency",
+      "malignant hypertension",
+      "accelerated hypertension"
+    ],
+    "keys": [
+      "abpm",
+      "hbpm",
+      "amlodipine",
+      "ramipril",
+      "indapamide",
+      "target organ damage",
+      "clinic blood pressure",
+      "140/90",
+      "180/120"
+    ]
+  },
+  {
+    "id": "infective-endocarditis",
+    "name": "Infective endocarditis",
+    "group": "Heart and vasculature",
+    "syn": [
+      "endocarditis",
+      "bacterial endocarditis"
+    ],
+    "keys": [
+      "duke criteria",
+      "vegetation",
+      "janeway lesions",
+      "osler nodes",
+      "roth spots",
+      "splinter haemorrhages",
+      "streptococcus viridans",
+      "ivdu",
+      "transoesophageal echo"
+    ]
+  },
+  {
+    "id": "ischaemic-heart-disease",
+    "name": "Ischaemic heart disease",
+    "group": "Heart and vasculature",
+    "syn": [
+      "stable angina",
+      "angina pectoris",
+      "angina",
+      "coronary artery disease",
+      "IHD"
+    ],
+    "keys": [
+      "exertional chest pain",
+      "gtn spray",
+      "isosorbide mononitrate",
+      "ivabradine",
+      "ranolazine",
+      "nicorandil",
+      "ct coronary angiography",
+      "cabg"
+    ]
+  },
+  {
+    "id": "mitral-valve-disease",
+    "name": "Mitral valve disease",
+    "group": "Heart and vasculature",
+    "syn": [
+      "mitral stenosis",
+      "mitral regurgitation",
+      "MR",
+      "mitral incompetence",
+      "mitral valve prolapse",
+      "MVP",
+      "rheumatic heart disease",
+      "rheumatic fever"
+    ],
+    "keys": [
+      "mid-diastolic murmur",
+      "opening snap",
+      "malar flush",
+      "pansystolic murmur",
+      "radiates to the axilla",
+      "mid-systolic click",
+      "jones criteria"
+    ]
+  },
+  {
+    "id": "myocarditis",
+    "name": "Myocarditis",
+    "group": "Heart and vasculature",
+    "syn": [
+      "viral myocarditis"
+    ],
+    "keys": [
+      "coxsackie"
+    ]
+  },
+  {
+    "id": "orthostatic-postural-hypotension",
+    "name": "Orthostatic / postural hypotension",
+    "group": "Heart and vasculature",
+    "syn": [
+      "orthostatic hypotension",
+      "postural hypotension"
+    ],
+    "keys": [
+      "lying and standing blood pressure",
+      "midodrine",
+      "fludrocortisone"
+    ]
+  },
+  {
+    "id": "pericardial-disease",
+    "name": "Pericardial disease",
+    "group": "Heart and vasculature",
+    "syn": [
+      "pericarditis",
+      "acute pericarditis",
+      "pericardial effusion",
+      "cardiac tamponade",
+      "tamponade",
+      "PR depression",
+      "saddle-shaped ST elevation"
+    ],
+    "keys": [
+      "pericardial rub",
+      "sitting forward",
+      "colchicine",
+      "beck's triad",
+      "pulsus paradoxus",
+      "electrical alternans",
+      "pericardiocentesis"
+    ]
+  },
+  {
+    "id": "peripheral-vascular-disease",
+    "name": "Peripheral vascular disease",
+    "group": "Heart and vasculature",
+    "syn": [
+      "PVD",
+      "peripheral arterial disease",
+      "PAD",
+      "intermittent claudication",
+      "claudication"
+    ],
+    "keys": [
+      "abpi",
+      "ankle brachial pressure index",
+      "buerger's test",
+      "rest pain",
+      "naftidrofuryl"
+    ]
+  },
+  {
+    "id": "pulmonary-embolism",
+    "name": "Pulmonary embolism",
+    "group": "Heart and vasculature",
+    "syn": [
+      "PE",
+      "pulmonary embolus",
+      "massive PE"
+    ],
+    "keys": [
+      "wells score",
+      "ctpa",
+      "v/q scan",
+      "perc",
+      "s1q3t3",
+      "pleuritic chest pain",
+      "haemoptysis",
+      "d-dimer"
+    ]
+  },
+  {
+    "id": "pulmonary-hypertension",
+    "name": "Pulmonary hypertension",
+    "group": "Heart and vasculature",
+    "syn": [
+      "cor pulmonale"
+    ],
+    "keys": [
+      "loud p2",
+      "right ventricular heave",
+      "sildenafil",
+      "bosentan"
+    ]
+  },
+  {
+    "id": "right-heart-valve-disease",
+    "name": "Right heart valve disease",
+    "group": "Heart and vasculature",
+    "syn": [
+      "tricuspid regurgitation",
+      "TR",
+      "tricuspid incompetence",
+      "tricuspid stenosis",
+      "pulmonary stenosis",
+      "pulmonary regurgitation"
+    ],
+    "keys": [
+      "giant v waves",
+      "pulsatile liver"
+    ]
+  },
+  {
+    "id": "shock",
+    "name": "Shock",
+    "group": "Heart and vasculature",
+    "syn": [
+      "hypovolaemic shock",
+      "cardiogenic shock",
+      "distributive shock",
+      "haemorrhagic shock"
+    ],
+    "keys": [
+      "mean arterial pressure",
+      "noradrenaline",
+      "vasopressor",
+      "capillary refill"
+    ]
+  },
+  {
+    "id": "superior-vena-cava-obstruction",
+    "name": "Superior vena cava obstruction",
+    "group": "Heart and vasculature",
+    "syn": [
+      "SVCO",
+      "SVC obstruction"
+    ],
+    "keys": [
+      "pemberton's sign",
+      "facial swelling",
+      "dilated chest veins"
+    ]
+  },
+  {
+    "id": "syncope",
+    "name": "Syncope",
+    "group": "Heart and vasculature",
+    "syn": [
+      "vasovagal syncope",
+      "vasovagal",
+      "fainting",
+      "reflex syncope",
+      "cardiac syncope"
+    ],
+    "keys": [
+      "transient loss of consciousness",
+      "tloc",
+      "tilt table"
+    ]
+  },
+  {
+    "id": "tachyarrhythmias",
+    "name": "Tachyarrhythmias",
+    "group": "Heart and vasculature",
+    "syn": [
+      "tachyarrhythmia",
+      "atrial fibrillation",
+      "AF",
+      "AFib",
+      "atrial flutter",
+      "supraventricular tachycardia",
+      "SVT",
+      "AVNRT",
+      "AVRT",
+      "torsades de pointes",
+      "torsades",
+      "ventricular tachycardia",
+      "VT",
+      "ventricular fibrillation",
+      "VF",
+      "Wolff-Parkinson-White syndrome",
+      "Wolff-Parkinson-White",
+      "WPW",
+      "long QT syndrome",
+      "broad complex tachycardia",
+      "narrow complex tachycardia"
+    ],
+    "keys": [
+      "irregularly irregular",
+      "cha2ds2-vasc",
+      "chadsvasc",
+      "orbit score",
+      "has-bled",
+      "rate control",
+      "rhythm control",
+      "cardioversion",
+      "absent p waves",
+      "sawtooth",
+      "adenosine",
+      "vagal manoeuvres",
+      "valsalva",
+      "carotid sinus massage",
+      "delta wave",
+      "qt prolongation",
+      "magnesium sulphate",
+      "amiodarone"
+    ]
+  },
+  {
+    "id": "venous-insufficiency",
+    "name": "Venous insufficiency",
+    "group": "Heart and vasculature",
+    "syn": [
+      "varicose veins",
+      "varicosities",
+      "chronic venous insufficiency"
+    ],
+    "keys": [
+      "saphenofemoral junction",
+      "trendelenburg test",
+      "endovenous ablation"
+    ]
+  },
+  {
+    "id": "acute-bronchitis",
+    "name": "Acute bronchitis",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "bronchitis"
+    ],
+    "keys": []
+  },
+  {
+    "id": "acute-respiratory-distress-syndrome",
+    "name": "Acute respiratory distress syndrome",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "ARDS"
+    ],
+    "keys": [
+      "bilateral infiltrates",
+      "pao2/fio2",
+      "non-cardiogenic pulmonary oedema"
+    ]
+  },
+  {
+    "id": "asthma",
+    "name": "Asthma",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "acute asthma",
+      "life-threatening asthma",
+      "status asthmaticus",
+      "acute severe asthma"
+    ],
+    "keys": [
+      "peak flow",
+      "pefr",
+      "salbutamol",
+      "inhaled corticosteroid",
+      "ics",
+      "mart",
+      "montelukast",
+      "feno",
+      "bronchodilator reversibility",
+      "diurnal variation",
+      "silent chest",
+      "wheeze"
+    ]
+  },
+  {
+    "id": "asthma-copd-overlap",
+    "name": "Asthma-COPD overlap",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "asthma COPD overlap"
+    ],
+    "keys": []
+  },
+  {
+    "id": "bronchiectasis",
+    "name": "Bronchiectasis",
+    "group": "Lungs, pleura and airways",
+    "syn": [],
+    "keys": [
+      "daily purulent sputum",
+      "tram-track",
+      "pseudomonas",
+      "airway clearance"
+    ]
+  },
+  {
+    "id": "chronic-obstructive-pulmonary-disease",
+    "name": "Chronic obstructive pulmonary disease",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "COPD",
+      "emphysema",
+      "chronic bronchitis",
+      "exacerbation of COPD"
+    ],
+    "keys": [
+      "fev1/fvc",
+      "fev1 fvc ratio",
+      "laba",
+      "lama",
+      "pulmonary rehabilitation",
+      "long-term oxygen therapy",
+      "ltot",
+      "mrc dyspnoea scale",
+      "pack years",
+      "88-92",
+      "co2 retainer",
+      "alpha-1 antitrypsin"
+    ]
+  },
+  {
+    "id": "empyema",
+    "name": "Empyema",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "parapneumonic effusion",
+      "pleural infection"
+    ],
+    "keys": []
+  },
+  {
+    "id": "interstitial-lung-disease",
+    "name": "Interstitial lung disease",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "ILD",
+      "idiopathic pulmonary fibrosis",
+      "IPF",
+      "pulmonary fibrosis",
+      "fibrotic lung disease",
+      "hypersensitivity pneumonitis",
+      "extrinsic allergic alveolitis"
+    ],
+    "keys": [
+      "fine end-inspiratory crackles",
+      "honeycombing",
+      "hrct",
+      "pirfenidone",
+      "nintedanib",
+      "restrictive pattern",
+      "reduced tlco"
+    ]
+  },
+  {
+    "id": "lower-respiratory-tract-infection",
+    "name": "Lower respiratory tract infection",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "LRTI",
+      "chest infection"
+    ],
+    "keys": []
+  },
+  {
+    "id": "lung-abscess",
+    "name": "Lung abscess",
+    "group": "Lungs, pleura and airways",
+    "syn": [],
+    "keys": [
+      "cavitating lesion"
+    ]
+  },
+  {
+    "id": "lung-cancer",
+    "name": "Lung cancer",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "bronchial carcinoma",
+      "small cell lung cancer",
+      "SCLC",
+      "non-small cell lung cancer",
+      "NSCLC",
+      "lung adenocarcinoma",
+      "squamous cell lung cancer",
+      "Pancoast tumour"
+    ],
+    "keys": [
+      "pthrp",
+      "finger clubbing",
+      "cxr mass"
+    ]
+  },
+  {
+    "id": "obstructive-sleep-apnoea",
+    "name": "Obstructive sleep apnoea",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "OSA",
+      "sleep apnoea"
+    ],
+    "keys": [
+      "epworth",
+      "stop-bang",
+      "cpap",
+      "polysomnography",
+      "snoring"
+    ]
+  },
+  {
+    "id": "occupational-lung-disease",
+    "name": "Occupational lung disease",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "asbestosis",
+      "pleural plaques",
+      "mesothelioma",
+      "pneumoconiosis",
+      "silicosis",
+      "coal workers' pneumoconiosis",
+      "occupational asthma"
+    ],
+    "keys": [
+      "asbestos",
+      "asbestos exposure"
+    ]
+  },
+  {
+    "id": "pleural-effusion",
+    "name": "Pleural effusion",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "effusion"
+    ],
+    "keys": [
+      "light's criteria",
+      "transudate",
+      "exudate",
+      "stony dull",
+      "pleural tap",
+      "thoracentesis",
+      "meniscus"
+    ]
+  },
+  {
+    "id": "pneumonia",
+    "name": "Pneumonia",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "community-acquired pneumonia",
+      "hospital-acquired pneumonia",
+      "HAP",
+      "aspiration pneumonia"
+    ],
+    "keys": [
+      "curb-65",
+      "curb65",
+      "consolidation",
+      "bronchial breathing",
+      "amoxicillin",
+      "clarithromycin",
+      "legionella",
+      "mycoplasma",
+      "streptococcus pneumoniae"
+    ]
+  },
+  {
+    "id": "pneumothorax",
+    "name": "Pneumothorax",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "tension pneumothorax",
+      "spontaneous pneumothorax",
+      "PTX"
+    ],
+    "keys": [
+      "chest drain",
+      "needle decompression",
+      "needle aspiration",
+      "hyperresonant",
+      "tracheal deviation"
+    ]
+  },
+  {
+    "id": "respiratory-arrest",
+    "name": "Respiratory arrest",
+    "group": "Lungs, pleura and airways",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "respiratory-failure",
+    "name": "Respiratory failure",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "type 1 respiratory failure",
+      "type 2 respiratory failure"
+    ],
+    "keys": [
+      "niv",
+      "bipap",
+      "hypercapnia",
+      "controlled oxygen",
+      "abg"
+    ]
+  },
+  {
+    "id": "sarcoidosis",
+    "name": "Sarcoidosis",
+    "group": "Lungs, pleura and airways",
+    "syn": [
+      "sarcoid"
+    ],
+    "keys": [
+      "bilateral hilar lymphadenopathy",
+      "non-caseating granulomas",
+      "serum ace",
+      "lofgren"
+    ]
+  },
+  {
+    "id": "anal-fissure",
+    "name": "Anal fissure",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "fissure in ano"
+    ],
+    "keys": [
+      "painful bright red bleeding",
+      "gtn ointment",
+      "diltiazem ointment",
+      "sentinel pile",
+      "posterior midline"
+    ]
+  },
+  {
+    "id": "appendicitis",
+    "name": "Appendicitis",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "acute appendicitis"
+    ],
+    "keys": [
+      "mcburney's point",
+      "rovsing",
+      "psoas sign",
+      "migratory pain",
+      "right iliac fossa",
+      "alvarado",
+      "appendicectomy"
+    ]
+  },
+  {
+    "id": "coeliac-disease",
+    "name": "Coeliac disease",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "coeliac",
+      "celiac disease",
+      "gluten-sensitive enteropathy"
+    ],
+    "keys": [
+      "anti-ttg",
+      "tissue transglutaminase",
+      "endomysial",
+      "villous atrophy",
+      "gluten-free",
+      "hla-dq2",
+      "iga deficiency"
+    ]
+  },
+  {
+    "id": "colorectal-cancer",
+    "name": "Colorectal cancer",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "bowel cancer",
+      "colon cancer",
+      "rectal cancer",
+      "colorectal carcinoma"
+    ],
+    "keys": [
+      "fit test",
+      "faecal immunochemical test",
+      "bowel screening",
+      "change in bowel habit",
+      "cea",
+      "apple core",
+      "hemicolectomy",
+      "anterior resection",
+      "dukes",
+      "lynch syndrome",
+      "familial adenomatous polyposis"
+    ]
+  },
+  {
+    "id": "constipation",
+    "name": "Constipation",
+    "group": "Gastrointestinal tract",
+    "syn": [],
+    "keys": [
+      "macrogol",
+      "laxido",
+      "movicol",
+      "lactulose",
+      "senna",
+      "bristol stool chart"
+    ]
+  },
+  {
+    "id": "diverticular-disease-and-diverticulitis",
+    "name": "Diverticular disease and diverticulitis",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "diverticular disease",
+      "diverticulitis",
+      "diverticulosis"
+    ],
+    "keys": [
+      "left iliac fossa pain",
+      "sigmoid",
+      "hartmann's",
+      "pericolic abscess"
+    ]
+  },
+  {
+    "id": "gastric-cancer",
+    "name": "Gastric cancer",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "stomach cancer",
+      "gastric carcinoma"
+    ],
+    "keys": [
+      "virchow's node",
+      "troisier",
+      "signet ring cells",
+      "linitis plastica",
+      "sister mary joseph"
+    ]
+  },
+  {
+    "id": "gastrointestinal-bleeding",
+    "name": "Gastrointestinal bleeding",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "upper GI bleed",
+      "upper gastrointestinal bleed",
+      "UGIB",
+      "lower GI bleed",
+      "lower gastrointestinal bleed",
+      "GI bleed",
+      "haematemesis",
+      "melaena"
+    ],
+    "keys": [
+      "glasgow-blatchford",
+      "blatchford",
+      "rockall",
+      "coffee ground"
+    ]
+  },
+  {
+    "id": "gastrointestinal-perforation",
+    "name": "Gastrointestinal perforation",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "perforated viscus",
+      "perforation",
+      "perforated ulcer",
+      "oesophageal rupture",
+      "Boerhaave syndrome"
+    ],
+    "keys": [
+      "free air under the diaphragm",
+      "pneumoperitoneum",
+      "erect cxr"
+    ]
+  },
+  {
+    "id": "gastro-oesophageal-reflux-disease",
+    "name": "Gastro-oesophageal reflux disease",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "GORD",
+      "GERD",
+      "acid reflux",
+      "heartburn",
+      "reflux oesophagitis",
+      "Barrett's oesophagus",
+      "Barrett oesophagus",
+      "Barretts"
+    ],
+    "keys": [
+      "ppi",
+      "omeprazole",
+      "lansoprazole",
+      "nissen fundoplication",
+      "alginate",
+      "metaplasia",
+      "surveillance endoscopy"
+    ]
+  },
+  {
+    "id": "haemorrhoids",
+    "name": "Haemorrhoids",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "piles"
+    ],
+    "keys": [
+      "painless bright red bleeding",
+      "rubber band ligation"
+    ]
+  },
+  {
+    "id": "hernias",
+    "name": "Hernias",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "hernia",
+      "inguinal hernia",
+      "direct inguinal hernia",
+      "indirect inguinal hernia",
+      "femoral hernia",
+      "umbilical hernia",
+      "paraumbilical hernia",
+      "incisional hernia"
+    ],
+    "keys": [
+      "deep inguinal ring",
+      "hesselbach",
+      "mesh repair",
+      "strangulated",
+      "irreducible"
+    ]
+  },
+  {
+    "id": "hiatus-hernia",
+    "name": "Hiatus hernia",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "sliding hiatus hernia",
+      "rolling hiatus hernia"
+    ],
+    "keys": []
+  },
+  {
+    "id": "infectious-colitis",
+    "name": "Infectious colitis",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "Clostridioides difficile infection",
+      "C. diff",
+      "C diff",
+      "Clostridium difficile",
+      "pseudomembranous colitis"
+    ],
+    "keys": [
+      "fidaxomicin",
+      "oral vancomycin",
+      "toxin",
+      "recent antibiotics",
+      "clindamycin"
+    ]
+  },
+  {
+    "id": "infectious-diarrhoea",
+    "name": "Infectious diarrhoea",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "gastroenteritis",
+      "infective gastroenteritis",
+      "food poisoning",
+      "norovirus",
+      "rotavirus",
+      "Campylobacter",
+      "traveller's diarrhoea"
+    ],
+    "keys": [
+      "oral rehydration",
+      "stool culture"
+    ]
+  },
+  {
+    "id": "inflammatory-bowel-disease",
+    "name": "Inflammatory bowel disease",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "IBD",
+      "Crohn's disease",
+      "Crohn disease",
+      "Crohn",
+      "Crohns",
+      "ulcerative colitis",
+      "UC"
+    ],
+    "keys": [
+      "faecal calprotectin",
+      "skip lesions",
+      "transmural",
+      "granulomas",
+      "cobblestone",
+      "terminal ileum",
+      "perianal",
+      "mesalazine",
+      "5-asa",
+      "truelove",
+      "lead pipe",
+      "bloody diarrhoea"
+    ]
+  },
+  {
+    "id": "intestinal-ischaemia",
+    "name": "Intestinal ischaemia",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "mesenteric ischaemia",
+      "acute mesenteric ischaemia",
+      "ischaemic colitis"
+    ],
+    "keys": [
+      "pain out of proportion",
+      "raised lactate",
+      "thumbprinting"
+    ]
+  },
+  {
+    "id": "intestinal-obstruction-and-ileus",
+    "name": "Intestinal obstruction and ileus",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "bowel obstruction",
+      "small bowel obstruction",
+      "SBO",
+      "large bowel obstruction",
+      "LBO",
+      "intestinal obstruction",
+      "paralytic ileus",
+      "ileus",
+      "postoperative ileus"
+    ],
+    "keys": [
+      "adhesions",
+      "absolute constipation",
+      "tinkling bowel sounds",
+      "drip and suck",
+      "ng tube"
+    ]
+  },
+  {
+    "id": "irritable-bowel-syndrome",
+    "name": "Irritable bowel syndrome",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "IBS"
+    ],
+    "keys": [
+      "rome criteria",
+      "bloating",
+      "mebeverine",
+      "linaclotide",
+      "low fodmap",
+      "peppermint oil"
+    ]
+  },
+  {
+    "id": "malabsorption",
+    "name": "Malabsorption",
+    "group": "Gastrointestinal tract",
+    "syn": [],
+    "keys": [
+      "steatorrhoea"
+    ]
+  },
+  {
+    "id": "mallory-weiss-tear",
+    "name": "Mallory-Weiss tear",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "Mallory Weiss"
+    ],
+    "keys": [
+      "retching"
+    ]
+  },
+  {
+    "id": "oesophageal-cancer",
+    "name": "Oesophageal cancer",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "oesophageal carcinoma",
+      "oesophageal adenocarcinoma"
+    ],
+    "keys": [
+      "progressive dysphagia",
+      "ivor lewis"
+    ]
+  },
+  {
+    "id": "peptic-ulcer-disease-and-gastritis",
+    "name": "Peptic ulcer disease and gastritis",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "peptic ulcer disease",
+      "PUD",
+      "peptic ulcer",
+      "gastric ulcer",
+      "duodenal ulcer",
+      "gastritis"
+    ],
+    "keys": [
+      "nsaids",
+      "epigastric pain"
+    ]
+  },
+  {
+    "id": "perianal-abscesses-and-fistulae",
+    "name": "Perianal abscesses and fistulae",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "perianal abscess",
+      "anal fistula",
+      "fistula in ano",
+      "pilonidal sinus",
+      "pilonidal abscess"
+    ],
+    "keys": [
+      "goodsall's rule",
+      "seton"
+    ]
+  },
+  {
+    "id": "peritonitis",
+    "name": "Peritonitis",
+    "group": "Gastrointestinal tract",
+    "syn": [],
+    "keys": [
+      "guarding",
+      "rigidity"
+    ]
+  },
+  {
+    "id": "rectal-prolapse",
+    "name": "Rectal prolapse",
+    "group": "Gastrointestinal tract",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "toxic-megacolon",
+    "name": "Toxic megacolon",
+    "group": "Gastrointestinal tract",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "variceal-disease",
+    "name": "Variceal disease",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "oesophageal varices",
+      "varices",
+      "variceal bleed",
+      "gastric varices"
+    ],
+    "keys": [
+      "terlipressin",
+      "variceal banding"
+    ]
+  },
+  {
+    "id": "volvulus",
+    "name": "Volvulus",
+    "group": "Gastrointestinal tract",
+    "syn": [
+      "sigmoid volvulus",
+      "caecal volvulus"
+    ],
+    "keys": [
+      "coffee bean sign",
+      "flatus tube"
+    ]
+  },
+  {
+    "id": "acute-cholangitis",
+    "name": "Acute cholangitis",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "ascending cholangitis",
+      "cholangitis"
+    ],
+    "keys": [
+      "charcot's triad",
+      "reynolds' pentad",
+      "ercp"
+    ]
+  },
+  {
+    "id": "acute-pancreatitis",
+    "name": "Acute pancreatitis",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "pancreatitis"
+    ],
+    "keys": [
+      "amylase",
+      "lipase",
+      "glasgow score",
+      "i get smashed",
+      "grey turner",
+      "cullen's sign"
+    ]
+  },
+  {
+    "id": "alcohol-related-liver-disease",
+    "name": "Alcohol related liver disease",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "alcohol-related liver disease",
+      "alcoholic liver disease",
+      "ALD"
+    ],
+    "keys": [
+      "ast:alt",
+      "ggt",
+      "maddrey"
+    ]
+  },
+  {
+    "id": "ascites",
+    "name": "Ascites",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "spontaneous bacterial peritonitis",
+      "SBP"
+    ],
+    "keys": [
+      "shifting dullness",
+      "saag",
+      "paracentesis",
+      "spironolactone",
+      "human albumin solution"
+    ]
+  },
+  {
+    "id": "cholecystitis",
+    "name": "Cholecystitis",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "acute cholecystitis"
+    ],
+    "keys": [
+      "murphy's sign",
+      "thickened gallbladder wall"
+    ]
+  },
+  {
+    "id": "chronic-liver-disease",
+    "name": "Chronic liver disease",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "liver cirrhosis",
+      "cirrhosis",
+      "decompensated liver disease",
+      "decompensation",
+      "hepatic encephalopathy",
+      "primary biliary cholangitis",
+      "PBC",
+      "primary sclerosing cholangitis",
+      "PSC",
+      "Wilson's disease",
+      "Wilson disease"
+    ],
+    "keys": [
+      "child-pugh",
+      "meld",
+      "spider naevi",
+      "palmar erythema",
+      "caput medusae",
+      "fibroscan",
+      "lactulose",
+      "rifaximin",
+      "asterixis",
+      "anti-mitochondrial antibodies",
+      "kayser-fleischer",
+      "caeruloplasmin"
+    ]
+  },
+  {
+    "id": "chronic-pancreatitis",
+    "name": "Chronic pancreatitis",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [],
+    "keys": [
+      "faecal elastase",
+      "pancreatic calcification",
+      "creon"
+    ]
+  },
+  {
+    "id": "gallstones-and-biliary-colic",
+    "name": "Gallstones and biliary colic",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "gallstones",
+      "cholelithiasis",
+      "biliary colic",
+      "choledocholithiasis",
+      "common bile duct stones",
+      "CBD stones"
+    ],
+    "keys": [
+      "laparoscopic cholecystectomy",
+      "fat female forty fertile"
+    ]
+  },
+  {
+    "id": "hepatitis",
+    "name": "Hepatitis",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "viral hepatitis",
+      "autoimmune hepatitis",
+      "AIH",
+      "alcoholic hepatitis",
+      "hepatitis A",
+      "HAV",
+      "hepatitis B",
+      "HBV",
+      "hepatitis C",
+      "HCV",
+      "hepatitis E",
+      "HEV",
+      "hep A",
+      "hep B",
+      "hep C",
+      "hep E"
+    ],
+    "keys": [
+      "hbsag",
+      "anti-hbc",
+      "hbeag",
+      "anti-hbs",
+      "tenofovir",
+      "entecavir",
+      "hcv rna",
+      "sofosbuvir",
+      "direct-acting antivirals",
+      "anti-smooth muscle antibodies"
+    ]
+  },
+  {
+    "id": "hepatocellular-carcinoma",
+    "name": "Hepatocellular carcinoma",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "HCC",
+      "liver cancer"
+    ],
+    "keys": [
+      "alpha-fetoprotein",
+      "afp"
+    ]
+  },
+  {
+    "id": "liver-abscess",
+    "name": "Liver abscess",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "hepatic abscess",
+      "amoebic liver abscess"
+    ],
+    "keys": []
+  },
+  {
+    "id": "liver-failure",
+    "name": "Liver failure",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "acute liver failure",
+      "fulminant hepatic failure"
+    ],
+    "keys": [
+      "king's college criteria"
+    ]
+  },
+  {
+    "id": "metabolic-dysfunction-associated-steatotic-liver-disease",
+    "name": "Metabolic dysfunction-associated steatotic liver disease",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "MASLD",
+      "NAFLD",
+      "non-alcoholic fatty liver disease",
+      "NASH",
+      "MASH",
+      "fatty liver"
+    ],
+    "keys": [
+      "elf test",
+      "fib-4",
+      "steatosis"
+    ]
+  },
+  {
+    "id": "pancreatic-cancer",
+    "name": "Pancreatic cancer",
+    "group": "Liver, pancreas and biliary system",
+    "syn": [
+      "pancreatic adenocarcinoma",
+      "head of pancreas cancer",
+      "cholangiocarcinoma",
+      "bile duct cancer"
+    ],
+    "keys": [
+      "courvoisier",
+      "painless jaundice",
+      "ca 19-9",
+      "whipple",
+      "trousseau",
+      "double duct sign",
+      "klatskin"
+    ]
+  },
+  {
+    "id": "cystic-fibrosis",
+    "name": "Cystic fibrosis",
+    "group": "Genetic and congenital",
+    "syn": [
+      "CF"
+    ],
+    "keys": [
+      "sweat test",
+      "cftr",
+      "delta f508",
+      "pancreatic insufficiency",
+      "meconium ileus"
+    ]
+  },
+  {
+    "id": "down-syndrome",
+    "name": "Down syndrome",
+    "group": "Genetic and congenital",
+    "syn": [
+      "Down's syndrome",
+      "trisomy 21"
+    ],
+    "keys": [
+      "sandal gap",
+      "single palmar crease",
+      "avsd",
+      "duodenal atresia",
+      "robertsonian translocation"
+    ]
+  },
+  {
+    "id": "ehlers-danlos-syndrome",
+    "name": "Ehlers-Danlos syndrome",
+    "group": "Genetic and congenital",
+    "syn": [
+      "Ehlers-Danlos",
+      "EDS"
+    ],
+    "keys": [
+      "hypermobility"
+    ]
+  },
+  {
+    "id": "huntington-disease",
+    "name": "Huntington disease",
+    "group": "Genetic and congenital",
+    "syn": [
+      "Huntington's disease",
+      "Huntington's chorea",
+      "Huntington"
+    ],
+    "keys": [
+      "chorea",
+      "cag repeat",
+      "tetrabenazine"
+    ]
+  },
+  {
+    "id": "klinefelter-syndrome",
+    "name": "Klinefelter syndrome",
+    "group": "Genetic and congenital",
+    "syn": [
+      "Klinefelter's syndrome",
+      "Klinefelter's",
+      "Klinefelter",
+      "47 XXY"
+    ],
+    "keys": [
+      "gynaecomastia",
+      "small testes"
+    ]
+  },
+  {
+    "id": "marfan-syndrome",
+    "name": "Marfan syndrome",
+    "group": "Genetic and congenital",
+    "syn": [
+      "Marfan's syndrome",
+      "Marfan's"
+    ],
+    "keys": [
+      "fibrillin",
+      "arachnodactyly",
+      "upward lens dislocation",
+      "aortic root dilatation"
+    ]
+  },
+  {
+    "id": "turner-syndrome",
+    "name": "Turner syndrome",
+    "group": "Genetic and congenital",
+    "syn": [
+      "Turner's syndrome",
+      "Turner's",
+      "45 XO"
+    ],
+    "keys": [
+      "webbed neck",
+      "streak ovaries",
+      "short stature"
+    ]
+  },
+  {
+    "id": "bacterial-vaginosis",
+    "name": "Bacterial vaginosis",
+    "group": "Gynaecological tract",
+    "syn": [
+      "BV"
+    ],
+    "keys": [
+      "clue cells",
+      "whiff test",
+      "fishy odour",
+      "gardnerella",
+      "metronidazole"
+    ]
+  },
+  {
+    "id": "cervical-cancer",
+    "name": "Cervical cancer",
+    "group": "Gynaecological tract",
+    "syn": [
+      "cervical carcinoma"
+    ],
+    "keys": [
+      "post-coital bleeding"
+    ]
+  },
+  {
+    "id": "cervical-ectropion",
+    "name": "Cervical ectropion",
+    "group": "Gynaecological tract",
+    "syn": [
+      "cervical erosion"
+    ],
+    "keys": []
+  },
+  {
+    "id": "cervical-screening",
+    "name": "Cervical screening",
+    "group": "Gynaecological tract",
+    "syn": [
+      "cervical smear",
+      "smear test",
+      "CIN",
+      "cervical intraepithelial neoplasia"
+    ],
+    "keys": [
+      "hrhpv",
+      "colposcopy",
+      "lletz",
+      "cytology"
+    ]
+  },
+  {
+    "id": "endometrial-cancer",
+    "name": "Endometrial cancer",
+    "group": "Gynaecological tract",
+    "syn": [
+      "endometrial carcinoma",
+      "uterine cancer"
+    ],
+    "keys": [
+      "postmenopausal bleeding",
+      "endometrial thickness",
+      "pipelle",
+      "hysteroscopy",
+      "unopposed oestrogen"
+    ]
+  },
+  {
+    "id": "endometriosis",
+    "name": "Endometriosis",
+    "group": "Gynaecological tract",
+    "syn": [
+      "endometrioma",
+      "adenomyosis"
+    ],
+    "keys": [
+      "chocolate cyst",
+      "dysmenorrhoea",
+      "dyspareunia",
+      "diagnostic laparoscopy",
+      "gnrh analogue"
+    ]
+  },
+  {
+    "id": "fibroids",
+    "name": "Fibroids",
+    "group": "Gynaecological tract",
+    "syn": [
+      "uterine fibroids",
+      "leiomyoma",
+      "leiomyomas"
+    ],
+    "keys": [
+      "myomectomy",
+      "red degeneration",
+      "heavy menstrual bleeding",
+      "menorrhagia"
+    ]
+  },
+  {
+    "id": "genitourinary-syndrome-of-menopause",
+    "name": "Genitourinary syndrome of menopause",
+    "group": "Gynaecological tract",
+    "syn": [
+      "atrophic vaginitis",
+      "vaginal atrophy"
+    ],
+    "keys": [
+      "vaginal oestrogen"
+    ]
+  },
+  {
+    "id": "lichen-sclerosus",
+    "name": "Lichen sclerosus",
+    "group": "Gynaecological tract",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "menopause-perimenopause",
+    "name": "Menopause / perimenopause",
+    "group": "Gynaecological tract",
+    "syn": [
+      "menopause",
+      "perimenopause",
+      "premature ovarian insufficiency",
+      "POI"
+    ],
+    "keys": [
+      "hrt",
+      "hormone replacement therapy",
+      "hot flushes",
+      "fsh",
+      "vasomotor symptoms"
+    ]
+  },
+  {
+    "id": "ovarian-cancer",
+    "name": "Ovarian cancer",
+    "group": "Gynaecological tract",
+    "syn": [
+      "ovarian carcinoma"
+    ],
+    "keys": [
+      "ca-125",
+      "risk of malignancy index",
+      "rmi",
+      "persistent bloating"
+    ]
+  },
+  {
+    "id": "ovarian-cysts",
+    "name": "Ovarian cysts",
+    "group": "Gynaecological tract",
+    "syn": [
+      "ovarian cyst",
+      "functional ovarian cyst",
+      "dermoid cyst"
+    ],
+    "keys": []
+  },
+  {
+    "id": "ovarian-torsion",
+    "name": "Ovarian torsion",
+    "group": "Gynaecological tract",
+    "syn": [
+      "adnexal torsion"
+    ],
+    "keys": [
+      "whirlpool sign"
+    ]
+  },
+  {
+    "id": "pelvic-inflammatory-disease",
+    "name": "Pelvic inflammatory disease",
+    "group": "Gynaecological tract",
+    "syn": [
+      "PID"
+    ],
+    "keys": [
+      "cervical motion tenderness",
+      "cervical excitation",
+      "fitz-hugh-curtis"
+    ]
+  },
+  {
+    "id": "polyendocrine-metabolic-ovarian-syndrome",
+    "name": "Polyendocrine metabolic ovarian syndrome",
+    "group": "Gynaecological tract",
+    "syn": [
+      "PMOS",
+      "polycystic ovary syndrome",
+      "PCOS",
+      "polycystic ovarian syndrome"
+    ],
+    "keys": [
+      "rotterdam criteria",
+      "oligomenorrhoea",
+      "hirsutism",
+      "polycystic ovaries",
+      "raised lh",
+      "letrozole",
+      "clomifene"
+    ]
+  },
+  {
+    "id": "termination-of-pregnancy",
+    "name": "Termination of pregnancy",
+    "group": "Gynaecological tract",
+    "syn": [
+      "abortion",
+      "TOP",
+      "medical termination of pregnancy"
+    ],
+    "keys": [
+      "abortion act"
+    ]
+  },
+  {
+    "id": "vaginal-prolapse",
+    "name": "Vaginal prolapse",
+    "group": "Gynaecological tract",
+    "syn": [
+      "pelvic organ prolapse",
+      "uterine prolapse",
+      "cystocele",
+      "rectocele"
+    ],
+    "keys": [
+      "ring pessary"
+    ]
+  },
+  {
+    "id": "vulval-cancer",
+    "name": "Vulval cancer",
+    "group": "Gynaecological tract",
+    "syn": [
+      "vulval carcinoma"
+    ],
+    "keys": []
+  },
+  {
+    "id": "antepartum-haemorrhage",
+    "name": "Antepartum haemorrhage",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "APH"
+    ],
+    "keys": []
+  },
+  {
+    "id": "blood-group-incompatibility-in-pregnancy",
+    "name": "Blood group incompatibility in pregnancy",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "rhesus disease",
+      "rhesus isoimmunisation",
+      "haemolytic disease of the newborn",
+      "haemolytic disease of the fetus and newborn"
+    ],
+    "keys": [
+      "anti-d",
+      "kleihauer",
+      "rhesus negative"
+    ]
+  },
+  {
+    "id": "chorioamnionitis",
+    "name": "Chorioamnionitis",
+    "group": "Pregnancy and the puerperium",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "complications-of-labour",
+    "name": "Complications of labour",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "malpresentation",
+      "breech presentation",
+      "breech",
+      "shoulder dystocia",
+      "shoulder-dystocia",
+      "preterm labour",
+      "premature labour",
+      "preterm prelabour rupture of membranes",
+      "PPROM",
+      "cord prolapse",
+      "umbilical cord prolapse",
+      "failure to progress",
+      "obstructed labour",
+      "induction of labour",
+      "CTG",
+      "cardiotocography",
+      "amniotic fluid embolism"
+    ],
+    "keys": [
+      "mcroberts",
+      "suprapubic pressure",
+      "turtle sign",
+      "external cephalic version",
+      "ecv",
+      "antenatal corticosteroids",
+      "magnesium sulfate for neuroprotection",
+      "nifedipine tocolysis",
+      "bishop score",
+      "dr c bravado",
+      "late decelerations"
+    ]
+  },
+  {
+    "id": "diabetes-in-pregnancy",
+    "name": "Diabetes in pregnancy",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "gestational diabetes",
+      "GDM",
+      "pre-existing diabetes in pregnancy"
+    ],
+    "keys": [
+      "ogtt at 24-28 weeks",
+      "macrosomia"
+    ]
+  },
+  {
+    "id": "ectopic-pregnancy",
+    "name": "Ectopic pregnancy",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "ectopic"
+    ],
+    "keys": [
+      "beta-hcg",
+      "transvaginal ultrasound",
+      "methotrexate",
+      "salpingectomy",
+      "salpingotomy",
+      "shoulder tip pain",
+      "empty uterus"
+    ]
+  },
+  {
+    "id": "hyperemesis-gravidarum",
+    "name": "Hyperemesis gravidarum",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "hyperemesis",
+      "nausea and vomiting in pregnancy"
+    ],
+    "keys": [
+      "pukas",
+      "ondansetron",
+      "ketonuria"
+    ]
+  },
+  {
+    "id": "hypertension-in-pregnancy",
+    "name": "Hypertension in pregnancy",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "gestational hypertension",
+      "pregnancy-induced hypertension",
+      "pre-eclampsia",
+      "preeclampsia",
+      "eclampsia",
+      "HELLP syndrome",
+      "HELLP"
+    ],
+    "keys": [
+      "new hypertension after 20 weeks",
+      "magnesium sulfate",
+      "labetalol",
+      "aspirin 150 mg",
+      "plgf"
+    ]
+  },
+  {
+    "id": "jaundice-in-pregnancy",
+    "name": "Jaundice in pregnancy",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "obstetric cholestasis",
+      "intrahepatic cholestasis of pregnancy",
+      "acute fatty liver of pregnancy"
+    ],
+    "keys": [
+      "itching of the palms and soles",
+      "bile acids",
+      "ursodeoxycholic acid"
+    ]
+  },
+  {
+    "id": "miscarriage-and-intrauterine-death",
+    "name": "Miscarriage and intrauterine death",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "miscarriage",
+      "spontaneous abortion",
+      "threatened miscarriage",
+      "missed miscarriage",
+      "incomplete miscarriage",
+      "recurrent miscarriage",
+      "intrauterine death",
+      "intrauterine fetal death",
+      "IUFD",
+      "stillbirth"
+    ],
+    "keys": [
+      "misoprostol",
+      "mifepristone",
+      "expectant management",
+      "early pregnancy unit"
+    ]
+  },
+  {
+    "id": "multiple-pregnancy",
+    "name": "Multiple pregnancy",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "twin pregnancy",
+      "twins"
+    ],
+    "keys": [
+      "twin-to-twin transfusion"
+    ]
+  },
+  {
+    "id": "obesity-in-pregnancy",
+    "name": "Obesity in pregnancy",
+    "group": "Pregnancy and the puerperium",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "placenta-praevia",
+    "name": "Placenta praevia",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "placenta previa",
+      "low-lying placenta"
+    ],
+    "keys": [
+      "painless bleeding",
+      "no vaginal examination"
+    ]
+  },
+  {
+    "id": "placental-abruption",
+    "name": "Placental abruption",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "abruption"
+    ],
+    "keys": [
+      "painful bleeding",
+      "woody hard uterus"
+    ]
+  },
+  {
+    "id": "polyhydramnios-oligohydramnios",
+    "name": "Polyhydramnios / oligohydramnios",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "polyhydramnios",
+      "oligohydramnios"
+    ],
+    "keys": [
+      "amniotic fluid index"
+    ]
+  },
+  {
+    "id": "postpartum-haemorrhage",
+    "name": "Postpartum haemorrhage",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "PPH"
+    ],
+    "keys": [
+      "4 ts",
+      "tone trauma tissue thrombin",
+      "oxytocin",
+      "carboprost",
+      "ergometrine",
+      "tranexamic acid",
+      "uterine massage"
+    ]
+  },
+  {
+    "id": "vasa-praevia",
+    "name": "Vasa praevia",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "vasa previa"
+    ],
+    "keys": [
+      "fetal bradycardia"
+    ]
+  },
+  {
+    "id": "venous-thromboembolism-in-pregnancy-and-puerperium",
+    "name": "Venous thromboembolism in pregnancy and puerperium",
+    "group": "Pregnancy and the puerperium",
+    "syn": [
+      "VTE in pregnancy",
+      "DVT in pregnancy",
+      "PE in pregnancy"
+    ],
+    "keys": [
+      "lmwh in pregnancy"
+    ]
+  },
+  {
+    "id": "benign-prostatic-hyperplasia",
+    "name": "Benign prostatic hyperplasia",
+    "group": "Male genitourinary tract",
+    "syn": [
+      "BPH",
+      "benign prostatic enlargement"
+    ],
+    "keys": [
+      "luts",
+      "tamsulosin",
+      "finasteride",
+      "ipss",
+      "turp",
+      "hesitancy",
+      "poor stream",
+      "terminal dribbling"
+    ]
+  },
+  {
+    "id": "hydrocoele-varicocoele-epididymal-cyst",
+    "name": "Hydrocoele / varicocoele / epididymal cyst",
+    "group": "Male genitourinary tract",
+    "syn": [
+      "hydrocoele",
+      "hydrocele",
+      "varicocoele",
+      "varicocele",
+      "epididymal cyst"
+    ],
+    "keys": [
+      "transilluminates",
+      "bag of worms"
+    ]
+  },
+  {
+    "id": "penile-cancer",
+    "name": "Penile cancer",
+    "group": "Male genitourinary tract",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "phimosis-paraphimosis",
+    "name": "Phimosis / paraphimosis",
+    "group": "Male genitourinary tract",
+    "syn": [
+      "phimosis",
+      "paraphimosis"
+    ],
+    "keys": []
+  },
+  {
+    "id": "prostate-cancer",
+    "name": "Prostate cancer",
+    "group": "Male genitourinary tract",
+    "syn": [
+      "prostatic adenocarcinoma",
+      "prostate carcinoma"
+    ],
+    "keys": [
+      "psa",
+      "gleason",
+      "dre",
+      "hard craggy prostate",
+      "multiparametric mri",
+      "androgen deprivation",
+      "goserelin",
+      "bicalutamide"
+    ]
+  },
+  {
+    "id": "prostatitis-epididymitis-and-orchitis",
+    "name": "Prostatitis, epididymitis and orchitis",
+    "group": "Male genitourinary tract",
+    "syn": [
+      "prostatitis",
+      "epididymitis",
+      "orchitis",
+      "epididymo-orchitis"
+    ],
+    "keys": [
+      "prehn's sign"
+    ]
+  },
+  {
+    "id": "testicular-cancer",
+    "name": "Testicular cancer",
+    "group": "Male genitourinary tract",
+    "syn": [
+      "seminoma",
+      "teratoma",
+      "germ cell tumour"
+    ],
+    "keys": [
+      "beta-hcg",
+      "painless testicular lump",
+      "orchidectomy"
+    ]
+  },
+  {
+    "id": "testicular-torsion",
+    "name": "Testicular torsion",
+    "group": "Male genitourinary tract",
+    "syn": [
+      "torsion of the testis"
+    ],
+    "keys": [
+      "absent cremasteric reflex",
+      "high-riding testis",
+      "bell clapper",
+      "orchidopexy"
+    ]
+  },
+  {
+    "id": "brain-abscess",
+    "name": "Brain abscess",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "cerebral abscess"
+    ],
+    "keys": []
+  },
+  {
+    "id": "brain-tumours",
+    "name": "Brain tumours",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "brain tumour",
+      "glioblastoma",
+      "glioma",
+      "meningioma",
+      "brain metastases",
+      "intracranial tumour"
+    ],
+    "keys": [
+      "headache worse in the morning"
+    ]
+  },
+  {
+    "id": "cerebral-palsy-and-hypoxic-ischaemic-encephalopathy",
+    "name": "Cerebral palsy and hypoxic-ischaemic encephalopathy",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "cerebral palsy",
+      "hypoxic-ischaemic encephalopathy",
+      "hypoxic ischaemic encephalopathy",
+      "HIE"
+    ],
+    "keys": [
+      "spastic diplegia"
+    ]
+  },
+  {
+    "id": "cerebral-venous-sinus-thrombosis",
+    "name": "Cerebral venous sinus thrombosis",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "CVST",
+      "venous sinus thrombosis"
+    ],
+    "keys": []
+  },
+  {
+    "id": "delirium",
+    "name": "Delirium",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "acute confusional state"
+    ],
+    "keys": [
+      "4at",
+      "pinch me",
+      "hypoactive",
+      "hyperactive",
+      "haloperidol"
+    ]
+  },
+  {
+    "id": "dementias",
+    "name": "Dementias",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "dementia",
+      "Alzheimer's disease",
+      "Alzheimer's",
+      "Alzheimer dementia",
+      "vascular dementia",
+      "Lewy body dementia",
+      "dementia with Lewy bodies",
+      "frontotemporal dementia",
+      "normal pressure hydrocephalus",
+      "NPH"
+    ],
+    "keys": [
+      "mmse",
+      "moca",
+      "ace-iii",
+      "6cit",
+      "acetylcholinesterase inhibitor",
+      "donepezil",
+      "rivastigmine",
+      "galantamine",
+      "memantine",
+      "wet wobbly wacky"
+    ]
+  },
+  {
+    "id": "encephalitis",
+    "name": "Encephalitis",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "herpes simplex encephalitis",
+      "viral encephalitis"
+    ],
+    "keys": [
+      "aciclovir",
+      "temporal lobe"
+    ]
+  },
+  {
+    "id": "epilepsy",
+    "name": "Epilepsy",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "seizure",
+      "seizures",
+      "generalised tonic-clonic seizure",
+      "focal seizure",
+      "absence seizure",
+      "myoclonic seizure"
+    ],
+    "keys": [
+      "sodium valproate",
+      "lamotrigine",
+      "levetiracetam",
+      "carbamazepine",
+      "eeg",
+      "ethosuximide",
+      "aura"
+    ]
+  },
+  {
+    "id": "essential-tremor",
+    "name": "Essential tremor",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "benign essential tremor"
+    ],
+    "keys": [
+      "postural tremor",
+      "better with alcohol",
+      "primidone"
+    ]
+  },
+  {
+    "id": "extradural-haemorrhage",
+    "name": "Extradural haemorrhage",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "extradural haematoma",
+      "EDH",
+      "epidural haematoma"
+    ],
+    "keys": [
+      "lucid interval",
+      "middle meningeal artery",
+      "lens-shaped",
+      "biconvex"
+    ]
+  },
+  {
+    "id": "idiopathic-intracranial-hypertension",
+    "name": "Idiopathic intracranial hypertension",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "IIH",
+      "benign intracranial hypertension",
+      "pseudotumour cerebri"
+    ],
+    "keys": [
+      "acetazolamide",
+      "opening pressure"
+    ]
+  },
+  {
+    "id": "meningitis",
+    "name": "Meningitis",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "bacterial meningitis",
+      "viral meningitis",
+      "meningococcal disease",
+      "meningococcal septicaemia"
+    ],
+    "keys": [
+      "kernig",
+      "brudzinski",
+      "neck stiffness",
+      "non-blanching rash",
+      "benzylpenicillin",
+      "ceftriaxone",
+      "dexamethasone",
+      "neisseria meningitidis",
+      "csf"
+    ]
+  },
+  {
+    "id": "motor-neurone-disease",
+    "name": "Motor neurone disease",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "MND",
+      "amyotrophic lateral sclerosis"
+    ],
+    "keys": [
+      "riluzole",
+      "fasciculations",
+      "mixed upper and lower motor neurone signs"
+    ]
+  },
+  {
+    "id": "multiple-sclerosis",
+    "name": "Multiple sclerosis",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "MS",
+      "demyelination"
+    ],
+    "keys": [
+      "lhermitte",
+      "uhthoff",
+      "oligoclonal bands",
+      "relapsing-remitting",
+      "natalizumab",
+      "ocrelizumab",
+      "internuclear ophthalmoplegia"
+    ]
+  },
+  {
+    "id": "parkinsonism",
+    "name": "Parkinsonism",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "Parkinson's disease",
+      "Parkinson disease",
+      "Parkinsons",
+      "Parkinson's"
+    ],
+    "keys": [
+      "levodopa",
+      "co-careldopa",
+      "co-beneldopa",
+      "bradykinesia",
+      "resting tremor",
+      "cogwheel rigidity",
+      "pill-rolling",
+      "shuffling gait",
+      "dopamine agonist",
+      "mao-b inhibitor"
+    ]
+  },
+  {
+    "id": "primary-headache-disorders",
+    "name": "Primary headache disorders",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "migraine",
+      "migraine with aura",
+      "migraine without aura",
+      "cluster headache",
+      "tension headache",
+      "tension-type headache"
+    ],
+    "keys": [
+      "triptan",
+      "sumatriptan",
+      "propranolol",
+      "topiramate",
+      "amitriptyline",
+      "photophobia",
+      "phonophobia",
+      "high-flow oxygen",
+      "verapamil",
+      "band-like"
+    ]
+  },
+  {
+    "id": "raised-intracranial-pressure",
+    "name": "Raised intracranial pressure",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "raised ICP",
+      "cerebral oedema"
+    ],
+    "keys": [
+      "cushing's triad",
+      "mannitol",
+      "coning"
+    ]
+  },
+  {
+    "id": "spinal-cord-compression",
+    "name": "Spinal cord compression",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "metastatic spinal cord compression",
+      "MSCC"
+    ],
+    "keys": [
+      "dexamethasone 16 mg",
+      "whole spine mri"
+    ]
+  },
+  {
+    "id": "spinal-cord-injury",
+    "name": "Spinal cord injury",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "Brown-Séquard syndrome",
+      "Brown-Sequard syndrome",
+      "central cord syndrome",
+      "syringomyelia",
+      "syrinx"
+    ],
+    "keys": []
+  },
+  {
+    "id": "status-epilepticus",
+    "name": "Status epilepticus",
+    "group": "Brain and spinal cord",
+    "syn": [],
+    "keys": [
+      "buccal midazolam",
+      "iv lorazepam",
+      "phenytoin"
+    ]
+  },
+  {
+    "id": "stroke",
+    "name": "Stroke",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "ischaemic stroke",
+      "CVA",
+      "cerebrovascular accident",
+      "cerebral infarction",
+      "haemorrhagic stroke",
+      "intracerebral haemorrhage"
+    ],
+    "keys": [
+      "be fast",
+      "rosier",
+      "thrombolysis",
+      "alteplase",
+      "thrombectomy",
+      "4.5 hours",
+      "oxford bamford",
+      "tacs",
+      "pacs",
+      "lacs",
+      "pocs",
+      "nihss",
+      "aspirin 300"
+    ]
+  },
+  {
+    "id": "subarachnoid-haemorrhage",
+    "name": "Subarachnoid haemorrhage",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "SAH"
+    ],
+    "keys": [
+      "thunderclap headache",
+      "xanthochromia",
+      "lumbar puncture at 12 hours",
+      "berry aneurysm",
+      "nimodipine",
+      "coiling"
+    ]
+  },
+  {
+    "id": "subdural-haemorrhage",
+    "name": "Subdural haemorrhage",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "subdural haematoma",
+      "SDH",
+      "chronic subdural"
+    ],
+    "keys": [
+      "crescent-shaped",
+      "bridging veins",
+      "fluctuating consciousness",
+      "burr hole"
+    ]
+  },
+  {
+    "id": "transient-ischaemic-attacks",
+    "name": "Transient ischaemic attacks",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "TIA",
+      "transient ischaemic attack",
+      "mini stroke"
+    ],
+    "keys": [
+      "abcd2",
+      "carotid endarterectomy",
+      "carotid doppler",
+      "amaurosis fugax",
+      "clopidogrel"
+    ]
+  },
+  {
+    "id": "vestibular-schwannoma",
+    "name": "Vestibular schwannoma",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "acoustic neuroma"
+    ],
+    "keys": [
+      "unilateral sensorineural hearing loss",
+      "nf2",
+      "absent corneal reflex"
+    ]
+  },
+  {
+    "id": "wernicke-encephalopathy-wernicke-korsakoff-syndrome",
+    "name": "Wernicke encephalopathy / Wernicke-Korsakoff syndrome",
+    "group": "Brain and spinal cord",
+    "syn": [
+      "Wernicke's encephalopathy",
+      "Wernicke encephalopathy",
+      "Wernicke's",
+      "Korsakoff syndrome",
+      "Korsakoff's",
+      "Wernicke-Korsakoff syndrome"
+    ],
+    "keys": [
+      "confusion ataxia ophthalmoplegia",
+      "thiamine",
+      "confabulation"
+    ]
+  },
+  {
+    "id": "autonomic-neuropathy",
+    "name": "Autonomic neuropathy",
+    "group": "Peripheral nervous system and neuromuscular junction",
+    "syn": [
+      "autonomic dysfunction"
+    ],
+    "keys": []
+  },
+  {
+    "id": "bell-palsy",
+    "name": "Bell palsy",
+    "group": "Peripheral nervous system and neuromuscular junction",
+    "syn": [
+      "Bell's palsy",
+      "Bells palsy",
+      "facial nerve palsy",
+      "facial palsy",
+      "Ramsay Hunt syndrome",
+      "herpes zoster oticus"
+    ],
+    "keys": [
+      "forehead involvement",
+      "prednisolone within 72 hours",
+      "eye protection"
+    ]
+  },
+  {
+    "id": "guillain-barre-syndrome",
+    "name": "Guillain-Barré syndrome",
+    "group": "Peripheral nervous system and neuromuscular junction",
+    "syn": [
+      "Guillain-Barre",
+      "Guillain-Barré",
+      "Guillain-Barre syndrome",
+      "inflammatory demyelinating polyneuropathy",
+      "acute inflammatory demyelinating polyneuropathy",
+      "CIDP"
+    ],
+    "keys": [
+      "ascending weakness",
+      "campylobacter",
+      "ivig",
+      "areflexia",
+      "albuminocytologic dissociation"
+    ]
+  },
+  {
+    "id": "muscular-dystrophies",
+    "name": "Muscular dystrophies",
+    "group": "Peripheral nervous system and neuromuscular junction",
+    "syn": [
+      "muscular dystrophy",
+      "Duchenne muscular dystrophy",
+      "DMD",
+      "Duchenne",
+      "Becker muscular dystrophy",
+      "myotonic dystrophy"
+    ],
+    "keys": [
+      "gower's sign",
+      "gowers sign",
+      "calf pseudohypertrophy",
+      "dystrophin"
+    ]
+  },
+  {
+    "id": "myasthenia-gravis",
+    "name": "Myasthenia gravis",
+    "group": "Peripheral nervous system and neuromuscular junction",
+    "syn": [
+      "myasthenic crisis",
+      "Lambert-Eaton syndrome",
+      "Lambert-Eaton myasthenic syndrome",
+      "Lambert-Eaton",
+      "LEMS"
+    ],
+    "keys": [
+      "anti-acetylcholine receptor antibodies",
+      "fatigable weakness",
+      "pyridostigmine",
+      "thymoma",
+      "ice pack test"
+    ]
+  },
+  {
+    "id": "peripheral-nerve-injuries-palsies",
+    "name": "Peripheral nerve injuries / palsies",
+    "group": "Peripheral nervous system and neuromuscular junction",
+    "syn": [
+      "peripheral nerve injury",
+      "nerve palsy",
+      "carpal tunnel syndrome",
+      "CTS",
+      "ulnar nerve palsy",
+      "radial nerve palsy",
+      "common peroneal nerve palsy",
+      "foot drop",
+      "third nerve palsy",
+      "oculomotor nerve palsy",
+      "CN III palsy",
+      "Horner's syndrome",
+      "Horner syndrome",
+      "brachial plexus injury",
+      "Erb's palsy"
+    ],
+    "keys": [
+      "phalen's test",
+      "tinel's test",
+      "thenar wasting",
+      "nerve conduction studies",
+      "wrist splint",
+      "down and out"
+    ]
+  },
+  {
+    "id": "peripheral-neuropathy",
+    "name": "Peripheral neuropathy",
+    "group": "Peripheral nervous system and neuromuscular junction",
+    "syn": [
+      "polyneuropathy"
+    ],
+    "keys": [
+      "glove and stocking",
+      "duloxetine",
+      "pregabalin"
+    ]
+  },
+  {
+    "id": "radiculopathies",
+    "name": "Radiculopathies",
+    "group": "Peripheral nervous system and neuromuscular junction",
+    "syn": [
+      "radiculopathy",
+      "cervical radiculopathy",
+      "nerve root compression"
+    ],
+    "keys": [
+      "dermatomal pain"
+    ]
+  },
+  {
+    "id": "trigeminal-neuralgia",
+    "name": "Trigeminal neuralgia",
+    "group": "Peripheral nervous system and neuromuscular junction",
+    "syn": [
+      "tic douloureux"
+    ],
+    "keys": [
+      "electric shock-like pain",
+      "carbamazepine"
+    ]
+  },
+  {
+    "id": "acute-stress-reaction",
+    "name": "Acute stress reaction",
+    "group": "Mental health",
+    "syn": [
+      "acute stress disorder",
+      "adjustment disorder"
+    ],
+    "keys": []
+  },
+  {
+    "id": "alcohol-withdrawal-and-opioid-withdrawal",
+    "name": "Alcohol withdrawal and opioid withdrawal",
+    "group": "Mental health",
+    "syn": [
+      "alcohol withdrawal",
+      "delirium tremens",
+      "opioid withdrawal"
+    ],
+    "keys": [
+      "ciwa",
+      "chlordiazepoxide"
+    ]
+  },
+  {
+    "id": "attention-deficit-hyperactivity-disorder",
+    "name": "Attention deficit hyperactivity disorder",
+    "group": "Mental health",
+    "syn": [
+      "ADHD"
+    ],
+    "keys": [
+      "methylphenidate",
+      "lisdexamfetamine"
+    ]
+  },
+  {
+    "id": "autism-spectrum-disorder",
+    "name": "Autism spectrum disorder",
+    "group": "Mental health",
+    "syn": [
+      "autism",
+      "autistic spectrum disorder"
+    ],
+    "keys": [
+      "social communication",
+      "restricted interests"
+    ]
+  },
+  {
+    "id": "bipolar-affective-disorder",
+    "name": "Bipolar affective disorder",
+    "group": "Mental health",
+    "syn": [
+      "bipolar disorder",
+      "bipolar",
+      "mania",
+      "hypomania"
+    ],
+    "keys": [
+      "lithium",
+      "valproate",
+      "mood stabiliser",
+      "grandiosity",
+      "pressured speech",
+      "flight of ideas"
+    ]
+  },
+  {
+    "id": "delusional-disorder",
+    "name": "Delusional disorder",
+    "group": "Mental health",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "depression",
+    "name": "Depression",
+    "group": "Mental health",
+    "syn": [
+      "major depressive disorder",
+      "low mood",
+      "depressive episode"
+    ],
+    "keys": [
+      "phq-9",
+      "ssri",
+      "sertraline",
+      "citalopram",
+      "mirtazapine",
+      "cbt",
+      "anhedonia",
+      "ect"
+    ]
+  },
+  {
+    "id": "eating-disorders",
+    "name": "Eating disorders",
+    "group": "Mental health",
+    "syn": [
+      "anorexia nervosa",
+      "anorexia",
+      "bulimia nervosa",
+      "bulimia",
+      "binge eating disorder",
+      "ARFID"
+    ],
+    "keys": [
+      "bmi under 17.5",
+      "purging",
+      "russell's sign",
+      "marsipan"
+    ]
+  },
+  {
+    "id": "gambling-disorder",
+    "name": "Gambling disorder",
+    "group": "Mental health",
+    "syn": [
+      "gambling"
+    ],
+    "keys": []
+  },
+  {
+    "id": "gender-dysphoria-and-or-incongruence",
+    "name": "Gender dysphoria and/or incongruence",
+    "group": "Mental health",
+    "syn": [
+      "gender dysphoria",
+      "gender incongruence"
+    ],
+    "keys": []
+  },
+  {
+    "id": "generalised-anxiety-disorder",
+    "name": "Generalised anxiety disorder",
+    "group": "Mental health",
+    "syn": [
+      "anxiety",
+      "anxiety disorder"
+    ],
+    "keys": [
+      "gad-7",
+      "applied relaxation"
+    ]
+  },
+  {
+    "id": "obsessive-compulsive-disorder",
+    "name": "Obsessive-compulsive disorder",
+    "group": "Mental health",
+    "syn": [
+      "OCD"
+    ],
+    "keys": [
+      "obsessions",
+      "compulsions",
+      "exposure and response prevention",
+      "clomipramine"
+    ]
+  },
+  {
+    "id": "panic-disorder",
+    "name": "Panic disorder",
+    "group": "Mental health",
+    "syn": [
+      "panic attacks",
+      "panic attack"
+    ],
+    "keys": []
+  },
+  {
+    "id": "personality-disorder",
+    "name": "Personality disorder",
+    "group": "Mental health",
+    "syn": [
+      "personality disorders",
+      "emotionally unstable personality disorder",
+      "EUPD",
+      "borderline personality disorder",
+      "antisocial personality disorder"
+    ],
+    "keys": [
+      "dialectical behaviour therapy",
+      "dbt"
+    ]
+  },
+  {
+    "id": "phobias",
+    "name": "Phobias",
+    "group": "Mental health",
+    "syn": [
+      "specific phobia",
+      "social anxiety disorder",
+      "agoraphobia"
+    ],
+    "keys": []
+  },
+  {
+    "id": "post-traumatic-stress-disorder",
+    "name": "Post traumatic stress disorder",
+    "group": "Mental health",
+    "syn": [
+      "PTSD",
+      "post-traumatic stress disorder"
+    ],
+    "keys": [
+      "flashbacks",
+      "nightmares",
+      "emdr",
+      "trauma-focused cbt",
+      "hypervigilance"
+    ]
+  },
+  {
+    "id": "postpartum-depression",
+    "name": "Postpartum depression",
+    "group": "Mental health",
+    "syn": [
+      "postnatal depression",
+      "baby blues"
+    ],
+    "keys": [
+      "edinburgh postnatal depression scale",
+      "epds"
+    ]
+  },
+  {
+    "id": "postpartum-psychosis",
+    "name": "Postpartum psychosis",
+    "group": "Mental health",
+    "syn": [
+      "puerperal psychosis"
+    ],
+    "keys": []
+  },
+  {
+    "id": "psychotic-disorder",
+    "name": "Psychotic disorder",
+    "group": "Mental health",
+    "syn": [
+      "psychosis",
+      "first episode psychosis"
+    ],
+    "keys": [
+      "hallucinations",
+      "delusions",
+      "antipsychotic"
+    ]
+  },
+  {
+    "id": "schizoaffective-disorder",
+    "name": "Schizoaffective disorder",
+    "group": "Mental health",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "schizophrenia",
+    "name": "Schizophrenia",
+    "group": "Mental health",
+    "syn": [],
+    "keys": [
+      "thought insertion",
+      "thought broadcasting",
+      "first rank symptoms",
+      "olanzapine",
+      "risperidone",
+      "aripiprazole",
+      "clozapine",
+      "negative symptoms"
+    ]
+  },
+  {
+    "id": "self-harm",
+    "name": "Self-harm",
+    "group": "Mental health",
+    "syn": [
+      "deliberate self-harm",
+      "suicidal ideation",
+      "suicide risk",
+      "suicide"
+    ],
+    "keys": [
+      "risk assessment",
+      "safety plan"
+    ]
+  },
+  {
+    "id": "somatic-symptom-disorder",
+    "name": "Somatic symptom disorder",
+    "group": "Mental health",
+    "syn": [
+      "somatisation"
+    ],
+    "keys": []
+  },
+  {
+    "id": "substance-use-disorder",
+    "name": "Substance use disorder",
+    "group": "Mental health",
+    "syn": [
+      "substance misuse",
+      "drug misuse",
+      "alcohol use disorder",
+      "alcohol dependence",
+      "alcoholism",
+      "opioid dependence",
+      "heroin",
+      "cocaine"
+    ],
+    "keys": [
+      "methadone",
+      "buprenorphine",
+      "audit-c",
+      "cage",
+      "acamprosate",
+      "naltrexone",
+      "disulfiram",
+      "units of alcohol"
+    ]
+  },
+  {
+    "id": "airway-compromise-management",
+    "name": "Airway compromise / management",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "airway compromise",
+      "airway obstruction",
+      "choking",
+      "foreign body airway obstruction"
+    ],
+    "keys": [
+      "back blows",
+      "abdominal thrusts",
+      "tracheostomy",
+      "stridor"
+    ]
+  },
+  {
+    "id": "benign-paroxysmal-positional-vertigo",
+    "name": "Benign paroxysmal positional vertigo",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "BPPV"
+    ],
+    "keys": [
+      "dix-hallpike",
+      "epley manoeuvre"
+    ]
+  },
+  {
+    "id": "cholesteatoma",
+    "name": "Cholesteatoma",
+    "group": "Ear, nose and throat",
+    "syn": [],
+    "keys": [
+      "attic crust",
+      "foul-smelling discharge"
+    ]
+  },
+  {
+    "id": "epiglottitis",
+    "name": "Epiglottitis",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "acute epiglottitis"
+    ],
+    "keys": [
+      "haemophilus influenzae type b",
+      "hib",
+      "drooling",
+      "tripod position",
+      "thumb sign"
+    ]
+  },
+  {
+    "id": "epistaxis",
+    "name": "Epistaxis",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "nosebleed",
+      "nose bleed"
+    ],
+    "keys": [
+      "little's area",
+      "kiesselbach",
+      "nasal packing",
+      "naseptin",
+      "cautery",
+      "silver nitrate"
+    ]
+  },
+  {
+    "id": "head-and-neck-cancer",
+    "name": "Head and neck cancer",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "oral cancer",
+      "laryngeal cancer",
+      "oropharyngeal cancer",
+      "nasopharyngeal carcinoma",
+      "salivary gland cancer",
+      "pleomorphic adenoma",
+      "Warthin's tumour"
+    ],
+    "keys": [
+      "persistent hoarseness"
+    ]
+  },
+  {
+    "id": "labyrinthitis-vestibular-neuritis",
+    "name": "Labyrinthitis / vestibular neuritis",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "labyrinthitis",
+      "vestibular neuritis",
+      "vestibular neuronitis"
+    ],
+    "keys": [
+      "prochlorperazine",
+      "hints exam"
+    ]
+  },
+  {
+    "id": "mastoiditis",
+    "name": "Mastoiditis",
+    "group": "Ear, nose and throat",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "meniere-disease",
+    "name": "Ménière disease",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "Ménière's disease",
+      "Meniere's disease",
+      "Meniere disease",
+      "Menieres",
+      "Meniere's"
+    ],
+    "keys": [
+      "aural fullness",
+      "tinnitus",
+      "episodic vertigo",
+      "betahistine"
+    ]
+  },
+  {
+    "id": "nasal-polyps",
+    "name": "Nasal polyps",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "nasal polyp"
+    ],
+    "keys": []
+  },
+  {
+    "id": "otitis-externa",
+    "name": "Otitis externa",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "swimmer's ear",
+      "malignant otitis externa"
+    ],
+    "keys": [
+      "ear canal",
+      "ciprofloxacin drops"
+    ]
+  },
+  {
+    "id": "otitis-media",
+    "name": "Otitis media",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "acute otitis media",
+      "AOM",
+      "otitis media with effusion",
+      "glue ear"
+    ],
+    "keys": [
+      "bulging tympanic membrane",
+      "grommets",
+      "flat tympanogram"
+    ]
+  },
+  {
+    "id": "perforated-eardrum",
+    "name": "Perforated eardrum",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "tympanic membrane perforation",
+      "perforated tympanic membrane"
+    ],
+    "keys": []
+  },
+  {
+    "id": "pharyngitis-tonsillitis",
+    "name": "Pharyngitis / tonsillitis",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "tonsillitis",
+      "pharyngitis",
+      "sore throat"
+    ],
+    "keys": [
+      "centor",
+      "feverpain",
+      "phenoxymethylpenicillin",
+      "penicillin v"
+    ]
+  },
+  {
+    "id": "quinsy-peritonsillar-abscess",
+    "name": "Quinsy / peritonsillar abscess",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "quinsy",
+      "peritonsillar abscess"
+    ],
+    "keys": [
+      "trismus",
+      "uvula deviation",
+      "hot potato voice"
+    ]
+  },
+  {
+    "id": "rhinosinusitis",
+    "name": "Rhinosinusitis",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "sinusitis",
+      "acute sinusitis",
+      "chronic rhinosinusitis"
+    ],
+    "keys": [
+      "facial pain",
+      "saline irrigation",
+      "intranasal steroid"
+    ]
+  },
+  {
+    "id": "thyroid-cancer",
+    "name": "Thyroid cancer",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "papillary thyroid cancer",
+      "follicular thyroid cancer",
+      "medullary thyroid cancer",
+      "anaplastic thyroid cancer"
+    ],
+    "keys": [
+      "fine needle aspiration",
+      "calcitonin",
+      "thyroglobulin"
+    ]
+  },
+  {
+    "id": "thyroid-nodules",
+    "name": "Thyroid nodules",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "thyroid nodule",
+      "goitre",
+      "multinodular goitre"
+    ],
+    "keys": []
+  },
+  {
+    "id": "upper-respiratory-tract-infection",
+    "name": "Upper respiratory tract infection",
+    "group": "Ear, nose and throat",
+    "syn": [
+      "URTI",
+      "common cold",
+      "coryza"
+    ],
+    "keys": []
+  },
+  {
+    "id": "biliary-atresia",
+    "name": "Biliary atresia",
+    "group": "Child health",
+    "syn": [],
+    "keys": [
+      "prolonged jaundice",
+      "pale stools",
+      "kasai"
+    ]
+  },
+  {
+    "id": "bronchiolitis",
+    "name": "Bronchiolitis",
+    "group": "Child health",
+    "syn": [],
+    "keys": [
+      "rsv",
+      "respiratory syncytial virus",
+      "nasal suction",
+      "palivizumab"
+    ]
+  },
+  {
+    "id": "bronchopulmonary-dysplasia",
+    "name": "Bronchopulmonary dysplasia",
+    "group": "Child health",
+    "syn": [
+      "chronic lung disease of prematurity"
+    ],
+    "keys": []
+  },
+  {
+    "id": "childhood-cancer",
+    "name": "Childhood cancer",
+    "group": "Child health",
+    "syn": [
+      "retinoblastoma",
+      "neuroblastoma",
+      "Wilms' tumour",
+      "Wilms tumour",
+      "nephroblastoma"
+    ],
+    "keys": [
+      "absent red reflex",
+      "leukocoria",
+      "urinary catecholamines"
+    ]
+  },
+  {
+    "id": "childhood-hip-and-leg-disorders",
+    "name": "Childhood hip and leg disorders",
+    "group": "Child health",
+    "syn": [
+      "Perthes disease",
+      "Legg-Calvé-Perthes disease",
+      "Perthes",
+      "slipped upper femoral epiphysis",
+      "SUFE",
+      "SCFE",
+      "slipped capital femoral epiphysis",
+      "developmental dysplasia of the hip",
+      "DDH",
+      "transient synovitis",
+      "irritable hip",
+      "Osgood-Schlatter disease",
+      "Osgood-Schlatter"
+    ],
+    "keys": [
+      "barlow",
+      "ortolani",
+      "pavlik harness",
+      "frog-leg lateral"
+    ]
+  },
+  {
+    "id": "cow-milk-protein-allergy",
+    "name": "Cow milk protein allergy",
+    "group": "Child health",
+    "syn": [
+      "cow's milk protein allergy",
+      "CMPA",
+      "cow's milk allergy"
+    ],
+    "keys": [
+      "extensively hydrolysed formula"
+    ]
+  },
+  {
+    "id": "croup",
+    "name": "Croup",
+    "group": "Child health",
+    "syn": [
+      "laryngotracheobronchitis"
+    ],
+    "keys": [
+      "barking cough",
+      "dexamethasone 0.15 mg/kg",
+      "parainfluenza",
+      "steeple sign",
+      "westley"
+    ]
+  },
+  {
+    "id": "cryptorchidism",
+    "name": "Cryptorchidism",
+    "group": "Child health",
+    "syn": [
+      "undescended testis",
+      "undescended testes"
+    ],
+    "keys": [
+      "orchidopexy"
+    ]
+  },
+  {
+    "id": "faltering-growth",
+    "name": "Faltering growth",
+    "group": "Child health",
+    "syn": [
+      "failure to thrive"
+    ],
+    "keys": [
+      "crossing centiles"
+    ]
+  },
+  {
+    "id": "febrile-convulsions",
+    "name": "Febrile convulsions",
+    "group": "Child health",
+    "syn": [
+      "febrile convulsion",
+      "febrile seizure",
+      "febrile seizures"
+    ],
+    "keys": []
+  },
+  {
+    "id": "kawasaki-disease",
+    "name": "Kawasaki disease",
+    "group": "Child health",
+    "syn": [
+      "Kawasaki"
+    ],
+    "keys": [
+      "crash and burn",
+      "coronary artery aneurysm",
+      "strawberry tongue",
+      "desquamation"
+    ]
+  },
+  {
+    "id": "mesenteric-adenitis",
+    "name": "Mesenteric adenitis",
+    "group": "Child health",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "necrotising-enterocolitis",
+    "name": "Necrotising enterocolitis",
+    "group": "Child health",
+    "syn": [
+      "NEC"
+    ],
+    "keys": [
+      "pneumatosis intestinalis"
+    ]
+  },
+  {
+    "id": "neonatal-jaundice",
+    "name": "Neonatal jaundice",
+    "group": "Child health",
+    "syn": [
+      "physiological jaundice",
+      "pathological jaundice",
+      "kernicterus",
+      "breast milk jaundice"
+    ],
+    "keys": [
+      "phototherapy",
+      "exchange transfusion"
+    ]
+  },
+  {
+    "id": "neonatal-surgical-emergencies",
+    "name": "Neonatal surgical emergencies",
+    "group": "Child health",
+    "syn": [
+      "pyloric stenosis",
+      "infantile hypertrophic pyloric stenosis",
+      "intussusception",
+      "Hirschsprung's disease",
+      "Hirschsprung disease",
+      "Hirschsprung's",
+      "malrotation",
+      "gastroschisis",
+      "exomphalos"
+    ],
+    "keys": [
+      "projectile vomiting",
+      "olive-shaped mass",
+      "redcurrant jelly stool",
+      "ramstedt",
+      "air enema"
+    ]
+  },
+  {
+    "id": "prematurity",
+    "name": "Prematurity",
+    "group": "Child health",
+    "syn": [
+      "preterm infant",
+      "premature baby",
+      "neonatal respiratory distress syndrome",
+      "surfactant deficiency"
+    ],
+    "keys": [
+      "surfactant"
+    ]
+  },
+  {
+    "id": "scarlet-fever",
+    "name": "Scarlet fever",
+    "group": "Child health",
+    "syn": [
+      "scarlatina"
+    ],
+    "keys": [
+      "sandpaper rash",
+      "circumoral pallor"
+    ]
+  },
+  {
+    "id": "viral-exanthema",
+    "name": "Viral exanthema",
+    "group": "Child health",
+    "syn": [
+      "hand foot and mouth disease",
+      "HFMD",
+      "slapped cheek syndrome",
+      "fifth disease",
+      "erythema infectiosum",
+      "parvovirus B19",
+      "parvovirus",
+      "roseola infantum",
+      "roseola",
+      "sixth disease"
+    ],
+    "keys": [
+      "coxsackie a16",
+      "hhv-6"
+    ]
+  },
+  {
+    "id": "whooping-cough",
+    "name": "Whooping cough",
+    "group": "Child health",
+    "syn": [
+      "pertussis"
+    ],
+    "keys": [
+      "paroxysmal cough",
+      "inspiratory whoop",
+      "post-tussive vomiting"
+    ]
+  },
+  {
+    "id": "abscess",
+    "name": "Abscess",
+    "group": "Infections",
+    "syn": [
+      "skin abscess"
+    ],
+    "keys": [
+      "incision and drainage"
+    ]
+  },
+  {
+    "id": "candidiasis",
+    "name": "Candidiasis",
+    "group": "Infections",
+    "syn": [
+      "thrush",
+      "oral candidiasis",
+      "vaginal candidiasis"
+    ],
+    "keys": [
+      "clotrimazole",
+      "fluconazole",
+      "nystatin"
+    ]
+  },
+  {
+    "id": "chlamydia",
+    "name": "Chlamydia",
+    "group": "Infections",
+    "syn": [
+      "Chlamydia trachomatis"
+    ],
+    "keys": [
+      "doxycycline",
+      "naat"
+    ]
+  },
+  {
+    "id": "covid-19",
+    "name": "COVID-19",
+    "group": "Infections",
+    "syn": [
+      "covid",
+      "coronavirus",
+      "SARS-CoV-2"
+    ],
+    "keys": []
+  },
+  {
+    "id": "gonorrhoea",
+    "name": "Gonorrhoea",
+    "group": "Infections",
+    "syn": [
+      "Neisseria gonorrhoeae",
+      "gonorrhea"
+    ],
+    "keys": [
+      "ceftriaxone 1 g",
+      "gram-negative diplococci"
+    ]
+  },
+  {
+    "id": "helicobacter-pylori",
+    "name": "Helicobacter pylori",
+    "group": "Infections",
+    "syn": [
+      "H. pylori",
+      "H pylori"
+    ],
+    "keys": [
+      "urea breath test",
+      "stool antigen",
+      "triple therapy"
+    ]
+  },
+  {
+    "id": "herpes-simplex-virus",
+    "name": "Herpes simplex virus",
+    "group": "Infections",
+    "syn": [
+      "HSV",
+      "herpes simplex",
+      "cold sores",
+      "herpes labialis",
+      "genital herpes",
+      "HSV-2"
+    ],
+    "keys": [
+      "aciclovir",
+      "vesicles"
+    ]
+  },
+  {
+    "id": "hospital-acquired-infections",
+    "name": "Hospital acquired infections",
+    "group": "Infections",
+    "syn": [
+      "hospital-acquired infection",
+      "healthcare-associated infection",
+      "MRSA",
+      "meticillin-resistant Staphylococcus aureus"
+    ],
+    "keys": [
+      "decolonisation",
+      "vancomycin",
+      "teicoplanin",
+      "infection control"
+    ]
+  },
+  {
+    "id": "human-immunodeficiency-virus",
+    "name": "Human immunodeficiency virus",
+    "group": "Infections",
+    "syn": [
+      "HIV",
+      "AIDS"
+    ],
+    "keys": [
+      "antiretroviral therapy",
+      "cd4 count",
+      "viral load",
+      "pneumocystis",
+      "prep",
+      "pep",
+      "seroconversion",
+      "kaposi's sarcoma"
+    ]
+  },
+  {
+    "id": "human-papilloma-virus-infection",
+    "name": "Human papilloma virus infection",
+    "group": "Infections",
+    "syn": [
+      "HPV",
+      "human papillomavirus",
+      "genital warts",
+      "anogenital warts",
+      "condylomata acuminata"
+    ],
+    "keys": [
+      "hpv vaccine",
+      "gardasil",
+      "podophyllotoxin",
+      "imiquimod"
+    ]
+  },
+  {
+    "id": "infectious-mononucleosis",
+    "name": "Infectious mononucleosis",
+    "group": "Infections",
+    "syn": [
+      "glandular fever",
+      "EBV",
+      "Epstein-Barr virus",
+      "cytomegalovirus",
+      "CMV"
+    ],
+    "keys": [
+      "monospot",
+      "heterophile antibodies",
+      "amoxicillin rash",
+      "atypical lymphocytes"
+    ]
+  },
+  {
+    "id": "influenza",
+    "name": "Influenza",
+    "group": "Infections",
+    "syn": [
+      "flu"
+    ],
+    "keys": [
+      "oseltamivir",
+      "tamiflu",
+      "flu vaccine"
+    ]
+  },
+  {
+    "id": "malaria",
+    "name": "Malaria",
+    "group": "Infections",
+    "syn": [
+      "falciparum malaria",
+      "Plasmodium"
+    ],
+    "keys": [
+      "thick and thin films",
+      "artesunate",
+      "artemether",
+      "chloroquine",
+      "quinine",
+      "returning traveller",
+      "mosquito"
+    ]
+  },
+  {
+    "id": "measles",
+    "name": "Measles",
+    "group": "Infections",
+    "syn": [
+      "rubeola"
+    ],
+    "keys": [
+      "koplik spots",
+      "mmr",
+      "cough coryza conjunctivitis"
+    ]
+  },
+  {
+    "id": "mumps",
+    "name": "Mumps",
+    "group": "Infections",
+    "syn": [],
+    "keys": [
+      "parotitis",
+      "parotid swelling"
+    ]
+  },
+  {
+    "id": "pyrexia-of-unknown-origin",
+    "name": "Pyrexia of unknown origin",
+    "group": "Infections",
+    "syn": [
+      "PUO"
+    ],
+    "keys": []
+  },
+  {
+    "id": "rubella",
+    "name": "Rubella",
+    "group": "Infections",
+    "syn": [
+      "German measles"
+    ],
+    "keys": []
+  },
+  {
+    "id": "sepsis",
+    "name": "Sepsis",
+    "group": "Infections",
+    "syn": [
+      "septic shock",
+      "septicaemia",
+      "puerperal sepsis",
+      "maternal sepsis",
+      "neonatal sepsis",
+      "early-onset neonatal sepsis"
+    ],
+    "keys": [
+      "sepsis six",
+      "news2",
+      "lactate",
+      "blood cultures",
+      "qsofa",
+      "red flag sepsis",
+      "fluid bolus"
+    ]
+  },
+  {
+    "id": "surgical-site-infection",
+    "name": "Surgical site infection",
+    "group": "Infections",
+    "syn": [
+      "wound infection"
+    ],
+    "keys": []
+  },
+  {
+    "id": "syphilis",
+    "name": "Syphilis",
+    "group": "Infections",
+    "syn": [
+      "Treponema pallidum"
+    ],
+    "keys": [
+      "chancre",
+      "benzathine penicillin",
+      "jarisch-herxheimer",
+      "rpr",
+      "vdrl",
+      "tpha"
+    ]
+  },
+  {
+    "id": "tetanus",
+    "name": "Tetanus",
+    "group": "Infections",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "toxic-shock-syndrome",
+    "name": "Toxic shock syndrome",
+    "group": "Infections",
+    "syn": [],
+    "keys": [
+      "tampon"
+    ]
+  },
+  {
+    "id": "toxoplasmosis",
+    "name": "Toxoplasmosis",
+    "group": "Infections",
+    "syn": [
+      "toxoplasma"
+    ],
+    "keys": []
+  },
+  {
+    "id": "trichomonas-vaginalis",
+    "name": "Trichomonas vaginalis",
+    "group": "Infections",
+    "syn": [
+      "trichomoniasis",
+      "trichomonas"
+    ],
+    "keys": [
+      "strawberry cervix",
+      "frothy discharge"
+    ]
+  },
+  {
+    "id": "tuberculosis",
+    "name": "Tuberculosis",
+    "group": "Infections",
+    "syn": [
+      "TB",
+      "pulmonary TB",
+      "latent TB"
+    ],
+    "keys": [
+      "ziehl-neelsen",
+      "acid-fast bacilli",
+      "ripe",
+      "rifampicin",
+      "isoniazid",
+      "pyrazinamide",
+      "ethambutol",
+      "mantoux",
+      "igra",
+      "night sweats",
+      "caseating"
+    ]
+  },
+  {
+    "id": "typhoid",
+    "name": "Typhoid",
+    "group": "Infections",
+    "syn": [
+      "enteric fever"
+    ],
+    "keys": [
+      "rose spots",
+      "salmonella typhi",
+      "relative bradycardia"
+    ]
+  },
+  {
+    "id": "varicella-zoster-virus",
+    "name": "Varicella zoster virus",
+    "group": "Infections",
+    "syn": [
+      "chickenpox",
+      "varicella",
+      "shingles",
+      "herpes zoster",
+      "VZV"
+    ],
+    "keys": [
+      "vesicular rash",
+      "varicella zoster immunoglobulin",
+      "dermatomal",
+      "valaciclovir",
+      "post-herpetic neuralgia",
+      "shingrix"
+    ]
+  },
+  {
+    "id": "zoonotic-infections",
+    "name": "Zoonotic infections",
+    "group": "Infections",
+    "syn": [
+      "Lyme disease",
+      "Lyme borreliosis",
+      "leptospirosis",
+      "Q fever",
+      "brucellosis"
+    ],
+    "keys": [
+      "erythema migrans",
+      "tick bite",
+      "borrelia"
+    ]
+  },
+  {
+    "id": "breast-abscess-mastitis",
+    "name": "Breast abscess / mastitis",
+    "group": "Breast",
+    "syn": [
+      "breast abscess",
+      "mastitis",
+      "lactational mastitis"
+    ],
+    "keys": [
+      "continue breastfeeding"
+    ]
+  },
+  {
+    "id": "breast-cancer",
+    "name": "Breast cancer",
+    "group": "Breast",
+    "syn": [
+      "breast carcinoma",
+      "ductal carcinoma",
+      "DCIS",
+      "lobular carcinoma"
+    ],
+    "keys": [
+      "triple assessment",
+      "mammogram",
+      "her2",
+      "oestrogen receptor",
+      "tamoxifen",
+      "letrozole",
+      "anastrozole",
+      "trastuzumab",
+      "sentinel lymph node biopsy",
+      "wide local excision",
+      "mastectomy",
+      "brca",
+      "peau d'orange"
+    ]
+  },
+  {
+    "id": "breast-cysts",
+    "name": "Breast cysts",
+    "group": "Breast",
+    "syn": [
+      "breast cyst"
+    ],
+    "keys": []
+  },
+  {
+    "id": "fibroadenoma",
+    "name": "Fibroadenoma",
+    "group": "Breast",
+    "syn": [
+      "breast mouse"
+    ],
+    "keys": []
+  },
+  {
+    "id": "acid-base-abnormality",
+    "name": "Acid-base abnormality",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "metabolic acidosis",
+      "metabolic alkalosis",
+      "respiratory acidosis",
+      "respiratory alkalosis",
+      "lactic acidosis",
+      "acid-base disorders"
+    ],
+    "keys": [
+      "anion gap",
+      "base excess",
+      "winter's formula"
+    ]
+  },
+  {
+    "id": "acute-kidney-injury",
+    "name": "Acute kidney injury",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "AKI",
+      "acute renal failure"
+    ],
+    "keys": [
+      "kdigo",
+      "creatinine rise",
+      "urine output",
+      "nephrotoxic",
+      "sick day rules",
+      "prerenal",
+      "postrenal"
+    ]
+  },
+  {
+    "id": "bladder-cancer",
+    "name": "Bladder cancer",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "transitional cell carcinoma",
+      "urothelial carcinoma"
+    ],
+    "keys": [
+      "painless visible haematuria",
+      "cystoscopy",
+      "turbt"
+    ]
+  },
+  {
+    "id": "chronic-kidney-disease",
+    "name": "Chronic kidney disease",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "CKD",
+      "chronic renal failure"
+    ],
+    "keys": [
+      "egfr",
+      "acr",
+      "albumin creatinine ratio",
+      "renal anaemia",
+      "erythropoietin",
+      "renal osteodystrophy"
+    ]
+  },
+  {
+    "id": "end-stage-renal-disease",
+    "name": "End stage renal disease",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "ESRD",
+      "end-stage renal disease",
+      "renal replacement therapy",
+      "dialysis",
+      "haemodialysis",
+      "peritoneal dialysis",
+      "renal transplant",
+      "kidney transplant"
+    ],
+    "keys": []
+  },
+  {
+    "id": "glomerulonephritis",
+    "name": "Glomerulonephritis",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "nephritic syndrome",
+      "IgA nephropathy",
+      "post-streptococcal glomerulonephritis",
+      "rapidly progressive glomerulonephritis",
+      "Goodpasture's syndrome",
+      "anti-GBM disease"
+    ],
+    "keys": [
+      "red cell casts",
+      "berger"
+    ]
+  },
+  {
+    "id": "hydronephrosis",
+    "name": "Hydronephrosis",
+    "group": "Kidneys and urinary tract",
+    "syn": [],
+    "keys": []
+  },
+  {
+    "id": "hypercalcaemia-hypocalcaemia",
+    "name": "Hypercalcaemia / hypocalcaemia",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "hypercalcaemia",
+      "hypocalcaemia",
+      "high calcium",
+      "low calcium",
+      "hypomagnesaemia"
+    ],
+    "keys": [
+      "bones stones groans",
+      "bisphosphonate",
+      "zoledronic acid",
+      "chvostek",
+      "trousseau's sign",
+      "tetany"
+    ]
+  },
+  {
+    "id": "hyperkalaemia-hypokalaemia",
+    "name": "Hyperkalaemia / hypokalaemia",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "hyperkalaemia",
+      "hypokalaemia",
+      "high potassium",
+      "low potassium"
+    ],
+    "keys": [
+      "peaked t waves",
+      "tented t waves",
+      "calcium gluconate",
+      "insulin and dextrose",
+      "u waves"
+    ]
+  },
+  {
+    "id": "hyponatraemia-hypernatraemia",
+    "name": "Hyponatraemia / hypernatraemia",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "hyponatraemia",
+      "hypernatraemia",
+      "low sodium",
+      "high sodium"
+    ],
+    "keys": [
+      "serum osmolality",
+      "urine sodium",
+      "osmotic demyelination",
+      "hypertonic saline"
+    ]
+  },
+  {
+    "id": "iga-vasculitis",
+    "name": "IgA vasculitis",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "Henoch-Schönlein purpura",
+      "Henoch-Schonlein purpura",
+      "HSP"
+    ],
+    "keys": [
+      "purpura on the buttocks and legs"
+    ]
+  },
+  {
+    "id": "nephrotic-syndrome",
+    "name": "Nephrotic syndrome",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "minimal change disease",
+      "membranous nephropathy",
+      "FSGS"
+    ],
+    "keys": [
+      "proteinuria",
+      "hypoalbuminaemia",
+      "frothy urine"
+    ]
+  },
+  {
+    "id": "polycystic-kidney-disease",
+    "name": "Polycystic kidney disease",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "ADPKD",
+      "autosomal dominant polycystic kidney disease"
+    ],
+    "keys": [
+      "pkd1",
+      "tolvaptan"
+    ]
+  },
+  {
+    "id": "pyelonephritis",
+    "name": "Pyelonephritis",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "upper urinary tract infection",
+      "upper UTI"
+    ],
+    "keys": [
+      "loin pain",
+      "renal angle tenderness"
+    ]
+  },
+  {
+    "id": "renal-cancer",
+    "name": "Renal cancer",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "renal cell carcinoma",
+      "RCC",
+      "kidney cancer"
+    ],
+    "keys": [
+      "clear cell",
+      "von hippel-lindau",
+      "cannonball metastases"
+    ]
+  },
+  {
+    "id": "rhabdomyolysis",
+    "name": "Rhabdomyolysis",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "rhabdo"
+    ],
+    "keys": [
+      "creatine kinase",
+      "myoglobinuria",
+      "long lie"
+    ]
+  },
+  {
+    "id": "urinary-incontinence",
+    "name": "Urinary incontinence",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "stress incontinence",
+      "urge incontinence",
+      "overactive bladder",
+      "mixed incontinence"
+    ],
+    "keys": [
+      "pelvic floor exercises",
+      "bladder retraining",
+      "oxybutynin",
+      "mirabegron",
+      "urodynamics"
+    ]
+  },
+  {
+    "id": "urinary-retention-obstructive-uropathy",
+    "name": "Urinary retention / obstructive uropathy",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "urinary retention",
+      "acute urinary retention",
+      "chronic urinary retention",
+      "obstructive uropathy"
+    ],
+    "keys": [
+      "bladder scan",
+      "residual volume",
+      "trial without catheter"
+    ]
+  },
+  {
+    "id": "urinary-tract-calculi",
+    "name": "Urinary tract calculi",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "renal colic",
+      "kidney stones",
+      "renal stones",
+      "urolithiasis",
+      "nephrolithiasis",
+      "ureteric colic",
+      "ureteric stone"
+    ],
+    "keys": [
+      "ctkub",
+      "non-contrast ct",
+      "loin to groin",
+      "calcium oxalate",
+      "staghorn",
+      "lithotripsy"
+    ]
+  },
+  {
+    "id": "urinary-tract-infection",
+    "name": "Urinary tract infection",
+    "group": "Kidneys and urinary tract",
+    "syn": [
+      "UTI",
+      "cystitis",
+      "lower urinary tract infection"
+    ],
+    "keys": [
+      "nitrofurantoin",
+      "trimethoprim",
+      "nitrites",
+      "leucocytes",
+      "urine dipstick",
+      "msu",
+      "dysuria"
+    ]
+  },
+  {
+    "id": "bone-tumours",
+    "name": "Bone tumours",
+    "group": "Musculoskeletal",
+    "syn": [
+      "osteosarcoma",
+      "Ewing sarcoma",
+      "Ewing's sarcoma",
+      "bone metastases",
+      "metastatic bone disease"
+    ],
+    "keys": [
+      "sunburst",
+      "codman's triangle",
+      "onion skin"
+    ]
+  },
+  {
+    "id": "bursitis",
+    "name": "Bursitis",
+    "group": "Musculoskeletal",
+    "syn": [
+      "olecranon bursitis",
+      "prepatellar bursitis",
+      "trochanteric bursitis"
+    ],
+    "keys": []
+  },
+  {
+    "id": "cauda-equina-syndrome",
+    "name": "Cauda equina syndrome",
+    "group": "Musculoskeletal",
+    "syn": [
+      "cauda equina"
+    ],
+    "keys": [
+      "saddle anaesthesia",
+      "perianal numbness",
+      "emergency mri"
+    ]
+  },
+  {
+    "id": "complications-of-fractures",
+    "name": "Complications of fractures",
+    "group": "Musculoskeletal",
+    "syn": [
+      "compartment syndrome",
+      "acute compartment syndrome",
+      "non-union",
+      "malunion",
+      "avascular necrosis",
+      "fat embolism"
+    ],
+    "keys": [
+      "pain on passive stretch",
+      "fasciotomy"
+    ]
+  },
+  {
+    "id": "crystal-arthropathy",
+    "name": "Crystal arthropathy",
+    "group": "Musculoskeletal",
+    "syn": [
+      "gout",
+      "acute gout",
+      "gouty arthritis",
+      "pseudogout",
+      "CPPD",
+      "calcium pyrophosphate deposition disease"
+    ],
+    "keys": [
+      "urate",
+      "uric acid",
+      "negatively birefringent",
+      "needle-shaped crystals",
+      "allopurinol",
+      "febuxostat",
+      "colchicine",
+      "podagra",
+      "tophi",
+      "positively birefringent",
+      "chondrocalcinosis"
+    ]
+  },
+  {
+    "id": "fibromyalgia",
+    "name": "Fibromyalgia",
+    "group": "Musculoskeletal",
+    "syn": [],
+    "keys": [
+      "widespread pain"
+    ]
+  },
+  {
+    "id": "fractures",
+    "name": "Fractures",
+    "group": "Musculoskeletal",
+    "syn": [
+      "fracture",
+      "pathological fracture",
+      "hip fracture",
+      "fractured neck of femur",
+      "neck of femur fracture",
+      "NOF fracture",
+      "distal radius fracture",
+      "Colles' fracture",
+      "Colles fracture",
+      "Smith's fracture",
+      "wrist fracture",
+      "scaphoid fracture",
+      "ankle fracture",
+      "Weber fracture",
+      "open fracture"
+    ],
+    "keys": [
+      "garden classification",
+      "hemiarthroplasty",
+      "dynamic hip screw",
+      "dinner fork deformity",
+      "foosh",
+      "anatomical snuffbox",
+      "ottawa ankle rules"
+    ]
+  },
+  {
+    "id": "giant-cell-arteritis",
+    "name": "Giant cell arteritis",
+    "group": "Musculoskeletal",
+    "syn": [
+      "GCA",
+      "temporal arteritis"
+    ],
+    "keys": [
+      "jaw claudication",
+      "temporal artery biopsy",
+      "prednisolone 40 mg",
+      "scalp tenderness"
+    ]
+  },
+  {
+    "id": "intervertebral-disc-prolapse",
+    "name": "Intervertebral disc prolapse",
+    "group": "Musculoskeletal",
+    "syn": [
+      "prolapsed intervertebral disc",
+      "slipped disc",
+      "disc herniation",
+      "herniated disc"
+    ],
+    "keys": []
+  },
+  {
+    "id": "joint-dislocation-or-subluxation",
+    "name": "Joint dislocation or subluxation",
+    "group": "Musculoskeletal",
+    "syn": [
+      "shoulder dislocation",
+      "anterior shoulder dislocation",
+      "dislocation",
+      "subluxation"
+    ],
+    "keys": [
+      "bankart",
+      "hill-sachs"
+    ]
+  },
+  {
+    "id": "juvenile-idiopathic-arthritis",
+    "name": "Juvenile idiopathic arthritis",
+    "group": "Musculoskeletal",
+    "syn": [
+      "JIA"
+    ],
+    "keys": []
+  },
+  {
+    "id": "lower-back-pain-and-sciatica",
+    "name": "Lower back pain and sciatica",
+    "group": "Musculoskeletal",
+    "syn": [
+      "back pain",
+      "mechanical back pain",
+      "lower back pain",
+      "low back pain",
+      "sciatica",
+      "spinal stenosis",
+      "lumbar spinal stenosis"
+    ],
+    "keys": [
+      "straight leg raise",
+      "neurogenic claudication"
+    ]
+  },
+  {
+    "id": "osteoarthritis",
+    "name": "Osteoarthritis",
+    "group": "Musculoskeletal",
+    "syn": [
+      "OA"
+    ],
+    "keys": [
+      "heberden's nodes",
+      "bouchard's nodes",
+      "joint space narrowing",
+      "osteophytes",
+      "subchondral sclerosis",
+      "subchondral cysts",
+      "joint replacement"
+    ]
+  },
+  {
+    "id": "osteomalacia",
+    "name": "Osteomalacia",
+    "group": "Musculoskeletal",
+    "syn": [
+      "rickets"
+    ],
+    "keys": [
+      "looser zones"
+    ]
+  },
+  {
+    "id": "osteomyelitis",
+    "name": "Osteomyelitis",
+    "group": "Musculoskeletal",
+    "syn": [],
+    "keys": [
+      "sequestrum",
+      "involucrum"
+    ]
+  },
+  {
+    "id": "osteoporosis-and-fragility-fractures",
+    "name": "Osteoporosis and fragility fractures",
+    "group": "Musculoskeletal",
+    "syn": [
+      "osteoporosis",
+      "osteopenia",
+      "fragility fracture",
+      "fragility fractures"
+    ],
+    "keys": [
+      "dexa",
+      "t-score",
+      "frax",
+      "alendronic acid",
+      "alendronate",
+      "bisphosphonates",
+      "denosumab",
+      "adcal"
+    ]
+  },
+  {
+    "id": "polymyalgia-rheumatica",
+    "name": "Polymyalgia rheumatica",
+    "group": "Musculoskeletal",
+    "syn": [
+      "PMR"
+    ],
+    "keys": [
+      "shoulder and hip girdle stiffness",
+      "prednisolone 15 mg"
+    ]
+  },
+  {
+    "id": "polymyositis-and-dermatomyositis",
+    "name": "Polymyositis and dermatomyositis",
+    "group": "Musculoskeletal",
+    "syn": [
+      "polymyositis",
+      "dermatomyositis",
+      "inflammatory myopathy"
+    ],
+    "keys": [
+      "heliotrope rash",
+      "gottron's papules",
+      "anti-jo-1"
+    ]
+  },
+  {
+    "id": "raynaud-phenomenon",
+    "name": "Raynaud phenomenon",
+    "group": "Musculoskeletal",
+    "syn": [
+      "Raynaud's phenomenon",
+      "Raynauds",
+      "Raynaud's disease",
+      "Raynaud's"
+    ],
+    "keys": [
+      "nifedipine"
+    ]
+  },
+  {
+    "id": "rheumatoid-arthritis",
+    "name": "Rheumatoid arthritis",
+    "group": "Musculoskeletal",
+    "syn": [
+      "RA"
+    ],
+    "keys": [
+      "anti-ccp",
+      "rheumatoid factor",
+      "methotrexate",
+      "das28",
+      "swan neck",
+      "boutonniere",
+      "ulnar deviation",
+      "morning stiffness",
+      "sulfasalazine",
+      "hydroxychloroquine",
+      "anti-tnf"
+    ]
+  },
+  {
+    "id": "scleroderma-and-mixed-connective-tissue-disease",
+    "name": "Scleroderma and mixed connective tissue disease",
+    "group": "Musculoskeletal",
+    "syn": [
+      "scleroderma",
+      "systemic sclerosis",
+      "CREST syndrome",
+      "limited cutaneous systemic sclerosis",
+      "diffuse cutaneous systemic sclerosis",
+      "mixed connective tissue disease",
+      "MCTD"
+    ],
+    "keys": [
+      "anti-centromere",
+      "anti-scl-70",
+      "sclerodactyly",
+      "calcinosis"
+    ]
+  },
+  {
+    "id": "septic-arthritis",
+    "name": "Septic arthritis",
+    "group": "Musculoskeletal",
+    "syn": [
+      "infective arthritis"
+    ],
+    "keys": [
+      "joint aspiration",
+      "kocher criteria",
+      "hot swollen joint"
+    ]
+  },
+  {
+    "id": "seronegative-spondyloarthropathies",
+    "name": "Seronegative spondyloarthropathies",
+    "group": "Musculoskeletal",
+    "syn": [
+      "ankylosing spondylitis",
+      "axial spondyloarthritis",
+      "reactive arthritis",
+      "Reiter's syndrome",
+      "Reiter's",
+      "enteropathic arthritis",
+      "psoriatic arthritis",
+      "PsA"
+    ],
+    "keys": [
+      "hla-b27",
+      "bamboo spine",
+      "sacroiliitis",
+      "schober's test",
+      "dactylitis",
+      "pencil in cup"
+    ]
+  },
+  {
+    "id": "sjogren-syndrome",
+    "name": "Sjogren syndrome",
+    "group": "Musculoskeletal",
+    "syn": [
+      "Sjögren's syndrome",
+      "Sjogren's syndrome",
+      "Sjögren syndrome",
+      "Sjogren's",
+      "Sjogrens"
+    ],
+    "keys": [
+      "anti-ro",
+      "anti-la",
+      "schirmer's test"
+    ]
+  },
+  {
+    "id": "soft-tissue-injury",
+    "name": "Soft tissue injury",
+    "group": "Musculoskeletal",
+    "syn": [
+      "sprain",
+      "ACL injury",
+      "anterior cruciate ligament injury",
+      "ACL tear",
+      "meniscal tear",
+      "meniscus tear",
+      "Achilles tendon rupture",
+      "Achilles rupture",
+      "rotator cuff tear",
+      "rotator cuff tendinopathy",
+      "tennis elbow",
+      "lateral epicondylitis",
+      "golfer's elbow",
+      "medial epicondylitis",
+      "plantar fasciitis",
+      "frozen shoulder",
+      "adhesive capsulitis"
+    ],
+    "keys": [
+      "lachman",
+      "anterior drawer",
+      "mcmurray's test",
+      "simmonds test",
+      "painful arc"
+    ]
+  },
+  {
+    "id": "systemic-lupus-erythematosus",
+    "name": "Systemic lupus erythematosus",
+    "group": "Musculoskeletal",
+    "syn": [
+      "SLE",
+      "lupus"
+    ],
+    "keys": [
+      "anti-dsdna",
+      "ana",
+      "anti-smith",
+      "malar rash",
+      "butterfly rash",
+      "low complement"
+    ]
+  },
+  {
+    "id": "vasculitis",
+    "name": "Vasculitis",
+    "group": "Musculoskeletal",
+    "syn": [
+      "vasculitides",
+      "granulomatosis with polyangiitis",
+      "GPA",
+      "Wegener's granulomatosis",
+      "microscopic polyangiitis",
+      "eosinophilic granulomatosis with polyangiitis",
+      "Churg-Strauss syndrome",
+      "polyarteritis nodosa",
+      "Takayasu arteritis",
+      "Behçet's disease",
+      "Behcet's disease",
+      "Behçet's",
+      "Behcet's"
+    ],
+    "keys": [
+      "c-anca",
+      "p-anca",
+      "anca"
+    ]
+  },
+  {
+    "id": "adverse-drug-effects",
+    "name": "Adverse drug effects",
+    "group": "Drugs and drug effects",
+    "syn": [
+      "side effects",
+      "adverse drug reaction",
+      "drug side effects"
+    ],
+    "keys": [
+      "yellow card"
+    ]
+  },
+  {
+    "id": "drug-overdose",
+    "name": "Drug overdose",
+    "group": "Drugs and drug effects",
+    "syn": [
+      "overdose",
+      "poisoning",
+      "paracetamol overdose",
+      "paracetamol poisoning",
+      "paracetamol OD",
+      "opioid overdose",
+      "opioid OD",
+      "opioid toxicity",
+      "respiratory depression",
+      "resp depression",
+      "salicylate overdose",
+      "aspirin overdose",
+      "tricyclic overdose",
+      "TCA overdose",
+      "benzodiazepine overdose",
+      "digoxin toxicity",
+      "lithium toxicity"
+    ],
+    "keys": [
+      "n-acetylcysteine",
+      "acetylcysteine",
+      "nac",
+      "parvolex",
+      "treatment line",
+      "staggered overdose",
+      "pinpoint pupils",
+      "naloxone",
+      "flumazenil",
+      "activated charcoal",
+      "toxbase"
+    ]
+  },
+  {
+    "id": "neuroleptic-malignant-syndrome",
+    "name": "Neuroleptic malignant syndrome",
+    "group": "Drugs and drug effects",
+    "syn": [
+      "NMS"
+    ],
+    "keys": [
+      "lead pipe rigidity",
+      "dantrolene"
+    ]
+  },
+  {
+    "id": "serotonin-syndrome",
+    "name": "Serotonin syndrome",
+    "group": "Drugs and drug effects",
+    "syn": [
+      "serotonin toxicity"
+    ],
+    "keys": [
+      "clonus",
+      "hyperreflexia",
+      "cyproheptadine"
+    ]
+  },
+  {
+    "id": "allergic-disorder",
+    "name": "Allergic disorder",
+    "group": "Multi-system diseases",
+    "syn": [
+      "allergy",
+      "food allergy",
+      "allergic rhinitis",
+      "hay fever",
+      "peanut allergy"
+    ],
+    "keys": [
+      "skin prick test",
+      "specific ige",
+      "intranasal corticosteroid"
+    ]
+  },
+  {
+    "id": "anaphylaxis",
+    "name": "Anaphylaxis",
+    "group": "Multi-system diseases",
+    "syn": [
+      "anaphylactic shock",
+      "anaphylactic reaction"
+    ],
+    "keys": [
+      "adrenaline 500 micrograms",
+      "im adrenaline",
+      "mast cell tryptase"
+    ]
+  },
+  {
+    "id": "carbon-monoxide-poisoning",
+    "name": "Carbon monoxide poisoning",
+    "group": "Multi-system diseases",
+    "syn": [
+      "CO poisoning"
+    ],
+    "keys": [
+      "carboxyhaemoglobin",
+      "hyperbaric oxygen"
+    ]
+  },
+  {
+    "id": "hyperthermia-and-hypothermia",
+    "name": "Hyperthermia and hypothermia",
+    "group": "Multi-system diseases",
+    "syn": [
+      "hypothermia",
+      "hyperthermia",
+      "heat stroke",
+      "heat exhaustion"
+    ],
+    "keys": [
+      "j waves",
+      "rewarming"
+    ]
+  },
+  {
+    "id": "hypovolaemia-volume-depletion",
+    "name": "Hypovolaemia / volume depletion",
+    "group": "Multi-system diseases",
+    "syn": [
+      "hypovolaemia",
+      "volume depletion",
+      "dehydration",
+      "IV fluids",
+      "fluid prescribing",
+      "maintenance fluids"
+    ],
+    "keys": [
+      "fluid resuscitation",
+      "hartmann's",
+      "plasma-lyte",
+      "0.9% sodium chloride",
+      "5% dextrose",
+      "fluid balance"
+    ]
+  },
+  {
+    "id": "incidental-finding",
+    "name": "Incidental finding",
+    "group": "Multi-system diseases",
+    "syn": [
+      "incidentaloma"
+    ],
+    "keys": []
+  },
+  {
+    "id": "infertility-subfertility",
+    "name": "Infertility / subfertility",
+    "group": "Multi-system diseases",
+    "syn": [
+      "infertility",
+      "subfertility"
+    ],
+    "keys": [
+      "ivf",
+      "day 21 progesterone",
+      "semen analysis"
+    ]
+  },
+  {
+    "id": "malnutrition",
+    "name": "Malnutrition",
+    "group": "Multi-system diseases",
+    "syn": [],
+    "keys": [
+      "must score"
+    ]
+  },
+  {
+    "id": "medically-unexplained-symptoms",
+    "name": "Medically unexplained symptoms",
+    "group": "Multi-system diseases",
+    "syn": [
+      "functional disorder"
+    ],
+    "keys": []
+  },
+  {
+    "id": "metastatic-cancer",
+    "name": "Metastatic cancer",
+    "group": "Multi-system diseases",
+    "syn": [
+      "metastases",
+      "cancer of unknown primary",
+      "malignancy"
+    ],
+    "keys": []
+  },
+  {
+    "id": "multi-organ-dysfunction-syndrome",
+    "name": "Multi-organ dysfunction syndrome",
+    "group": "Multi-system diseases",
+    "syn": [
+      "MODS",
+      "multi-organ failure",
+      "multiorgan failure"
+    ],
+    "keys": []
+  },
+  {
+    "id": "myalgic-encephalomyelitis-chronic-fatigue-syndrome",
+    "name": "Myalgic encephalomyelitis / chronic fatigue syndrome",
+    "group": "Multi-system diseases",
+    "syn": [
+      "myalgic encephalomyelitis",
+      "chronic fatigue syndrome",
+      "ME",
+      "CFS"
+    ],
+    "keys": []
+  },
+  {
+    "id": "obesity",
+    "name": "Obesity",
+    "group": "Multi-system diseases",
+    "syn": [],
+    "keys": [
+      "bmi",
+      "orlistat",
+      "bariatric surgery",
+      "tirzepatide"
+    ]
+  },
+  {
+    "id": "sarcopenia-frailty",
+    "name": "Sarcopenia / frailty",
+    "group": "Multi-system diseases",
+    "syn": [
+      "sarcopenia",
+      "frailty",
+      "falls in older people",
+      "recurrent falls"
+    ],
+    "keys": [
+      "clinical frailty scale",
+      "comprehensive geriatric assessment",
+      "timed up and go"
+    ]
+  },
+  {
+    "id": "transplantation",
+    "name": "Transplantation",
+    "group": "Multi-system diseases",
+    "syn": [
+      "transplant",
+      "graft rejection",
+      "immunosuppression"
+    ],
+    "keys": [
+      "ciclosporin"
+    ]
+  },
+  {
+    "id": "vitamin-b12-and-or-folate-deficiency",
+    "name": "Vitamin B12 and/or folate deficiency",
+    "group": "Multi-system diseases",
+    "syn": [
+      "vitamin B12 deficiency",
+      "B12 deficiency",
+      "pernicious anaemia",
+      "folate deficiency",
+      "subacute combined degeneration of the cord",
+      "SACD"
+    ],
+    "keys": [
+      "intrinsic factor antibodies",
+      "hydroxocobalamin",
+      "megaloblastic",
+      "folic acid 5 mg"
+    ]
+  },
+  {
+    "id": "vitamin-d-deficiency",
+    "name": "Vitamin D deficiency",
+    "group": "Multi-system diseases",
+    "syn": [],
+    "keys": [
+      "colecalciferol"
+    ]
+  },
+  {
+    "id": "disease-prevention-screening",
+    "name": "Disease prevention / screening",
+    "group": "Other knowledge",
+    "syn": [
+      "screening",
+      "screening programmes",
+      "screening programme",
+      "Wilson and Jungner",
+      "disease prevention",
+      "childhood immunisations",
+      "immunisation schedule",
+      "vaccination schedule"
+    ],
+    "keys": [
+      "wilson and jungner criteria",
+      "lead time bias",
+      "length time bias",
+      "primary prevention",
+      "secondary prevention"
+    ]
+  },
+  {
+    "id": "iatrogenic-condition",
+    "name": "Iatrogenic condition",
+    "group": "Other knowledge",
+    "syn": [
+      "iatrogenic",
+      "tumour lysis syndrome",
+      "TLS"
+    ],
+    "keys": [
+      "rasburicase"
+    ]
+  },
+  {
+    "id": "non-accidental-injury",
+    "name": "Non-accidental injury",
+    "group": "Other knowledge",
+    "syn": [
+      "NAI",
+      "child abuse",
+      "child maltreatment",
+      "safeguarding children"
+    ],
+    "keys": [
+      "spiral fracture",
+      "bruising in a non-mobile baby",
+      "retinal haemorrhages",
+      "skeletal survey"
+    ]
+  },
+  {
+    "id": "notifiable-diseases",
+    "name": "Notifiable diseases",
+    "group": "Other knowledge",
+    "syn": [
+      "notifiable disease"
+    ],
+    "keys": [
+      "ukhsa",
+      "proper officer"
+    ]
+  },
+  {
+    "id": "medical-ethics-and-law",
+    "name": "Medical ethics and law",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "consent",
+      "informed consent",
+      "Montgomery",
+      "Gillick competence",
+      "Fraser guidelines",
+      "mental capacity",
+      "Mental Capacity Act",
+      "lacks capacity",
+      "best interests",
+      "lasting power of attorney",
+      "LPA",
+      "deprivation of liberty",
+      "DoLS",
+      "confidentiality",
+      "Mental Health Act",
+      "sectioning",
+      "section 2",
+      "section 3",
+      "section 136",
+      "duty of candour",
+      "DNACPR",
+      "ReSPECT",
+      "death certification",
+      "death certificate",
+      "MCCD",
+      "coroner",
+      "DVLA",
+      "Good Medical Practice",
+      "medical ethics",
+      "safeguarding adults",
+      "domestic abuse",
+      "FGM",
+      "female genital mutilation"
+    ],
+    "keys": [
+      "bolam",
+      "material risk",
+      "two-stage test",
+      "advance decision",
+      "amhp",
+      "nearest relative",
+      "gmc",
+      "public interest",
+      "caldicott"
+    ]
+  },
+  {
+    "id": "social-and-population-health",
+    "name": "Social and population health",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "public health",
+      "health inequalities",
+      "social determinants of health",
+      "health promotion",
+      "research methods",
+      "study design",
+      "randomised controlled trial",
+      "RCT",
+      "cohort study",
+      "case-control study",
+      "cross-sectional study",
+      "systematic review",
+      "meta-analysis",
+      "hierarchy of evidence",
+      "critical appraisal",
+      "statistics",
+      "epidemiology",
+      "health economics",
+      "smoking cessation",
+      "behaviour change",
+      "motivational interviewing"
+    ],
+    "keys": [
+      "sensitivity",
+      "specificity",
+      "positive predictive value",
+      "negative predictive value",
+      "ppv",
+      "npv",
+      "number needed to treat",
+      "nnt",
+      "absolute risk reduction",
+      "relative risk",
+      "odds ratio",
+      "likelihood ratio",
+      "p value",
+      "confidence interval",
+      "type 1 error",
+      "type 2 error",
+      "incidence",
+      "prevalence",
+      "blinding",
+      "randomisation",
+      "confounding",
+      "selection bias",
+      "qaly",
+      "nicotine replacement therapy",
+      "varenicline"
+    ]
+  },
+  {
+    "id": "human-factors-and-quality-improvement",
+    "name": "Human factors and quality improvement",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "quality improvement",
+      "clinical audit",
+      "audit",
+      "PDSA",
+      "human factors",
+      "patient safety",
+      "significant event"
+    ],
+    "keys": [
+      "audit cycle",
+      "re-audit",
+      "pdsa cycle",
+      "never event",
+      "root cause analysis"
+    ]
+  },
+  {
+    "id": "clinical-pharmacology-and-therapeutics",
+    "name": "Clinical pharmacology and therapeutics",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "prescribing",
+      "pharmacology",
+      "pharmacokinetics",
+      "pharmacodynamics",
+      "drug interactions",
+      "therapeutic drug monitoring"
+    ],
+    "keys": [
+      "cytochrome p450",
+      "enzyme inducer",
+      "enzyme inhibitor",
+      "half-life",
+      "bioavailability"
+    ]
+  },
+  {
+    "id": "genetics-and-genomics",
+    "name": "Genetics and genomics",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "genetics",
+      "genomic medicine",
+      "genetic testing",
+      "genetic counselling",
+      "inheritance",
+      "autosomal dominant inheritance",
+      "autosomal recessive inheritance",
+      "X-linked inheritance",
+      "Edwards syndrome",
+      "trisomy 18",
+      "Patau syndrome",
+      "trisomy 13",
+      "fragile X syndrome",
+      "fragile X",
+      "DiGeorge syndrome",
+      "DiGeorge",
+      "22q11 deletion syndrome",
+      "Prader-Willi syndrome",
+      "Prader-Willi",
+      "Angelman syndrome",
+      "neurofibromatosis",
+      "NF1",
+      "tuberous sclerosis",
+      "multiple endocrine neoplasia",
+      "MEN1",
+      "MEN2"
+    ],
+    "keys": [
+      "pedigree",
+      "carrier",
+      "penetrance",
+      "punnett square",
+      "whole genome sequencing"
+    ]
+  },
+  {
+    "id": "allergy-and-immunology",
+    "name": "Allergy and immunology",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "immunology",
+      "hypersensitivity reactions",
+      "immunodeficiency"
+    ],
+    "keys": [
+      "type 1 hypersensitivity"
+    ]
+  },
+  {
+    "id": "palliative-and-end-of-life-care",
+    "name": "Palliative and end of life care",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "palliative care",
+      "end of life care",
+      "end-of-life care",
+      "cancer pain",
+      "pain management"
+    ],
+    "keys": [
+      "anticipatory medicines",
+      "just in case medicines",
+      "syringe driver",
+      "breakthrough dose",
+      "levomepromazine",
+      "hyoscine butylbromide",
+      "glycopyrronium",
+      "death rattle",
+      "analgesic ladder",
+      "opioid conversion"
+    ]
+  },
+  {
+    "id": "perioperative-medicine-and-anaesthesia",
+    "name": "Perioperative medicine and anaesthesia",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "perioperative care",
+      "preoperative assessment",
+      "pre-op assessment",
+      "postoperative care",
+      "postoperative complications",
+      "anaesthesia"
+    ],
+    "keys": [
+      "asa grade",
+      "nil by mouth",
+      "vte prophylaxis",
+      "bridging anticoagulation",
+      "atelectasis"
+    ]
+  },
+  {
+    "id": "sexual-health",
+    "name": "Sexual health",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "contraception",
+      "combined oral contraceptive pill",
+      "COCP",
+      "combined pill",
+      "progestogen-only pill",
+      "Nexplanon",
+      "contraceptive implant",
+      "Depo-Provera",
+      "copper coil",
+      "copper IUD",
+      "IUD",
+      "IUS",
+      "emergency contraception"
+    ],
+    "keys": [
+      "ukmec",
+      "levonorgestrel",
+      "ulipristal acetate",
+      "missed pill"
+    ]
+  },
+  {
+    "id": "acute-and-emergency-medicine",
+    "name": "Acute and emergency medicine",
+    "group": "Areas of practice and professional knowledge",
+    "syn": [
+      "major trauma",
+      "trauma",
+      "polytrauma",
+      "head injury",
+      "traumatic brain injury",
+      "TBI",
+      "concussion"
+    ],
+    "keys": [
+      "atls",
+      "primary survey",
+      "major haemorrhage protocol",
+      "gcs",
+      "ct head within 1 hour",
+      "battle's sign"
+    ]
+  }
+]
