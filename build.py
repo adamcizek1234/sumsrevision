@@ -1095,7 +1095,8 @@ if (ROOT / "signs").is_dir():
 
 data["icmSys"] = {"systems": ICM_SYS, "groups": ICM_GROUPS}
 def make_page(): return (ROOT / "template.html").read_text().replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-page = make_page()
+# claude.ai adds these two lines to the web version itself. Without them a phone shows the single file as a shrunken desktop page.
+page = '<!doctype html>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + make_page()
 (ROOT / "lo-revision.html.new").write_text(page); os.replace(ROOT / "lo-revision.html.new", ROOT / "lo-revision.html")   # one file with everything in it: the Mac and Windows apps, and GitHub
 # The web version (dist/web): claude.ai takes pages up to 16 MiB, so the lab photos and the pictures drawn for them are files beside it.
 if data.get("spot"):

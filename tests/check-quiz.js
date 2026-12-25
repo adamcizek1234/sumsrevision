@@ -23,6 +23,9 @@ let failures = 0;
 const fail = msg => { failures++; console.log("FAIL " + msg); };
 const ok = (cond, msg) => (cond ? console.log("ok   " + msg) : fail(msg));
 
+// 0. Opened as a file, the page must lay itself out for the screen it is on.
+ok(/^<!doctype html>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n/.test(html), "the single file fits a phone screen");
+
 // 1. Every model answer passes its own accepted pattern; number answers match their numbers.
 let bad = 0;
 for (const [, lo, q, acc, model] of data.quiz.sa) if (!T.gradeSA(model, acc)) { bad++; console.log("  model fails:", lo, q); }
