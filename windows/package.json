@@ -1,0 +1,24 @@
+{
+  "name": "gem-revision",
+  "productName": "GEM Revision",
+  "version": "1.0.0",
+  "description": "Swansea GEM learning-outcome revision",
+  "author": "Adam Cizek",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": { "electron": "44.5.1", "electron-builder": "26.15.3" },
+  "build": {
+    "appId": "com.adamcizek.gemrevision",
+    "productName": "GEM Revision",
+    "files": ["main.js", "preload.js", "package.json"],
+    "extraResources": [{ "from": "web", "to": "web" }],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "toolsets": { "nsis": "1.2.1" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": true, "shortcutName": "GEM Revision", "artifactName": "GEM Revision Setup.${ext}" },
+    "portable": { "artifactName": "GEM Revision Portable.${ext}" }
+  }
+}

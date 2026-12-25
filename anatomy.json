@@ -1,0 +1,2318 @@
+[
+ {
+  "id": "a-102",
+  "num": "102",
+  "title": "Abdominal cavity",
+  "system": "Gastrointestinal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Define the anatomical position",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Demonstrate the bony and cartilaginous landmarks visible or palpable on abdominal examination",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe the organisation of the parietal and visceral peritoneum, and the principle organisation of the peritoneal cavity, including the lesser and greater sacs, mesenteries, and peritoneal 'ligaments'",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Locate the stomach, liver, spleen, omenta, duodenum, jejunum and ileum of the small intestine, caecum, appendix, ascending, transverse, descending and sigmoid parts of the colon (and the rectum) within the abdomen using surface anatomy landmarks as well as descriptive abdominal regions and common incision sites",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Identify the different parts of the small and large intestines, and describe their locations in the abdomen and list the anatomical differences between them",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Identify abdominal organs on suitable radiographs or MRI scans and recognise common abnormalities",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-103",
+  "num": "103",
+  "title": "Airway and lungs",
+  "system": "Respiratory",
+  "los": [
+   {
+    "n": 1,
+    "text": "Describe the subdivisions of the thorax",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "List the structures of the thoracic wall including the thoracic spine, ribs, and sternum, and describe the articulations of these bones",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe how the boundaries of the thoracic inlet and outlet are formed by the vertebrae, ribs, costal cartilages and sternum",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Identify the thoracic vertebrae, ribs and sternum and the joint types between them",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Label a diagram of the basic structure of the airway, summarising the anatomy of the bronchial tree and bronchopulmonary segments, and explain their functional significance in relation to inhalation injury",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "List the relations of the trachea and be able to identify them",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Identify the features of each lung (and list the differences between left and right lungs)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Draw and describe the topographical surface projections of the lungs and parietal pleural reflections of the thoracic wall",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Identify the lobes and fissures of the lungs on suitable models or prosections and describe their major anatomical relationships to the ribs, heart, aorta and other major vessels of the thorax",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Locate the impressions made in the left lung by the heart and the aorta",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Identify the root of the lung and the structures that form it as they enter and leave the lung, and its hilum",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Describe the lymphatic drainage of the lung and its medical significance (very briefly)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Describe the nerve supply of lung structures (phrenic and vagus nerves, sympathetic fibres)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 14,
+    "text": "Identify the trachea, bronchi, hila, lung fields and diaphragm on a chest radiograph",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-104",
+  "num": "104",
+  "title": "Upper GI tract",
+  "system": "Gastrointestinal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Describe the location of the oesophagus as posterior to the trachea and anterior to the vertebral column, and recall its arterial supply, and venous and lymphatic drainage",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "List the stages of swallowing and be aware of the role of the muscles of the jaw, cheeks, lips and tongue within the oral cavity, the soft palate, pharynx, larynx and oesophagus during a swallow",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Identify the key features of the stomach (position, parts, sphincter locations, blood supply, innervation, internal characteristics, and anatomical relationships with other abdominal organs in life)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Describe the anatomy of the autonomic nervous supply of the abdomen and locate the sympathetic trunk, the coeliac ganglion and the coeliac and aortic plexuses",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Explain referred abdominal pain, associating sites of pain with abdominal viscera",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Describe the anatomy of abdominal lymphatic drainage and explain its significance in relation to spread of malignancy",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Explain the role of imaging in capturing the patient swallowing",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-105",
+  "num": "105",
+  "title": "Anatomy of the immune system",
+  "system": "Immunology and microbiology",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the components of the immune system and link them to function",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-106",
+  "num": "106",
+  "title": "Thoracic cage and pleura",
+  "system": "Respiratory",
+  "los": [
+   {
+    "n": 1,
+    "text": "Demonstrate the surface anatomy landmarks associated with major thoracic structures",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Describe the movements involved in normal, vigorous and forced ventilation and list the muscles responsible for these movements",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe the functional anatomy of the intercostal muscles",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Explain that the arterial supply of the thoracic wall is via intercostal vessels (as branches of the internal thoracic artery and aorta)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Describe a neurovascular bundle in a typical intercostal space and outline the structures its components supply",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Explain that the intercostal nerves are branches of the ventral primary rami of the thoracic spinal nerves and receive rami communicantes from the sympathetic trunk",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Recognise normal structures on radiographs of the thorax in inspiration and expiration, and be able to recognise common abnormalities",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Explain the concept of the pleural sac (parietal and visceral) and potential space",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Identify the surface landmarks that are used when inserting a chest drain",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-107",
+  "num": "107",
+  "title": "Shoulder",
+  "system": "Musculoskeletal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify and side a clavicle, identify its main anatomical landmarks on the bone and on suitable radiographs, and name its articulations and muscular and ligamentous attachments",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Identify and side a scapula, identify its main anatomical landmarks, and name its articulations and muscular and ligamentous attachments",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Explain that the sternoclavicular and acromioclavicular joints are atypical synovial joints, with fibrocartilage lining the articular surfaces",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Identify the sternoclavicular (anterior and posterior), costoclavicular and coracoclavicular ligaments, and be aware that these strong ligaments mean that the clavicle rarely dislocates, and instead is the most commonly fractured bone",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Locate the muscles: serratus anterior, pectoralis minor, pectoralis major, subclavius, latissimus dorsi, trapezius, levator scapulae, rhomboid minor, rhomboid major, deltoid, supraspinatus, infraspinatus, teres minor, teres major, and subscapularis",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Describe the actions of the muscles acting on the shoulder girdle (scapula and clavicle) summarising their main attachments and somatic nervous innervation",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Identify and side a humerus, identify its main anatomical landmarks and name its articulations and muscular and ligamentous attachments",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Describe the glenohumeral (shoulder) joint as a large, synovial, ball-and-socket joint, identify the rotator cuff muscles, their actions, and recall the movements of this joint",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Explain why the shoulder is the most commonly dislocated joint, recall that it dislocates inferiorly, and predict the functional and possible pathological consequences of this type of injury",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Identify the boundaries and contents of the axilla",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Label a diagram of the brachial plexus, and identify the parts of the plexus on a model or a prosection",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Explain the loss of function resulting from injuries to the different parts of the brachial plexus",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Recall the origins and functions of the axillary, radial, ulnar, musculocutaneous and median nerves in the arm, forearm, wrist and hand",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 14,
+    "text": "Name the main muscles and muscle groups that the axillary, radial, ulnar, musculocutaneous and median nerves supply and their sensory distribution",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 15,
+    "text": "Predict the consequences of common injuries to the axillary, radial, ulnar, musculocutaneous and median nerves and describe how to test their functional integrity",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-108",
+  "num": "108",
+  "title": "Heart",
+  "system": "Cardiovascular",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the parts of the adult heart, both externally and internally, and explain their functional significance",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Locate the atrio-ventricular, pulmonary and aortic valves on an intact heart, demonstrate their surface markings in the living and how they relate to clinical and radiological examinations and describe their role in the prevention of regurgitation of blood, and know where they can best be auscultated",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Label the parts of the conducting system of the heart on a diagram",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Describe the anatomical course of the spread of excitation through the chambers of the heart",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Locate surface anatomy landmarks with respect to the heart (and great vessels), being aware of how they relate to clinical and radiological examinations including the placement of ECG electrodes",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Describe the effects of sympathetic and parasympathetic innervation on the heart",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Locate the cardiac plexus and recall that it contains both sympathetic and parasympathetic (from the vagus nerve) fibres",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Explain the mechanism of 'referred pain' as it relates to myocardial ischaemia",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Identify the right and left vagus nerves, right and left recurrent laryngeal nerves and sympathetic chains",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Identify right, inferior and left heart borders and their constituent parts on a chest radiograph",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Recognise chest radiographs that are taken in two ways: posteroanterior (PA) and anteroposterior (AP)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Describe how the cardiothoracic ratio is determined on a PA chest radiograph",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-109",
+  "num": "109",
+  "title": "Neuroanatomy",
+  "system": "Nervous",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the rostral/anterior, caudal/posterior, inferior/ventral and superior/dorsal aspects of the brain and spinal cord",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Identify the grey and white matter of the brain and spinal cord",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Identify the cerebral hemispheres, corpus callosum, midbrain, pons, medulla, cerebellum, ventricles, thalamus, basal ganglia and hypothalamus on a 3D model/prosection of the brain and on MRI brain scans",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Recognise the anatomy of a typical spinal nerve as exemplified by a thoracic spinal nerve, including its origin from the dorsal and ventral spinal roots",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Recognise the parts of the developing nervous system and the processes involved in its development",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Identify the frontal, parietal, temporal and occipital lobes",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Identify and list the anatomical components of the central nervous system, peripheral nervous system and the autonomic nervous system",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Identify the components of a spinal reflex arc and recognise the significance of enhanced and absent tendon reflexes",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Identify the spinal root values of the five main reflexes (biceps, brachioradialis, triceps, knee and ankle)",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-110",
+  "num": "110",
+  "title": "Introduction to embryology",
+  "system": "Reproductive",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the structures that form during the development of the embryo and its supporting structures from fertilisation to 18 days, and recall the timings of the formation of these structures",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Recall the timings of the embryonic and foetal periods, the relation of embryological timings to clinical gestation timings, and recognise the principles of growth and development",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-111",
+  "num": "111",
+  "title": "Ureter, bladder and urethra",
+  "system": "Renal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Recognise common anatomical variants arising during the development of the urogenital system",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Recall the relationships of the kidneys and ureters to other abdominal and pelvic structures and discuss the significance of these relationships with respect to urinary stones",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Discuss micturition with regard to the consequences of obstruction of the ureter (kidney stones), and the urethra (common in elderly males due to enlargement of the prostate gland)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Describe the course of the ureter with respect to other structures, and describe the pathway of urine from the renal pyramids to the urinary bladder",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Recognise the bladder and its parts (including the ureteric openings), and identify the overlying peritoneum and the anatomical relationships of the bladder in male and female pelvises",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Name the nerve fibres that innervate the bladder and its sphincters, recall their paths, and describe the mechanism of micturition",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Recognise the anatomical parts of the urethra in males and females and link those parts to continence and catheterisation",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-112",
+  "num": "112",
+  "title": "Embryology of the gastrointestinal tract",
+  "system": "Gastrointestinal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the parts of the developing gastrointestinal tract, and the processes by which this tract and associated structures develop and mature",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-113",
+  "num": "113",
+  "title": "Hand, wrist and forearm",
+  "system": "Musculoskeletal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Describe the anatomy of the superior and inferior radio-ulnar joints",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Recognise the movements of supination and pronation and identify the muscles involved whilst summarising their main attachments and nervous innervation",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe and recognise movements at the wrist joint and identify the muscle groups responsible",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Recognise the positions and functions of the retinacula of the wrist and the tendon sheaths of the wrist and hand, and relate them to carpal tunnel syndrome and the spread of infection in tendon sheaths",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Describe the close relationships of the bones and joints of the forearm and wrist with other structures, e.g. blood vessels, nerves, ligaments, tendons and bursae, which may be injured in fracture and dislocation, and recognise the affects of such damage upon function",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Describe the anatomical basis of the assessment of cutaneous sensation in the dermatomes of the upper limb and tendon jerk tests",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Name and demonstrate the movements of the fingers and thumb",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Identify the muscles and tendons involved in the movements of the fingers and thumb (differentiating between those in the forearm and those intrinsic to the hand) and name their attachments and nervous innervation",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Recognise the main types of grip (power, precision and hook) and the roles of the muscles and nerves involved in executing them, and describe how muscle groups work in synergy to facilitate action",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Label a diagram of the muscles and tendons of the palm of the hand",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Label a diagram of the muscles and tendons of the dorsal hand",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Locate the radial artery and superficial branch of the radial nerve",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Locate the ulnar artery and ulnar nerve",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 14,
+    "text": "Identify the bones of the wrist and hand and their relative positions, identifying those that are commonly damaged and be able to predict functional impairment following such damage",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 15,
+    "text": "Identify the key features of the carpal, metacarpal and phalangeal bones",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 16,
+    "text": "Draw a labelled diagram of the superficial and deep palmar arches describing the vascular supply of the hand and recognise major vessels in angiograms",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 17,
+    "text": "Define the boundaries of the anatomical 'snuff box'",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-114",
+  "num": "114",
+  "title": "Female reproductive system",
+  "system": "Reproductive",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the mons pubis, parts of the female external genitalia, vestibule, urethral orifice and vaginal orifice",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Identify the major viscera of the female pelvis",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe the parts of the ovary, uterus and uterine tubes, and their anatomical relationships and function",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Describe the arterial supply, and venous and lymphatic drainage of the ovary, uterus and uterine tubes",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "List or identify the structures attached to the uterus",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Identify the levator ani and endopelvic fascia as the most important supports of the uterus (and recognise that both may be damaged during child birth)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Identify the parts of the cervix, its anatomical relationships, and name the changes that occur within the uterus during pregnancy",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Describe the arterial supply, and venous and lymphatic drainage of the vagina",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Explain how the clitoris is analogous with the penis",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Describe the anatomy of the superficial perineal pouch",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Describe the innervation and mechanisms involved in erection of cavernous tissue",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-115",
+  "num": "115",
+  "title": "Knee",
+  "system": "Musculoskeletal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify and side a tibia, describing the main anatomical landmarks on bones and radiographs",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Identify and side a fibula, describing the main anatomical landmarks and associations with the tibia on bones and radiographs",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Identify a patella, locating attachments of quadriceps femoris and ligamentum patellae",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Describe the movements of the knee joint",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Label a diagram of the key ligaments and deep structures of the knee joint",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Identify and describe the actions of the muscles at the knee joint (flexors and extensors) summarising their innervations and main attachments",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Describe the factors that are responsible for the stability at the knee joint including the locking mechanism close to full extension of the lower limb",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Explain what structures in close relation to the knee joint (including bursae) may be injured with trauma to the knee (including fractures, dislocation and ruptured cruciate ligaments)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Locate the popliteal fossa and identify its boundaries and the structures within it",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Discuss the functions and importance of joints",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Recognise synovial, cartilaginous and fibrous joints, giving examples of each",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Describe the basic structure, biomechanics, nerve and blood supply of synovial joints, and be able to label a diagram of such",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Explain the significance of bursae and ligaments",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 14,
+    "text": "Link the structure of the synovium with its function",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 15,
+    "text": "Describe the processes involved in endochondral ossification and their roles in longitudinal bone growth and fracture healing",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-119",
+  "num": "119",
+  "title": "Brain",
+  "system": "Nervous",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify rostral, caudal, dorsal, ventral, left and right on images of an axial CT brain, an axial MRI brain and an axial MRI spinal cord",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Identify the origins of the cranial nerves and identify their extra-cranial pathways to/from their effector/sensor structures and link to the functional outcomes of damage along those pathways",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Identify the different structures in the brain stem (medulla, pons and midbrain), their relationships to each other and to the brain, spinal cord and other components of the posterior fossa, and link to the functional consequences of damage to these structures",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Identify the main components of the cerebellum and its connection to the brain stem, spinal cord and cerebral hemispheres",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Recognise the grey and white matter of the brain, the internal capsule, cerebral peduncles, and primary motor cortex",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-125",
+  "num": "125",
+  "title": "Hip",
+  "system": "Musculoskeletal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Recognise the structure and describe movements of the hip joint (including the bones fused to create the acetabulum)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Identify and explain the actions of the muscles on the hip joint, including flexors, extensors, abductors, medial rotators, adductors and lateral rotators",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe the structures responsible for the stability of the hip joint and their relative contribution to maintaining the lower limb in different positions",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Describe the sites of venous access that can be used for 'cut-down' procedures in emergencies",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Describe the anatomy of the gluteal (buttock) region and the course of the sciatic nerve within it, explaining how to avoid it when giving intramuscular injections",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Outline the origin of the lumbosacral plexus, the formation of its major branches and the structures they supply",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Recognise the origin, course and function of the sciatic, femoral, obturator, common peroneal (fibular) and tibial nerves, sural and saphenous nerves and summarise the muscles and muscle groups that each supplies as well as their sensory distribution",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Explain the anatomical basis for the loss of function resulting from common nerve injuries in the lower limb (sciatic, superior gluteal, tibial and common peroneal (fibular) nerves)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Describe the dermatomes of the lower limb and outline the sensory nerve supply with respect to assessing spinal injuries",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Outline the segmental values for movements and reflexes at the hip, knee, ankle and foot",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Recognise structures of the hip and lower limb on radiographs",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-126",
+  "num": "126",
+  "title": "Pituitary and thyroid",
+  "system": "Endocrine",
+  "los": [
+   {
+    "n": 1,
+    "text": "Locate the pituitary gland (hypophysis cerebri) within the sella turcica of the sphenoid bone",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Label a diagram of the parts of the pituitary gland, namely the anterior lobe (adenohypophysis), pars anterior (pars distalis), pars intermedia, pars tuberalis and posterior lobe (neurohypophysis)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe the anatomical relationships of the pituitary gland (diaphragma sellae, sphenoid, cavernous sinus, dorsum sellae, basilar artery, the pons)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Identify the thyroid and parathyroid glands, noting the arterial supply and venous drainage of each and the relationship of the arteries with the laryngeal nerves and the strap muscles",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Identify the processes by which the pituitary gland, thyroid gland and suprarenal glands develop and name the parts of these developing embryonic structures",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Locate the pineal gland and describe its function",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-127",
+  "num": "127",
+  "title": "Superficial neck",
+  "system": "Nervous",
+  "los": [
+   {
+    "n": 1,
+    "text": "Demonstrate the locations of the sternum, clavicle, hyoid bone, mandible and mastoid process and hence define the boundaries of the neck",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Identify key spaces of cervical fascia on a cross-sectional diagram, e.g. retropharyngeal, parapharyngeal, and carotid sheath",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe the boundaries of the anterior triangle of the neck",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Locate the carotid sheath and list its contents",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Identify the surface landmarks that are used when inserting a central venous line",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Describe the origins, courses and major branches of the common, internal and external carotid arteries",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Locate the carotid pulse",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Trace the paths of the vagus, accessory and hypoglossal nerves in the neck",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Compare the internal and external jugular veins and list differences between them",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Name the boundaries (and floor) of the posterior triangle of the neck",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Describe the relationships of the scalenus anterior muscle",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Locate the spinal accessory nerve within the posterior triangle, the positions of the roots and trunks of the brachial plexus, the external jugular vein and the subclavian vessels",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Identify the sternocleidomastoid and trapezius muscles, and describe their actions and innervations",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 14,
+    "text": "Identify the cervical plexus, and note its relationship to the accessory nerve",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 15,
+    "text": "Identify the oesophagus and trachea noting their arterial supply and venous drainage",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 16,
+    "text": "Label a diagram or a model of the arterial trunks that arise from the arch of the aorta in the thorax",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 17,
+    "text": "Label a diagram or a model of the veins that drain into the brachiocephalic veins",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 18,
+    "text": "Describe the lymphatic drainage of the neck (and head), identifying named lymph node collections and noting potential routes for the spread of malignant disease",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 19,
+    "text": "Identify the phrenic nerves in the neck and recognise the consequences of surgical damage",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-128",
+  "num": "128",
+  "title": "Respiratory embryology",
+  "system": "Respiratory",
+  "los": [
+   {
+    "n": 1,
+    "text": "Name the parts of the developing respiratory tract, identify the processes by which this tract forms and matures, and identify the processes of the formation of all other structures of the respiratory system",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-130",
+  "num": "130",
+  "title": "Cells and infection",
+  "system": "Immunology and microbiology",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify organelles and structures within the cell membranes and link them to function and likely pathology",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-131",
+  "num": "131",
+  "title": "Immune system",
+  "system": "Immunology and microbiology",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the components of the immune system and link them to function",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-132",
+  "num": "132",
+  "title": "Pancreas and gallbladder",
+  "system": "Gastrointestinal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Describe the position, form and functional anatomy of the gall bladder and biliary tree; their relations in the abdomen and the significance of these relations to gall bladder inflammation and biliary stones",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Describe the journey of bile from the liver to the gallbladder and from the gallbladder to the duodenum",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Identify the head, neck, body and tail of the pancreas",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Describe the relationships of the pancreas with other abdominal organs",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Discuss the significance of these relationships with respect to pancreatitis and biliary stone disease",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Recognise the main duct of the pancreas running the full length of the organ, beginning in the tail and ending in the duodenum at the major duodenal papilla with the bile duct (hepato-pancreatic ampulla of Vater)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Recognise the arterial supply and venous and lymphatic drainage of the pancreas",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Recognise the anatomy of the gall bladder and biliary tree on radiographic images and recognise biliary stones",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-133",
+  "num": "133",
+  "title": "Spine",
+  "system": "Nervous",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the main components of the spinal cord (ascending sensory tracts, descending motor tracts, dorsal and ventral roots, grey and white matter) and link to the functional consequences of damage at different points along the pathway",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Describe the structures forming the vertebral column, its regions and functions",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Label a diagram of a vertebra, and differentiate between atlas and axis, cervical, thoracic and lumbar vertebrae and sacrum",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Explain the main anatomical features of vertebral bones on the bones themselves, on suitable radiographs and other images",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Recognise the anatomy of intervertebral joints and intervertebral discs, and explain the role of the discs in weight bearing in the vertebral column",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Describe common disc lesions that may impinge upon spinal nerves and/or the spinal cord",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Explain the functions of the atlanto-occipital and atlanto-axial joints in the movements of the head, naming the main muscle groups involved",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Identify the range of movement of the entire vertebral column and its individual regions",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Identify the principal muscle groups and ligaments of the vertebral column and surface features in order to be able to perform an examination of the back",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Discuss the functional role in stability and movement of the vertebral column and describe the anatomical basis of back pain",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Recognise stable and unstable spinal injuries",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "List the anatomical relationships of the spinal cord and spinal nerves, with particular reference to the bones and joints of the vertebral column",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-134",
+  "num": "134",
+  "title": "Coronary arteries",
+  "system": "Cardiovascular",
+  "los": [
+   {
+    "n": 1,
+    "text": "Describe the course of the ascending aorta, the arch of the aorta and the descending thoracic aorta, naming the major branches of each division",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Describe the origins, courses and main branches of the left and right coronary arteries and discuss the functional consequences of their obstruction",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Explain the venous drainage of the heart",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Recognise a coronary angiogram",
+    "section": "Practical",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Define the term 'anastomosis'",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Describe the functions of the pericardium",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Describe the layout of the pericardium (in relation to cardiac tamponade) and its sinuses",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Explain the concept of pericardial sac and potential space",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Recall that the phrenic nerves supply sensation from the pericardium",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Explain that pain from the pericardium (pericarditis) may be referred to the shoulder tip because of the common innervation (C3, 4, 5)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Recognise soft tissue structures on radiographic images of the thorax",
+    "section": "Practical",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Recognise coronary arteries on CT reconstruction images",
+    "section": "Practical",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Recognise the pericardium and associated structures and spaces on radiographs",
+    "section": "Practical",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-135",
+  "num": "135",
+  "title": "Kidneys and suprarenal glands",
+  "system": "Renal",
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the external features of the kidney and explain its function",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Recognise the gross internal features of the kidneys",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Draw and label diagrams of coronal and transverse sections of the kidney through the hilum",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "List the anterior visceral relationships of both kidneys",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "List the autonomic nervous and arterial supply, and venous and lymphatic drainage of the kidney",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Describe the adrenal glands' form, relations and functions",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "List the autonomic nervous and arterial supply, and venous and lymphatic drainage of the adrenal glands",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Recognise the kidney in normal radiographs and recognise other methods of visualising the kidneys and urinary system",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Identify the muscles of the posterior abdominal wall and explain their actions (psoas major, psoas minor, quadratus lumborum)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Describe the origin, course and major branches of the abdominal aorta",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Construct a labelled diagram of the caval venous system, and identify the important anastomoses",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Identify the surface markings of the abdominal aorta and the caval venous system",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Describe the location of the kidneys within the abdomen",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-136",
+  "num": "136",
+  "title": "Skull",
+  "system": "Reproductive",
+  "los": [
+   {
+    "n": 1,
+    "text": "Label a diagrammatic sketch of the structure of a tooth",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Recall the order and timings of tooth eruption",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe the arrangement of the dentition",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Identify the parts of the mandible",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Name the boundaries of the temporal fossa",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Identify and describe the temporalis muscle and locate the auriculotemporal nerve and the superficial temporal blood vessels",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Identify the temporomandibular joint, the components of the joint and the accessory ligaments (temporomandibular, sphenomandibular, stylomandibular)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Recall the movements that can occur during chewing and name the muscles involved in each movement",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Explain what occurs in anterior temporomandibular joint dislocation and relocation",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Name the muscles of mastication, their origins and insertions, actions and innervation (masseter, temporalis, lateral and medial pterygoid muscles)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Locate the infratemporal fossa and name its boundaries",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Recognise the major bones of the skull, including the frontal, parietal, occipital, temporal, maxilla, zygoma, mandible, sphenoid, nasal and ethmoid bones and identify their surface and imaging landmarks",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Identify the major sutural joints of the adult skull and the fontanelles of the foetal skull",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 14,
+    "text": "Identify the external and internal features of the cranial foramina of the skull, the bones through which they pass, listing the structures that each transmits",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 15,
+    "text": "Describe the blood supply and nervous innervation of the teeth",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-139",
+  "num": "139–140",
+  "title": "Pharynx and larynx",
+  "system": "Cardiovascular",
+  "los": [
+   {
+    "n": 1,
+    "text": "Locate the hard and soft palates, describing their muscular actions and bony components",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Describe the actions of the muscles that move the soft palate and their nerve supply",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Describe the innervation of the hard and soft palates (sensory and motor)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Describe the components of the gag reflex",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Describe the general disposition and relationships of the pharynx",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Identify the opening of the auditory (Eustachian) tube in the nasopharynx",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "List the constrictor muscles of the pharynx",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Describe the mucosa, fascia and tissue spaces of the pharynx and explain the condition quinsy",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Explain the innervation of the pharynx",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "List the structures passing through the walls of pharynx",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Describe the cricopharyngeal sphincter (or upper oesophageal sphincter)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Recognise the anatomical arrangement of the lymphoid tissue of the pharynx (Waldeyer's tonsillar ring)",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Identify the hyoid bone, the cartilaginous skeleton and ligamentous structures of the larynx",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 14,
+    "text": "Demonstrate the palpable positions of the hyoid bone, thyroid and cricoid cartilages",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 15,
+    "text": "Describe the muscles that elevate the larynx and facilitate closure of the inlet",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 16,
+    "text": "Describe the intrinsic laryngeal muscles responsible for controlling vocal cord position and tension and how these function during phonation, laryngeal closure, the cough reflex and regulation of intrathoracic pressure",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 17,
+    "text": "Recognise the chambers of the larynx",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 18,
+    "text": "List the functions of the larynx",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 19,
+    "text": "Describe the origin, course and functions of the motor and sensory nerve supplies of the larynx and the functional consequences of injury to these nerves",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 20,
+    "text": "Recall and recognise the arterial supply, venous and lymphatic drainage of the larynx",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 21,
+    "text": "Demonstrate on a model how the larynx works during breathing and phonation, noting that it opens during breathing and is partially closed during speaking",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 22,
+    "text": "Recognise structures of the larynx and pharynx on radiographs",
+    "section": "Practical",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-141",
+  "num": "141",
+  "title": "Male reproductive system",
+  "system": "Reproductive",
+  "los": [
+   {
+    "n": 1,
+    "text": "Describe the anatomical features of the male external genitalia",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Identify the components of the male internal genital organs, recall their functions and anatomical relationships, and predict sites of referred pain from pelvic viscera",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Label a cross-sectional diagram of the penis taken at any level",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Identify the dorsal surface of the penis",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Describe the innervation, arterial supply, venous and lymphatic drainage of the penis",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Explain the anatomy of the perineal membrane and superficial perineal pouch in relation to the accumulation of fluids in the male",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Identify the scrotum and describe its structure, attachments, innervation, arterial supply, venous and lymphatic drainage",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Identify structures within the spermatic cord",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Explain the structure of the tunica vaginalis testis",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Describe the structure of the testis, epididymis and their coverings",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Describe the autonomic nervous, arterial supply, venous and lymph drainage of the testis and epididymis",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 12,
+    "text": "Explain the significance of the arterial supply of the testis in relation to torsion, the venous drainage in relation to varicocoele and the lymphatic drainage in relation to tumour spread",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 13,
+    "text": "Describe the structure and function of the prostate",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 14,
+    "text": "Describe the normal form of the prostate when examined per rectum and changes in relation to hypertrophy and malignancy",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 15,
+    "text": "Describe the innervation and mechanisms involved in erection of cavernous tissue and emission and ejaculation",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 16,
+    "text": "Trace the path of sperm and fluids through the male reproductive tracts",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 17,
+    "text": "Describe the path of the male urethra and recognise its three parts (prostatic, membranous and spongy), and the position of the external urethral sphincter",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 18,
+    "text": "Explain the functions of the bulbourethral glands",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-142",
+  "num": "142",
+  "title": "Orbit",
+  "system": "Nervous",
+  "los": [
+   {
+    "n": 1,
+    "text": "Recognise the bones that comprise the orbit",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 2,
+    "text": "Locate the superior orbital fissure and name the structures that pass through it",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 3,
+    "text": "Name the muscles of the orbit, their actions and innervations",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 4,
+    "text": "Identify the branches of the ophthalmic division of the trigeminal nerve and recognise their functions",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 5,
+    "text": "Describe the anatomy of the optic nerve and chiasm",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 6,
+    "text": "Describe the arterial supply and venous drainage of the orbit",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 7,
+    "text": "Describe the origins, courses and functions of the oculomotor, trochlear and abducent nerves and predict the consequences of injury to them",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 8,
+    "text": "Describe the anatomical relations of the cavernous sinus and common pathologies relating (anatomically) to it",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 9,
+    "text": "Identify the ciliary ganglion and its branches and recognise consequences of pathology to it and its branches",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 10,
+    "text": "Recall the route of the visual pathways from the eye to the occipital lobe and link to the functional consequences of damage at different points along that pathway",
+    "section": "Anatomy",
+    "sessions": []
+   },
+   {
+    "n": 11,
+    "text": "Identify the parts of the eye",
+    "section": "Anatomy",
+    "sessions": []
+   }
+  ]
+ },
+ {
+  "id": "a-202",
+  "num": "202",
+  "title": "Embryology of the reproductive and renal systems",
+  "system": "Reproductive",
+  "link": "y2-202",
+  "pick": [
+   6,
+   7
+  ],
+  "los": []
+ },
+ {
+  "id": "a-204",
+  "num": "204",
+  "title": "Oral cavity and salivary glands",
+  "system": "Respiratory",
+  "link": "y2-204",
+  "pick": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "los": []
+ },
+ {
+  "id": "a-206",
+  "num": "206",
+  "title": "Large intestine and appendix",
+  "system": "Gastrointestinal",
+  "link": "y2-206",
+  "pick": [
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ],
+  "los": []
+ },
+ {
+  "id": "a-207",
+  "num": "207",
+  "title": "Nose and sinuses",
+  "system": "Respiratory",
+  "link": "y2-207",
+  "pick": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "los": []
+ },
+ {
+  "id": "a-208",
+  "num": "208",
+  "title": "Hearing and balance",
+  "system": "Nervous",
+  "link": "y2-208",
+  "pick": [
+   5,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "los": []
+ },
+ {
+  "id": "a-209",
+  "num": "209",
+  "title": "Blood supply to the brain",
+  "system": "Nervous",
+  "link": "y2-209",
+  "pick": [
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "los": []
+ },
+ {
+  "id": "a-210",
+  "num": "210",
+  "title": "Lower limb",
+  "system": "Musculoskeletal",
+  "link": "y2-210",
+  "pick": [
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66
+  ],
+  "los": []
+ },
+ {
+  "id": "a-211",
+  "num": "211",
+  "title": "Ankle",
+  "system": "Cardiovascular",
+  "link": "y2-211",
+  "pick": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "los": []
+ },
+ {
+  "id": "a-212",
+  "num": "212",
+  "title": "Pelvis",
+  "system": "Reproductive",
+  "link": "y2-212",
+  "pick": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "los": []
+ },
+ {
+  "id": "a-213",
+  "num": "213",
+  "title": "Pulmonary vessels",
+  "system": "Respiratory",
+  "link": "y2-213",
+  "pick": [
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "los": []
+ },
+ {
+  "id": "a-219",
+  "num": "219",
+  "title": "Face",
+  "system": "Nervous",
+  "link": "y2-219",
+  "pick": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ],
+  "los": []
+ },
+ {
+  "id": "a-220",
+  "num": "220",
+  "title": "Elbow and upper limb vasculature",
+  "system": "Renal",
+  "link": "y2-220",
+  "pick": [
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "los": []
+ },
+ {
+  "id": "a-221",
+  "num": "221",
+  "title": "Meninges and ventricles",
+  "system": "Nervous",
+  "link": "y2-221",
+  "pick": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "los": []
+ },
+ {
+  "id": "a-227",
+  "num": "227",
+  "title": "Skin",
+  "system": "Musculoskeletal",
+  "link": "y2-227",
+  "pick": [
+   24
+  ],
+  "los": []
+ },
+ {
+  "id": "a-228",
+  "num": "228",
+  "title": "Breast anatomy",
+  "system": "Reproductive",
+  "link": "y2-228",
+  "pick": [
+   23,
+   24,
+   25
+  ],
+  "los": []
+ },
+ {
+  "id": "a-229",
+  "num": "229",
+  "title": "Liver and spleen",
+  "system": "Gastrointestinal",
+  "link": "y2-229",
+  "pick": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "los": []
+ },
+ {
+  "id": "a-230",
+  "num": "230",
+  "title": "Neuroanatomy",
+  "system": "Nervous",
+  "link": "y2-230",
+  "pick": [
+   13,
+   14,
+   15
+  ],
+  "los": []
+ },
+ {
+  "id": "a-231",
+  "num": "231",
+  "title": "Spinal tracts",
+  "system": "Nervous",
+  "link": "y2-231",
+  "pick": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "los": []
+ },
+ {
+  "id": "a-237",
+  "num": "237",
+  "title": "Cardiovascular and respiratory anatomy and pathology",
+  "system": "Musculoskeletal",
+  "link": "y2-237",
+  "pick": [
+   15
+  ],
+  "los": []
+ },
+ {
+  "id": "a-238",
+  "num": "238",
+  "title": "Gastrointestinal tract anatomy and pathology",
+  "system": "Endocrine",
+  "link": "y2-238",
+  "pick": [
+   13
+  ],
+  "los": []
+ },
+ {
+  "id": "a-239",
+  "num": "239",
+  "title": "Renal and reproductive anatomy and pathology",
+  "system": "Nervous",
+  "link": "y2-239",
+  "pick": [
+   26,
+   27
+  ],
+  "los": []
+ },
+ {
+  "id": "a-240",
+  "num": "240",
+  "title": "Neuroanatomy and pathology",
+  "system": "Reproductive",
+  "link": "y2-240",
+  "pick": [
+   22
+  ],
+  "los": []
+ }
+]

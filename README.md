@@ -1,36 +1,63 @@
 # GEM Revision
 
-An offline Mac app for revising the Swansea GEM course, Years 1 and 2.
+An offline app for revising the Swansea GEM course, Years 1 and 2, on Mac, Windows or in a browser.
 
-- **Learning outcomes**: notes for every learning outcome, week by week (62 weeks, 972 LOs). Rate each one *Not yet*, *Shaky* or *Confident*, and edit the notes to make them your own.
-- **Anatomy**: notes for 51 anatomy topics from Year 1 and Year 2, with an anatomy quiz that has its own Daily 10 and streak.
-- **ICM**: notes for all 441 ICM learning outcomes from Year 1 and Year 2, arranged into a page per topic for each year: body systems such as cardiovascular and respiratory, and core skills such as history taking, examination and prescribing.
-- **Drugs**: a reference covering 138 drugs in 12 groups, from heart and blood pressure to fluids and electrolytes, with how each one works, uses, side effects and contraindications.
-- **Quiz**: over 4,500 questions, plus drug drills: short answers, key numbers, putting steps in order, and naming everything on a list, such as the signs to look for in an examination. Modes include Daily 10, a 60-second sprint, drilling your shaky LOs, spaced-repetition review and custom quizzes. You can step back through earlier questions in a round, and if it marks you wrong unfairly, tap "I was right" and your answer counts from then on.
-- **My notes**: jot quick notes, for example from Quesmed, and file them under the conditions in the GMC's MLA content map. **My questions** turns each note into quiz questions in your own words.
-- **Progress**: see how far you've got across each year, each week and the drug list, and everything you've mastered.
+## Download
 
-The app starts empty. Your ratings, quiz history, saved answers, edited notes and quick notes are saved on your Mac only. It needs no internet connection and no account.
+| | File | How to open it |
+| --- | --- | --- |
+| **Mac** | [GEM_Revision.dmg](https://github.com/adamcizek1234/sumsrevision/releases/latest/download/GEM_Revision.dmg) | [Mac steps](#mac) |
+| **Windows** | [GEM_Revision_Setup.exe](https://github.com/adamcizek1234/sumsrevision/releases/latest/download/GEM_Revision_Setup.exe) | [Windows steps](#windows) |
+| **Windows, without installing** | [GEM_Revision_Portable.exe](https://github.com/adamcizek1234/sumsrevision/releases/latest/download/GEM_Revision_Portable.exe) | Double-click it |
+| **Any browser** | [GEM_Revision.html](https://github.com/adamcizek1234/sumsrevision/releases/latest/download/GEM_Revision.html) | Save it, then open it |
 
-## Download and install
+These links always give the newest version. Older ones are on the [Releases page](https://github.com/adamcizek1234/sumsrevision/releases).
 
-1. Download **[GEM_Revision.dmg](GEM_Revision.dmg)**. On that page, click the download button ("Download raw file").
-2. Open the downloaded file and drag **GEM Revision** onto the **Applications** folder.
-3. Open Applications and double-click **GEM Revision**. macOS will say it can't check the app for malicious software. Click **Done** (or **OK**).
-4. Open **System Settings → Privacy & Security**, scroll down to the **Security** section and click **Open Anyway** next to "GEM Revision". Confirm with your password or Touch ID.
+### Mac
 
-You only need to do steps 3 and 4 once. After that, the app opens normally.
+Needs macOS 12 (Monterey) or newer, on an Apple silicon or Intel Mac.
 
-macOS shows the warning because the app isn't signed with a paid Apple developer certificate.
+1. Open the downloaded file and drag **GEM Revision** onto the **Applications** folder.
+2. Open Applications and double-click **GEM Revision**. macOS will say it can't check the app for malicious software. Click **Done** (or **OK**).
+3. Open **System Settings → Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to "GEM Revision". Confirm with your password or Touch ID.
 
-**Requirements:** macOS 12 (Monterey) or newer, on an Apple silicon or Intel Mac.
+### Windows
 
-## Notes
+Needs 64-bit Windows 10 or 11.
 
-A few anatomy learning outcomes don't have notes yet.
+1. Double-click **GEM_Revision_Setup.exe**.
+2. If Windows says it protected your PC, click **More info**, then **Run anyway**.
 
-This is not an official Swansea University resource. Always check the notes against your course materials and current guidelines.
+The warnings appear because the app isn't signed with a paid Apple or Microsoft certificate. You only see them once for each version.
+
+## What's in it
+
+- **Learning outcomes**: notes for all 972 Year 1 and Year 2 learning outcomes, week by week. Rate each one and edit the notes to make them your own.
+- **Anatomy**: 51 topics, plus reference cards for 192 muscles, 46 nerves and 72 arteries with drills on each.
+- **Anatomy spotter**: pinned 3D models and lab photos you can zoom, with a written answer at every station. There is a practice mode and a timed exam mode.
+- **ICM**: notes arranged by body system and core skill, and 166 clinical signs with pictures.
+- **Drugs**: 138 drugs and drug classes, with how each one works, uses, side effects and contraindications.
+- **Quiz**: over 12,000 questions, each labelled Year 1 or Year 2. Modes include Daily 10, a 60-second sprint, nerve quick-fire, put-in-order questions, spaced repetition and quizzes you build yourself.
+- **My notes**: quick notes filed under the conditions in the GMC's MLA content map, each turned into questions for you.
+- **Progress**: how far you've got in every year, week and topic.
+
+The app starts empty. Ratings, quiz history and notes are saved on your own device, and installing a newer version keeps them. It needs no internet connection and no account.
+
+## Good to know
+
+This is not an official Swansea University resource. The content was fact-checked in December 2026; [factcheck.md](factcheck.md) lists what was checked and the limits. Always check against your course materials and current guidelines.
+
+Five anatomy outcomes about recognising structures on scans and X-rays don't have notes yet.
+
+## Credits
+
+- **Lab photos**, and the questions based on them: Rhodri Davies, [Swansea GEM anatomy](https://rhodridavies7.github.io/swansea-gem-anatomy/). The models shown belong to the medical school.
+- **3D anatomy pictures**: adapted from the [Z-Anatomy](https://www.z-anatomy.com) atlas by Lluis Vinent and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The adapted pictures are shared under the same licence.
+- **Spleen model**: BodyParts3D, © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Female pelvis and breast models**: [Human Reference Atlas](https://humanatlas.io/3d-reference-library), HuBMAP, by Kristen Browne, Heidi Schlehlein and colleagues, CC BY 4.0.
+- **Clinical sign photos**: collected from the web for revision, and their owners aren't recorded. If one is yours and you'd like it credited or removed, please [open an issue](https://github.com/adamcizek1234/sumsrevision/issues).
+- **Fonts**: in `mac/fonts/`, from Google Fonts, under the SIL Open Font License 1.1.
 
 ## Working on the code
 
-The source for the app's page and all of its content is in this repo. [DEVELOPING.md](DEVELOPING.md) explains how it's organised, how to build it and how to edit the content.
+[DEVELOPING.md](DEVELOPING.md) explains how the files are organised and how to build the app.

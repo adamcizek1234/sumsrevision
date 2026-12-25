@@ -1,0 +1,2242 @@
+[
+ {
+  "id": "i-102",
+  "num": "102",
+  "title": "Diarrhoea",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify the clinical signs of cardiac arrest",
+    "section": "ICM",
+    "sessions": [
+     "Adult Basic Life support"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Demonstrate effective adult CPR in accordance with current guidelines",
+    "section": "ICM",
+    "sessions": [
+     "Adult Basic Life support"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Describe the key components of a medical history and explain their significance.",
+    "section": "ICM",
+    "sessions": [
+     "History taking process"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Summarise patient history findings and communicate them effectively during clinical handover or presentations.",
+    "section": "ICM",
+    "sessions": [
+     "History taking process"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Evaluate the role of medical history in diagnosis and patient management.",
+    "section": "ICM",
+    "sessions": [
+     "History taking process"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-103",
+  "num": "103",
+  "title": "COPD",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Identify and access appropriate prescribing resources to support clinical decision making",
+    "section": "ICM",
+    "sessions": [
+     "Introduction to prescribing"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Understand the principles of prescribing from a legal and clinical perspective.",
+    "section": "ICM",
+    "sessions": [
+     "Introduction to prescribing"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Describe key visual signs and interpret their relevance to clinical diagnosis",
+    "section": "ICM",
+    "sessions": [
+     "Observation & Palpation"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Demonstrate the correct use of palpation techniques to assess anatomical structures as part of a clinical examination",
+    "section": "ICM",
+    "sessions": [
+     "Observation & Palpation"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Distinguish between light and deep palpation techniques and justify their appropriate use in different clinical scenarios.",
+    "section": "ICM",
+    "sessions": [
+     "Observation & Palpation"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Understand and perform the technique of percussion as part of a clinical examination",
+    "section": "ICM",
+    "sessions": [
+     "Percussion and Auscultation"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Identify and interpret different percussion sounds and their clinical significance as part of a clinical examination",
+    "section": "ICM",
+    "sessions": [
+     "Percussion and Auscultation"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Demonstrate appropriate use of a stethoscope for auscultation of heart, lungs, and other organs",
+    "section": "ICM",
+    "sessions": [
+     "Percussion and Auscultation"
+    ]
+   },
+   {
+    "n": 9,
+    "text": "Apply the standard structure for medical history taking in patient consultations",
+    "section": "ICM",
+    "sessions": [
+     "History – common cold"
+    ]
+   },
+   {
+    "n": 10,
+    "text": "Develop strategies to build rapport with patients, showing empathy and communication skills",
+    "section": "ICM",
+    "sessions": [
+     "History – common cold"
+    ]
+   },
+   {
+    "n": 11,
+    "text": "Demonstrate professional and patient-centered introductions in clinical settings",
+    "section": "ICM",
+    "sessions": [
+     "History – common cold"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-104",
+  "num": "104",
+  "title": "PUD",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Evaluate the patency of a patient’s airway in clinical scenarios",
+    "section": "ICM",
+    "sessions": [
+     "Airway & breathing"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Perform a head tilt chin lift manoeuvre to open a patient’s airway safely",
+    "section": "ICM",
+    "sessions": [
+     "Airway & breathing"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Demonstrate a jaw thrust technique to manage an obstructed airway",
+    "section": "ICM",
+    "sessions": [
+     "Airway & breathing"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Demonstrate the correct technique to measure and insert an oropharyngeal airway in a clinical scenario",
+    "section": "ICM",
+    "sessions": [
+     "Airway & breathing"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Demonstrate the correct technique to measure and insert a nasopharyngeal airway in a clinical scenario",
+    "section": "ICM",
+    "sessions": [
+     "Airway & breathing"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Evaluate a patient's breathing pattern to identify abnormalities",
+    "section": "ICM",
+    "sessions": [
+     "Airway & breathing"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Measure and record a patient’s respiratory rate accurately",
+    "section": "ICM",
+    "sessions": [
+     "Airway & breathing"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Measure and interpret oxygen saturation levels using pulse oximetry",
+    "section": "ICM",
+    "sessions": [
+     "Airway & breathing"
+    ]
+   },
+   {
+    "n": 9,
+    "text": "Identify clinical indications for administering supplementary oxygen",
+    "section": "ICM",
+    "sessions": [
+     "Airway & breathing"
+    ]
+   },
+   {
+    "n": 10,
+    "text": "Evaluate a patient’s circulation during clinical assessment",
+    "section": "ICM",
+    "sessions": [
+     "Circulation"
+    ]
+   },
+   {
+    "n": 11,
+    "text": "Measure and interpret manual blood pressure readings accurately",
+    "section": "ICM",
+    "sessions": [
+     "Circulation"
+    ]
+   },
+   {
+    "n": 12,
+    "text": "Measure and record a patient’s pulse using appropriate technique",
+    "section": "ICM",
+    "sessions": [
+     "Circulation"
+    ]
+   },
+   {
+    "n": 13,
+    "text": "Assess and interpret a patient's level of consciousness using CAVPU",
+    "section": "ICM",
+    "sessions": [
+     "Disability & exposure"
+    ]
+   },
+   {
+    "n": 14,
+    "text": "Evaluate pupillary response to light and its clinical significance during a clinical examination",
+    "section": "ICM",
+    "sessions": [
+     "Disability & exposure"
+    ]
+   },
+   {
+    "n": 15,
+    "text": "Recognise the importance of accurate blood glucose measurement in patient care",
+    "section": "ICM",
+    "sessions": [
+     "Disability & exposure"
+    ]
+   },
+   {
+    "n": 16,
+    "text": "Identify key clinical signs during the exposure phase of the primary survey in a clinical scenario",
+    "section": "ICM",
+    "sessions": [
+     "Disability & exposure"
+    ]
+   },
+   {
+    "n": 17,
+    "text": "Differentiate between open and closed questioning in the context of patient history taking",
+    "section": "ICM",
+    "sessions": [
+     "History -open/closed"
+    ]
+   },
+   {
+    "n": 18,
+    "text": "Use open-ended questions to facilitate the patient’s narrative during a consultation",
+    "section": "ICM",
+    "sessions": [
+     "Questioning"
+    ]
+   },
+   {
+    "n": 19,
+    "text": "Use closed questions to confirm or clarify clinical information during history taking",
+    "section": "ICM",
+    "sessions": [
+     "Questioning"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-105",
+  "num": "105",
+  "title": "Swelling",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Demonstrate a systematic examination of the gastrointestinal system",
+    "section": "ICM",
+    "sessions": [
+     "Gastrointestinal examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Organise and present clinical findings in a structured and logical format",
+    "section": "ICM",
+    "sessions": [
+     "Introduction to presenting clinical findings"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Conduct a focused history for a patient presenting with gastrointestinal symptoms",
+    "section": "ICM",
+    "sessions": [
+     "Communication skills"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Explore and evaluate a patient’s experience of pain using effective communication techniques",
+    "section": "ICM",
+    "sessions": [
+     "Communication skills"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Summarise the patient’s account to confirm mutual understanding during consultation",
+    "section": "ICM",
+    "sessions": [
+     "Communication skills"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-106",
+  "num": "106",
+  "title": "Pleurisy",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Demonstrate a structured respiratory examination and identify abnormal findings",
+    "section": "ICM",
+    "sessions": [
+     "Respiratory examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Conduct a focused history for a patient presenting with respiratory symptoms",
+    "section": "ICM",
+    "sessions": [
+     "Respiratory history – cough"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Describe and demonstrate the key components of active listening during a patient consultation.",
+    "section": "ICM",
+    "sessions": [
+     "Respiratory history – cough"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Demonstrate the ability to identify clinical indications for oxygen therapy.",
+    "section": "ICM",
+    "sessions": [
+     "Oxygen & nebulisers"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Differentiate between oxygen delivery devices and their clinical applications.",
+    "section": "ICM",
+    "sessions": [
+     "Oxygen & nebulisers"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Safely administer supplementary oxygen in accordance with safety protocols.",
+    "section": "ICM",
+    "sessions": [
+     "Oxygen & nebulisers"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-107",
+  "num": "107",
+  "title": "Shoulder",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Demonstrate a comprehensive physical examination of the shoulder.",
+    "section": "ICM",
+    "sessions": [
+     "Shoulder examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Understand the principles of prescribing from a legal and clinical perspective",
+    "section": "ICM",
+    "sessions": [
+     "Prescribing"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Record patient observations accurately and in accordance with clinical guidelines",
+    "section": "ICM",
+    "sessions": [
+     "NEWS & Observations"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Complete a NEWS chart with accurate clinical data and interpret scores appropriately",
+    "section": "ICM",
+    "sessions": [
+     "NEWS & Observations"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Differentiate between subjective and objective information when obtaining a patient history",
+    "section": "ICM",
+    "sessions": [
+     "History"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Organise and present clinical findings in a structured and logical format",
+    "section": "ICM",
+    "sessions": [
+     "History"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Interpret a patient's perspective on their current condition",
+    "section": "ICM",
+    "sessions": [
+     "History"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Identify and explore a patient's concerns during consultation",
+    "section": "ICM",
+    "sessions": [
+     "History"
+    ]
+   },
+   {
+    "n": 9,
+    "text": "Clarify a patient’s expectations from the consultation to guide shared decision making",
+    "section": "ICM",
+    "sessions": [
+     "History"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-108",
+  "num": "108",
+  "title": "Syncope",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Demonstrate a structured cardiovascular examination.",
+    "section": "ICM",
+    "sessions": [
+     "Cardiovascular examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Identify red flag symptoms and signs in a cardiovascular history that require urgent attention",
+    "section": "ICM",
+    "sessions": [
+     "Cardiovascular history & explaining"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Explain the purpose of signposting in clinical communication and demonstrate its use during consultation",
+    "section": "ICM",
+    "sessions": [
+     "Cardiovascular history & explaining"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Describe the basic components of an ECG and interpret common abnormalities",
+    "section": "ICM",
+    "sessions": [
+     "Principles of the 12 lead ECG"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-109",
+  "num": "109",
+  "title": "Neuropathy",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a neurological examination of the upper limbs with a structured and systematic approach",
+    "section": "ICM",
+    "sessions": [
+     "Upper limb neurological examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Perform a competent gastrointestinal examination with increased confidence.",
+    "section": "ICM",
+    "sessions": [
+     "Gastrointestinal examination"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Interpret basic clinical signs identified during a gastrointestinal examination.",
+    "section": "ICM",
+    "sessions": [
+     "Gastrointestinal examination"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Explain simple medical concepts to patients using appropriate language and empathetic communication.",
+    "section": "ICM",
+    "sessions": [
+     "Introduction to explaining"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-110",
+  "num": "110",
+  "title": "Child development",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform basic life support procedures on an infant and a child in accordance with current guidelines.",
+    "section": "ICM",
+    "sessions": [
+     "Paediatric basic life support"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Manage a choking incident in a child using appropriate first aid techniques.",
+    "section": "ICM",
+    "sessions": [
+     "Paediatric basic life support"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Obtain a blood sample from a model while adhering to aseptic non-touch technique (ANTT) principles.",
+    "section": "ICM",
+    "sessions": [
+     "Venepuncture"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Conduct age-appropriate consultations with children across different developmental stages.",
+    "section": "ICM",
+    "sessions": [
+     "Paediatric history taking including developmental history"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-111",
+  "num": "111",
+  "title": "Renal colic",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a competent upper limb neurological examination with increased confidence.",
+    "section": "ICM",
+    "sessions": [
+     "Upper limb neurological examination - 2"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Interpret basic clinical signs identified during a respiratory examination.",
+    "section": "ICM",
+    "sessions": [
+     "Upper limb neurological examination - 2"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Perform a competent respiratory examination with increased confidence",
+    "section": "ICM",
+    "sessions": [
+     "Respiratory examination 2"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Interpret basic clinical signs identified during a respiratory examination.",
+    "section": "ICM",
+    "sessions": [
+     "Respiratory examination 2"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Insert a peripheral cannula into a model while adhering to aseptic non-touch technique (ANTT) guidelines.",
+    "section": "ICM",
+    "sessions": [
+     "Cannulation"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Identify common urological complaints and associated symptoms.",
+    "section": "ICM",
+    "sessions": [
+     "Comms"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Begin to recognise red flags and urgent symptoms within the urological system.",
+    "section": "ICM",
+    "sessions": [
+     "Comms"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-112",
+  "num": "112",
+  "title": "Obesity",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Take a focused history from a patient and explain health risks associated with pre-diabetes.",
+    "section": "ICM",
+    "sessions": [
+     "Obesity history with BMI calculation - dealing with sensitive issues"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Discuss a patient’s weight with confidence and sensitivity, using appropriate communication strategies.",
+    "section": "ICM",
+    "sessions": [
+     "Obesity history with BMI calculation - dealing with sensitive issues"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Accurately calculate a patient’s Body Mass Index (BMI) using standard formulae",
+    "section": "ICM",
+    "sessions": [
+     "Obesity history with BMI calculation - dealing with sensitive issues"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Perform a competent cardiovascular examination with increased confidence",
+    "section": "ICM",
+    "sessions": [
+     "CVS examination - 2"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Interpret basic clinical signs identified during a cardiovascular examination.",
+    "section": "ICM",
+    "sessions": [
+     "CVS examination - 2"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Describe the stages of a rapid assessment of a sick patient and identify appropriate interventions",
+    "section": "ICM",
+    "sessions": [
+     "A to E assessment of the sick patient"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Perform a systematic A to E (Airway, Breathing, Circulation, Disability, Exposure) assessment of a sick patient.",
+    "section": "ICM",
+    "sessions": [
+     "A to E assessment of the sick patient"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Identify common intramuscular injection sites.",
+    "section": "ICM",
+    "sessions": [
+     "Intramuscular injections"
+    ]
+   },
+   {
+    "n": 9,
+    "text": "Demonstrate the correct technique for administering an intramuscular injection in a clinical setting.",
+    "section": "ICM",
+    "sessions": [
+     "Intramuscular injections"
+    ]
+   },
+   {
+    "n": 10,
+    "text": "Demonstrate knowledge of appropriate volume limits for different intramuscular injection sites.",
+    "section": "ICM",
+    "sessions": [
+     "Intramuscular injections"
+    ]
+   },
+   {
+    "n": 11,
+    "text": "Identify common sites for the administration of subcutaneous injections.",
+    "section": "ICM",
+    "sessions": [
+     "Subcutaneous injections"
+    ]
+   },
+   {
+    "n": 12,
+    "text": "Demonstrate the correct technique for administering a subcutaneous injection in a clinical setting.",
+    "section": "ICM",
+    "sessions": [
+     "Subcutaneous injections"
+    ]
+   },
+   {
+    "n": 13,
+    "text": "Demonstrate knowledge of ANTT principles whilst administering an injection",
+    "section": "ICM",
+    "sessions": [
+     "Subcutaneous injections"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-113",
+  "num": "113",
+  "title": "Wrist",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a structured hand examination and identify signs of injury or disease.",
+    "section": "ICM",
+    "sessions": [
+     "Hand examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Explain the nerve distribution in the hand and its clinical relevance.",
+    "section": "ICM",
+    "sessions": [
+     "Hand examination"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Recognise clinical features suggestive of nerve innervation abnormalities",
+    "section": "ICM",
+    "sessions": [
+     "Hand examination"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Recognise clinical features suggestive of injury/disease related to the hand",
+    "section": "ICM",
+    "sessions": [
+     "Quiz: Hand examination"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Take a focused history from a talkative patient while maintaining control of the consultation",
+    "section": "ICM",
+    "sessions": [
+     "RA history"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Assess a patient's ability to perform activities of daily living (ADLs) in the context of functional hand or neurological issues.",
+    "section": "ICM",
+    "sessions": [
+     "RA history"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Demonstrate the ability to perform a neurological examination of the upper limbs with clinical competence, interpret and integrate findings with relevant knowledge to support clinical reasoning, and clearly present these findings to peers or supervisors.",
+    "section": "ICM",
+    "sessions": [
+     "Upper limb neuro - 3"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-114",
+  "num": "114",
+  "title": "Pregnancy",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a full gynaecological examination on a model including taking swabs and smears",
+    "section": "ICM",
+    "sessions": [
+     "PV and speculum examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Take a pregnancy history",
+    "section": "ICM",
+    "sessions": [
+     "Antenatal history"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Perform an antenatal examination",
+    "section": "ICM",
+    "sessions": [
+     "Antenatal examination"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Understand principles of sexual history taking",
+    "section": "ICM",
+    "sessions": [
+     "Introduction to sexual history taking"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-115",
+  "num": "115",
+  "title": "Osteoarthritis",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a structured clinical examination of the knee.",
+    "section": "ICM",
+    "sessions": [
+     "Knee examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Perform a clinical examination of the shoulder with increasing confidence and accuracy",
+    "section": "ICM",
+    "sessions": [
+     "Shoulder examination - 2"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Demonstrate the ability to perform a gastrointestinal examination with clinical competence, interpret and integrate findings with relevant knowledge to support clinical reasoning, and clearly present these findings to peers or supervisors.",
+    "section": "ICM",
+    "sessions": [
+     "GI examination - 3"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Demonstrate a systematic musculoskeletal examination of the hand and wrist, accurately identifying anatomical landmarks, assessing function, and recognizing abnormal findings",
+    "section": "ICM",
+    "sessions": [
+     "Hand & wrist"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-116",
+  "num": "116",
+  "title": "Influenza",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Take a relevant drug history from a patient, including prescribed, over-the-counter, and herbal medications",
+    "section": "ICM",
+    "sessions": [
+     "Polypharmacy history & explaining"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Explain how drug interactions can occur and identify common interaction risks.",
+    "section": "ICM",
+    "sessions": [
+     "Polypharmacy history & explaining"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Explain patients’ medication schedules using clear and appropriate language.",
+    "section": "ICM",
+    "sessions": [
+     "Polypharmacy history & explaining"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Describe commonly used cognitive impairment screening tools and their clinical applications.",
+    "section": "ICM",
+    "sessions": [
+     "Cognitive impairment"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Perform a basic cognitive assessment using an appropriate screening tool",
+    "section": "ICM",
+    "sessions": [
+     "Cognitive impairment"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Demonstrate the ability to perform a respiratory examination with clinical competence, interpret and integrate findings with relevant knowledge to support clinical reasoning, and clearly present these findings to peers or supervisors.",
+    "section": "ICM",
+    "sessions": [
+     "Respiratory examination -3"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Understand prescribing antimicrobials",
+    "section": "ICM",
+    "sessions": [
+     "Pharmacy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-119",
+  "num": "119",
+  "title": "Depression",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Describe the process of urinalysis, demonstrating an understanding of the procedures and techniques involved, as informed by pre-reading on CANVAS.",
+    "section": "ICM",
+    "sessions": [
+     "Urinalysis"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Perform a simple urine dipstick test and pregnancy test, analyse the results, and interpret the findings, demonstrating the ability to make appropriate clinical inferences based on the outcomes.",
+    "section": "ICM",
+    "sessions": [
+     "Urinalysis"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Take a focused psychiatric history from a patient, including mood, thought, and perception.",
+    "section": "ICM",
+    "sessions": [
+     "Psychiatry History"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Take a history from a non-communicative or minimally talkative patient using appropriate techniques.",
+    "section": "ICM",
+    "sessions": [
+     "Psychiatry History"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Observe and interpret non-verbal communication cues during patient interactions.",
+    "section": "ICM",
+    "sessions": [
+     "Psychiatry History"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Assess mental state by observing both objective and subjective features, including appearance, behaviour, and mood",
+    "section": "ICM",
+    "sessions": [
+     "Psychiatry History"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Demonstrate the ability to perform a cardiovascular examination with clinical competence, interpret and integrate findings with relevant knowledge to support clinical reasoning, and clearly present these findings to peers or supervisors.",
+    "section": "ICM",
+    "sessions": [
+     "CVS - 3"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Explain medications to a patient",
+    "section": "ICM",
+    "sessions": [
+     "Pharmacy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-120",
+  "num": "120–124",
+  "title": "Clinical attachment 1 (CA1)",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Recognise and demonstrate in practice the core professional responsibilities and role of the doctor",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Demonstrate patient centred care at all times",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Demonstrate compassionate behaviour and empathy",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Act with integrity, be polite, considerate, trustworthy and honest",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Be punctual and reliable, manage time effectively",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Maintain confidentiality and act to respect patients’ dignity and privacy",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Demonstrate respect for patients, their families and carers, hospital and educational staff",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Raise and escalate concerns if any through informal communication with colleagues and through formal clinical governance and monitoring systems if it concerns patient safety and quality of care / bullying, harassment and undermining",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 9,
+    "text": "Respect patients’ wishes about whether they wish to participate in the education of learners",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 10,
+    "text": "Recognise of the importance of maintaining one’s health and wellbeing and seeking advice and support if health concerns are raised",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 11,
+    "text": "Recognise and protect patients from any risk posed by your own health including / the risks to your health and to patient safety posed by self-prescribing medication and substance misuse / the risks to your health and to patient safety posed by fatigue – must apply strategies to limit the impact of fatigue on their health / The risks of attending a clinical environment when unwell.",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 12,
+    "text": "Recognise personal limitations and seek help when necessary",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 13,
+    "text": "Recognise the potential impact of a doctor’s attitudes, values, beliefs, perceptions and personal biases (which may be unconscious) on individuals and groups and identify personal strategies to address this",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 14,
+    "text": "Recognise that patient safety is at the centre of the care process and demonstrate awareness of principles and systems in place within the healthcare infrastructure for infection control, reporting and learning from adverse incidents, quality assurance and quality improvement.",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 15,
+    "text": "Recognise the importance of being open and honest in interactions with patients, colleagues and employers when things go wrong – known as the professional duty of candour",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 16,
+    "text": "Respond appropriately to constructive feedback and develop personal learning needs in response to experience, feedback and assessment outcomes",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 17,
+    "text": "Demonstrate effective team working skills and recognise and contribute positively to the multi-disciplinary care of patients with complex needs",
+    "section": "ICM",
+    "sessions": [
+     "Professional values and behaviours"
+    ]
+   },
+   {
+    "n": 18,
+    "text": "Be able to effectively elicit a patient’s medical history and document appropriately.",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 19,
+    "text": "Be able to listen to and communicate effectively with patients and their families / carers with empathy and compassion and discuss their understanding of their condition and treatment options and take into account their ideas concerns, expectations, values and preferences",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 20,
+    "text": "Document a full medication history of both prescription drugs and other medication, including drug allergies and possible drug interactions and identify the indication for each medication",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 21,
+    "text": "Demonstrate the ability to adapt communication skills according to the patient’s needs",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 22,
+    "text": "Complete an appropriate examination, respecting the patient’s wish for a chaperone when requested.",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 23,
+    "text": "Summarise clinical findings and develop a differential diagnosis and management plan for common conditions (CA2 and CA3)",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 24,
+    "text": "Justify the choice of investigations for common conditions based on fundamental principles of health and disease and clinical reasoning skills. (CA2 and CA3)",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 25,
+    "text": "Demonstrate an understanding in the way doctors make and test differential diagnoses, and be able to discuss clinical reasoning decisions with clinical teachers",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 26,
+    "text": "Actively apply measures to limit the spread of infection and implement infection control measures whenever working in a clinical environment, paying particular attention to the guidance on social distancing and hand hygiene.",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 27,
+    "text": "Communicate effectively with patients, families and other health care professionals by spoken, written and electronic means.",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 28,
+    "text": "Demonstrate the ability to determine the patient’s concerns and needs, and be able to seek help or provide explanation and support",
+    "section": "ICM",
+    "sessions": [
+     "Professional skills"
+    ]
+   },
+   {
+    "n": 29,
+    "text": "Be able to apply biomedical scientific principles, methods and knowledge (e.g. anatomy, physiology, biochemistry, microbiology, nutrition, immunology, genetics etc.) into the understanding of clinical practice",
+    "section": "ICM",
+    "sessions": [
+     "Professional Knowledge"
+    ]
+   },
+   {
+    "n": 30,
+    "text": "Explain the relevant scientific processes underlying common and important disease processes",
+    "section": "ICM",
+    "sessions": [
+     "Professional Knowledge"
+    ]
+   },
+   {
+    "n": 31,
+    "text": "Begin to formulate a plan for appropriate investigation and management using clinical reasoning",
+    "section": "ICM",
+    "sessions": [
+     "Professional Knowledge"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-125",
+  "num": "125",
+  "title": "Gout",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a structured clinical examination of the hip.",
+    "section": "ICM",
+    "sessions": [
+     "Hip examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Perform a clinical examination of the knee with increasing confidence and accuracy.",
+    "section": "ICM",
+    "sessions": [
+     "Knee examination"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Demonstrate the correct technique for performing a digital rectal examination, ensuring patient dignity, safety, and effective communication throughout the procedure",
+    "section": "ICM",
+    "sessions": [
+     "Rectal examination"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Take a history and explain a diagnosis",
+    "section": "ICM",
+    "sessions": [
+     "History and explaining"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-126",
+  "num": "126",
+  "title": "Endocrine",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a clinical examination of the neck and thyroid gland.",
+    "section": "ICM",
+    "sessions": [
+     "Neck & thyroid"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Explain an endocrine condition to an older adult using clear and age-appropriate language.",
+    "section": "ICM",
+    "sessions": [
+     "Explanation"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Perform a rapid A to E assessment of a patient presenting with sepsis, demonstrating the ability to identify key clinical signs, prioritise interventions, and make appropriate clinical decisions to manage the patient's condition.",
+    "section": "ICM",
+    "sessions": [
+     "A - E assessment sepsis"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Explain and demonstrate an understanding of the Sepsis Six pathway, including the key interventions and their role in the timely management of sepsis.",
+    "section": "ICM",
+    "sessions": [
+     "A - E assessment sepsis"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Demonstrate the correct technique for conducting a clinical examination of the cervical spine, identifying relevant anatomical landmarks and interpreting key physical findings.",
+    "section": "ICM",
+    "sessions": [
+     "Cervical spine examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-127",
+  "num": "127",
+  "title": "Suicide",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Answer a range of questions /ECG recognition/",
+    "section": "ICM",
+    "sessions": [
+     "Quiz"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Explain the principles of Aseptic Non-Touch Technique (ANTT) and apply them appropriately during relevant clinical procedures to minimize the risk of infection",
+    "section": "ICM",
+    "sessions": [
+     "Quiz"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Explain the clinical indications for performing a blood culture test.",
+    "section": "ICM",
+    "sessions": [
+     "Quiz"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Take a blood culture from a model while maintaining aseptic non-touch technique (ANTT) principles.",
+    "section": "ICM",
+    "sessions": [
+     "Blood culture sampling"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Take a history from a non-communicative or minimally talkative patient using appropriate techniques.",
+    "section": "ICM",
+    "sessions": [
+     "History psychosis"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Observe and interpret non-verbal communication cues during patient interactions.",
+    "section": "ICM",
+    "sessions": [
+     "History psychosis"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Assess mental state by observing both objective and subjective features, including appearance, behaviour, and mood.",
+    "section": "ICM",
+    "sessions": [
+     "History psychosis"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Identify key symptoms such as hallucinations, delusions, and thought disorder.",
+    "section": "ICM",
+    "sessions": [
+     "History psychosis"
+    ]
+   },
+   {
+    "n": 9,
+    "text": "Demonstrate awareness of safeguarding principles and apply them in scenarios involving potential risk or abuse.",
+    "section": "ICM",
+    "sessions": [
+     "History psychosis"
+    ]
+   },
+   {
+    "n": 10,
+    "text": "Recognise and respond to patient cues related to self-harm and suicide, demonstrating appropriate communication and escalation.",
+    "section": "ICM",
+    "sessions": [
+     "Self harm history"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-128",
+  "num": "128",
+  "title": "Bronchial sepsis",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Describe the appropriate sizing and insertion technique for a laryngeal mask airway (LMA).",
+    "section": "ICM",
+    "sessions": [
+     "LMA insertion & introduction to intubation"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Identify contraindications for the use of a laryngeal mask airway.",
+    "section": "ICM",
+    "sessions": [
+     "LMA insertion & introduction to intubation"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Describe the principles and basic steps of tracheal intubation.",
+    "section": "ICM",
+    "sessions": [
+     "LMA insertion & introduction to intubation"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Explain the different types of inhalers, their indications, and demonstrate correct inhaler technique.",
+    "section": "ICM",
+    "sessions": [
+     "Pharmacy"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Explain the clinical indications for requesting an arterial blood gas (ABG) test.",
+    "section": "ICM",
+    "sessions": [
+     "Arterial blood gases"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Demonstrate the ability to perform an arterial blood gas sampling on a model, applying aseptic non-touch technique (ANTT) principles throughout the procedure.",
+    "section": "ICM",
+    "sessions": [
+     "Arterial blood gases"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Perform a rapid A to E assessment of a patient presenting with shortness of breath, demonstrating the ability to identify key clinical signs, prioritise interventions, and make appropriate clinical decisions to manage the patient's condition.",
+    "section": "ICM",
+    "sessions": [
+     "A-E assesment - Asthma"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-130",
+  "num": "130",
+  "title": "Pyrexia",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a clinical examination of the hip with increased confidence and accuracy.",
+    "section": "ICM",
+    "sessions": [
+     "Hip examination - 2"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Demonstrate the ability to perform a competent examination of the CVS/Resp system",
+    "section": "ICM",
+    "sessions": [
+     "CVS/Respiratory exam - 4"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Interpret and integrate findings with relevant knowledge to support clinical reasoning",
+    "section": "ICM",
+    "sessions": [
+     "CVS/Respiratory exam - 4"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Clearly present these findings to peers or supervisors.",
+    "section": "ICM",
+    "sessions": [
+     "CVS/Respiratory exam - 4"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Take a focused history from a confused patient and their carer, ensuring effective communication.",
+    "section": "ICM",
+    "sessions": [
+     "Triadic consultation"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Explain the potential complications of the triadic consultation, including communication challenges and biases.",
+    "section": "ICM",
+    "sessions": [
+     "Triadic consultation"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Identify clinical signs indicative of infection during patient examination.",
+    "section": "ICM",
+    "sessions": [
+     "Triadic consultation"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Use clinical reasoning to develop and justify a diagnosis based on patient history and examination findings.",
+    "section": "ICM",
+    "sessions": [
+     "Triadic consultation"
+    ]
+   },
+   {
+    "n": 9,
+    "text": "Recognise and respond to patient cues related to self-harm and suicide, demonstrating appropriate communication and escalation.",
+    "section": "ICM",
+    "sessions": [
+     "A - E"
+    ]
+   },
+   {
+    "n": 10,
+    "text": "Explain the rationale for conducting an ABCDE assessment and justify each step in the clinical context.",
+    "section": "ICM",
+    "sessions": [
+     "A - E"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-132",
+  "num": "132",
+  "title": "Biliary tree",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Describe a lump, lesion, or bump accurately, including key clinical features.",
+    "section": "ICM",
+    "sessions": [
+     "Lumps & bumps"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Explain the importance of sexual, menstrual, and obstetric history in female patients and incorporate it into the clinical assessment.",
+    "section": "ICM",
+    "sessions": [
+     "Gynae/GI history"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Revise and apply the SOCRATES method for pain assessment",
+    "section": "ICM",
+    "sessions": [
+     "Gynae/GI history"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Consider differential diagnoses for a patient presenting with lower abdominal pain, integrating clinical history and examination findings.",
+    "section": "ICM",
+    "sessions": [
+     "Gynae/GI history"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Develop an awareness of the risks for developing sexually transmitted diseases (STDs), including the impact of sexual orientation.",
+    "section": "ICM",
+    "sessions": [
+     "Gynae/GI history"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Perform a rapid A to E (Airway, Breathing, Circulation, Disability, Exposure) assessment on a critically ill patient.",
+    "section": "ICM",
+    "sessions": [
+     "A-E"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Perform a rectal examination on a model, adhering to appropriate clinical technique.",
+    "section": "ICM",
+    "sessions": [
+     "PR examination - 2"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Demonstrate increased confidence and competence in performing intimate examinations, ensuring appropriate communication, consent, and patient dignity throughout the procedure.",
+    "section": "ICM",
+    "sessions": [
+     "PR examination - 2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-133",
+  "num": "133",
+  "title": "Spine",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a neurological examination of the upper limbs with a structured and systematic approach",
+    "section": "ICM",
+    "sessions": [
+     "Lower limb neurological examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Demonstrate the correct technique for conducting a clinical examination of the lumbar spine, identifying relevant anatomical landmarks and interpreting key physical findings.",
+    "section": "ICM",
+    "sessions": [
+     "Lumbar spine examination"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Perform a comprehensive cardiovascular examination within 8 minutes, and provide structured feedback on the findings, demonstrating the ability to efficiently assess and communicate clinical information.",
+    "section": "ICM",
+    "sessions": [
+     "Timed examinations"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Perform a comprehensive respiratory examination within 8 minutes, and provide structured feedback on the findings, demonstrating the ability to efficiently assess and communicate clinical information.",
+    "section": "ICM",
+    "sessions": [
+     "Timed examinations"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Perform a comprehensive gastrointestinal examination within 8 minutes, and provide structured feedback on the findings, demonstrating the ability to efficiently assess and communicate clinical information.",
+    "section": "ICM",
+    "sessions": [
+     "Timed examinations"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-134",
+  "num": "134",
+  "title": "CAD",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Obtain a 12-lead ECG recording and ensure correct electrode placement.",
+    "section": "ICM",
+    "sessions": [
+     "ECG procedure"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Perform a peripheral arterial and vascular examination systematically and accurately.",
+    "section": "ICM",
+    "sessions": [
+     "Peripheral arterial/vascular exam"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Recognise common Cardiology symptoms and interpret a number of clinical cases.",
+    "section": "ICM",
+    "sessions": [
+     "Data interpretation cases"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Perform a competent upper limb neurological examination with increased confidence.",
+    "section": "ICM",
+    "sessions": [
+     "Lower limb neurological examination - 2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-135",
+  "num": "135",
+  "title": "Hypovolaemia",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a rapid A to E (Airway, Breathing, Circulation, Disability, Exposure) assessment on a critically ill patient.",
+    "section": "ICM",
+    "sessions": [
+     "A - E"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Demonstrate an awareness of the emergency management of haemorrhage, including identification and treatment.",
+    "section": "ICM",
+    "sessions": [
+     "A - E"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Demonstrate increased confidence and competence in performing intimate examinations, ensuring appropriate communication, consent, and patient dignity throughout the procedure.",
+    "section": "ICM",
+    "sessions": [
+     "PV & Speculum"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Perform a full gynaecological examination on a model, including the collection of swabs and cervical smears.",
+    "section": "ICM",
+    "sessions": [
+     "PV & Speculum"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Perform a clinical examination of the hip with increased confidence and clinical accuracy.",
+    "section": "ICM",
+    "sessions": [
+     "Hip/knee/shoulder"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Perform a clinical examination of the knee with increased confidence and clinical accuracy.",
+    "section": "ICM",
+    "sessions": [
+     "Hip/knee/shoulder"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Perform a clinical examination of the shoulder with increased confidence and clinical accuracy.",
+    "section": "ICM",
+    "sessions": [
+     "Hip/knee/shoulder"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Complete a thorough musculoskeletal clinical examination within 6.5 minutes, ensuring efficiency and accuracy.",
+    "section": "ICM",
+    "sessions": [
+     "Hip/knee/shoulder"
+    ]
+   },
+   {
+    "n": 9,
+    "text": "Identify the importance of social history, including patient behaviours that may contribute to illness.",
+    "section": "ICM",
+    "sessions": [
+     "History & explaining"
+    ]
+   },
+   {
+    "n": 10,
+    "text": "Explain a diagnosis to a patient",
+    "section": "ICM",
+    "sessions": [
+     "History & explaining"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-136",
+  "num": "136",
+  "title": "FTT",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Plot baby and child measurements on a growth chart and interpret the results.",
+    "section": "ICM",
+    "sessions": [
+     "Graph plotting"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Recognise the key information required to identify failure to thrive in infants and children.",
+    "section": "ICM",
+    "sessions": [
+     "Graph plotting"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Identify the most common causes of serious illness in children.",
+    "section": "ICM",
+    "sessions": [
+     "The sick child"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Recognise the main warning signs of serious illness in children and respond appropriately.",
+    "section": "ICM",
+    "sessions": [
+     "The sick child"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Perform an initial clinical assessment of an unwell child, including history and physical examination.",
+    "section": "ICM",
+    "sessions": [
+     "The sick child"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Take a detailed and focused history from a patient with a hidden agenda, recognising potential challenges.",
+    "section": "ICM",
+    "sessions": [
+     "History focusing on patient perspective"
+    ]
+   },
+   {
+    "n": 7,
+    "text": "Understand the patient’s perspective and incorporate it into clinical decision-making.",
+    "section": "ICM",
+    "sessions": [
+     "History focusing on patient perspective"
+    ]
+   },
+   {
+    "n": 8,
+    "text": "Perform a clinical examination of the neck and thyroid with increased confidence and competence.",
+    "section": "ICM",
+    "sessions": [
+     "Neck & thyroid examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-139",
+  "num": "139",
+  "title": "T2DM",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Consult with a patient effectively via telephone or video conferencing (Zoom), maintaining professional communication.",
+    "section": "ICM",
+    "sessions": [
+     "History"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Take a thorough patient history and explain the results of a CT pulmonary angiogram (CTPA), in the context of the patient's clinical presentation.",
+    "section": "ICM",
+    "sessions": [
+     "History"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Engage in interactive revision activities to consolidate knowledge of ICM (Introduction to Clinical Medicine) curriculum topics.",
+    "section": "ICM",
+    "sessions": [
+     "Quiz"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Understand how to prescribe insulin",
+    "section": "ICM",
+    "sessions": [
+     "Prescribing insulin (pharmacy)"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Know how to perform a blood glucose reading",
+    "section": "ICM",
+    "sessions": [
+     "Blood glucose monitoring"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-140",
+  "num": "140",
+  "title": "Collapse",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Fun revision of ICM curriculum topics",
+    "section": "ICM",
+    "sessions": [
+     "Gemstone maze"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Differentiate between cardiac rhythms that require defibrillation and those that do not, demonstrating accurate rhythm recognition and appropriate decision-making in emergency situations.",
+    "section": "ICM",
+    "sessions": [
+     "Rhythm recognition & defibrillation"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Safely perform defibrillation in accordance with current clinical guidelines, demonstrating correct use of equipment and adherence to safety protocols during resuscitation.",
+    "section": "ICM",
+    "sessions": [
+     "Rhythm recognition & defibrillation"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Identify and describe common heart murmurs, including their characteristic features and associated underlying cardiac conditions",
+    "section": "ICM",
+    "sessions": [
+     "Murmur recognition"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Perform a thorough clinical examination of the ear, nose, and throat.",
+    "section": "ICM",
+    "sessions": [
+     "ENT examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-141",
+  "num": "141",
+  "title": "Men's Health",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a clinical examination of the male genitalia and groin, demonstrating appropriate technique, communication, and respect for patient privacy and dignity",
+    "section": "ICM",
+    "sessions": [
+     "Testicular & groin examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Perform a full cranial nerve examination and interpret clinical findings.",
+    "section": "ICM",
+    "sessions": [
+     "Cranial nerve examination"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Perform a structured A to E (Airway, Breathing, Circulation, Disability, Exposure) assessment on a patient presenting with chest pain.",
+    "section": "ICM",
+    "sessions": [
+     "Cranial nerve examination"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Manage a cardiac arrest scenario, including initiating basic life support and using a defibrillator appropriately.",
+    "section": "ICM",
+    "sessions": [
+     "ABCDE - MI"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Differentiate between cardiac rhythms that require defibrillation and those that do not, demonstrating accurate rhythm recognition and appropriate decision-making in emergency situations.",
+    "section": "ICM",
+    "sessions": [
+     "ABCDE - MI"
+    ]
+   },
+   {
+    "n": 6,
+    "text": "Safely perform defibrillation in accordance with current clinical guidelines, demonstrating correct use of equipment and adherence to safety protocols during resuscitation.",
+    "section": "ICM",
+    "sessions": [
+     "ABCDE - MI"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-142",
+  "num": "142",
+  "title": "Vision",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform a structured examination of the eyes, assessing external and internal features.",
+    "section": "ICM",
+    "sessions": [
+     "Ophthalmoscopy"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Use an ophthalmoscope to examine the fundus of the eye.",
+    "section": "ICM",
+    "sessions": [
+     "Ophthalmoscopy"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Describe how the extraocular muscles control eye movement and pupil response.",
+    "section": "ICM",
+    "sessions": [
+     "Oculomotor function, pupil reaction"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Test peripheral vision and visual acuity using standard clinical techniques.",
+    "section": "ICM",
+    "sessions": [
+     "Visual fields & visual acuity"
+    ]
+   },
+   {
+    "n": 5,
+    "text": "Take a focused history from a patient presenting with an ophthalmological symptom and explain the diagnosis clearly using patient-friendly language, demonstrating effective communication",
+    "section": "ICM",
+    "sessions": [
+     "History & explaining"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-145",
+  "num": "145",
+  "title": "IBD",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Perform an examination of the male genitalia with increased confidence and appropriate clinical technique.",
+    "section": "ICM",
+    "sessions": [
+     "Testicular & groin examination"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Perform an examination of the ear, nose and throat with increased confidence and appropriate clinical technique.",
+    "section": "ICM",
+    "sessions": [
+     "ENT"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Perform simple interrupted suturing on a model or in a clinical setting.",
+    "section": "ICM",
+    "sessions": [
+     "Suturing"
+    ]
+   },
+   {
+    "n": 4,
+    "text": "Describe the indications, types, and safe administration of local anaesthetics.",
+    "section": "ICM",
+    "sessions": [
+     "Suturing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-146",
+  "num": "146",
+  "title": "Lung cancer",
+  "year": 1,
+  "los": [
+   {
+    "n": 1,
+    "text": "Explain the principles of breaking bad news, demonstrating an understanding of effective communication strategies, patient empathy, and the importance of maintaining emotional support during difficult conversations.",
+    "section": "ICM",
+    "sessions": [
+     "Breaking bad news"
+    ]
+   },
+   {
+    "n": 2,
+    "text": "Apply clinical knowledge and problem-solving skills to solve a range of medical clues in a simulated escape room scenario, demonstrating teamwork, critical thinking, and effective decision-making under time pressure",
+    "section": "ICM",
+    "sessions": [
+     "Escape Room"
+    ]
+   },
+   {
+    "n": 3,
+    "text": "Perform a clinical examination of the cranial nerves with increased confidence and accuracy.",
+    "section": "ICM",
+    "sessions": [
+     "Cranial nerve examination - 2"
+    ]
+   }
+  ]
+ }
+]

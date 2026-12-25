@@ -1,0 +1,7 @@
+// Draws every view (or those named) with several workers at once, then joins their pins into pins.json. node all.js [views…] [-ship]
+const { spawn } = require("child_process"), fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, ".."), N = 7;
+const S = require("./stations"), V = S.parse(S.source()).map(v => v.id), args = process.argv.slice(2), fl = args.filter(a => a[0] === "-"), want = args.filter(a => a[0] !== "-"), ids = want.length ? V.filter(v => want.includes(v)) : V;
+const groups = Array.from({ length: N }, () => []); for (let i = 0; i < ids.length; i += 4) groups[(i / 4) % N].push(...ids.slice(i, i + 4));
+Promise.all(groups.map((g, k) => g.length ? new Promise(r => { const pins = path.join(__dirname, `pins.${k}.json`), p = spawn(process.execPath, [path.join(__dirname, "stations.js"), ...g, ...fl], { env: { ...process.env, PINS: pins, TAG: "abcdefgh"[k] } }); let o = ""; p.stdout.on("data", d => o += d); p.stderr.on("data", d => o += d); p.on("close", c => { r({ o, c, pins }); }); }) : null)).then(R => {
+  const pf = path.join(ROOT, "pins.json"), P = want.length && fs.existsSync(pf) ? JSON.parse(fs.readFileSync(pf)) : {}; for (const r of R) if (r) { Object.assign(P, JSON.parse(fs.readFileSync(r.pins))); fs.unlinkSync(r.pins); console.log(r.o.trim()); }
+  const O = {}; for (const v of V) if (P[v]) O[v] = P[v]; fs.writeFileSync(pf, JSON.stringify(O)); console.log("views with pins:", Object.keys(O).length, "of", V.length); });

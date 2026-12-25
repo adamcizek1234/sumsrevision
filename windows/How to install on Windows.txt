@@ -1,0 +1,27 @@
+GEM Revision for Windows
+========================
+
+Works on Windows 10 and 11 (64-bit). No internet needed once installed.
+
+INSTALL (recommended)
+1. Double-click "GEM Revision Setup.exe".
+2. Windows may show a blue box saying "Windows protected your PC".
+   Click "More info", then "Run anyway".
+   (This appears because the app isn't signed with a paid Microsoft certificate. You only see it once.)
+3. It installs for you only (no admin password) and opens. You'll find "GEM Revision" on the desktop
+   and in the Start menu.
+
+OR RUN WITHOUT INSTALLING
+Double-click "GEM Revision Portable.exe" (same "More info" > "Run anyway" step the first time).
+It takes a few seconds to start because it unpacks itself each time.
+
+YOUR PROGRESS
+Ratings, quiz history, edited notes and saved answers are kept on this PC (both versions share them).
+Installing a newer version keeps your progress.
+
+SHORTCUTS
+Ctrl+F search · Alt+Left / Alt+Right back and forward · Ctrl+1 to Ctrl+6 Year 1, Year 2, Drugs, Quiz, Progress, Mastered
+Ctrl+Shift+H home · Ctrl+= / Ctrl+- zoom · Ctrl+R reload · F11 full screen · right-click for spelling suggestions
+
+TO UNINSTALL
+Settings > Apps > Installed apps > GEM Revision > Uninstall.

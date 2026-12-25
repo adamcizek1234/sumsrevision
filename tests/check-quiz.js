@@ -1,0 +1,694 @@
+// Headless checks for the quiz in the built page: node tests/check-quiz.js [lo-revision.html]
+// Runs the page script with a stub DOM, then checks grading, every generated question, hints,
+// explanations, levels, scheduling rules and progress. Exits 1 if anything fails.
+const fs = require("fs");
+const path = require("path");
+const file = process.argv[2] || path.join(__dirname, "..", "lo-revision.html");
+const html = fs.readFileSync(file, "utf8");
+const dataTxt = html.match(/<script id="lo-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
+const data = JSON.parse(dataTxt.replace(/<\\\//g, "</"));
+let js = html.match(/<script>\n([\s\S]*?)<\/script>\s*$/)[1];
+js = js.replace("  initSync();\n", "  globalThis.__T = { POOL, inst, rootSet, yearTag, SGN, SG, QF, loYr, accScore, gradeSA, gradeNum, gradeList, keyToks, record, progressOf, SCOPE_KEYS, DATA, DRUGS, dayNum, getSrs: () => srs, setSrs: v => { srs = v; }, autoRate, quizVerdict, RATE_ITEMS, BY_LO, getConf: () => conf, getConfT: () => confT, sameIdea, isVariant, mineMatch, learnAnswer, mine, setAcc: v => { accT = v; }, covered, weekReached, weeksById, reachedNote, ANAT_REGIONS, poolForAnat, poolForG, poolFor, statusOf, CATS, LINK, listAdd, listOk, listSeq, accScore, listInOrder, listOos, EXAMS, examPool, examKeys, loByKey, notePick, usualPick, excludedHit, multiAlts, setPicks: v => { pickT = v; }, contPlan, contScore, contTopics, setSeenW: v => { seenW = v; }, ITEM, dueItems, stats, isSnoozed, setSnooze, wake, getSnz: () => snzT, setSnz: v => { snzT = v; snzC = null; }, suggestHeads, mentionsIn, condItems, headOf, CONDS, noteHTML, setMy: v => { myT = v; myIdx = null; }, similarNote, mergeText, genQs, makeQs, dropQs, ensureQs, buildMyPool, myGrade, getMyQ: () => myQ, setMyQ: v => { myQ = v; }, AE, ARS, AR_IT, arWrong, arVal, quizItemsFor, topicKey, topicItems, startArQuiz: null, SP, spGrade, spPool, spAll, spPicked, spSVG, multiAlts, dueArea };\n  initSync();\n");
+
+const el = new Proxy(function () {}, { get: (t, p) => p === "textContent" ? dataTxt : p === "value" ? "" : p === "dataset" ? {} : el, set: () => true, apply: () => el });
+global.document = { getElementById: () => ({ textContent: dataTxt }), querySelector: () => el, querySelectorAll: () => [], addEventListener() {}, visibilityState: "visible" };
+global.window = { innerWidth: 1200, scrollTo() {}, addEventListener() {}, scrollY: 0 };
+global.location = { hash: "" };
+global.history = { replaceState() {} };
+global.localStorage = { getItem: () => null, setItem() {} };
+eval(js);
+const T = globalThis.__T;
+
+let failures = 0;
+const fail = msg => { failures++; console.log("FAIL " + msg); };
+const ok = (cond, msg) => (cond ? console.log("ok   " + msg) : fail(msg));
+
+// 1. Every model answer passes its own accepted pattern; number answers match their numbers.
+let bad = 0;
+for (const [, lo, q, acc, model] of data.quiz.sa) if (!T.gradeSA(model, acc)) { bad++; console.log("  model fails:", lo, q); }
+for (const [, lo, q, shown, nums] of data.quiz.num) if (!T.gradeNum(shown, nums)) { bad++; console.log("  number fails:", lo, q); }
+for (const c of data.drugs) for (const d of c.items) {
+  for (const s of d.se) if (!T.gradeList(s, d.se).ok) { bad++; console.log("  side effect fails:", d.name, s); }
+  for (const x of d.ci) if (!T.gradeList(x.c, d.ci.map(y => y.c)).ok) { bad++; console.log("  contraindication fails:", d.name, x.c); }
+}
+ok(bad === 0, `answers accepted by their own patterns (${bad} failures)`);
+
+// 2. Spot checks for answer matching: [answer, accepted, expected]
+const spots = [["hyperkalaemia", "hypokalaemia", false], ["Hyperkalemia", "hyperkalaemia", true], ["adduction", "abduction", false],
+  ["median nerve", "medial", false], ["benzylpenicillin", "penicillin", true], ["bilateral", "lateral", false], ["β2 agonist", "beta 2 agonist", true],
+  ["three", "3", true], ["Ménière's disease", "meniere", true], ["40", "4", false], ["perineum", "peritoneum", false], ["ileum", "ilium", false]];
+const spotBad = spots.filter(([a, acc, exp]) => T.gradeSA(a, acc) !== exp);
+ok(spotBad.length === 0, `answer-matching spot checks ${spotBad.length ? JSON.stringify(spotBad) : ""}`);
+
+// 3. Every generated question: 4 distinct MCQ options with one right, a hint, an explanation, and notes for wrong options.
+const probs = new Set(), noWhy = {}, noNotes = {}, noHint = {};
+for (const it of T.POOL) for (let rep = 0; rep < 3; rep++) for (const mcq of [false, true]) {
+  const q = T.inst(it, { mcq, focus: null });
+  if (q.kind === "mcq") {
+    if (q.opts.length < 4) probs.add(`${it.id} has ${q.opts.length} options`);
+    if (new Set(q.opts).size !== q.opts.length) probs.add(`${it.id} duplicate options`);
+    if (q.right < 0) probs.add(`${it.id} no right answer`);
+    if (it.t !== "num" && q.opts.some((_, i) => i !== q.right && !q.notes[i])) noNotes[it.t] = (noNotes[it.t] || 0) + 1;
+  }
+  if (!q.prompt || /undefined|null/.test(q.prompt)) probs.add(`${it.id} bad prompt`);
+  if (!q.hint || !q.hint.text) noHint[it.t] = (noHint[it.t] || 0) + 1;
+  const hasWhy = q.kind === "order" && !it.sp ? q.whys.length === q.steps.length && q.whys.every(Boolean) : !!q.why;
+  if (!hasWhy && it.set !== 1) noWhy[it.t] = (noWhy[it.t] || 0) + 1;
+}
+ok(probs.size === 0, `${T.POOL.length} questions build cleanly ${[...probs].slice(0, 5).join("; ")}`);
+ok(!Object.keys(noHint).length, `every question has a hint ${JSON.stringify(noHint)}`);
+ok(!Object.keys(noWhy).length, `every question has an explanation (the ones ported from Rhodri's app answer in a sentence instead) ${JSON.stringify(noWhy)}`);
+ok(!Object.keys(noNotes).length, `every wrong multiple-choice option is explained ${JSON.stringify(noNotes)}`);
+
+// 3b. Multiple-choice distractors: hand-written ones for mechanisms, reasons and short ladders; "used for" options come
+// from the same or a neighbouring body system, and the prompt never names the drug.
+const plainTxt = h => h.replace(/<small>.*?<\/small>/g, "").replace(/<[^>]+>/g, "").toLowerCase();
+let sameSys = 0, usesAsked = 0, leaky = 0, badHand = 0;
+for (const c of data.drugs) for (const d of c.items) {
+  if (d.hx.length !== 3) badHand++;
+  for (const x of d.ci) if (!x.x || x.x.length !== 3) badHand++;
+}
+for (const l of data.quiz.lad) if (l[3].length + (l[6] || []).length < 5) badHand++;
+for (const it of T.POOL) if (it.t === "duse") for (let k = 0; k < 5; k++) {
+  const q = T.inst(it, { mcq: true, focus: null }), names = (it.drug.name + " " + it.drug.ex).toLowerCase().match(/[a-z]{4,}/g) || [];
+  const prompt = plainTxt(q.prompt).replace(/^which drug is used for: /, "");
+  if (names.some(w => !/^(drops|with|only|methods|acid|inhibitors|agonists|receptor|blockers|oral|long|short|acting|inhaled|systemic|controlled)$/.test(w) && prompt.includes(w.slice(0, 6)))) { leaky++; if (process.env.SHOW) console.log("  leak:", it.drug.name, "|", prompt); }
+  usesAsked++;
+  const cats = q.opts.map(o => { const nm = plainTxt(o); const hit = T.DRUGS.flatMap(cc => cc.items).find(dd => nm.startsWith(dd.name.toLowerCase())); return hit && hit.cat; });
+  if (cats.filter(cc => cc === it.cat).length >= 2) sameSys++;
+}
+ok(badHand === 0, `every drug mechanism, contraindication reason and short ladder has hand-written wrong options (${badHand} missing)`);
+ok(leaky === 0, `"which drug is used for" prompts never name the drug (${leaky} leaks)`);
+ok(sameSys / usesAsked > 0.85, `"used for" questions draw wrong options from the same body system (${Math.round(100 * sameSys / usesAsked)}% have 2+ from the same group)`);
+
+// 4. Levels
+const lv = { 1: 0, 2: 0, 3: 0 }; let badLv = 0;
+for (const it of T.POOL) if (lv[it.lvl] !== undefined) lv[it.lvl]++; else badLv++;
+ok(badLv === 0, `every question has a level (Y1 ${lv[1]}, Y2 ${lv[2]}, stretch ${lv[3]})`);
+
+// 5. Scheduling: [name, start box, ok, hinted, retry, expected [box, days until due]]
+const D = T.dayNum();
+const run = (b, okk, h, r) => { T.setSrs(b == null ? {} : { x: [b, D, 1, 1, 0, 0] }); T.record("x", okk, h, r); const e = T.getSrs().x; return [e[0], e[1] - D]; };
+for (const [name, b, okk, h, r, want] of [["new, straight", null, true, false, false, [1, 1]], ["new, hinted", null, true, true, false, [1, 0]],
+  ["box2, straight", 2, true, false, false, [3, 7]], ["box2, hinted", 2, true, true, false, [2, 2]], ["mastered, hinted", 5, true, true, false, [3, 4]],
+  ["box4, wrong", 4, false, false, false, [0, 0]], ["2nd try after wrong", 0, true, false, true, [1, 1]]]) {
+  const got = run(b, okk, h, r); ok(JSON.stringify(got) === JSON.stringify(want), `schedule: ${name} -> box ${got[0]}, due in ${got[1]}d`);
+}
+
+// 6. Progress scopes are all within 0–1
+const scopes = ["total", "y1", "y2", "drugs", "quiz", ...Object.keys(T.SCOPE_KEYS), ...["sa", "num", "lad", "drug"].map(f => "qfam:" + f), "qyear:y1", "qyear:y2",
+  "qlevel:1", "qlevel:2", "qlevel:3", ...T.DATA.y1.concat(T.DATA.y2).map(w => "qweek:" + w.id), ...T.DRUGS.map(c => "qdcat:" + c.id)];
+ok(scopes.every(s => { const p = T.progressOf(s); return p.score >= 0 && p.score <= 1; }), `${scopes.length} progress scopes compute`);
+
+// 7. Ratings from the quiz: [srs boxes per question (null = unseen), expected verdict]
+const many = Object.keys(T.RATE_ITEMS).find(k => !k.startsWith("drug:") && T.RATE_ITEMS[k].length === 5), one = Object.keys(T.RATE_ITEMS).find(k => !k.startsWith("drug:") && T.RATE_ITEMS[k].length === 1);
+const setBoxes = (k, boxes, seen = 1, right = null) => { const s = {}; T.RATE_ITEMS[k].forEach((it, i) => { const b = boxes[i]; if (b != null) s[it.id] = [b, D, seen, right == null ? (b ? seen : 0) : right, 0, 0]; }); T.setSrs(s); };
+for (const [name, k, boxes, want, seen, right] of [["5 questions, 1 tried", many, [4, null, null, null, null], 0], ["all 5 mastered", many, [4, 4, 4, 5, 4], 3], ["4 of 5 mastered", many, [4, 4, 4, 4, 2], 3],
+  ["3 of 5 mastered", many, [4, 4, 4, 2, 2], 2], ["3 tried, all wrong", many, [0, 0, 0, null, null], 1], ["mixed", many, [2, 1, 0, 3, null], 2], ["mostly wrong history", many, [0, 2, 1, null, null], 1, 4, 1],
+  ["single question wrong once", one, [0], 2], ["single question wrong twice", one, [0], 1, 2, 0], ["single question mastered", one, [4], 3]]) {
+  setBoxes(k, boxes, seen || 1, right); const got = T.quizVerdict(T.RATE_ITEMS[k]);
+  ok(got === want, `quiz verdict: ${name} -> ${got}`);
+}
+setBoxes(many, [4, 4, 4, 4, 4]); T.autoRate([many]);
+ok(T.getConf()[many] === 3 && T.getConfT()[many][3] === 1, "mastering an LO's questions marks it Confident (from quiz)");
+T.getConfT()[many] = [2, 1, 3, 0]; T.autoRate([many]);
+ok(T.getConfT()[many][0] === 2, "a rating set by hand stays while the quiz verdict is unchanged");
+setBoxes(many, [0, 0, 0, 4, 4]); T.autoRate([many]);
+ok(T.getConf()[many] === 1, "getting its questions wrong moves it to Not yet");
+
+// 8. "I was right": spelling variants vs new points, and saved answers accepted next time
+for (const [a, b, want] of [["Zolinger Elison", "Zollinger–Ellison syndrome", true], ["diarrhoea", "diarrhea", true], ["hypokalaemia", "hyperkalaemia", false],
+  ["abduction", "adduction", false], ["afferent arteriole", "efferent arteriole", false], ["gastrinoma", "Zollinger–Ellison syndrome", false], ["omeprazole", "PPI", false],
+  ["arteriole efferent", "efferent arteriole", true], ["ACE", "ARB", false]]) ok(T.sameIdea(a, b) === want, `"${a}" vs "${b}": ${want ? "same answer" : "different point"}`);
+const saItem = T.POOL.find(it => it.t === "sa" && /zollinger/i.test(it.acc)) || T.POOL.find(it => it.t === "sa");
+const numItem = T.POOL.find(it => it.t === "num");
+T.setAcc({ [saItem.id]: [[["omeprazole", "", 1]], 1], [numItem.id]: [[["about 42 L", "", 1]], 1] });
+ok(T.mineMatch(saItem, "Omeprazole 20 mg") === 0 && T.mineMatch(saItem, "lansoprazole") === -1, "a saved answer (and its spelling slips) is accepted next time, others aren't");
+ok(T.inst(saItem, { mcq: false }).grade("omeprazol").ok && !T.inst(saItem, { mcq: false }).grade("ranitidine").ok, "grading uses saved answers");
+ok(T.inst(numItem, { mcq: false }).grade("42").ok, "a saved number is accepted next time");
+T.setAcc({});
+const fake = { it: numItem, q: T.inst(numItem, { mcq: false }), given: "999" };
+T.learnAnswer(fake);
+ok(T.mine(numItem.id).length === 1 && fake.learned && fake.learned.kind === "num" && !fake.learned.where, "a number marked right is saved but not added to notes");
+T.setAcc({});
+
+// 9. Daily 10 and the sprint only use weeks already reached (Year 1, and Year 2 from each week's Monday)
+const today = new Date(), reached = w => (w.year !== "y2" && !w.link) || !w.date || new Date(w.date + "T00:00:00") <= today;
+const futureOnly = T.POOL.filter(it => it.weeks.length && it.weeks.every(id => !reached(T.weeksById[id])));
+const pastAny = T.POOL.filter(it => it.weeks.some(id => reached(T.weeksById[id])));
+ok(futureOnly.every(it => !T.covered(it)) && pastAny.every(it => T.covered(it)), `questions only from weeks not reached yet are left out (${futureOnly.length} today), the rest stay in`);
+ok(T.POOL.filter(it => it.drug && it.weeks.some(id => id.startsWith("y1-"))).every(T.covered), "drug questions linked to any reached week stay in");
+console.log("     " + T.reachedNote());
+{ // it moves with the calendar: pretend it's Monday 12 October 2026
+  const RealDate = Date;
+  global.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super("2026-10-12T09:00:00"); } static now() { return new RealDate("2026-10-12T09:00:00").getTime(); } };
+  const w207 = T.POOL.find(it => it.weeks.length === 1 && it.weeks[0] === "y2-207"), w208 = T.POOL.find(it => it.weeks.length === 1 && it.weeks[0] === "y2-208");
+  ok(T.covered(w207) && !T.covered(w208) && /up to week 207/.test(T.reachedNote()), "on Monday 12 Oct, week 207 joins and week 208 is still left out");
+  global.Date = RealDate;
+}
+
+// 10. Custom anatomy quiz: every anatomy week sits in exactly one body region, and the pools only hold anatomy questions.
+const anatWeeks = T.DATA.anat.map(w => w.id), anatItems = T.POOL.filter(it => it.gw.anat.length);
+const regionCount = id => T.ANAT_REGIONS.filter(r => r.weeks.has(id)).length;
+ok(anatWeeks.every(id => regionCount(id) === 1) && T.ANAT_REGIONS.every(r => [...r.weeks].every(id => anatWeeks.includes(id))), "every anatomy week is in exactly one body region");
+const fams = ["sa", "num", "list", "lad"];
+ok(T.poolForAnat({ scope: "all", fams, levels: [1, 2, 3] }).length === anatItems.length, `"All anatomy" covers all ${anatItems.length} anatomy questions`);
+ok(T.poolForAnat({ scope: "cats", cats: T.ANAT_REGIONS.map(r => r.id), fams, levels: [1, 2, 3] }).length === anatItems.length, "all regions together cover every anatomy question");
+const knee = T.poolForAnat({ scope: "weeks", weeks: ["a-115"], fams });
+ok(knee.length > 0 && knee.every(it => it.sep && it.weeks.includes("a-115")), `one week (Knee) gives only its own questions (${knee.length})`);
+const limbs = T.poolForAnat({ scope: "cats", cats: ["upper", "lower"], fams: ["num"] });
+ok(limbs.every(it => it.fam === "num" && it.gw.anat.some(w => ["a-107", "a-113", "a-115", "a-125", "a-210", "a-211", "a-220"].includes(w))), `region + question type filters combine (${limbs.length} limb number questions)`);
+ok(T.poolForAnat({ scope: "weeks", weeks: [], fams }).length === 0, "no weeks picked gives no questions");
+// Year 2 anatomy weeks share the Year 2 LOs: their questions are anatomy questions and still in the main quiz.
+const y2a = T.DATA.anat.filter(w => w.link);
+ok(y2a.length > 0 && y2a.every(w => w.los.length === w.pick.length && w.los.every(lo => lo.key.startsWith(w.link + "-"))), `${y2a.length} Year 2 anatomy weeks show their Year 2 LOs`);
+const lower = T.poolForAnat({ scope: "weeks", weeks: ["a-210"], fams, levels: [1, 2, 3] });
+ok(lower.length > 0 && lower.every(it => it.gw.anat.length && !it.sep && it.lvl >= 2 && it.weeks.includes("y2-210")), `a Year 2 anatomy week (Lower limb) gives its Year 2 anatomy questions (${lower.length}), at Year 2 level`);
+ok(T.POOL.filter(it => it.drug).every(it => !it.gw.anat.length && !it.gw.icm.length), "drug drills are never anatomy questions");
+
+// 11. ICM: one page per system for each year (icm_systems.txt). Year 2 ICM LOs move out of their learning week; keys,
+// notes and questions stay, and the ICM weeks become hidden source weeks (dates, and Year 1 kept out of the main quiz).
+const pages = T.DATA.icm, icmLos = pages.flatMap(w => w.los);
+const rawIcm = data.icm.reduce((n, w) => n + (w.link ? w.pick.length : w.los.length), 0);
+ok(pages.length > 0 && pages.every(w => w.yr && w.los.length && w.id === `i${w.yr}-${w.sys}`), `${pages.length} ICM system pages (${pages.filter(w => w.yr === 1).length} Year 1, ${pages.filter(w => w.yr === 2).length} Year 2)`);
+ok(new Set(icmLos.map(lo => lo.key)).size === icmLos.length && icmLos.length === rawIcm, `every ICM LO is on exactly one page (${icmLos.length} of ${rawIcm})`);
+ok(pages.every(w => w.los.every((lo, i) => lo.dn === i + 1 && lo.key.startsWith(w.yr === 1 ? "i-1" : "y2-"))), "Year 1 and Year 2 ICM LOs stay apart, numbered from 1 on each page");
+ok(T.DATA.y2.every(w => w.los.every(lo => lo.section !== "ICM")), "no ICM LOs are left in the Year 2 learning weeks");
+ok(T.DATA.y2.filter(w => w.icmPages).length > 0 && T.DATA.y2.filter(w => w.icmPages).every(w => w.icmPages.length && w.icmPages.every(id => T.weeksById[id].yr === 2)), "Year 2 weeks point at their Year 2 ICM pages");
+ok(T.weeksById["i-102"] && T.weeksById["i-102"].hidden && !T.DATA.icm.includes(T.weeksById["i-102"]), "old ICM weeks are hidden source weeks");
+const y2IcmQ = T.POOL.filter(it => it.lo && it.lo.startsWith("y2-") && T.LINK.icm[it.lo]);
+ok(y2IcmQ.length > 0 && y2IcmQ.every(it => it.gw.icm.length === 1 && it.gw.icm[0].startsWith("i2-") && !it.sep && it.weeks[0].startsWith("i-2") && T.weeksById[it.weeks[0]].date), `Year 2 ICM questions (${y2IcmQ.length}) sit on Year 2 pages, stay in the main quiz and keep their week's date`);
+const y1IcmQ = T.POOL.filter(it => it.lo && it.lo.startsWith("i-1"));
+ok(y1IcmQ.length > 0 && y1IcmQ.every(it => it.sep && it.gw.icm.length === 1 && it.gw.icm[0].startsWith("i1-")), `Year 1 ICM questions (${y1IcmQ.length}) sit on Year 1 pages and stay out of the main quiz`);
+ok(pages.every(w => T.poolForG("icm", { scope: "weeks", weeks: [w.id], fams: ["sa", "num", "lad"] }).length > 0), "every ICM page has its own questions");
+const cats = T.CATS.icm;
+ok(icmLos.every(lo => cats.some(c => c.keys.has(lo.key))), `every ICM LO has a skill type (${cats.map(c => c.title + " " + c.keys.size).join(", ")})`);
+ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in");
+
+// 12. Review filter in the custom quizzes: learning (box 1–3), to redo (box 0), not tried (no record), within the picks.
+{
+  const keep = T.getSrs(), d = T.dayNum() + 5, fams = ["sa", "num", "lad", "drug"];
+  const wk = T.POOL.filter(it => it.weeks.includes("y2-204") && it.fam === "sa" && !it.gw.anat.length), other = T.POOL.find(it => it.weeks.includes("y2-206") && it.fam === "sa");
+  T.setSrs({ [wk[0].id]: [0, d, 1, 0], [wk[1].id]: [1, d, 1, 1], [wk[2].id]: [3, d, 3, 3], [wk[3].id]: [4, d, 4, 4], [other.id]: [2, d, 2, 2] });
+  const pick = status => T.poolFor({ scope: "weeks", weeks: ["y2-204"], fams, levels: [1, 2, 3], status }).map(it => it.id).sort();
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b.sort());
+  ok(same(pick(["learning"]), [wk[1].id, wk[2].id]), "Learning keeps boxes 1–3 of the picked week, not to redo, mastered or other weeks");
+  ok(same(pick(["redo"]), [wk[0].id]), "To redo keeps the question got wrong last time");
+  const all = pick([]), seen = new Set(wk.slice(0, 4).map(it => it.id));
+  ok(same(pick(["new"]), all.filter(id => !seen.has(id))), `Not tried keeps the ${all.length - 4} never-answered questions of the week`);
+  ok(same(pick(["learning", "redo"]), [wk[0].id, wk[1].id, wk[2].id]), "two choices combine");
+  ok(all.length > wk.length && wk.every(it => all.includes(it.id)), `nothing picked gives every question of the week (${all.length})`);
+  ok(same(T.poolFor({ scope: "weeks", weeks: ["y2-204"], fams, levels: [1, 2, 3], learning: true }).map(it => it.id), [wk[1].id, wk[2].id]), "rounds saved with the old Learning only switch still work");
+  ok(T.poolFor({ scope: "all", fams, levels: [1, 2, 3], status: ["learning"] }).length === 3, "Learning over everything finds all 3 learning questions");
+  const icmQ = T.POOL.filter(it => it.gw.icm.includes("i1-cvs")).slice(0, 2);
+  T.setSrs({ [icmQ[0].id]: [2, d, 2, 2], [icmQ[1].id]: [0, d, 1, 0] });
+  const ip = st => T.poolForG("icm", { scope: "weeks", weeks: ["i1-cvs"], fams: ["sa", "num", "lad"], levels: [1, 2, 3], status: st });
+  ok(ip(["learning"]).length === 1 && ip(["learning"])[0] === icmQ[0] && ip(["redo"])[0] === icmQ[1], "the review filter works in the ICM (and anatomy) custom quiz too");
+  T.setSrs(keep);
+}
+
+// 13. Search quiz: every question on a term, from all areas (Year 1 anatomy and ICM included), with the other filters.
+{
+  const fams = ["sa", "num", "lad", "drug"], L = [1, 2, 3];
+  const find = (term, extra = {}) => T.poolFor({ scope: "search", term, fams, levels: L, ...extra });
+  const cn = find("cranial nerves"), area = it => it.drug ? "drug" : T.weeksById[it.weeks[0]] ? T.weeksById[it.weeks[0]].year : "?";
+  const areas = new Set(cn.map(area));
+  ok(cn.length > 40 && ["y1", "y2", "anat", "icm"].every(a => areas.has(a)), `"cranial nerves" finds ${cn.length} questions across ${[...areas].join(", ")}`);
+  ok(find("facial nerve").every(it => cn.includes(it)) && find("trigeminal").every(it => cn.includes(it)), "\"cranial nerves\" also takes in questions that only name one nerve");
+  ok(find("statins").length > find("statin", { fams: ["drug"] }).length && find("atorvastatin").every(it => find("statins").includes(it)), "drug classes find their members (statins → atorvastatin)");
+  ok(find("β-blocker").length === find("beta blocker").length, "β is read as beta");
+  ok(find("cranial nerve").length === cn.length && find("CRANIAL  nerves!").length === cn.length, "plural, case and punctuation don't matter");
+  ok(find("").length === 0 && find("   ").length === 0, "an empty search gives no questions");
+  const warf = find("warfarin");
+  ok(warf.some(it => it.drug && it.drug.name.toLowerCase().includes("warfarin")) && warf.some(it => !it.drug), `"warfarin" finds its drug drills and other questions that mention it (${warf.length})`);
+  ok(find("Ménière").length > 0 && find("meniere").length === find("Ménière").length, "accents are ignored");
+  ok(find("cranial nerves", { fams: ["sa"] }).every(it => it.fam === "sa") && find("cranial nerves", { levels: [1] }).every(it => it.lvl === 1), "question types and level still apply");
+  ok(find("zzqxv").length === 0, "a nonsense term finds nothing");
+}
+
+// 14. Full-list questions: every item's own wording lands in its own slot (no item steals another's), the list is
+// right only when complete (and in order for routines), wrong entries are kept, and one entry can name several items.
+{
+  const lists = T.POOL.filter(it => it.t === "list");
+  const card = it => ({ it, q: T.inst(it, {}), log: [] });
+  let clash = 0;
+  for (const it of lists) {
+    const c = card(it);
+    it.items.forEach(([shown], i) => {
+      const scores = it.items.map(([, acc]) => T.accScore(shown, acc)), best = scores.indexOf(Math.max(...scores));
+      if (best !== i) { clash++; console.log(`  "${shown}" lands in "${it.items[best][0]}" (${it.title})`); }
+    });
+    for (const [shown] of it.items) T.listAdd(c, shown);
+    if (!T.listOk(c)) { clash++; console.log(`  typing every item in order doesn't complete: ${it.title}`); }
+  }
+  ok(lists.length > 0 && clash === 0, `${lists.length} full-list questions: each item's own wording fills its own slot and completes the list`);
+  const routine = lists.find(it => it.ordered && it.items.length >= 4), plain = lists.find(it => !it.ordered && it.items.length >= 4);
+  if (routine) {
+    const c = card(routine), n = routine.items.length;
+    [...routine.items].reverse().forEach(([shown]) => T.listAdd(c, shown));
+    ok(T.listSeq(c).length === n && T.listOk(c) && T.listOos(c).size === n - 1, "a routine with every step typed in reverse is right, with the steps given out of sequence flagged");
+    ok(T.listInOrder([0, 2, 1, 3]).size === 3, "only the steps out of sequence are flagged");
+  }
+  if (plain) {
+    const c = card(plain), [a, b] = plain.items;
+    const r = T.listAdd(c, `${a[0]}, ${b[0]}`);
+    ok(r.got.length === 2 && T.listSeq(c).length === 2, "one entry can name two items");
+    const r2 = T.listAdd(c, a[0]);
+    ok(r2.dup.length === 1 && T.listSeq(c).length === 2, "repeating a found item doesn't fill a slot");
+    const r3 = T.listAdd(c, "zzqx flibbertigibbet");
+    ok(r3.no.length === 1 && c.log.some(e => e.i < 0), "an entry that isn't on the list is kept as not on the list");
+    const c2 = card(plain); [...plain.items].reverse().forEach(([shown]) => T.listAdd(c2, shown));
+    ok(T.listOk(c2), "a plain list can be given in any order");
+    const c3 = card(plain); plain.items.slice(1).forEach(([shown]) => T.listAdd(c3, shown));
+    ok(!T.listOk(c3), "missing one item means it isn't right");
+  }
+}
+
+// 14b. Every way of saying every item: each accepted wording, typed on its own, fills its own slot (unless two items
+// deliberately share it, e.g. "AED"), and so does each item without its bracketed part; realistic shorthand lands; fair
+// extras are acknowledged without a slot; a repeat never spills into another slot; every physical examination has a
+// full routine.
+{
+  const lists = T.POOL.filter(it => it.t === "list"), fresh = it => ({ it, q: T.inst(it, {}), log: [] });
+  let stray = [], plainBad = [], nAlt = 0;
+  for (const it of lists) it.items.forEach(([shown, acc], i) => {
+    for (const alt of acc.split(" / ")) {
+      nAlt++; const r = T.listAdd(fresh(it), alt), j = r.got[0];
+      if (!(r.got.length === 1 && (j === i || it.items[j][1].split(" / ").includes(alt)))) stray.push(`"${alt}" (${it.title})`);
+    }
+    const plain = shown.replace(/\s*\([^)]*\)/g, "").trim();
+    if (plain !== shown && !T.listAdd(fresh(it), plain).got.includes(i)) plainBad.push(`"${plain}" (${it.title})`);
+  });
+  ok(!stray.length, `${nAlt} accepted wordings each fill their own slot${stray.length ? ": " + stray.slice(0, 5).join("; ") : ""}`);
+  ok(!plainBad.length, `items are found without their bracketed detail${plainBad.length ? ": " + plainBad.slice(0, 5).join("; ") : ""}`);
+  const shorthand = { "hands in a cardiovascular": ["cap refill", "oslers nodes", "nicotine staining", "warm hands"], "Respiratory examination: the full": ["WIPER", "inspect chest", "resp rate", "vocal resonance"],
+    "signs of consolidation": ["increased VR", "bronchial breathing"], "Gastrointestinal examination: the full": ["eyes", "ballot kidneys", "lie flat"], "Cranial nerve examination": ["smell", "facial", "CN 12"],
+    "parameters in a NEWS2": ["RR", "temp", "ACVPU", "HR"], "SOCRATES": ["timing"], "social history": ["ADLs", "job"], "A–E assessment": ["DR", "A", "B", "C", "D", "E"],
+    "facial nerve (VII)": ["close eyes tight", "raise eyebrows"], "managing anaphylaxis": ["call for help", "lie flat", "IM adrenaline 0.5mg", "remove trigger"], "special tests of the knee": ["lachmans", "mcmurrays"], "Trauma primary survey": ["glucose"], "manage major haemorrhage": ["FBC"], "Cardiovascular examination: the full": ["confirm identity"] };
+  const notPlaced = [];
+  for (const [t, xs] of Object.entries(shorthand)) { const it = lists.find(x => x.title.includes(t)), c = fresh(it); for (const x of xs) { const r = T.listAdd(c, x); if (!r.got.length) notPlaced.push(`"${x}" (${it.title})`); } }
+  ok(!notPlaced.length, `realistic shorthand lands in the right slots${notPlaced.length ? ": " + notPlaced.join("; ") : ""}`);
+  const withAlso = lists.filter(it => it.also), hands = lists.find(it => /hands in a cardiovascular/.test(it.title)), c = fresh(hands);
+  const rx = T.listAdd(c, "palmar crease pallor"), rn = T.listAdd(c, "hepatomegaly");
+  ok(withAlso.length > 150 && rx.extra.length === 1 && !rx.no.length && rn.no.length === 1 && T.listSeq(c).length === 0 && c.log.some(e => e.i === -2) && c.log.some(e => e.i === -1),
+    `fair answers that aren't items (${withAlso.length} lists have them) are acknowledged, not flagged, and never fill a slot`);
+  const foot = lists.find(it => /^Foot and ankle examination: the full/.test(it.title)), cf = fresh(foot);
+  T.listAdd(cf, "Introduce, consent, expose below the knees");
+  ok(T.listSeq(cf).join() === "0", "a phrase that names a step already found counts as a repeat, not as another step");
+  const PHYSICAL = T.EXAMS.filter(e => !["mse", "cog", "child", "obs", "basics"].includes(e.id));
+  const noRoutine = PHYSICAL.filter(e => !T.examPool({ exams: [e.id], fams: ["list"], levels: [1, 2, 3] }).some(it => it.ordered)).map(e => e.id);
+  ok(!noRoutine.length, `every physical examination (${PHYSICAL.length}) has a full routine${noRoutine.length ? " (none for " + noRoutine.join(", ") + ")" : ""}`);
+}
+
+// 15. Exam quiz (ICM quiz > Examinations): every exam's LOs exist, every exam has questions (including a full list), and
+// picking exams gives only their questions.
+{
+  const fams = ["sa", "num", "list", "lad"], L = [1, 2, 3];
+  const missing = T.EXAMS.flatMap(e => [...e.keys].filter(k => !T.loByKey[k]).map(k => `${e.id}: ${k}`));
+  ok(T.EXAMS.length > 20 && !missing.length, `${T.EXAMS.length} examinations map to real LOs${missing.length ? " (missing " + missing.join(", ") + ")" : ""}`);
+  const empty = T.EXAMS.filter(e => !T.examPool({ exams: [e.id], fams, levels: L }).length).map(e => e.id);
+  ok(!empty.length, `every examination has questions${empty.length ? " (none for " + empty.join(", ") + ")" : ""}`);
+  const noList = T.EXAMS.filter(e => !T.examPool({ exams: [e.id], fams: ["list"], levels: L }).length).map(e => e.id);
+  ok(!noList.length, `every examination has at least one full-list question${noList.length ? " (none for " + noList.join(", ") + ")" : ""}`);
+  const knee = T.examPool({ exams: ["knee"], fams, levels: L }), kk = T.examKeys({ exams: ["knee"] });
+  ok(knee.length > 0 && knee.every(it => it.los.some(k => kk.has(k))) && knee.some(it => it.t === "list" && /knee/i.test(it.title)), `picking Knee gives only knee questions (${knee.length}), full lists included`);
+  ok(T.examPool({ exams: [], fams, levels: L }).length === 0, "no examinations picked gives no questions");
+  const both = T.examPool({ exams: ["knee", "cn"], fams, levels: L }).length;
+  ok(both > knee.length, "picking more examinations adds their questions");
+}
+
+// 16. Full-list second try: items carried over (pre) count, only the newly typed ones are checked for order.
+{
+  const routine = T.POOL.find(it => it.t === "list" && it.ordered && it.items.length >= 5);
+  const c = { it: routine, q: T.inst(routine, {}), log: [0, 1, 3].map(i => ({ t: routine.items[i][0], i, pre: 1 })) };
+  [2, 4].forEach(i => T.listAdd(c, routine.items[i][0]));
+  routine.items.slice(5).forEach(([shown]) => T.listAdd(c, shown));
+  ok(T.listOk(c), "second try: carried-over steps plus the missing ones typed in order completes the routine");
+  const c2 = { it: routine, q: T.inst(routine, {}), log: [0, 1, 3].map(i => ({ t: routine.items[i][0], i, pre: 1 })) };
+  [4, 2].forEach(i => T.listAdd(c2, routine.items[i][0]));
+  routine.items.slice(5).forEach(([shown]) => T.listAdd(c2, shown));
+  ok(T.listOk(c2) && T.listOos(c2).has(2) && !T.listOos(c2).has(4), "second try: missing steps typed out of order still complete it; the late one is flagged");
+}
+
+// 17. "Apart from": the answer used in 2 of the last 3 right tries is excluded next time; another answer still counts.
+{
+  T.setPicks({});
+  const sa = T.POOL.find(it => it.t === "sa" && /^Name a red flag in a GI history/.test(it.q));
+  ok(sa && T.multiAlts(sa), "a \"Name a…\" question with several answers qualifies");
+  T.notePick(sa, "dysphagia"); ok(!T.usualPick(sa), "one right answer doesn't exclude anything yet");
+  T.notePick(sa, "Dysphagia!"); const ex = T.usualPick(sa);
+  ok(ex && ex.key === "dysphagia" && /dysphagia/i.test(ex.label), "the same answer twice is excluded next time");
+  ok(T.excludedHit(sa, ex.key, "dysphagia") && !T.excludedHit(sa, ex.key, "weight loss") && !T.excludedHit(sa, ex.key, "dysphagia and weight loss"), "the excluded answer asks again; another answer (or both) is fine");
+  T.notePick(sa, "weight loss"); T.notePick(sa, "anaemia");
+  ok(!T.usualPick(sa), "varying answers lifts the exclusion");
+  const dse = T.POOL.find(it => it.t === "dse" && /ACE/.test(it.drug.name));
+  T.notePick(dse, "dry cough"); T.notePick(dse, "a cough");
+  const ex2 = T.usualPick(dse);
+  ok(ex2 && /cough/i.test(ex2.label) && T.excludedHit(dse, ex2.key, "cough") && !T.excludedHit(dse, ex2.key, "hyperkalaemia"), "drug side effect drills exclude your usual answer too");
+  const jvp = T.POOL.find(it => it.t === "sa" && /^Where is the JVP assessed/.test(it.q));
+  ok(jvp && !T.multiAlts(jvp), "questions whose alternatives are just synonyms don't qualify");
+  T.setPicks({});
+}
+
+// 18. Continue learning: recent topics give new questions on the same LO first; answered ones only come back as a top-up
+// when they're due (not mastered, not answered in the last 12 hours); nothing recent falls back to this week.
+{
+  const saved = T.getSrs(), Tn = T.dayNum(), now = Math.floor(Date.now() / 1000), day = 86400;
+  T.setSeenW({});
+  // an LO with several short answers, each its own question group
+  const lo = Object.keys(T.BY_LO).find(k => T.BY_LO[k].filter(it => it.t === "sa").length >= 6);
+  const sas = T.BY_LO[lo].filter(it => it.t === "sa");
+  // A: everything answered long ago and not due, so only this LO is recent
+  const old = {}; for (const it of T.POOL) old[it.id] = [2, Tn + 30, 1, 1, now - 25 * day, 0];
+  const S = { ...old };
+  const fresh = sas.slice(0, 3), due = sas.slice(3, 5), justNow = sas[5];
+  for (const it of fresh) delete S[it.id];
+  for (const it of due) S[it.id] = [1, Tn, 1, 1, now - 2 * day, 0];
+  S[justNow.id] = [0, Tn, 1, 0, now - 3600, 0];
+  T.setSrs(S);
+  let cp = T.contPlan(20), ids = new Set(cp.items.map(it => it.id));
+  ok(fresh.every(it => ids.has(it.id)) && cp.nNew === 3, `new questions on the recent LO are picked (${cp.nNew} new)`);
+  ok(due.every(it => ids.has(it.id)) && cp.nAgain === 2 && cp.items.length === 5, `related questions due again top up the round only when new ones run out (${cp.nAgain} repeats of ${cp.items.length})`);
+  ok(!ids.has(justNow.id), "a question answered in the last 12 hours isn't repeated");
+  // B: plenty of new questions: no repeats at all, one per question group, grouped by week, closest first
+  const S2 = {}; for (const it of due) S2[it.id] = [1, Tn, 1, 1, now - 2 * day, 0];
+  for (const it of fresh) S2[it.id] = [2, Tn + 3, 1, 1, now - 3600, 0];
+  T.setSrs(S2);
+  cp = T.contPlan(20); ids = new Set(cp.items.map(it => it.id));
+  ok(cp.items.length === 20 && cp.nAgain === 0 && cp.items.every(it => !S2[it.id]), `with enough new questions a round is all new (${cp.items.length}, ${cp.nAgain} repeats)`);
+  ok(new Set(cp.items.map(it => it.grp)).size === cp.items.length, "one question per question group");
+  const t = T.contTopics(), sc = it => T.contScore(it, t).score;
+  const sameLo = T.POOL.filter(it => !S2[it.id] && it.lo === lo), wk = T.loByKey[lo].w.id;
+  const sameWeek = T.POOL.filter(it => !S2[it.id] && it.lo && it.lo !== lo && it.weeks.includes(T.ITEM[sas[0].id].weeks[0]));
+  ok(sameLo.length && sameWeek.length && Math.min(...sameLo.map(sc)) > Math.max(...sameWeek.map(sc)), "the same LO scores above the rest of its week");
+  ok(cp.items.slice(0, 2).every(it => it.lo === lo || it.weeks.some(w => T.ITEM[sas[0].id].weeks.includes(w))), "the round starts with the recent topic");
+  const homes = cp.items.map(it => it.drug ? "dcat:" + it.cat : it.gw.icm[0] || it.weeks[0] || it.gw.anat[0] || "");
+  ok(homes.every((h, i) => i === 0 || h === homes[i - 1] || !homes.slice(0, i - 1).includes(h)), "questions come grouped by week");
+  ok(cp.topics.length > 0, `recent topics are named (${cp.topics.join(", ")}) for ${wk}`);
+  // C: no activity at all: starts from this week
+  T.setSrs({});
+  cp = T.contPlan(20);
+  ok(cp.items.length === 20 && cp.nAgain === 0, "with nothing answered yet it starts from this week");
+  T.setSrs(saved); T.setSeenW({});
+}
+
+// 19. Review due takes every due question: Years 1 and 2, drugs, and Year 1 anatomy and ICM (kept out of the Daily 10
+// and sprint); the Anatomy and ICM pages review only their own.
+{
+  const saved = T.getSrs(), Tn = T.dayNum(), now = Math.floor(Date.now() / 1000), S = {};
+  const y1icm = T.POOL.find(it => it.sep && it.gw.icm.length), y1anat = T.POOL.find(it => it.sep && it.gw.anat.length);
+  const main = T.POOL.find(it => !it.sep && !it.gw.icm.length && !it.gw.anat.length && !it.drug), drug = T.POOL.find(it => it.drug);
+  for (const it of [y1icm, y1anat, main, drug]) S[it.id] = [1, Tn - 1, 1, 1, now - 2 * 86400, 0];
+  T.setSrs(S);
+  const all = T.dueItems(null).map(it => it.id);
+  ok([y1icm, y1anat, main, drug].every(it => all.includes(it.id)) && all.length === 4 && T.stats().due === 4, "Review due includes Year 1 ICM and anatomy as well as everything else, and the count matches");
+  ok(T.dueItems("icm").map(it => it.id).join() === y1icm.id && T.dueItems("anat").map(it => it.id).join() === y1anat.id, "the ICM and Anatomy reviews still take only their own questions");
+  T.setSrs(saved);
+}
+
+// 20. Items you add to a list: an unordered list gets them at the end, a routine after the step you chose, and they're
+// found like any other item.
+{
+  const plain = T.POOL.find(it => it.t === "list" && !it.ordered && it.items.length >= 4), routine = T.POOL.find(it => it.t === "list" && it.ordered && it.items.length >= 4);
+  T.setAcc({ [plain.id + "#+"]: [[["Beau's lines", "", 0]], 0], [routine.id + "#+"]: [[["Warm your hands", routine.id + "#1", 0], ["Ask about pain", "^", 0]], 0] });
+  const qp = T.inst(plain, {}), qr = T.inst(routine, {}), n = plain.items.length;
+  ok(qp.items.length === n + 1 && qp.items[n] === "Beau's lines" && /\b5 to find|to find/.test(qp.prompt) && qp.own[n], "an item you added joins the end of a list and counts towards the total");
+  const c = { it: plain, q: qp, log: [] }; T.listAdd(c, "beaus lines");
+  ok(T.listSeq(c).join() === String(n), "typing it fills its slot");
+  ok(qr.items[0] === "Ask about pain" && qr.items[3] === "Warm your hands" && qr.items[2] === routine.items[1][0], "a step you added to a routine goes where you put it (first, or after the step you chose)");
+  T.setAcc({});
+}
+
+// 21. Acronyms are list questions with a slot per letter: no short-answer question asks what one stands for, the common
+// ones are all there, and typing the whole expansion fills each letter.
+{
+  const sa = T.POOL.filter(it => it.t === "sa" && /stand for|what do the letters|framework for (breaking|structured|urgent)|name the curb|surgical sieve/i.test(it.q));
+  ok(!sa.length, `no short-answer question asks what an acronym stands for${sa.length ? ": " + sa.map(it => it.q).slice(0, 3).join("; ") : ""}`);
+  const lists = T.POOL.filter(it => it.t === "list"), stand = lists.filter(it => /stand for/i.test(it.title));
+  ok(stand.length >= 45 && stand.every(it => it.labels && it.labels.length === it.items.length), `every "what does it stand for" question is a list with a slot per letter (${stand.length})`);
+  const want = ["SOCRATES", "SPIKES", "SBAR", "ICE", "WIPER", "AMPLE", "DR ABCDE", "ACVPU", "CURB-65", "CHA₂DS₂-VASc", "HAS-BLED", "SADMANS", "CRAB", "HELLP", "FAST", "STOP-BANG", "MUDPILES", "PIRATES", "ALARMS", "PINCH ME", "TORCH", "SITS", "SCALP", "APGAR", "FeverPAIN", "SNOOP", "VITAMIN CDEF", "OARS", "FRAMES", "CAGE", "HEEADSSS", "ASEPTIC", "DANISH", "SCRIPT", "4 Hs and 4 Ts"];
+  const missing = want.filter(a => !lists.some(it => it.title.includes(a) || (it.hint || "").includes(a)));
+  ok(!missing.length, `the common acronyms are in the bank${missing.length ? " (missing " + missing.join(", ") + ")" : ""}`);
+  const news = lists.find(it => /NEWS2 stand/.test(it.title)), c = { it: news, q: T.inst(news, {}), log: [] };
+  T.listAdd(c, "national early warning score");
+  ok(T.listSeq(c).length === 4 && T.listOk(c), "typing the whole expansion on one line fills each letter");
+  const fp = lists.find(it => /FeverPAIN/.test(it.title)), c2 = { it: fp, q: T.inst(fp, {}), log: [] };
+  T.listAdd(c2, "pus on the tonsils");
+  ok(T.listSeq(c2).join() === "1", "a phrase that is one item's wording stays one item");
+  const soc = lists.find(it => /SOCRATES/.test(it.title));
+  ok(T.inst(soc, {}).labels.join("") === "SOCRATES" && !soc.ordered, "the slots spell the acronym, and order isn't marked separately");
+}
+
+// 22. Paths and sequences are list questions too: no short-answer question asks for a path or an order, and the main
+// pathways are lists whose steps drop into place.
+{
+  const sa = T.POOL.filter(it => it.t === "sa" && (/\bpath of\b|^(trace|describe) the (path|pathway|course|route)|^(put|list|name|order of)\b.*\b(path|in order|lateral to medial|medial to lateral|deep to superficial|top to bottom|front to back)\b|^order of\b/i.test(it.q)));
+  ok(!sa.length, `no short-answer question asks for a path or an order${sa.length ? ": " + sa.map(it => it.q).slice(0, 3).join("; ") : ""}`);
+  const lists = T.POOL.filter(it => it.t === "list" && it.ordered);
+  const want = ["blood through the heart", "cardiac impulse", "visual pathway", "nephron", "urine from the kidney", "course of the ureter", "bile", "path of sperm", "corticospinal", "dorsal column", "spinothalamic", "lumbar puncture", "epidural", "aqueous", "CSF", "facial nerve", "portal blood", "arteries of the upper limb", "arteries of the lower limb", "venous drainage of the brain", "path of sound", "taste", "parotid", "DVT", "breast", "head and neck", "Papez", "air from the nose", "carpal", "epidermis", "cubital fossa"];
+  const missing = want.filter(w => !lists.some(it => it.title.toLowerCase().includes(w.toLowerCase())));
+  ok(!missing.length, `the main paths are ordered lists (${want.length})${missing.length ? " (missing " + missing.join(", ") + ")" : ""}`);
+}
+
+// 23. Custom quiz by week: every anatomy week (Year 2 ones hold no LOs of their own, their questions are linked to them)
+// can be picked and gives its own questions.
+{
+  const L = [1, 2, 3], fams = ["sa", "num", "list", "lad", "drug"];
+  const empty = T.DATA.anat.filter(w => T.POOL.some(it => it.gw.anat.includes(w.id))).filter(w => !T.poolFor({ scope: "weeks", weeks: [w.id], fams, levels: L }).length).map(w => w.id);
+  ok(!empty.length, `every anatomy week with questions can be picked in the custom quiz${empty.length ? " (none for " + empty.join(", ") + ")" : ""}`);
+  const lower = T.poolFor({ scope: "weeks", weeks: ["a-210"], fams, levels: L });
+  ok(lower.length > 0 && lower.every(it => it.gw.anat.includes("a-210") || it.weeks.includes("a-210")), `Year 2 anatomy week 210 gives its anatomy questions (${lower.length})`);
+  const med = T.poolFor({ scope: "weeks", weeks: ["y2-210"], fams, levels: L }), both = T.poolFor({ scope: "weeks", weeks: ["y2-210", "a-210"], fams, levels: L });
+  ok(med.length > 0 && med.every(it => !it.gw.anat.length) && both.length === med.length + lower.length, `a Year 2 week gives its medicine only (${med.length}); its anatomy is picked separately (${lower.length})`);
+  const y1med = T.DATA.y1.flatMap(w => T.poolFor({ scope: "weeks", weeks: [w.id], fams, levels: L })), y1anat = T.poolFor({ scope: "weeks", weeks: T.DATA.anat.filter(w => !w.id.startsWith("a-2")).map(w => w.id), fams, levels: L });
+  ok(y1med.length > 0 && y1anat.length > 0 && !y1med.some(it => it.gw.anat.length || y1anat.includes(it)), `Year 1 medicine weeks (${new Set(y1med).size}) and Year 1 anatomy weeks (${y1anat.length}) are picked separately, with no overlap`);
+}
+
+
+// 24. Snooze: a snoozed question (or every question on its LO) leaves the pools and counts until it's back; a snooze
+// ends on its day; bringing it back is kept as [0, time] so it syncs.
+{
+  const it = T.POOL.find(x => x.t === "sa" && !x.sep && T.BY_LO[x.lo].filter(y => !y.sep).length > 2), sib = T.BY_LO[it.lo].find(x => x !== it && !x.sep), lo = "lo:" + it.lo, D = T.dayNum();
+  const due = () => T.dueItems(false).map(x => x.id), custom = () => T.poolFor({ scope: "all", fams: ["sa", "num", "list", "lad", "drug"], levels: [1, 2, 3] });
+  T.setSrs({ [it.id]: [1, D - 1, 1, 0, 1], [sib.id]: [1, D - 1, 1, 0, 1] });
+  ok(due().length === 2 && T.stats().due === 2, "two questions due before snoozing");
+  T.setSnooze(it.id, 7);
+  ok(T.isSnoozed(it) && !T.isSnoozed(sib) && due().join() === sib.id && T.stats().due === 1 && !custom().includes(it) && custom().includes(sib), "a snoozed question leaves Review due, its count and the custom quiz; the rest of its LO stays");
+  T.setSnooze(lo, -1);
+  ok(T.isSnoozed(sib) && !due().length && !custom().some(x => x.lo === it.lo), "snoozing its LO puts every question on it away until you bring them back");
+  T.wake(lo); T.wake(it.id);
+  ok(!T.isSnoozed(it) && !T.isSnoozed(sib) && due().length === 2 && T.getSnz()[lo][0] === 0, "Bring back returns them, and the change is kept so it syncs");
+  T.setSnz({ [it.id]: [D, 1] }); const back = !T.isSnoozed(it);
+  T.setSnz({ [it.id]: [D + 1, 1] });
+  ok(back && T.isSnoozed(it), "a snooze ends on the day it's due back, not before");
+  T.setSnz({}); T.setSrs({});
+}
+
+// 25. My notes: headings are the MLA content map's conditions; a note's heading is suggested from what it says, it
+// links the other headings it names (not ordinary words), your own headings are suggested too, and a heading's quiz
+// takes the questions that name it.
+{
+  ok(T.CONDS.length > 400 && T.CONDS.some(c => c.id === "tachyarrhythmias" && c.syn.includes("atrial fibrillation")), `${T.CONDS.length} headings from the MLA content map, with the conditions it lists under them`);
+  const cases = [["Wells >4: straight to CTPA, not D-dimer", "pulmonary-embolism"], ["New AF: CHA2DS2-VASc decides anticoagulation", "tachyarrhythmias"], ["Paracetamol OD staggered: give NAC whatever the level", "drug-overdose"],
+    ["Kussmaul breathing and ketones over 3", "diabetic-ketoacidosis"], ["Sensitivity = TP/(TP+FN)", "social-and-population-health"], ["Koplik spots", "measles"], ["Pinpoint pupils and resp depression", "drug-overdose"]];
+  const miss = cases.filter(([t, id]) => T.suggestHeads(t)[0] !== id).map(([t]) => t);
+  ok(!miss.length, `a note's heading is suggested from what it says (${cases.length - miss.length}/${cases.length})${miss.length ? ": " + miss.join(" / ") : ""}`);
+  const names = t => T.mentionsIn(t).map(x => T.headOf(x.id).name);
+  ok(!names("omeprazole 20mg OD, QRS 120 ms, all of them, seen in ED, flu-like, AUDIT-C").length && names("PE vs DVT").length === 2 && names("ALL in children")[0] === "Leukaemia" && names("Wolff-Parkinson-White")[0] === "Tachyarrhythmias", "notes link the headings they name, without false hits on ordinary words");
+  T.setMy({ a: ["pulmonary-embolism", "Wells >4: CTPA; if DVT signs, scan the leg", 1, 1], b: ["~Amiodarone", "causes hypothyroidism", 2, 2] });
+  const html = T.noteHTML("Wells >4: CTPA; if DVT signs, scan the leg", "pulmonary-embolism");
+  ok(/data-mcond="deep-vein-thrombosis"/.test(html) && !/data-mcond="pulmonary-embolism"/.test(T.noteHTML("PE again", "pulmonary-embolism")), "a note links other headings it mentions, not its own");
+  ok(T.suggestHeads("amiodarone and the thyroid")[0] === "x-amiodarone", "your own headings are suggested too");
+  T.setMy({});
+  // My questions: a few made from each quick note, in its own words, joining the bank
+  { T.setMy({}); T.setMyQ({});
+    let g = T.genQs("Wells over 4: straight to CTPA for PE. If DVT signs, scan the leg first", "pulmonary-embolism");
+    ok(g.length === 3 && g[0].kind === "which" && g[0].a === "Pulmonary embolism" && !/\bPE\b/.test(g[0].q) && g.some(x => x.a === "CTPA" && x.q === "Wells over 4: straight to _____ for PE") && g.some(x => x.a === "DVT" && x.also.includes("Deep vein thrombosis") && !x.also.includes("venous thromboembolism")),
+      "a note makes a which-condition question (its names blanked) and fill-the-gaps on its key terms");
+    g = T.genQs("Tension pneumothorax: needle decompression 2nd ICS MCL (or 4th/5th ICS mid-axillary in adults now), then a chest drain.\n- Don't wait for a CXR if they're peri-arrest\n- Tracheal deviation is a late sign", "pneumothorax");
+    ok(["chest drain", "CXR", "Tracheal deviation"].every(a => g.some(x => x.a === a)) && g.some(x => x.q === "Pneumothorax: _____ is a late sign") && g.length === 4, "each line makes one, with the heading for context when the line doesn't name it");
+    g = T.genQs("Amiodarone causes hypothyroidism (and sometimes hyperthyroidism)", "~Amiodarone");
+    ok(g.length === 1 && g[0].a === "hypothyroidism" && g[0].q.startsWith("Amiodarone causes _____"), "the heading itself and terms in brackets aren't blanked; your own headings get no which-condition");
+    g = T.genQs("Acute asthma management:\n- Oxygen to sats 94-98%\n- Prednisolone 40 mg for 5 days", "asthma");
+    ok(g.some(x => x.a === "5 days" && x.also.join() === "5" && x.q === "Acute asthma management: Prednisolone 40 mg for _____") && g.some(x => x.a === "Oxygen"), "a heading line over bullets is their context; numbers also accept just the number");
+    ok(!T.genQs("Koplik spots", "measles").length && T.genQs("Paracetamol overdose: give NAC if level above the treatment line at 4 hours", "").every(x => x.kind === "gap"), "too short a note makes none; Unsorted ones get no which-condition");
+    T.setMy({ n1: ["pulmonary-embolism", "Wells over 4: straight to CTPA for PE. If DVT signs, scan the leg first", 1, 1] });
+    const before = T.POOL.length, made = T.makeQs("n1"); T.buildMyPool(true);
+    const mine = T.POOL.filter(it => it.my), ctpa = mine.find(it => it.model === "CTPA");
+    ok(made === 3 && T.POOL.length === before + 3 && mine.every(it => it.fam === "sa" && !it.sep && it.lvl === 2), "they join the bank as short answers");
+    const cq = T.inst(ctpa, {});
+    ok(cq.grade("CTPA").ok && !cq.grade("d-dimer").ok && cq.src === "My notes · Pulmonary embolism" && cq.note.id === "n1" && /From your note: Wells over 4: straight to <b>CTPA<\/b>/.test(cq.why), "marked like the bank's, showing the note's sentence after");
+    ok(T.myGrade("a drain in the chest", "chest drain") && !T.myGrade("chest x-ray", "chest drain"), "an answer with all the key words counts, in any order");
+    ok(T.condItems("pulmonary-embolism").includes(ctpa), "Quiz this condition includes them");
+    const Q = T.getMyQ(), id = Object.keys(Q).find(k => Q[k][2] === "CTPA"), dvt = Object.keys(Q).find(k => Q[k][2] === "DVT"), wh = Object.keys(Q).find(k => Q[k][4] === "which");
+    Q[wh] = [...Q[wh].slice(0, 6), 5, 1];  // you edited the which-condition one
+    T.setMy({ n1: ["pulmonary-embolism", "Wells over 4: straight to CTPA for PE", 1, 2] }); T.makeQs("n1");
+    ok(Q[id][0] === "n1" && Q[dvt][0] === null && Q[dvt][8] === "n1" && Q[wh][0] === "n1", "editing the note remakes them: the same one stays, a gone one is deleted, ones you edited are kept");
+    Q[id] = [null, "", "", [], "gap", 1, 9, 0, "n1"]; T.makeQs("n1");
+    ok(Q[id][0] === null, "a question you deleted stays deleted");
+    T.dropQs("n1"); T.buildMyPool(true);
+    ok(Object.values(Q).every(x => x[0] === null) && T.POOL.length === before, "deleting the note deletes its questions");
+    T.setMy({ n2: ["pneumothorax", "Tracheal deviation is a late sign of tension", 1, 1] }); ok(T.ensureQs() === 2 && T.ensureQs() === 0, "notes without questions get theirs once");
+    T.setMy({}); T.setMyQ({}); T.buildMyPool(true); }
+  // Duplicates: the same note (or all of it inside an older one), a similar one, or a different one on the same heading
+  T.setMy({ a: ["pulmonary-embolism", "Wells over 4: straight to CTPA. Under 4: D-dimer first", 1, 1], b: ["asthma", "Acute asthma: SABA nebs, steroids, ipratropium, then magnesium", 2, 2], c: ["measles", "Koplik spots come before the rash", 3, 3] });
+  let dn = T.similarNote("wells over 4 - straight to CTPA. under 4 d-dimer first");
+  ok(dn && dn.id === "a" && dn.same, "the same note in other punctuation is a duplicate");
+  dn = T.similarNote("Koplik spots");
+  ok(dn && dn.id === "c" && dn.same, "a note that's all inside an older one counts as the same");
+  dn = T.similarNote("Wells score >4 means CTPA, otherwise do a D-dimer");
+  ok(dn && dn.id === "a" && !dn.same && ["well", "ctpa", "dimer"].every(w => dn.shared.has(w)), "a reworded note is similar, with the shared words");
+  ok(!T.similarNote("Asthma: SABA first line, then ICS") && !T.similarNote("PE") && !T.similarNote("Massive PE with shock: thrombolyse"), "different notes on the same condition aren't flagged");
+  ok(T.similarNote("PE: CTPA is the investigation of choice; D-dimer only if Wells is low", "pulmonary-embolism").id === "a", "a short note mostly inside a longer one on the same condition is similar");
+  T.setMy({ d: ["~Hyperkalaemia", "Hyperkalaemia: ECG changes - tall tented T waves, flat P, wide QRS", 4, 4] });
+  ok(!T.similarNote("Hypokalaemia: ECG changes - flat T waves, U waves, ST depression", "~Hypokalaemia") && !!T.similarNote("Hyperkalaemia ECG: tented T waves, flattened P waves, broad QRS", "~Hyperkalaemia"), "notes under different headings need to be much closer");
+  ok(T.mergeText("A line\n- b point", "- b point\n- c point") === "A line\n- b point\n- c point", "merging adds only the new lines");
+  ok(T.mergeText("x y z", "X, y z and w") === "X, y z and w" && T.mergeText("long old note with more", "old note") === "long old note with more", "if one holds the other, merging keeps the longer");
+  T.setMy({});
+  const pe = T.condItems("pulmonary-embolism");
+  ok(pe.length > 10 && pe.every(it => / pulmonary embol| pe /.test(it.chay)), `Quiz this condition takes the questions that name it (${pe.length} for pulmonary embolism)`);
+}
+
+// 20. Muscles, nerves and arteries: every card gets its drills; wrong options are real values from other cards that
+// never name the card asked about; a "which muscle / which nerve" prompt never gives the answer away; drills stay out
+// of the Daily 10 and the quiz's overall progress; the long lists take any one item.
+{
+  const ar = T.POOL.filter(it => it.ar), ents = Object.values(T.AE);
+  const nm = e => e.name.toLowerCase().replace(/\s*\([^)]*\)/g, "").replace(/ (nerves?|arter(y|ies))$/, "");
+  ok(ents.filter(e => e.k === "m").length >= 190 && ents.filter(e => e.k === "n").length >= 45 && ents.filter(e => e.k === "a").length >= 70, `the reference has ${ents.filter(e => e.k === "m").length} muscles, ${ents.filter(e => e.k === "n").length} nerves and ${ents.filter(e => e.k === "a").length} arteries`);
+  ok(ents.every(e => T.AR_IT[e.id] && T.AR_IT[e.id].length >= 2) && ents.filter(e => e.k === "m").every(e => ["o", "i", "n", "a", "x"].every(q => T.ITEM[`ar:${e.id}:${q}`])), `every card has its drills (${ar.length} in all), every muscle on origin, insertion, nerve, blood supply and action`);
+  let leak = [], given = [];
+  for (const it of ar) for (let r = 0; r < 4; r++) {
+    const q = T.inst(it, { mcq: true, focus: null });
+    if (q.kind === "mcq" && !["w", "j", "m"].includes(it.aq)) q.opts.forEach((o, i) => { if (i !== q.right && o.toLowerCase().includes(nm(it.ar))) leak.push(`${it.id}: ${o.slice(0, 60)}`); });
+    if (["w", "j"].includes(it.aq)) { const p = q.prompt.toLowerCase(); if (p.includes(nm(it.ar))) given.push(it.id); }
+  }
+  ok(!leak.length, `no wrong option names the muscle, nerve or artery asked about${leak.length ? ": " + leak.slice(0, 3).join("; ") : ""}`);
+  ok(!given.length, `"which muscle is this" and "which nerve is damaged" never name the answer${given.length ? ": " + given.slice(0, 3).join("; ") : ""}`);
+  const ss = T.ITEM["ar:m-supraspinatus:n"], ws = T.arWrong(ss.ar, "n", 8).map(x => T.arVal(x, "n"));
+  ok(ws.length >= 3 && ws.every(v => !/^suprascapular nerve/i.test(v)), "a muscle's nerve isn't offered back to it as a wrong option (infraspinatus's suprascapular nerve isn't a distractor for supraspinatus)");
+  ok(ar.every(it => it.sep) && !T.quizItemsFor("quiz", "", "quiz").some(it => it.ar) && T.quizItemsFor("qar", "all").length === ar.length, "drills stay out of the Daily 10 and the overall quiz progress, and have their own");
+  ok(T.topicKey(ss) === "ar:m-supraspinatus" && T.topicItems("ar:m-supraspinatus").length === T.AR_IT["m-supraspinatus"].length, "snoozing all of a card's drills works");
+  const big = ar.find(it => it.aq === "m" && it.ar.list.length > 10);
+  if (big) {
+    const q = T.inst(big, {}), L = big.ar.list;
+    ok(q.grade(L[3][0]).ok && q.grade(L[L.length - 1][0].toLowerCase()).ok && !q.grade("deltoid and nonsense zzq").ok, `a nerve with ${L.length} muscles takes any one of them (${big.ar.name})`);
+  }
+  const rad = T.ITEM["ar:n-radial-nerve:m"], ecc = T.ITEM["ar:a-external-carotid-artery:b"];
+  ok(rad && rad.t === "list" && rad.items.some(x => /triceps/i.test(x[0])) && ecc && ecc.ordered && /superior thyroid/i.test(ecc.items[0][0]), "nerve muscle lists and ordered branch lists are full-list questions (external carotid in order, superior thyroid first)");
+  const tib = T.ITEM["ar:n-tibial-nerve:j"], tq = T.inst(tib, { mcq: true, focus: null });
+  ok(tq.opts.length === 4 && tq.opts[tq.right].includes("Tibial nerve"), "injury questions offer four nerves with the right one");
+  const bb = T.ITEM["ar:m-biceps-brachii:n"], bq = T.inst(bb, { mcq: true, focus: null });
+  ok(/data-argo="n-musculocutaneous-nerve"/.test(bq.explain), "the card shown after a drill links the nerve to its own card");
+}
+
+// 21. Anatomy spotter: every pin has its picture and at least one question; every model answer is marked right; no question
+// names the pinned structure or asks what it is; the picture's text doesn't either until it's answered; nerve, action and
+// artery answers agree with the muscle's reference card; stations stay out of the other quizzes; the builder's filters work.
+{
+  const sp = T.POOL.filter(it => it.sp && it.t !== "order"), P = T.SP.pins, V = T.SP.views;
+  const GEN = new Set("muscle nerve artery vein bone joint part branch head long short left right upper lower ligament lobe gland space tract common anterior posterior superior inferior lateral medial deep superficial great small body surface process fossa brain front back side external internal major minor muscles arteries ligaments canal foramen neck groove area segment sinus fibres bronchus kidney".split(" "));
+  const words = s => s.toLowerCase().replace(/[^a-z ]/g, " ").split(" ").filter(w => w.length > 3 && !GEN.has(w)), names = (text, name) => words(name).filter(w => words(text).some(x => x.slice(0, 6) === w.slice(0, 6)));
+  ok(Object.keys(V).length >= 116 && P.length >= 410 && sp.length >= 540, `the spotter has ${Object.keys(V).length} pictures, ${P.length} pins and ${sp.length} questions`);
+  ok(Object.values(V).every(v => v[4].length > 4000) && P.every(p => V[p[0]] && p[3] > 5 && p[4] > 5 && p[3] < V[p[0]][2] - 5 && p[4] < V[p[0]][3] - 5) && P.every((p, i) => sp.some(it => it.spn === i)), "every pin sits inside its picture and has a question");
+  ok(P.every(p => { const hx = p[3] + p[5] * 62, hy = p[4] + p[6] * 62; return hx > 12 && hy > 12 && hx < V[p[0]][2] - 12 && hy < V[p[0]][3] - 12; }), "every pin's head is inside its picture");
+  const far = Object.entries(V).filter(([, v]) => v[5]), box = far.filter(([, v]) => { const [x, y, w, h] = v[6], e = 1; return !(v[5].length > 4000 && Math.abs(w / h - v[2] / v[3]) < .01 && w > v[2] * .9); }).map(x => x[0]);
+  ok(far.length >= 102 && !box.length, `${far.length} close-ups also have a picture of the whole limb or region on the same scale${box.length ? ": wrong " + box.join(", ") : ""}`);
+  const FULL = "caecum-open breast-ducts pelvic-floor breast-front breast-inside colon pelvis-female-bones skull-side skull-inside brain-side brain-mid brain-below cord-section sole-1 sole-2 sole-3".split(" "), lone = Object.keys(V).filter(k => !V[k][5] && !FULL.includes(k) && !/^ph\d/.test(k)); ok(!lone.length, `every other picture already shows its whole model${lone.length ? ": no whole picture for " + lone.join(", ") : ""}`);
+  ok(P.every(p => { const [x, y, w, h] = V[p[0]][6] || [0, 0, V[p[0]][2], V[p[0]][3]]; return p[3] > x && p[4] > y && p[3] < x + w && p[4] < y + h; }), "every pin is inside the whole picture too");
+  const wrong = sp.filter(it => !T.spGrade(it, it.model)); ok(!wrong.length, `every spotter model answer is marked right${wrong.length ? ": " + wrong.slice(0, 3).map(it => it.q).join("; ") : ""}`);
+  const blank = sp.filter(it => T.spGrade(it, "I am not sure about the pinned structure")); ok(!blank.length, `a non-answer is never marked right${blank.length ? ": " + blank.slice(0, 3).map(it => it.q).join("; ") : ""}`);
+  // Names that share a word with a question for a good reason (another structure, or a place that isn't the answer).
+  const FINE = /digitorum profundus|snuffbox|median nerve when|femoral (sheath|neck)|leaving the cerebellum/i;
+  const told = sp.filter(it => it.spn != null && (it.set === 1 ? it.q.toLowerCase().includes(it.what.toLowerCase().replace(/ \(.*?\)| muscles?$/g, "")) : names(it.q, it.sp[1]).length && !FINE.test(it.q))); ok(!told.length, `no question names its pinned structure${told.length ? ": " + told.slice(0, 3).map(it => it.sp[1] + " / " + it.q).join("; ") : ""}`);
+  ok(sp.filter(it => !it.nm).every(it => !/^(what is (this|the pinned)|name|identify)( the pinned)? ?(structure|muscle|nerve|artery|vein|bone|vessel|organ)?[?.]?$/i.test(it.q)), "no question just asks what the pinned structure is, unless naming questions are switched on");
+  const early = P.map((p, i) => [p, T.spSVG(i, false), T.spSVG(i, true)]); ok(early.every(([p, a, b]) => !a.includes(`The pin is on`) && !a.includes("spout") && b.includes(`The pin is on`)), "the name and outline only appear after answering");
+  const off = []; for (const it of sp) { const e = T.AE[it.sp[2]], k = /^Which nerve supplies(?!.*, and which)/.test(it.q) ? "n" : /^What is the main action/.test(it.q) ? "x" : /^Which artery supplies/.test(it.q) ? "a" : null; if (!k) continue; if (e && e.k === "m" && !T.spGrade(it, e.f[k])) off.push(`${it.sp[1]}: ${e.f[k]}`); }
+  ok(!off.length, `nerve and action answers agree with the muscle cards${off.length ? ": " + off.slice(0, 4).join("; ") : ""}`);
+  ok(sp.every(it => T.loByKey[it.slo]), "every spotter question belongs to a real LO");
+  const fem = ["y2-212-35", "y2-212-40", "y2-212-41", "y2-212-44", "y2-228-23", "y2-228-24", "a-111-5", "a-111-7", "a-114-3", "a-114-4", "a-114-5", "a-114-6", "a-114-7", "a-114-8"].filter(k => !sp.some(it => it.slo === k)); ok(!fem.length, `the female pelvis and breast LOs have stations${fem.length ? ": missing " + fem.join(", ") : ""}`);
+  ok(sp.every(it => it.sep && !it.lo && !it.los.length && !T.multiAlts(it)) && !T.quizItemsFor("quiz", "", "quiz").some(it => it.sp) && !Object.values(T.BY_LO).flat().some(it => it.sp), "stations stay out of the other quizzes, LO ratings and the overall quiz progress");
+  const two = sp.find(it => /arise from the pinned landmark/.test(it.q) && it.two), one = { regs: ["neuro"], yr: "all", ask: "write", status: [] };
+  ok(two && T.spGrade(two, "stylohyoid and styloglossus") && !T.spGrade(two, "stylohyoid"), "a \"name two\" question needs two different answers");
+  ok(T.spPool(one).length > 40 && T.spPool(one).every(it => it.reg === "neuro") && T.spPool({ regs: [], yr: "all", ask: "write", status: [] }).length === sp.filter(it => !it.nm).length, "the region filter works");
+  const y1 = T.spPool({ regs: [], yr: "1", ask: "write", status: [] }).length, y2 = T.spPool({ regs: [], yr: "2", ask: "write", status: [] }).length; ok(y1 > 100 && y2 > 100 && y1 + y2 === sp.filter(it => !it.nm).length, `stations cover both years (${y1} from Year 1 LOs, ${y2} from Year 2)`);
+  const k = T.topicKey(sp[0]); T.setSnooze(k, 7); ok(k.startsWith("sp:") && T.isSnoozed(sp[0]) && T.topicItems(k).every(it => it.spn === sp[0].spn) && T.spPool({ regs: [], yr: "all", ask: "write", status: [] }).length === sp.filter(it => !it.nm).length - T.topicItems(k).filter(it => !it.nm).length, "snoozing a pin takes its questions out"); T.setSnz({});
+  // Rhodri's questions and lab photos.
+  const base = { regs: [], yr: "all", ask: "write", status: [] }, pool = x => T.spPool({ ...base, ...x }), rd = sp.filter(it => it.set === 1), ph = Object.keys(V).filter(k => /^ph\d/.test(k)), none = sp.filter(it => it.spn == null);
+  ok(rd.length > 4300 && ph.length === 107 && P.filter(p => /^ph\d/.test(p[0])).length === 650, `${rd.length} of Rhodri's questions, and ${P.filter(p => /^ph\d/.test(p[0])).length} pins on ${ph.length} lab photos`);
+  ok(pool({ set: "app" }).length + pool({ set: "rd" }).length === pool({}).length + sp.filter(it => it.set === 2).length && pool({ set: "app" }).every(it => it.set !== 1) && pool({ set: "rd" }).every(it => it.set), "you can pick this app's questions, Rhodri's or both");
+  ok(pool({}).every(it => !it.nm) && pool({ names: "only" }).every(it => it.nm) && pool({ names: "only" }).length > 900 && pool({ names: "on" }).length === sp.length, `questions that ask for the name (${sp.filter(it => it.nm).length}) are left out unless you ask for them`);
+  ok(pool({ pics: "lab" }).every(it => /^ph\d/.test(it.sp[0])) && pool({ pics: "3d" }).every(it => it.spn != null && !/^ph\d/.test(it.sp[0])) && pool({ pics: "none" }).every(it => it.spn == null) && pool({ pics: "lab" }).length + pool({ pics: "3d" }).length + pool({ pics: "none" }).length === pool({}).length && pool({ pics: "lab" }).length > 2000, `the picture filter works (${pool({ pics: "lab" }).length} on lab photos, ${pool({ pics: "3d" }).length} on 3D models, ${none.length} with no picture)`);
+  ok(pool({ how: "exam" }).every(it => it.spn != null) && pool({ how: "exam", pics: "none" }).length === none.length, "exam stations all have a picture, unless you pick the ones without");
+  const num = rd.filter(it => /\bpin(ned)? (number|no\.?) ?\d|\bnumber(ed)? \d|\blabel(l?ed)?\b/i.test(it.q)); ok(!num.length && ph.every(k => /^Lab model: /.test(V[k][0]) && !V[k][5]), `no question points at a printed number, and photo titles don't give anything away${num.length ? ": " + num.slice(0, 3).map(it => it.q).join("; ") : ""}`);
+  const lost = none.filter(it => /\bpinned\b/.test(it.q)), bare = rd.filter(it => it.spn != null && !it.nm && /undefined|@|\{|\}|\|/.test(it.q + it.model + it.why)); ok(!lost.length && !bare.length, `questions without a picture never mention a pin${lost.length ? ": " + lost[0].q : ""}${bare.length ? ": " + bare[0].q : ""}`);
+  // Fact check of Rhodri's set (spotter/README.md): slips that were found and fixed stay fixed.
+  const pinAt = (v, n) => P.find(p => p[0] === v && p[1] === n), of = (n, re) => rd.filter(it => it.what === n && (!re || re.test(it.q))), marks = (n, a) => of(n).filter(it => it.nm).every(it => T.spGrade(it, a));
+  ok(pinAt("ph50", "Transverse arytenoid muscle")[4] < pinAt("ph50", "Oblique arytenoid muscle")[4], "the transverse and oblique arytenoid pins are on the right muscles (18 and 19 on the model)");
+  ok(["Fibularis (peroneus) brevis|peroneus brevis", "Common fibular (peroneal) nerve|common peroneal nerve", "Fifth lumbar vertebra|L5", "Mitral valve|mitral", "Superior segment, left lower lobe|apical segment, lower lobe"].every(x => { const [n, a] = x.split("|"); return of(n).some(it => it.nm) && marks(n, a); }), "naming questions take the other usual names");
+  ok(["Fibularis (peroneus) tertius|peroneus longus", "Common fibular (peroneal) nerve|deep peroneal nerve", "Foramen caecum of the skull|skull", "Ampulla of uterine tube|fallopian tube", "Hard palate|maxilla", "Lactiferous duct|black"].every(x => { const [n, a] = x.split("|"); return of(n).some(it => it.nm) && of(n).filter(it => it.nm).every(it => !T.spGrade(it, a)); }), "and not a neighbour's name or a stray word");
+  const occ = of("Occipital belly of occipitofrontalis", /main action/)[0]; ok(occ && T.spGrade(occ, "pulls the scalp back") && !T.spGrade(occ, "wrinkles the forehead"), "the occipital belly pulls the scalp back");
+  const garble = rd.filter(it => /eee|\bIIIs\b|crosse\b|\b(\w+) \1\b|does the pinned (structures|ligaments|muscles|nerves|arteries|veins)\b/i.test(it.q + " | " + it.model + " | " + it.why)); ok(!garble.length, `no broken wording in the imported questions${garble.length ? ": " + garble[0].q + " / " + garble[0].model : ""}`);
+  const nq = sp.find(it => it.nm && it.ways), ni = T.inst(sp.find(it => it.nm), {}); ok((!nq || nq.ways.every(w => w)) && /^It starts with/.test(ni.hint.text) && T.inst(none[0], {}).fig == null && !T.inst(none[0], {}).what, "a naming question's hint is its first letter, and a question without a picture draws none");
+  ok(rd.filter(it => !it.nm && it.spn != null).every(it => !sp.some(x => !x.set && x.spn === it.spn && x.q === it.q)), "none of his questions repeats one of the app's on the same pin");
+  const s0 = T.getSrs(); T.setSrs({ [sp[1].id]: [0, T.dayNum() - 1, 1, 0] }); ok(T.dueItems(false).includes(sp[1]) && T.dueArea(sp[1]) === "Anatomy spotter", "a missed station comes back in Review due"); T.setSrs(s0);
+
+  // Order questions: steps to tap into place.
+  const ord = T.POOL.filter(it => it.sp && it.t === "order"), kinds = T.SP.okinds.map(k => k[0]), low = s => s.toLowerCase().replace(/\(.*?\)|[^a-z0-9 ]/g, " ").replace(/s\b/g, "").replace(/ +/g, " ").trim(), oq = x => T.spPool({ regs: [], yr: "all", ask: "order", status: [], ...x });
+  ok(ord.length >= 165 && kinds.every(k => ord.filter(it => it.ok === k).length >= 10) && T.SP.regs.every(([r]) => ord.filter(it => it.reg === r).length >= 10), `${ord.length} order questions: ${T.SP.okinds.map(([k, n]) => `${n.toLowerCase()} ${ord.filter(it => it.ok === k).length}`).join(", ")}`);
+  ok(ord.every(it => it.steps.length >= 3 && it.steps.length <= 9 && new Set(it.steps.map(low)).size === it.steps.length && it.whys.length === it.steps.length && it.why.length > 20 && T.loByKey[it.slo] && P[it.spn]), "each has 3 to 9 different steps, a note, a real LO and a pin");
+  const odd = ord.filter(it => { const i = T.inst(it, {}), srt = i.perm.slice().sort((a, b) => a - b); return !(i.kind === "order" && i.fig === it.spn && srt.every((v, k) => v === k) && !i.perm.every((v, k) => v === k) && i.hint.first && i.hint.text.includes(it.what) && i.lo === it.slo && i.why); }); ok(!odd.length, `the steps always come mixed up, with a hint and the picture${odd.length ? ": " + odd[0].title : ""}`);
+  const lost2 = ord.filter(it => { const nm = low(it.what).replace(/^(left|right) /, ""), said = /pinned/i.test(it.title); return said ? low(it.title).includes(nm) : !it.steps.some(s => low(s).includes(nm) || nm.startsWith(low(s))) || !T.inst(it, {}).prompt.includes("is one of the steps"); }); ok(!lost2.length, `the pin is always one of the steps, or what the question is about, and never named${lost2.length ? ": " + lost2.map(it => it.title + " / " + it.what).join("; ") : ""}`);
+  const junk = ord.filter(it => /[{}@|>?]|undefined/.test([it.title, it.why, ...it.steps, ...it.whys].join(" "))); ok(!junk.length, `nothing from the source file's layout shows${junk.length ? ": " + junk[0].title : ""}`);
+  ok(oq({}).length === ord.length && oq({ oks: ["vein"] }).every(it => it.ok === "vein") && oq({ oks: ["vein"] }).length > 20 && oq({ set: "rd", names: "only" }).length === ord.length && oq({ how: "exam" }).length === ord.length && oq({ regs: ["upper"] }).every(it => it.reg === "upper"), "you can practise only order questions, or only some kinds");
+  const mix = x => T.spPicked({ regs: [], yr: "all", ask: "all", status: [], n: 20, ...x }), n0 = l => l.filter(it => it.t === "order").length;
+  ok(n0(mix({})) === 4 && n0(mix({ n: 10 })) === 2 && mix({}).length === 20 && new Set(mix({ n: 40 })).size === 40 && n0(mix({ how: "exam" })) === 0 && n0(mix({ ask: "write" })) === 0 && n0(mix({ ask: "order" })) === 20 && mix({ n: "all" }).length === T.spPool({ regs: [], yr: "all", ask: "all", status: [] }).length, "a mixed round has one order question in five, and an exam has none unless you pick them");
+}
+
+/* ---------- Nerve quick-fire and clinical signs ---------- */
+{
+  const bad = [], qf = T.POOL.filter(it => it.qf), sg = T.POOL.filter(it => it.sg), S = { mcq: false };
+  for (const it of qf) {
+    const q = T.inst(it, S);
+    if (!q.grade(it.model).ok) bad.push(`quick-fire: its own answer is marked wrong: ${it.q} → ${it.model}`);
+    if (!q.why || !q.hint.text) bad.push(`quick-fire: no explanation or hint: ${it.q}`);
+    if (q.grade("something else").ok || q.grade("").ok) bad.push(`quick-fire: marks nonsense right: ${it.q}`);
+  }
+  // Nerve roots: written any way, but exactly the right set.
+  const R = (t, reg) => (T.rootSet(t, reg) || []).join();
+  for (const [a, b] of [["C5-7", "c5, c6, c7"], ["C5 to T1", "c5 6 7 8 t1"], ["C5-1", "C5–T1"], ["L2 3 4", "l2-l4"], ["S1/2", "S1 and S2"], ["c567", "C5-C7"], ["T12", "thoracic 12"], ["L4-S3", "L4 L5 S1 S2 S3"], ["C8, T1", "c8 and t1"]]) if (R(a) !== R(b)) bad.push(`roots: ${a} (${R(a)}) should equal ${b} (${R(b)})`);
+  if (R("5-7", "C") !== R("C5-7")) bad.push("roots: a bare number should use the expected region");
+  for (const [a, b] of [["C5-6", "C5-7"], ["L2-4", "S2-4"], ["C8", "T1"]]) if (R(a) === R(b)) bad.push(`roots: ${a} shouldn't equal ${b}`);
+  for (const t of ["C9", "dunno", "L7"]) if (T.rootSet(t, "C")) bad.push(`roots: ${t} isn't a root`);
+  for (const it of qf.filter(x => x.roots)) { const one = it.roots[0].split(",").length === 1, extra = it.model + (one ? " and T4" : ""); if (one && !/T4/.test(it.model) && T.inst(it, S).grade(extra).ok) bad.push(`roots: an extra root is marked right: ${it.q}`); }
+  for (const it of sg) {
+    const s = it.sg, q = T.inst(it, S), what = `${s.id}: ${it.q}`;
+    if (!q.hint.text || /undefined/.test(q.hint.text + q.prompt + q.answerHTML(0))) bad.push(`sign: broken text: ${what}`);
+    if (q.grade("something else").ok) bad.push(`sign: marks nonsense right: ${what}`);
+    if (it.sk === "c") { const inn = s.causes.map(([c]) => c); inn.forEach((c, i) => { const g = q.grade(c); if (!g.ok) bad.push(`sign: a listed cause is marked wrong: ${what} → ${c}`); else if (g.hit !== i) bad.push(`sign: ${c} is counted as ${inn[g.hit]} (${s.id})`); }); }
+    else if (!q.grade(it.model).ok) bad.push(`sign: its own answer is marked wrong: ${what} → ${it.model}`);
+    if (it.sk !== "c" && !q.why && it.sk === "n") bad.push(`sign: no explanation: ${what}`);
+  }
+  for (const s of Object.values(T.SGN)) {
+    const m = s.pic.match(/href="@(\w+)"/); if (m && !T.SG.imgs[m[1]]) bad.push(`sign: ${s.id} has no picture ${m[1]}`);
+    if (!s.its.some(it => it.sk === "n")) bad.push(`sign: ${s.id} is never asked by name`);
+    if (/NaN|undefined/.test(s.pic)) bad.push(`sign: ${s.id} has a broken drawing`);
+  }
+  // Answers that must not pass.
+  const ask = (id, k, a, ok) => { const it = T.SGN[id].its.find(x => k === "n" ? x.sk === "n" : x.q.includes(k)); if (!it) return bad.push(`sign: no question "${k}" on ${id}`); if (T.inst(it, S).grade(a).ok !== ok) bad.push(`sign: ${id} "${a}" should be ${ok ? "right" : "wrong"}`); };
+  for (const [id, k, a, ok] of [["jvp-gianta", "n", "v wave", false], ["jvp-giantv", "n", "a wave", false], ["s3", "n", "s4", false], ["s4", "n", "third", false], ["s3", "n", "S3", true], ["f-lhh", "n", "right homonymous hemianopia", false], ["f-rhh", "n", "left homonymous hemianopia", false], ["f-lhh", "n", "homonymous hemianopia", false],
+    ["f-sup", "n", "inferior quadrantanopia", false], ["f-sup", "n", "left superior quadrantanopia", true], ["osler", "n", "janeway lesions", false], ["heberden", "n", "bouchards nodes", false], ["bouchard", "n", "heberdens", false], ["central-cyanosis", "n", "peripheral cyanosis", false], ["valgus", "n", "varus", false], ["varus", "n", "valgus", false],
+    ["umn-face", "n", "lower motor neurone", false], ["lmn-face", "n", "umn", false], ["third", "n", "4th", false], ["third", "n", "3rd nerve palsy", true], ["fourth", "n", "CN IV", true], ["sixth", "n", "third", false], ["as", "n", "aortic regurgitation", false], ["ar", "n", "aortic stenosis", false], ["ms", "n", "mitral regurgitation", false],
+    ["crao", "n", "central retinal vein occlusion", false], ["crvo", "n", "retinal artery occlusion", false], ["tongue-dev", "n", "glossopharyngeal", false], ["uvula-dev", "n", "glossopharyngeal", false], ["film-sbo", "n", "large bowel obstruction", false], ["osler", "painful", "painless", false], ["janeway", "painful", "painful", false], ["horner-d", "side", "right", false],
+    ["d-consolidation", "up or down", "down", false], ["d-effusion", "up or down", "up", false], ["d-tension", "towards or away", "towards", false], ["koilonychia", "n", "leukonychia", false], ["leukonychia", "n", "koilonychia", false], ["macule", "n", "papule", false], ["papule", "n", "macule", false], ["anterior-drawer", "n", "posterior drawer", false]]) ask(id, k, a, ok);
+  // Every question in the app says which year it belongs to, and the year agrees with its LO.
+  for (const it of T.POOL) {
+    if (!/^Year [12]( · Stretch)?$/.test(T.yearTag(it))) bad.push(`no year on ${it.id}`);
+    if (it.slo && T.yearTag(it) !== `Year ${T.loYr(it.slo)}`) bad.push(`wrong year on ${it.id}`);
+  }
+  for (const b of bad.slice(0, 80)) console.log("     ✗", b);
+  ok(!bad.length, `quick-fire (${qf.length}) and clinical signs (${sg.length} questions on ${Object.keys(T.SGN).length} signs) mark themselves properly, and all ${T.POOL.length} questions in the app show a year${bad.length ? `: ${bad.length} problems` : ""}`);
+}
+
+console.log(failures ? `\n${failures} check(s) failed` : "\nall checks passed");
+process.exit(failures ? 1 : 0);
