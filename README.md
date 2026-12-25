@@ -11,7 +11,7 @@ An offline app for revising the Swansea GEM course, Years 1 and 2, on Mac, Windo
 | **Windows, without installing** | [GEM_Revision_Portable.exe](https://github.com/adamcizek1234/sumsrevision/releases/latest/download/GEM_Revision_Portable.exe) | Double-click it |
 | **Any browser** | [GEM_Revision.html](https://github.com/adamcizek1234/sumsrevision/releases/latest/download/GEM_Revision.html) | Save it, then open it |
 
-These links always give the newest version. Older ones are on the [Releases page](https://github.com/adamcizek1234/sumsrevision/releases).
+These links always give the newest version. The [Releases page](https://github.com/adamcizek1234/sumsrevision/releases) lists what changed.
 
 ### Mac
 
