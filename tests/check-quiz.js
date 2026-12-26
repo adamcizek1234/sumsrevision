@@ -8,7 +8,7 @@ const html = fs.readFileSync(file, "utf8");
 const dataTxt = html.match(/<script id="lo-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
 const data = JSON.parse(dataTxt.replace(/<\\\//g, "</"));
 let js = html.match(/<script>\n([\s\S]*?)<\/script>\s*$/)[1];
-js = js.replace("  initSync();\n", "  globalThis.__T = { whyNot, POOL, inst, rootSet, yearTag, SGN, SG, QF, loYr, accScore, gradeSA, gradeNum, gradeList, keyToks, record, progressOf, SCOPE_KEYS, DATA, DRUGS, dayNum, getSrs: () => srs, setSrs: v => { srs = v; }, autoRate, quizVerdict, RATE_ITEMS, BY_LO, getConf: () => conf, getConfT: () => confT, sameIdea, isVariant, mineMatch, learnAnswer, mine, setAcc: v => { accT = v; }, covered, weekReached, weeksById, reachedNote, ANAT_REGIONS, poolForAnat, poolForG, poolFor, statusOf, CATS, LINK, listAdd, listOk, listSeq, accScore, listInOrder, listOos, EXAMS, examPool, examKeys, loByKey, notePick, usualPick, excludedHit, multiAlts, setPicks: v => { pickT = v; }, contPlan, contScore, contTopics, setSeenW: v => { seenW = v; }, ITEM, dueItems, stats, isSnoozed, setSnooze, wake, getSnz: () => snzT, setSnz: v => { snzT = v; snzC = null; }, suggestHeads, mentionsIn, condItems, headOf, CONDS, noteHTML, setMy: v => { myT = v; myIdx = null; }, similarNote, mergeText, genQs, makeQs, dropQs, ensureQs, buildMyPool, myGrade, getMyQ: () => myQ, setMyQ: v => { myQ = v; }, AE, ARS, AR_IT, arWrong, arVal, quizItemsFor, topicKey, topicItems, startArQuiz: null, SP, spGrade, spPool, spAll, spPicked, spSVG, multiAlts, dueArea, MDL, PIN_IT, PINS_OF, PIN_NO, NO_PIC, modelItems, GRP, inG, gStats, gWeeks, calAt, calHTML, CAL, filterText, choose, sessionHooks, startCustom, startGCustom, startExamQuiz, startSpot, startDaily, startDue, startSprint, contPlan, customHTML, gCustomHTML, examHTML, spotHTML, cardInner, resetFilters, buildMyPool, qcfg, spcfg, xcfg, GCFG, getQS: () => QS, clearQS: () => { QS = null; }, state };\n  initSync();\n");
+js = js.replace("  initSync();\n", "  globalThis.__T = { whyNot, POOL, inst, rootSet, yearTag, SGN, SG, QF, loYr, accScore, gradeSA, gradeNum, gradeList, keyToks, record, progressOf, SCOPE_KEYS, DATA, DRUGS, dayNum, getSrs: () => srs, setSrs: v => { srs = v; }, autoRate, quizVerdict, RATE_ITEMS, BY_LO, getConf: () => conf, getConfT: () => confT, sameIdea, isVariant, mineMatch, learnAnswer, mine, setAcc: v => { accT = v; }, covered, weekReached, weeksById, reachedNote, setUp: v => { upto = v; }, upOf, upName, upNote, upFold, UPTO, itWeeks, laterN, recentWeeks, quizWeek, qkPool, sgPool, gHTML, quickHTML, signsHub, modelsHTML, sprintHTML, dueHTML, homeHTML, startWeekQuiz, startQuick, startSigns, startModel, startGDaily, startGDue, startGShaky, startShaky, examIn, sprintPool, shakyIn, isLinked, ANAT_REGIONS, poolForAnat, poolForG, poolFor, statusOf, CATS, LINK, listAdd, listOk, listSeq, accScore, listInOrder, listOos, EXAMS, examPool, examKeys, loByKey, notePick, usualPick, excludedHit, multiAlts, setPicks: v => { pickT = v; }, contPlan, contScore, contTopics, setSeenW: v => { seenW = v; }, ITEM, dueItems, stats, isSnoozed, setSnooze, wake, getSnz: () => snzT, setSnz: v => { snzT = v; snzC = null; }, suggestHeads, mentionsIn, condItems, headOf, CONDS, noteHTML, setMy: v => { myT = v; myIdx = null; }, similarNote, mergeText, genQs, makeQs, dropQs, ensureQs, buildMyPool, myGrade, getMyQ: () => myQ, setMyQ: v => { myQ = v; }, AE, ARS, AR_IT, arWrong, arVal, quizItemsFor, topicKey, topicItems, startArQuiz: null, SP, spGrade, spPool, spAll, spPicked, spSVG, multiAlts, dueArea, MDL, PIN_IT, PINS_OF, PIN_NO, NO_PIC, modelItems, GRP, inG, gStats, gWeeks, calAt, calHTML, CAL, filterText, choose, sessionHooks, startCustom, startGCustom, startExamQuiz, startSpot, startDaily, startDue, startSprint, contPlan, customHTML, gCustomHTML, examHTML, spotHTML, cardInner, resetFilters, buildMyPool, qcfg, spcfg, xcfg, GCFG, getQS: () => QS, clearQS: () => { QS = null; }, state };\n  initSync();\n");
 
 const el = new Proxy(function () {}, { get: (t, p) => p === "textContent" ? dataTxt : p === "value" ? "" : p === "dataset" ? {} : el, set: () => true, apply: () => el });
 global.document = { getElementById: () => ({ textContent: dataTxt }), querySelector: () => el, querySelectorAll: () => [], addEventListener() {}, visibilityState: "visible" };
@@ -18,6 +18,7 @@ global.history = { replaceState() {} };
 global.localStorage = { getItem: () => null, setItem() {} };
 eval(js);
 const T = globalThis.__T;
+T.setUp({ every: "all" });  // the whole course, for the checks on what is in it
 
 let failures = 0;
 const fail = msg => { failures++; console.log("FAIL " + msg); };
@@ -136,6 +137,7 @@ ok(T.mine(numItem.id).length === 1 && fake.learned && fake.learned.kind === "num
 T.setAcc({});
 
 // 9. Daily 10 and the sprint only use weeks already reached (Year 1, and Year 2 from each week's Monday)
+T.setUp({});  // the calendar
 const today = new Date(), reached = w => (w.year !== "y2" && !w.link) || !w.date || new Date(w.date + "T00:00:00") <= today;
 const futureOnly = T.POOL.filter(it => it.weeks.length && it.weeks.every(id => !reached(T.weeksById[id])));
 const pastAny = T.POOL.filter(it => it.weeks.some(id => reached(T.weeksById[id])));
@@ -146,9 +148,10 @@ console.log("     " + T.reachedNote());
   const RealDate = Date;
   global.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super("2026-10-12T09:00:00"); } static now() { return new RealDate("2026-10-12T09:00:00").getTime(); } };
   const w207 = T.POOL.find(it => it.weeks.length === 1 && it.weeks[0] === "y2-207"), w208 = T.POOL.find(it => it.weeks.length === 1 && it.weeks[0] === "y2-208");
-  ok(T.covered(w207) && !T.covered(w208) && /up to week 207/.test(T.reachedNote()), "on Monday 12 Oct, week 207 joins and week 208 is still left out");
+  ok(T.covered(w207) && !T.covered(w208) && T.upName("auto") === "week 207" && /^Week 208 joins on Monday,? 19 Oct\.$/.test(T.reachedNote()), "on Monday 12 Oct, week 207 joins and week 208 is still left out");
   global.Date = RealDate;
 }
+T.setUp({ every: "all" });
 
 // 10. Custom anatomy quiz: every anatomy week sits in exactly one body region, and the pools only hold anatomy questions.
 const anatWeeks = T.DATA.anat.map(w => w.id), anatItems = T.POOL.filter(it => it.gw.anat.length);
@@ -825,6 +828,57 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
   ok(T.cardInner({ it, q: T.inst(it, {}), placed: [], log: [] }, T.inst(it, {})).includes(">Year 2</b> · High yield<"), "a question shows its year and yield");
   T.POOL.forEach((x, i) => { x.yld = was[i]; }); T.setSrs(srs); T.clearQS();
   document.querySelector = query;
+}
+
+// How far each quiz goes: later weeks stay out, and every quiz type has its own limit.
+{
+  const wks = it => it.weeks.length ? it.weeks : it.slo ? [T.itWeeks(it)[0]] : [], num = id => parseInt(T.weeksById[id].num, 10), L = [1, 2, 3], fams = ["sa", "num", "list", "lad"], same = (a, b) => a.length === b.length && new Set(a.concat(b)).size === a.length;
+  const srs = T.getSrs(), odd = T.POOL.filter(it => (it.sp || it.qf || it.sg) && !(T.itWeeks(it).length === 1 && T.weeksById[T.itWeeks(it)[0]] && T.weeksById[T.itWeeks(it)[0]].num));
+  ok(!odd.length, `every spotter, quick-fire and sign question has a teaching week${odd.length ? ": not " + odd.length + ", such as " + odd[0].id : ""}`);
+  T.setSrs(Object.fromEntries(T.POOL.map(it => [it.id, [1, T.dayNum() - 1, 1, 1, 0, 0]])));  // everything is due
+  T.qcfg.levels = L; T.qcfg.yld = [3, 2, 1];
+  const sp = { regs: [], yr: "all", ask: "all", on: "all", status: [], mix: 50 }, G = { scope: "all", fams, levels: L };
+  const P = {
+    main: () => T.sprintPool(), custom: () => T.poolFor({ scope: "all", fams: fams.concat("drug"), levels: L }), due: () => T.dueItems(null), med: () => T.poolForG("med", G), icm: () => T.poolForG("icm", G), iexam: () => T.examPool({ exams: T.EXAMS.map(e => e.id), fams, levels: L }),
+    signs: () => T.sgPool({ secs: [], ask: "all", yr: "all", status: [] }), anat: () => T.poolForG("anat", G), spot: () => T.spPool(sp), quick: () => T.qkPool({ tops: [], yr: "all", status: [] }), drugs: () => T.poolForG("drugs", { ...G, fams: ["drug"] })
+  };
+  ok(T.UPTO.map(x => x[0]).sort().join() === Object.keys(P).sort().join(), "there is a limit for each of the 11 quiz types");
+  const whole = {}, left = {}, bad = []; T.setUp({ every: "all" }); for (const k in P) whole[k] = P[k]();
+  const byDate = id => { const w = T.weeksById[id]; return (w.year !== "y2" && !w.link) || !w.date || new Date(w.date + "T00:00:00") <= new Date(); };
+  const rules = { auto: byDate, y1: id => num(id) < 200, "y2-205": id => num(id) <= 205, "y2-230": id => num(id) <= 230, "y1-114": id => num(id) <= 114 };
+  for (const [v, rule] of Object.entries(rules)) {
+    T.setUp({ every: v }); const all = Object.fromEntries(Object.keys(P).map(k => [k, P[k]()]));
+    for (const k in P) { const want = whole[k].filter(it => !wks(it).length || wks(it).some(rule)); if (!same(all[k], want)) bad.push(`${k} up to ${v}: ${all[k].length}, not ${want.length}`); if (v === "auto") left[k] = whole[k].length - want.length; if (v !== "y2-230" && v !== "auto" && !all[k].length) bad.push(`${k} up to ${v} is empty`); }
+    T.setUp(Object.fromEntries([["every", "all"]])); for (const k in P) { T.setUp({ every: "all", [k]: v }); if (!same(P[k](), all[k])) bad.push(`${k} set on its own to ${v}`); const o = Object.keys(P).find(x => x !== k && x !== "main"); if (P[o]().length !== whole[o].length) bad.push(`${k}'s limit changes ${o}`); }
+  }
+  ok(!bad.length, `each quiz type keeps to its own limit, on the calendar, at Year 1 and at weeks 114, 205 and 230${bad.length ? ": " + bad.slice(0, 4).join("; ") : ""}`);
+  console.log("     left out on the calendar today: " + Object.entries(left).map(([k, n]) => `${k} ${n}`).join(", "));
+  // A type with no limit of its own follows "every"; a week that no longer exists is ignored.
+  T.setUp({ every: "y2-205", spot: "y2-999" }); ok(T.upOf("spot") === "y2-205" && T.upOf("drugs") === "y2-205", "a type without its own limit follows the one for every quiz"); T.setUp({}); ok(T.upOf("spot") === "auto" && T.upOf("every") === "auto", "to begin with, everything follows the calendar");
+  // Rounds that start keep to it, whatever is started.
+  const query = document.querySelector; document.querySelector = q => q.startsWith(".spfig") ? null : el; T.setUp({ every: "y2-205" });
+  const early = it => !wks(it).length || wks(it).some(rules["y2-205"]), go = f => { T.clearQS(); f(); return T.getQS(); }, all = q => [q.cur && q.cur.it, ...q.items, ...q.queue].filter(Boolean);
+  T.xcfg.exams = ["knee", "cn", "cvs"];
+  const runs = { "Daily 10": () => T.startDaily(), sprint: () => T.startSprint(), "Build a quiz": () => T.startCustom(), Review: () => T.startDue("all"), Shaky: () => T.startShaky(), Spotter: () => T.startSpot({ ...sp, n: "all", how: "practice" }), "Quick-fire": () => T.startQuick({ tops: [], yr: "all", status: [], n: "all" }), Signs: () => T.startSigns({ secs: [], ask: "all", yr: "all", status: [], n: "all" }), Examinations: () => T.startExamQuiz() };
+  for (const g of ["med", "icm", "anat", "drugs"]) { runs[g + " Daily 10"] = () => T.startGDaily(g); runs[g + " builder"] = () => T.startGCustom(g); runs[g + " review"] = () => T.startGDue(g, "all"); }
+  T.setSrs(Object.fromEntries(T.POOL.map(it => [it.id, [0, T.dayNum() - 1, 3, 0, 0, 0]])));
+  const late = Object.entries(runs).filter(([, f]) => { const q = go(f); return !q || !all(q).length || !all(q).every(early); }).map(x => x[0]);
+  ok(!late.length, `no round has a question from a later week (${Object.keys(runs).length} ways to start one)${late.length ? ": " + late.join(", ") : ""}`);
+  const mdl = Object.keys(T.MDL).flatMap(id => T.modelItems(T.MDL[id], "all")); ok(mdl.length > 100 && mdl.every(early), "nor does going through one model");
+  T.setSrs({}); ok(T.contPlan(20).items.length && T.contPlan(20).items.every(early), "nor does Continue learning"); ok(T.recentWeeks().join() === "y2-203,y2-204,y2-205" && T.quizWeek().id === "y2-205", "the recent weeks stop at the limit"); T.setUp({ main: "y1" }); ok(T.quizWeek().id === "y1-147", "with Year 1 only, that's the end of Year 1"); T.setUp({ every: "y2-205" });
+  ok(all(go(() => T.startWeekQuiz("y2-230"))).some(it => !early(it)) && all(go(() => T.startSigns({ id: Object.values(T.SGN).find(s => num(T.itWeeks(s.its[0])[0]) > 205).id }))).length > 0, "a later week or sign you pick yourself is still asked");
+  // The pages: each has its own setting, says how much is left out, and doesn't offer later weeks.
+  const pages = { custom: T.customHTML, med: () => T.gCustomHTML("med"), icm: () => T.gCustomHTML("icm"), anat: () => T.gCustomHTML("anat"), drugs: () => T.gCustomHTML("drugs"), iexam: T.examHTML, spot: T.spotHTML, quick: T.quickHTML, signs: T.signsHub, main: T.sprintHTML, due: () => T.dueHTML(null) };
+  const hubs = { med: () => T.gHTML("med"), icm: () => T.gHTML("icm"), anat: () => T.gHTML("anat"), drugs: () => T.gHTML("drugs"), spot: T.modelsHTML };
+  const one = (k, h) => (h.match(/data-upto="/g) || []).length === 1 && h.includes(`data-upto="${k}"`) && /<option value="" selected>Same as every quiz \(week 205\)/.test(h) && (k === "due" || /Leaves out [\d,]+ questions? from later weeks\./.test(h));
+  const off = [...Object.entries(pages), ...Object.entries(hubs)].filter(([k, f]) => !one(k, f())).map(x => x[0]); ok(!off.length, `every quiz page has its own “Up to” (${Object.keys(pages).length + Object.keys(hubs).length} pages)${off.length ? ": not " + off.join(", ") : ""}`);
+  const keep = JSON.stringify([T.qcfg, T.GCFG]); T.qcfg.scope = T.GCFG.anat.scope = T.GCFG.med.scope = T.GCFG.icm.scope = "weeks"; T.qcfg.weeks = ["y2-204", "y2-230"]; T.GCFG.med.weeks = ["y2-204", "y2-230"]; T.state.year = "quiz";
+  const picks = h => [...h.matchAll(/(?:data-qweek|data-gk="week" data-gv)="([^"]+)"/g)].map(m => m[1]), seen = [T.customHTML(), ...["med", "anat", "icm"].map(g => T.gCustomHTML(g))].flatMap(picks);
+  ok(seen.length > 10 && seen.every(id => T.weekReached(T.weeksById[id])) && /in 1 week</.test(T.customHTML()) && /in 1 week</.test(T.gCustomHTML("med")), "later weeks aren't offered, and one picked before doesn't count");
+  { const [q, g] = JSON.parse(keep); Object.assign(T.qcfg, q); for (const k in g) Object.assign(T.GCFG[k], g[k]); }
+  T.setUp({ every: "y2-205", spot: "all", drugs: "y2-205", quick: "y1" }); const f = T.upFold();
+  ok((f.match(/data-upto=/g) || []).length === 12 && /Up to week 205, 2 differ</.test(f) && /id="up-same"/.test(f), "Quiz home lists every limit and says how many differ"); T.setUp({}); ok(!/differs?<|up-same/.test(T.upFold()) && T.homeHTML().includes('id="upfold"'), "and nothing extra when they're all the same");
+  T.setSrs(srs); T.clearQS(); document.querySelector = query;
 }
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nall checks passed");

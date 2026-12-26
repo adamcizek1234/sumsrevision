@@ -67,6 +67,7 @@ const run = async () => {
   click('[data-spto="in"]'); await sleep(800); ok(vb(".spfig .spsvg")[2] < L1[2] * .8 && seen(), "and plus zooms in further, like the models"); click('[data-spto="whole"]'); await sleep(800); ok(Math.abs(vb(".spfig .spsvg")[2] - L0[2]) < 1, "and Whole goes back");
   // Order questions: tap the steps into place.
   E.goMode("spotorder"); await sleep(80); ok(on('[data-spask="order"]') && document.querySelectorAll("[data-spok]").length === 6, "Put in order opens the spotter with its own choices");
+  { const u = $1('[data-upto="spot"]'); u.value = "all"; u.dispatchEvent(new Event("change", { bubbles: true })); await sleep(50); }  // the whole course, so there are enough stations
   click('[data-sppics="all"]'); click('[data-spok="art"]'); await sleep(50); click("#sp-start"); await sleep(150);
   const tap = i => click(`[data-step="${i}"]`), Q = E.QS(); c = Q.cur;
   ok(c.q.kind === "order" && c.it.ok === "art" && !!$1(".spfig .sptip") && $1("#q-check").disabled && !$1("#view").textContent.includes("Pinned structure"), "an order station shows its picture and the mixed-up steps");

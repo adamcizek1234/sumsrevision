@@ -59,6 +59,21 @@ click("#go-home"); ok(!part() && $("#subtabs").hidden, "the home page belongs to
 click("#yr-med"); click('[data-sub="med:y2"]'); click("#yr-anat"); click("#nav-back"); await sleep(50); ok(part() === "med" && sub() === "Year 2", "Back returns to the section you came from");
 $("#q").value = "asthma"; $("#q").dispatchEvent(new Event("input", { bubbles: true })); await sleep(400); ok(!part() && $("#subtabs").hidden, "search results belong to no section");
 $("#q").value = ""; $("#q").dispatchEvent(new Event("input", { bubbles: true })); await sleep(400); ok(part() === "med", "clearing the search lights the section again");
+// How far each quiz goes: one setting for every quiz on Quiz home, and each quiz page can have its own.
+{ const pick = (k, v) => { const e = $(`[data-upto="${k}"]`); e.focus(); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); }, val = k => $(`[data-upto="${k}"]`).value, note = () => ($("#c-upto") || {}).textContent || "", from = () => +(($(".startbar .count") || {}).textContent || "").replace(/[^\d]/g, ""), label = k => { const e = $(`[data-upto="${k}"]`); return e.options[e.selectedIndex].textContent; };
+  const saved = () => JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => /upto$/.test(k))));
+  E.goMode("home"); await sleep(50); ok(val("every") === "auto" && $$("#upfold [data-upto]").length === 12 && !$("#upfold").open && /^(Up to week \d+|Year 1 only)$/.test($("#upfold .fnow").textContent), `Quiz home says how far quizzes go (${$("#upfold .fnow").textContent})`);
+  $("#upfold").open = true; pick("every", "y2-208"); await sleep(50); ok($("#upfold").open && $("#upfold .fnow").textContent === "Up to week 208" && label("spot") === "Same as every quiz (week 208)" && document.activeElement === $('[data-upto="every"]'), "changing it for every quiz changes them all, and the list stays open");
+  pick("spot", "y1"); await sleep(50); ok($("#upfold .fnow").textContent === "Up to week 208, 1 differs" && saved().spot === "y1" && saved().every === "y2-208", "one quiz can be set differently, and both are saved");
+  E.goMode("spot"); E.spcfg().ask = "all"; E.goMode("spotmix"); await sleep(50); ok(val("spot") === "y1" && /^Leaves out [\d,]+ questions from later weeks\.$/.test(note()) && /Year 1/.test($("#sp-mixn").textContent), "the spotter has its own setting on its page: " + note());
+  const a = from(); pick("spot", "all"); await sleep(50); ok(from() > a && note() === "", "the whole course leaves nothing out");
+  E.goMode("spotone"); await sleep(50); pick("spot", "y1"); await sleep(50); ok(/of \d+ pins/.test($("#view").textContent) && $$(".mdl").length > 2, "one model at a time says how many of its pins are in");
+  E.goMode("custom"); await sleep(50); ok(label("custom") === "Same as every quiz (week 208)", "Build a quiz still follows every quiz"); click('[data-qscope="search"]'); await sleep(30);
+  const b = $("#q-term"); b.value = "melanoma"; b.dispatchEvent(new Event("input", { bubbles: true })); await late(1200); ok(/^Leaves out \d+ questions? from later weeks\.$/.test(note()), "a search says what it leaves out as you type: " + note());
+  pick("custom", "all"); await sleep(50); ok(from() > 20 && note() === "", "and finds them once the limit is lifted"); click('[data-qscope="all"]');
+  click("#yr-icm"); click('[data-sub="icm:signs"]'); await sleep(50); const n = from(); pick("signs", "y1"); await sleep(50); ok(val("signs") === "y1" && from() < n && E.state.year === "signs", "clinical signs too, without leaving the page");
+  E.goMode("home"); await sleep(50); $("#upfold").open = true; click("#up-same"); await sleep(50); ok($("#upfold").open && $("#upfold .fnow").textContent === "Up to week 208" && !$("#up-same") && val("spot") === "", "they can all be put back to the same"); pick("every", "auto"); await sleep(50); }
+
 };
 await Promise.race([run().catch(e => out.push("ERROR " + e)), late(55000).then(() => out.push("timeout after the last line"))]);
 return out.join("\n");

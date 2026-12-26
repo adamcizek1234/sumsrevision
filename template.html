@@ -463,7 +463,13 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .spclock { color: var(--ink); font-weight: 600; } .spclock.low { color: var(--bad); }
 .spmix { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; max-width: 480px; font-size: .9375rem; }
 .spmix b { display: inline-block; min-width: 2.75em; font-weight: 500; font-variant-numeric: tabular-nums; }
-.spmixn { margin: 4px 0 0; font-size: .875rem; color: var(--muted); }
+.spmixn { margin: 4px 0 0; font-size: .875rem; color: var(--muted); } .spmixn:empty { display: none; }
+.upsel { -webkit-appearance: none; appearance: none; font: inherit; font-size: .9375rem; color: var(--ink); height: 40px; width: 100%; max-width: 26rem; padding: 0 36px 0 12px; border: 0; border-radius: 10px; text-overflow: ellipsis; cursor: pointer;
+  background: var(--fill); }
+.upwrap { position: relative; display: block; max-width: 26rem; } .upwrap::after { content: ""; position: absolute; right: 12px; top: 13px; width: 14px; height: 14px; background: var(--muted); -webkit-mask: var(--chev) center/contain no-repeat; mask: var(--chev) center/contain no-repeat; transform: rotate(90deg); pointer-events: none; }
+.upbox { padding: 0 16px 16px 44px; display: grid; gap: 8px; } .upbox .lvhint { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--muted); max-width: 62ch; } .upbox .linkbtn { justify-self: start; min-height: 32px; }
+.uptit { white-space: nowrap; } #upfold .fnow { text-align: right; }
+.uprow { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 4px 16px; align-items: center; font-size: .9375rem; } .uprow b { font-weight: 600; } .uphub .brow { padding-block: 16px; }
 #sp-mix { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 40px; margin: 0; background: transparent; cursor: pointer; --at: calc(12px + (100% - 24px) * var(--p) / 100); }
 #sp-mix::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--at), var(--band) var(--at)); }
 #sp-mix::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--at), var(--band) var(--at)); }
@@ -1043,6 +1049,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   .bpick { padding: 0 16px 12px; }
   .bftog { grid-template-columns: auto minmax(0, 1fr) 14px; gap: 12px; padding: 8px; }
   .bfbody .brow { padding: 8px 16px; } .breset { margin-left: 8px; }
+  .upbox { padding-left: 16px; } .uprow { grid-template-columns: minmax(0, 1fr); padding: 4px 0; } .upsel { height: 44px; font-size: 1rem; } .upwrap { max-width: none; } .upsel { max-width: none; } .upwrap::after { top: 15px; }
   .spmix { grid-template-columns: 1fr auto; gap: 0 12px; max-width: none; } .spmix input { grid-row: 2; grid-column: 1 / -1; } .spmix span:last-child b { min-width: 0; }
   .bld .seg { display: flex; flex-wrap: nowrap; } .bld .seg button { flex: 1 1 auto; min-height: 40px; padding: 4px; font-size: .875rem; }
   .startbar { flex-wrap: nowrap; } .startbar .btn { flex: none; } .startbar .count { line-height: 1.3; }
@@ -2554,7 +2561,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     : a !== "order" && (cfg.names === "only" ? it.nm : cfg.names === "on" || !it.nm) && (cfg.set === "rd" ? it.set > 0 : cfg.set !== "app" || it.set !== 1); };
   // The real spotter pins the lab models, so that is all a round covers unless everything is asked for.
   const spOn = (cfg, it) => cfg.on !== "lab" || it.onm > 0;
-  const spAll = cfg => POOL.filter(it => it.sp && spOn(cfg, it) && inYield(cfg, it) && !isSnoozed(it) && (!cfg.regs.length || cfg.regs.includes(it.reg)) && spYr(cfg, it) && spAsk(cfg, it) && spPics(cfg, it));
+  const spAll = (cfg, inR = inReach("spot")) => POOL.filter(it => it.sp && inR(it) && spOn(cfg, it) && inYield(cfg, it) && !isSnoozed(it) && (!cfg.regs.length || cfg.regs.includes(it.reg)) && spYr(cfg, it) && spAsk(cfg, it) && spPics(cfg, it));
   const spPool = cfg => { const st = statusPick(cfg), all = spAll(cfg); return st.length ? all.filter(it => st.includes(statusOf(it))) : all; };
   // There are far fewer ordering questions than written ones, so a mixed round saves them one place in five.
   function spPicked(cfg) {
@@ -2622,7 +2629,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const MASK = [["one", "One question a pin"], ["name", "Name each pin"], ["all", "Every question"]];
   // ask: one = a question on each pin, about the name only if there is nothing else; name = just the name; all = the name, then the rest.
   const modelItems = (m, ask) => {
-    const of = its => { its = (its || []).filter(it => !isSnoozed(it)); const nm = its.filter(it => it.nm).slice(0, 1), rest = its.filter(it => !it.nm), w = rest.filter(it => it.t !== "order"); return ask === "name" ? nm : ask === "all" ? nm.concat(shuffle(rest)) : choose(w.length ? w : its, 1); };
+    const inR = inReach("spot"), of = its => { its = (its || []).filter(it => !isSnoozed(it) && inR(it)); const nm = its.filter(it => it.nm).slice(0, 1), rest = its.filter(it => !it.nm), w = rest.filter(it => it.t !== "order"); return ask === "name" ? nm : ask === "all" ? nm.concat(shuffle(rest)) : choose(w.length ? w : its, 1); };
     return m.views.flatMap(v => shuffle((PINS_OF[v] || []).slice())).concat(m.extra).flatMap(n => of(PIN_IT[n])).concat([...new Set(m.none)].flatMap(s => of(NO_PIC[s])));
   };
   function startModel(id, ask = spcfg.mask) {
@@ -2632,15 +2639,18 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const pinRight = n => (PIN_IT[n] || []).some(it => srs[it.id] && srs[it.id][0] > 0);
   function modelsHTML() {
     const cfg = spcfg, note = state.qnote; state.qnote = "";
-    const card = m => { const ok = m.pins.filter(pinRight).length, n = m.pins.length, v = SP.views[m.cover || m.views[0]];
-      return `<button class="mdl" data-spmdl="${m.id}"><img src="${spSrc(v[4])}" alt="" width="${v[2]}" height="${v[3]}" loading="lazy" decoding="async"><span class="mdn">${esc(m.name)}${mdlLab(m) ? ` <small>${esc(m.no)}</small>` : ""}</span><span class="mdm">${mdlLab(m) ? (m.views.length ? `${plural(m.views.length, "photo")}, ` : "No photos yet, ") : ""}${plural(n, "pin")}${m.own.length && m.extra.length ? ` (${m.extra.length} on stand-ins)` : ""}</span>${ok ? `<span class="mdp"><span class="pbar thin" aria-hidden="true"><i class="b-ok" style="width:${(ok / n * 100).toFixed(1)}%"></i></span><span>${ok} right</span></span>` : ""}</button>`; };
-    const all = Object.values(MDL).filter(m => m.reg === cfg.mreg && m.pins.length), sec = (title, ms) => ms.length ? `<section class="mdls"><h3>${title}</h3><div class="mdgrid">${ms.map(card).join("")}</div></section>` : "";
+    const regQs = [...new Set(Object.values(MDL).filter(m => m.reg === cfg.mreg).flatMap(m => m.pins.flatMap(n => PIN_IT[n] || []).concat(m.none.flatMap(w => NO_PIC[w] || []))))];
+    const inR = inReach("spot"), asks = its => (its || []).some(inR), left = m => m.pins.filter(n => asks(PIN_IT[n]));
+    const card = m => { const pins = left(m), ok = pins.filter(pinRight).length, n = pins.length, own = m.own.filter(x => pins.includes(x)).length, v = SP.views[m.cover || m.views[0]];
+      return `<button class="mdl" data-spmdl="${m.id}"><img src="${spSrc(v[4])}" alt="" width="${v[2]}" height="${v[3]}" loading="lazy" decoding="async"><span class="mdn">${esc(m.name)}${mdlLab(m) ? ` <small>${esc(m.no)}</small>` : ""}</span><span class="mdm">${mdlLab(m) ? (m.views.length ? `${plural(m.views.length, "photo")}, ` : "No photos yet, ") : ""}${n < m.pins.length ? `${n} of ${plural(m.pins.length, "pin")}` : plural(n, "pin")}${own && n > own ? ` (${n - own} on stand-ins)` : ""}</span>${ok ? `<span class="mdp"><span class="pbar thin" aria-hidden="true"><i class="b-ok" style="width:${(ok / n * 100).toFixed(1)}%"></i></span><span>${ok} right</span></span>` : ""}</button>`; };
+    const all = Object.values(MDL).filter(m => m.reg === cfg.mreg && left(m).length), sec = (title, ms) => ms.length ? `<section class="mdls"><h3>${title}</h3><div class="mdgrid">${ms.map(card).join("")}</div></section>` : "";
     return `<div class="qz"><header class="week-head"><h2>Anatomy spotter</h2>
       <div class="meta"><span>Pick one model and go through every pin on it</span></div></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
       <section class="bld" aria-label="Model settings">
         ${bRow("Region", bChips(v => `data-spmreg="${v}"`, v => v === cfg.mreg, SP.regs, "Region"))}
         ${bRow("Ask", bSeg(v => `data-spmask="${v}"`, cfg.mask, MASK, "What to ask"))}
+        ${upRow("spot", laterN(() => regQs.filter(inReach("spot")).length))}
         <p class="bnote">${{ one: "One question on every pin, a different one each time you come back.", name: "Type the name of every structure that has a pin.", all: "The name of each structure, then everything else about it." }[cfg.mask]} Leave part way and you can carry on from Quiz home.</p>
         <p class="bnote">A number the photos don’t show gets a stand-in: a 3D picture, or a photo of another lab model. A few that nothing shows clearly are asked in words at the end.</p>
       </section>
@@ -2660,6 +2670,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         ${(SP.ord || []).length ? bRow("Answers", bSeg(v => `data-spask="${v}"`, cfg.ask, [["all", "Both"], ["write", "Written"], ["order", "Put in order"]], "How you answer")) : ""}
         ${ord ? bRow("Orders of", bChips(v => `data-spok="${v}"`, v => cfg.oks.includes(v), SP.okinds, "What to put in order")) : ""}
         ${bRow("Structures", bSeg(v => `data-spon="${v}"`, cfg.on, [["lab", "On the lab models"], ["all", "Everything"]], "Which structures"))}
+        ${upRow("spot", laterN(() => spPool(cfg).length))}
         ${yieldRow()}
         ${bRow("Stations", bSeg(v => `data-spn="${v}"`, cfg.n, N_OPTS, "How many stations"))}
         ${bRow("Year mix", `<div class="spmix"><span>Year 1 <b>${cfg.mix}%</b></span><input type="range" id="sp-mix" data-spmix min="0" max="100" step="5" value="${cfg.mix}" style="--p:${cfg.mix}" aria-label="Share of stations from Year 1" aria-valuetext="${spMixSay(cfg.mix)}"><span>Year 2 <b>${100 - cfg.mix}%</b></span></div><p class="spmixn" id="sp-mixn">${spMixText(cfg, pool)}</p>`)}
@@ -2719,7 +2730,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       hint: { text: it.roots ? (n === 1 ? `One ${ROOT_KIND[it.acc[1]]} root.` : `${n} roots, from ${it.acc.slice(1).match(/^[CTLS]\d+/)[0]} down.`) : starts(it.model) + (n > 1 ? ` It needs ${n} parts.` : "") } };
   }
   let qkcfg = Object.assign({ tops: [], yr: "all", n: 20, how: "fire", status: [] }, store.get("qkcfg", {}));
-  const qkAll = cfg => POOL.filter(it => it.qf && !isSnoozed(it) && (!cfg.tops.length || cfg.tops.includes(it.top)) && (cfg.yr === "all" || it.lvl === +cfg.yr));
+  const qkAll = (cfg, inR = inReach("quick")) => POOL.filter(it => it.qf && inR(it) && !isSnoozed(it) && (!cfg.tops.length || cfg.tops.includes(it.top)) && (cfg.yr === "all" || it.lvl === +cfg.yr));
   const qkPool = cfg => { const st = statusPick(cfg), all = qkAll(cfg); return st.length ? all.filter(it => st.includes(statusOf(it))) : all; };
   function startQuick(cfg = qkcfg) {
     const c = { ...cfg, tops: cfg.tops.slice(), status: (cfg.status || []).slice() }, race = c.how === "race", one = c.tops.length === 1 ? ": " + lc1(c.tops[0].slice(c.tops[0].indexOf(":") + 1)) : "";
@@ -2728,17 +2739,18 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const yrSeg = (attr, cur) => bSeg(v => `${attr}="${v}"`, cur, [["all", "Both"], ["1", "Year 1"], ["2", "Year 2"]], "Year");
   function quickHTML() {
     const cfg = qkcfg, all = qkAll(cfg), pool = qkPool(cfg), race = cfg.how === "race", n = cfg.n === "all" ? pool.length : Math.min(+cfg.n, pool.length), note = state.qnote; state.qnote = "";
-    const st = statusPick(cfg), best = store.get("qkbest", 0), count = {}; for (const it of POOL) if (it.qf && (cfg.yr === "all" || it.lvl === +cfg.yr)) count[it.top] = (count[it.top] || 0) + 1;
+    const st = statusPick(cfg), best = store.get("qkbest", 0), inR = inReach("quick"), count = {}; for (const it of POOL) if (it.qf && inR(it) && (cfg.yr === "all" || it.lvl === +cfg.yr)) count[it.top] = (count[it.top] || 0) + 1;
     return `<div class="qz"><header class="week-head"><h2>Nerve quick-fire</h2>
       <div class="meta"><span>Cranial and spinal nerves: roots, exits, what they do and what’s lost. Type it, press Enter, next one.</span></div>
       <div class="prows">${prog("row", "qqf:all", "Questions")}</div></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
       <section class="bld" aria-label="Quick-fire settings">
+        ${upRow("quick", laterN(() => qkPool(cfg).length))}
         ${bRow("Year", yrSeg("data-qkyr", cfg.yr))}
         ${bRow("Mode", bSeg(v => `data-qkhow="${v}"`, cfg.how, [["fire", "Quick-fire"], ["race", "Against the clock"]], "Mode"))}
         ${race ? "" : bRow("Questions", bSeg(v => `data-qkn="${v}"`, cfg.n, N_OPTS, "How many questions"))}
         <p class="bnote">${race ? `As many as you can in 60 seconds.${best ? ` Your best is ${best}.` : ""}` : "Right answers go straight to the next question. Wrong ones stop to show the answer, then come back later in the round."}</p>
-        ${bRow("Cover", `<span class="lvhint">${cfg.tops.length ? `${plural(cfg.tops.length, "topic")} picked` : "Every topic, or pick some"}</span>`)}
+        ${bRow("Cover", `<span class="lvhint">${cfg.tops.some(k => count[k]) ? `${plural(cfg.tops.filter(k => count[k]).length, "topic")} picked` : "Every topic, or pick some"}</span>`)}
         <div class="bpick">${QF.secs.map(([id, title, tops], i) => { const ks = tops.map(t => `${id}:${t}`).filter(k => count[k]); return ks.length ? bGroup({ key: "qk-" + id, open: i < 1, title, n: ks.length, picked: ks.filter(k => cfg.tops.includes(k)).length, all: `data-qkall="${id}"`, none: `data-qknone="${id}"`, items: ks.map(k => bPick(`data-qktop="${esc(k)}"`, cfg.tops.includes(k), k.slice(id.length + 1), count[k])).join("") }) : ""; }).join("")}</div>
         ${bFilters(st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())).replace(/^./, x => x.toUpperCase()) : "", [["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-qkstat="${id}"`)]], "quick")}
       </section>
@@ -2781,7 +2793,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       hint: { text: it.sk === "c" ? (s.causes.length > 1 ? `${s.causes.length} are listed, starting with ${s.causes.map(c => letter(c[0])).join(", ")}.` : starts(it.model)) : it.sk === "n" && !giveaway ? s.sig : starts(it.model) } };
   }
   let sgcfg = Object.assign({ secs: [], ask: "all", yr: "all", n: 20, status: [] }, store.get("sgcfg", {}));
-  const sgAll = cfg => POOL.filter(it => it.sg && !isSnoozed(it) && (cfg.id ? it.sg.id === cfg.id : (!cfg.secs.length || cfg.secs.includes(it.sg.sec)) && (cfg.yr === "all" || it.lvl === +cfg.yr) && (cfg.ask === "all" || (cfg.ask === "n") === (it.sk === "n"))));
+  const sgAll = (cfg, inR = inReach(cfg.id ? "" : "signs")) => POOL.filter(it => it.sg && (cfg.id || inR(it)) && !isSnoozed(it) && (cfg.id ? it.sg.id === cfg.id : (!cfg.secs.length || cfg.secs.includes(it.sg.sec)) && (cfg.yr === "all" || it.lvl === +cfg.yr) && (cfg.ask === "all" || (cfg.ask === "n") === (it.sk === "n"))));
   const sgPool = cfg => { const st = cfg.id ? [] : statusPick(cfg), all = sgAll(cfg); return st.length ? all.filter(it => st.includes(statusOf(it))) : all; };
   function startSigns(cfg = sgcfg) {
     const c = { ...cfg, secs: (cfg.secs || []).slice(), status: (cfg.status || []).slice() }, pool = sgPool(c), one = c.id ? SGN[c.id].name : c.secs.length === 1 ? SGS[c.secs[0]] : "";
@@ -2801,7 +2813,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function renderSigns() {
     const sec = SGS[state.sgsec] ? state.sgsec : "", done = () => { $("#main").scrollTop = 0; if (window.innerWidth <= 860) window.scrollTo(0, 0); logView(); };
     if (!sec) { $("#view").innerHTML = signsHub(); return done(); }
-    const list = sgOf(sec), n = list.reduce((a, s) => a + s.its.length, 0);
+    const list = sgOf(sec), n = sgAll({ secs: [sec], ask: "all", yr: "all" }).length;
     $("#view").innerHTML = `
       <header class="week-head">
         ${histBackLink({ v: "signs", sec }, ["quiz", "search", "signs", "week"])}
@@ -2831,6 +2843,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         ${bRow("Picture quiz", `<span class="lvhint">${cfg.secs.length ? `${plural(cfg.secs.length, "area")} picked` : "Every area, or pick some"}</span>`)}
         <div class="bpick">${bPicks(SG.secs.map(([id, t]) => bPick(`data-sgs="${id}"`, cfg.secs.includes(id), t)).join(""))}</div>
         ${bRow("Ask", bSeg(v => `data-sgask="${v}"`, cfg.ask, [["all", "Everything"], ["n", "Name the sign"], ["x", "Causes and more"]], "What to ask"))}
+        ${upRow("signs", laterN(() => sgPool(cfg).length))}
         ${bRow("Year", yrSeg("data-sgyr", cfg.yr))}
         ${bRow("Questions", bSeg(v => `data-sgn="${v}"`, cfg.n, N_OPTS, "How many questions"))}
         ${bFilters(st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())).replace(/^./, x => x.toUpperCase()) : "", [["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-sgstat="${id}"`)]], "signs")}
@@ -3603,8 +3616,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return shuffle(out);
   }
   function stats() {
-    const T = dayNum(); let seen = 0, right = 0, due = 0, mastered = 0;
-    for (const id in srs) { const it = ITEM[id]; if (!it) continue; const e = srs[id]; seen += e[2]; right += e[3]; if (e[1] <= T && inLevel(it)) due++; if (e[0] >= 4) mastered++; }
+    const T = dayNum(), inR = inReach("due"); let seen = 0, right = 0, due = 0, mastered = 0;
+    for (const id in srs) { const it = ITEM[id]; if (!it) continue; const e = srs[id]; seen += e[2]; right += e[3]; if (e[1] <= T && inLevel(it) && inR(it)) due++; if (e[0] >= 4) mastered++; }
     const d = meta.daily;
     return { seen, right, due, mastered, streak: d.last >= T - 1 ? d.streak : 0, doneToday: d.last === T };
   }
@@ -3614,20 +3627,63 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     for (const k in agg) if (agg[k][0] >= 2 && agg[k][1] / agg[k][0] < 0.6) set.add(k);
     return set;
   }
-  // Teaching weeks reached so far: all of Year 1, and each Year 2 week from its Monday. Checked against today's date each
-  // time, so new weeks join Daily 10, "10 more" and the sprint on their own. A drug question counts once any linked week does.
-  const weekReached = w => !!w && ((w.year !== "y2" && !w.link) || !w.date || new Date(w.date + "T00:00:00") <= new Date());
-  const covered = it => !it.weeks.length || it.weeks.some(id => weekReached(weeksById[id]));
-  function reachedNote() {
-    const ws = DATA.y2.filter(weekReached), last = ws[ws.length - 1], next = DATA.y2.find(w => !weekReached(w));
-    const nextTxt = next && next.date ? ` Week ${next.num} joins on ${new Date(next.date + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })}.` : "";
-    return last ? `Covers Year 1 and Year 2 up to week ${last.num}.${nextTxt}` : `Covers Year 1 only for now.${nextTxt}`;
+  /* ----- How far each quiz goes: questions from later weeks stay out ----- */
+  // upto: {quiz type: how far}. How far is "auto" (all of Year 1, and each Year 2 week from its Monday, checked against
+  // today's date each time), "all" (the whole course), "y1" (Year 1 only) or the id of the last week that's in. A type
+  // that isn't set goes by "every". A drug question counts once any linked week does; anything without an LO (muscle,
+  // nerve and artery drills, your own questions) always does. One week, LO, drug, sign or condition is asked in full.
+  const UPTO = [["main", "Daily 10, Continue and sprint"], ["custom", "Build a quiz"], ["due", "Review"], ["med", "Medicine"], ["icm", "ICM"], ["iexam", "ICM examinations"], ["signs", "Clinical signs"],
+    ["anat", "Anatomy"], ["spot", "Anatomy spotter"], ["quick", "Nerve quick-fire"], ["drugs", "Drugs"]];
+  let upto = Object.assign({}, store.get("upto", {}));
+  const wkNo = w => parseInt(w.num, 10), upOk = v => ["auto", "all", "y1"].includes(v) || !!weeksById[v] && /^y[12]$/.test(weeksById[v].year);
+  const upOf = type => upOk(upto[type]) ? upto[type] : upOk(upto.every) ? upto.every : "auto";
+  const weekIn = (w, v) => v === "all" || (v === "auto" ? (w.year !== "y2" && !w.link) || !w.date || new Date(w.date + "T00:00:00") <= new Date() : wkNo(w) <= (v === "y1" ? 199 : wkNo(weeksById[v])));
+  let reachC = {}, reachD = null, upOff = false;  // the weeks in reach, worked out once a day for each setting
+  function reach(type = "main") {
+    const d = dayNum(), v = upOf(type); if (d !== reachD) { reachC = {}; reachD = d; }
+    return reachC[v] ||= new Set(Object.values(weeksById).filter(w => !w.yr && weekIn(w, v)).map(w => w.id));
   }
+  const weekReached = (w, type) => !!w && (upOff || (w.yr ? w.los.some(lo => reach(type).has(srcWeekOf(lo.key))) : reach(type).has(w.id)));  // yr: an ICM system page
+  const itWeeks = it => it.weeks.length ? it.weeks : it.slo ? [srcWeekOf(it.slo)] : [];  // spotter, quick-fire and sign questions have slo
+  function inReach(type) { if (upOff) return () => true; const R = reach(type); return it => { const ws = itWeeks(it); return !ws.length || ws.some(id => R.has(id)); }; }
+  const covered = (it, type) => inReach(type)(it);
+  // How many more questions fn would count without the limit.
+  function laterN(fn) { const n = fn(); upOff = true; try { return fn() - n; } finally { upOff = false; } }
+  function upName(v) {
+    if (v === "all") return "the whole course"; if (v === "y1") return "Year 1 only"; if (v !== "auto") return `week ${weeksById[v].num}`;
+    const last = DATA.y2.filter(w => weekIn(w, "auto")).pop(); return last ? `week ${last.num}` : "Year 1 only";
+  }
+  const upDay = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
+  function reachedNote(type) {
+    const v = upOf(type), next = v === "auto" && DATA.y2.find(w => !weekIn(w, "auto"));
+    return next && next.date ? `Week ${next.num} joins on ${upDay(next.date)}.` : "";
+  }
+  const upNote = (type, later) => [later ? `Leaves out ${plural(later, "question")} from later weeks.` : "", reachedNote(type)].filter(Boolean).join(" ");
+  function upSel(type) {
+    const cur = upOk(upto[type]) ? upto[type] : type === "every" ? "auto" : "", o = (v, l) => `<option value="${v}"${cur === v ? " selected" : ""}>${esc(l)}</option>`;
+    const wks = (label, ws) => `<optgroup label="${label}">${ws.map(w => o(w.id, `Week ${w.num}: ${w.title}`)).join("")}</optgroup>`;
+    return `<span class="upwrap"><select class="upsel" data-upto="${type}" aria-label="${esc((UPTO.find(x => x[0] === type) || [, "Every quiz"])[1])}: up to which week">${type === "every" ? "" : o("", `Same as every quiz (${upName(upOf("every"))})`)}${o("auto", `Follow the calendar (${upName("auto")} now)`)}${o("all", "The whole course")}${o("y1", "Year 1 only")}${wks("Up to a Year 2 week", DATA.y2)}${wks("Up to a Year 1 week", DATA.y1)}</select></span>`;
+  }
+  const upRow = (type, later) => bRow("Up to", `${upSel(type)}<p class="spmixn" id="c-upto">${upNote(type, later)}</p>`);
+  function upFold() {
+    const own = UPTO.filter(([t]) => upOk(upto[t]) && upto[t] !== upOf("every")).length, row = ([t, l]) => `<div class="uprow"><span>${l}</span>${upSel(t)}</div>`, note = reachedNote("every"), nm = upName(upOf("every"));
+    return `<details class="fold" id="upfold"${state.upopen ? " open" : ""}><summary><span class="uptit">How far quizzes go</span><span class="fnow">${/^week/.test(nm) ? "Up to " + nm : nm[0].toUpperCase() + nm.slice(1)}${own ? `, ${own} ${own === 1 ? "differs" : "differ"}` : ""}</span></summary><div class="upbox">
+      <p class="lvhint">Questions from later weeks stay out of your quizzes. On the calendar, each week joins on its Monday.${note ? " " + note : ""}</p>
+      ${row(["every", "<b>Every quiz</b>"])}${UPTO.map(row).join("")}
+      ${UPTO.some(([t]) => t in upto) ? '<button class="linkbtn" id="up-same">Make them all the same</button>' : ""}
+      <p class="lvhint">Starting a quiz from one week, LO, drug or sign still asks everything on it. Muscle, nerve and artery drills and your own questions aren’t tied to a week, so they always count.</p></div></details>`;
+  }
+  function upSet(type, v) {
+    if (v) upto[type] = v; else delete upto[type];
+    store.set("upto", upto); renderNav();
+    if (state.year === "signs") arKeep(renderSigns); else saveCfg();
+  }
+  document.addEventListener("change", e => { const el = e.target.closest && e.target.closest("[data-upto]"); if (el) { state.upopen = !!el.closest("#upfold"); upSet(el.dataset.upto, el.value); } });
   function recentWeeks() {
-    const withNotes = DATA.y2.filter(w => w.hasNotes), dated = withNotes.filter(w => w.date && new Date(w.date + "T00:00:00") <= TODAY);
-    return (dated.length ? dated.slice(-3) : withNotes.slice(0, 3)).map(w => w.id);
+    const withNotes = DATA.y2.filter(w => w.hasNotes && weekReached(w)), dated = withNotes.filter(w => w.date && new Date(w.date + "T00:00:00") <= TODAY);
+    return (dated.length ? dated.slice(-3) : withNotes.length ? withNotes.slice(0, 3) : DATA.y1.filter(w => w.hasNotes && weekReached(w)).slice(-3)).map(w => w.id);
   }
-  function quizWeek() { if (NOW && NOW.hasNotes) return NOW; const r = recentWeeks(); return weeksById[r[r.length - 1]]; }
+  function quizWeek() { if (NOW && NOW.hasNotes && weekReached(NOW)) return NOW; const r = recentWeeks(); return weeksById[r[r.length - 1]]; }
 
   /* ----- Sessions ----- */
   let QS = null, tick = null;
@@ -3978,7 +4034,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function startDaily(extra) {
     if (!extra && QS && !QS.done && QS.mode === "daily") { state.qscreen = "session"; return showQuiz(true); }
     const T = dayNum(), recent = new Set(recentWeeks());
-    const pool = POOL.filter(it => !it.sep && inLevel(it) && covered(it));
+    const inR = inReach(), pool = POOL.filter(it => !it.sep && inLevel(it) && inR(it));
     let items = extra ? [] : choose(pool.filter(it => srs[it.id] && srs[it.id][1] <= T), 6);
     const fill = list => { if (items.length < 10) { const have = new Set(items); items = items.concat(choose(list.filter(it => !have.has(it)), 10 - items.length)); } };
     fill(pool.filter(it => !srs[it.id] && it.weeks.some(w => recent.has(w))));
@@ -4016,7 +4072,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       for (const w of itemWeeks(it)) add(t.wk, w, v * share);
       if (it.drug) { add(t.drug, it.drug.id, v); add(t.cat, it.cat, v); }
     }
-    for (const id in seenW) if (seenW[id] >= cutoff && weeksById[id]) add(t.wk, id, 0.8 * decay(seenW[id]));
+    for (const id in seenW) if (seenW[id] >= cutoff && weekReached(weeksById[id])) add(t.wk, id, 0.8 * decay(seenW[id]));
     if (!Object.keys(t.wk).length && !Object.keys(t.cat).length) { const w = quizWeek(); if (w) t.wk[w.id] = 0.5; }  // nothing yet: this week
     for (const [k, v] of Object.entries(t.wk).concat(Object.entries(t.cat).map(([c, v]) => ["dcat:" + c, v]))) for (const sy of SYS_OF[k] || []) t.sys[sy] = Math.max(t.sys[sy] || 0, v);
     return t;
@@ -4034,7 +4090,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function contLabels(t, n = 4) {  // the recent topics in words: weeks and pages, and drugs
     const best = new Map();
     for (const [id, v] of Object.entries(t.wk)) {
-      const w = weeksById[id]; if (!w || w.hidden || (w.year === "anat" && isLinked(w))) continue;
+      const w = weeksById[id]; if (!w || w.hidden || !weekReached(w) || (w.year === "anat" && isLinked(w))) continue;
       const label = w.year === "icm" && w.yr ? `${w.title} (ICM Y${w.yr})` : w.year === "anat" ? `${w.title} (anatomy)` : w.title;
       best.set(label, Math.max(best.get(label) || 0, v));
     }
@@ -4043,9 +4099,9 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   function contPlan(n = CONT_N) {
     const t = contTopics(), T = dayNum(), now = nowS(), fresh = [], again = [];
-    let close = 0;
+    let close = 0; const inR = inReach();
     for (const it of POOL) {
-      if (!inLevel(it)) continue;
+      if (!inLevel(it) || !inR(it)) continue;
       const e = srs[it.id];
       if (e && !(e[1] <= T && e[0] < 4 && now - (e[4] || 0) > 12 * 3600)) continue;
       const sc = contScore(it, t); if (sc.score < 0.001) continue;
@@ -4091,8 +4147,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const inG = (it, g) => it.gw[g].length > 0;
   const gWeeks = g => g === "med" ? [...DATA.y1, ...DATA.y2] : DATA[g] || [], gYr = (g, w) => g === "med" ? (w.year === "y2" ? 2 : 1) : yrOf(w);
   function gStats(g) {
-    const T = dayNum(); let due = 0, mastered = 0, seen = 0, n = 0;
-    for (const it of POOL) { if (!inG(it, g)) continue; n++; const e = srs[it.id]; if (!e) continue; seen++; if (e[1] <= T && inLevel(it)) due++; if (e[0] >= 4) mastered++; }
+    const T = dayNum(), inR = inReach(g); let due = 0, mastered = 0, seen = 0, n = 0;
+    for (const it of POOL) { if (!inG(it, g)) continue; n++; const e = srs[it.id]; if (!e) continue; seen++; if (e[1] <= T && inLevel(it) && inR(it)) due++; if (e[0] >= 4) mastered++; }
     const d = meta[GRP[g].p + "daily"] || {};
     return { n, due, mastered, seen, streak: d.last >= T - 1 ? d.streak || 0 : 0, best: d.best || 0, doneToday: d.last === T };
   }
@@ -4100,11 +4156,11 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function startGDaily(g, extra) {
     const G = GRP[g], mode = G.p + (extra ? "extra" : "daily");
     if (!extra && QS && !QS.done && QS.mode === mode) { state.qscreen = "session"; return showQuiz(true); }
-    const T = dayNum(), pool = POOL.filter(it => inG(it, g) && inLevel(it) && covered(it));
+    const T = dayNum(), inR = inReach(g), pool = POOL.filter(it => inG(it, g) && inLevel(it) && inR(it));
     let items = extra ? [] : choose(pool.filter(it => srs[it.id] && srs[it.id][1] <= T), 6);
     const fill = list => { if (items.length < 10) { const have = new Set(items); items = items.concat(choose(list.filter(it => !have.has(it)), 10 - items.length)); } };
     fill(pool.filter(it => !srs[it.id])); fill(pool);
-    startSession({ mode, title: extra ? `10 more ${G.low} questions` : `${G.name} Daily 10`, items: shuffle(items), spec: { k: G.p + "daily" }, more: () => startGDaily(g, true), back: g, empty: `No ${G.low} questions at this level.` });
+    startSession({ mode, title: extra ? `10 more ${G.low} questions` : `${G.name} Daily 10`, items: shuffle(items), spec: { k: G.p + "daily" }, more: () => startGDaily(g, true), back: g, empty: `No ${G.low} questions at this level up to that week.` });
   }
   function startGDue(g, n = qcfg.dueN) {
     const G = GRP[g];
@@ -4112,7 +4168,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   function startGShaky(g) {
     const G = GRP[g], set = shakyLos();
-    const items = POOL.filter(it => inG(it, g) && inLevel(it) && it.los.some(k => set.has(k)));
+    const inR = inReach(g), items = POOL.filter(it => inG(it, g) && inLevel(it) && inR(it) && it.los.some(k => set.has(k)));
     startSession({ mode: G.p + "shaky", title: `Shaky ${G.low} LOs`, items: choose(items, 20, 2), spec: { k: G.p + "shaky", keys: [...set] }, focus: k => set.has(k), more: () => startGShaky(g), back: g, empty: `No shaky ${G.low} LOs yet. Mark them Shaky or Not yet in the ${G.name} tab, or answer a few more questions first.` });
   }
   // Categories for the custom quiz. Anatomy: body regions (by week, so the curriculum's system labels don't matter).
@@ -4178,8 +4234,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   };
   function poolForG(g, cfg) {
     const fams = new Set(cfg.fams), cats = cfg.cats || cfg.regions || [];
-    let items = POOL.filter(it => inG(it, g) && fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && inYield(cfg, it) && !isSnoozed(it));
-    if (cfg.scope === "weeks") { const ws = new Set(cfg.weeks); items = items.filter(it => it.gw[g].some(w => ws.has(w))); }
+    const inR = inReach(g); let items = POOL.filter(it => inG(it, g) && inR(it) && fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && inYield(cfg, it) && !isSnoozed(it));
+    if (cfg.scope === "weeks") { const ws = new Set(cfg.weeks.filter(id => weekReached(weeksById[id], g))); items = items.filter(it => it.gw[g].some(w => ws.has(w))); }
     else if (cfg.scope === "cats" || cfg.scope === "regions") { const cs = CATS[g].filter(c => cats.includes(c.id)); items = items.filter(it => cs.some(c => c.test(it))); }
     return byStatus(items, cfg);
   }
@@ -4197,16 +4253,16 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function gCustomHTML(g) {
     const G = GRP[g], cfg = { ...GCFG[g], levels: qcfg.levels, yld: qcfg.yld }, fams = new Set(cfg.fams), match = poolForG(g, cfg).length;
     const n = cfg.n === "all" ? match : Math.min(cfg.n, match), note = state.qnote; state.qnote = "";
-    const has = pred => POOL.some(it => inG(it, g) && fams.has(it.fam) && !isSnoozed(it) && pred(it));
+    const inR = inReach(g), has = pred => POOL.some(it => inG(it, g) && inR(it) && fams.has(it.fam) && !isSnoozed(it) && pred(it));
     const at = k => v => `data-g="${g}" data-gk="${k}" data-gv="${v}"`;
     let pick = "";
-    const any = cfg.weeks.some(id => weeksById[id]);
+    const any = cfg.weeks.some(id => weekReached(weeksById[id], g));
     if (cfg.scope === "weeks") pick = [1, 2].map(yr => {
-      const ws = gWeeks(g).filter(w => gYr(g, w) === yr && has(it => it.gw[g].includes(w.id))), p = ws.filter(w => cfg.weeks.includes(w.id)).length;
+      const ws = gWeeks(g).filter(w => gYr(g, w) === yr && weekReached(w, g) && has(it => it.gw[g].includes(w.id))), p = ws.filter(w => cfg.weeks.includes(w.id)).length;
       return ws.length ? bGroup({ key: `${g}-${yr}`, title: `Year ${yr}`, n: ws.length, picked: p, open: any ? p > 0 && p < ws.length : yr === 2, all: at("all")(yr), none: at("none")(yr), items: ws.map(w => bPick(at("week")(w.id), cfg.weeks.includes(w.id), w.title, w.yr ? "" : w.num)).join("") }) : "";
     }).join("");
     if (cfg.scope === "cats") pick = bPicks(CATS[g].map(c => bPick(at("cat")(c.id), cfg.cats.includes(c.id), c.title)).join(""));
-    const picked = cfg.scope === "weeks" ? cfg.weeks.filter(id => weeksById[id]).length : cfg.cats.length, unit = cfg.scope === "weeks" ? G.unit : G.catLabel.toLowerCase().replace(/s$/, "");
+    const picked = cfg.scope === "weeks" ? cfg.weeks.filter(id => weekReached(weeksById[id], g)).length : cfg.cats.length, unit = cfg.scope === "weeks" ? G.unit : G.catLabel.toLowerCase().replace(/s$/, "");
     const kinds = g === "drugs" ? [] : FAMS_G, ft = filterText(cfg, cfg.levels, kinds);
     const text = match ? `From ${plural(match, "question")}${cfg.scope === "all" ? "" : ` in ${plural(picked, unit)}`}` : cfg.scope !== "all" && !picked ? `Pick at least one ${unit}` : "Nothing matches your filters";
     return `<div class="qz"><header class="week-head"><h2>Build ${/^[AI]/i.test(G.low) ? "an" : "a"} ${G.low} quiz</h2></header>
@@ -4214,6 +4270,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       <section class="bld" aria-label="Quiz settings">
         ${bRow("Cover", bSeg(at("scope"), cfg.scope, [["all", "Everything"], ...(G.unitLabel ? [["weeks", G.unitLabel]] : []), ["cats", G.catLabel]], "Cover"))}
         ${pick ? `<div class="bpick">${pick}</div>` : ""}
+        ${upRow(g, laterN(() => poolForG(g, cfg).length))}
         ${yieldRow()}
         ${bRow("Questions", bSeg(at("n"), cfg.n, N_OPTS, "How many questions"))}
         ${bFilters(ft, [["Level", levelPicker()], ...(kinds.length ? [["Types", bChips(at("fam"), f => fams.has(f), kinds.map(f => [f, FAM_LABEL[f]]), "Question types")]] : []), ["Progress", statusHTML(cfg, id => poolForG(g, { ...cfg, status: [id] }).length, at("stat"))]], g)}
@@ -4223,9 +4280,10 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   /* ----- Exam quiz: pick examinations, get every question on them ----- */
   function examKeys(cfg) { return new Set(EXAMS.filter(e => cfg.exams.includes(e.id)).flatMap(e => [...e.keys])); }
+  const examIn = e => { const R = reach("iexam"); return [...e.keys].some(k => R.has(srcWeekOf(k))); };
   function examPool(cfg) {
     const fams = new Set(cfg.fams), keys = examKeys(cfg), lv = cfg.levels || [1, 2, 3];
-    return byStatus(POOL.filter(it => fams.has(it.fam) && lv.includes(it.lvl) && inYield(cfg, it) && !isSnoozed(it) && it.los.some(k => keys.has(k))), cfg);
+    const inR = inReach("iexam"); return byStatus(POOL.filter(it => inR(it) && fams.has(it.fam) && lv.includes(it.lvl) && inYield(cfg, it) && !isSnoozed(it) && it.los.some(k => keys.has(k))), cfg);
   }
   function examTitle(cfg) {
     const names = EXAMS.filter(e => cfg.exams.includes(e.id)).map(e => e.title.replace(/ \(.*\)$/, ""));
@@ -4239,12 +4297,13 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function examHTML() {
     const cfg = { ...xcfg, levels: qcfg.levels, yld: qcfg.yld }, fams = new Set(cfg.fams), match = examPool(cfg).length, n = cfg.n === "all" ? match : Math.min(cfg.n, match), note = state.qnote; state.qnote = "";
     const at = k => v => `data-xk="${k}" data-xv="${v}"`;
-    const groups = EXAM_GROUPS.map(([gid, title]) => { const es = EXAMS.filter(e => e.group === gid), p = es.filter(e => cfg.exams.includes(e.id)).length; return bGroup({ key: "x-" + gid, title, n: es.length, picked: p, open: true, all: at("all")(gid), none: at("none")(gid), items: es.map(e => bPick(at("exam")(e.id), cfg.exams.includes(e.id), e.title)).join("") }); }).join("");
-    const text = match ? `From ${plural(match, "question")} on ${plural(cfg.exams.length, "examination")}` : !cfg.exams.length ? "Pick at least one examination" : "Nothing matches your filters";
+    const groups = EXAM_GROUPS.map(([gid, title]) => { const es = EXAMS.filter(e => e.group === gid && examIn(e)), p = es.filter(e => cfg.exams.includes(e.id)).length; return bGroup({ key: "x-" + gid, title, n: es.length, picked: p, open: true, all: at("all")(gid), none: at("none")(gid), items: es.map(e => bPick(at("exam")(e.id), cfg.exams.includes(e.id), e.title)).join("") }); }).join("");
+    const nx = EXAMS.filter(e => cfg.exams.includes(e.id) && examIn(e)).length, text = match ? `From ${plural(match, "question")} on ${plural(nx, "examination")}` : !nx ? "Pick at least one examination" : "Nothing matches your filters";
     return `<div class="qz"><header class="week-head"><h2>Examination quiz</h2></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
       <section class="bld" aria-label="Quiz settings">
         <div class="bpick">${groups}</div>
+        ${upRow("iexam", laterN(() => examPool(cfg).length))}
         ${yieldRow()}
         ${bRow("Questions", bSeg(at("n"), cfg.n, N_OPTS, "How many questions"))}
         ${bFilters(filterText(cfg, cfg.levels, FAMS_G), [["Level", levelPicker()], ["Types", bChips(at("fam"), f => fams.has(f), FAMS_G.map(f => [f, FAM_LABEL[f]]), "Question types")], ["Progress", statusHTML(cfg, id => examPool({ ...cfg, status: [id] }).length, at("stat"))]], "exam")}
@@ -4253,7 +4312,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     </div>`;
   }
   function xSet(k, v) {
-    const ids = g => EXAMS.filter(e => g === "*" || e.group === g).map(e => e.id);
+    const ids = g => EXAMS.filter(e => (g === "*" || e.group === g) && examIn(e)).map(e => e.id);
     if (k === "exam") toggleIn(xcfg.exams, v);
     else if (k === "all") xcfg.exams = [...new Set([...xcfg.exams, ...ids(v)])];
     else if (k === "none") { const drop = new Set(ids(v)); xcfg.exams = xcfg.exams.filter(id => !drop.has(id)); }
@@ -4266,7 +4325,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const cfg = GCFG[g];
     if (k === "scope") cfg.scope = v;
     else if (k === "week") toggleIn(cfg.weeks, v);
-    else if (k === "all") { const y2 = v === "2"; cfg.weeks = [...new Set([...cfg.weeks, ...gWeeks(g).filter(w => WEEK_N[w.id] && gYr(g, w) === (y2 ? 2 : 1)).map(w => w.id)])]; }
+    else if (k === "all") { const y2 = v === "2"; cfg.weeks = [...new Set([...cfg.weeks, ...gWeeks(g).filter(w => WEEK_N[w.id] && weekReached(w, g) && gYr(g, w) === (y2 ? 2 : 1)).map(w => w.id)])]; }
     else if (k === "none") { const y2 = v === "2"; cfg.weeks = cfg.weeks.filter(id => weeksById[id] && gYr(g, weeksById[id]) !== (y2 ? 2 : 1)); }
     else if (k === "cat") toggleIn(cfg.cats, v);
     else if (k === "stat") { cfg.status = statusPick(cfg).slice(); toggleIn(cfg.status, v); delete cfg.learning; }
@@ -4275,9 +4334,9 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return saveCfg();
   }
   function gHTML(g) {
-    const G = GRP[g], a = gStats(g), note = state.qnote; state.qnote = "";
+    const G = GRP[g], a = gStats(g), inR = inReach(g), note = state.qnote; state.qnote = "";
     const line = w => `<button class="pline" data-quizweek="${w.id}"><span class="nm">${w.yr ? "" : `<span class="num">${w.num}</span>`}${esc(w.title)}</span><span class="pnum">${plural(WEEK_N[w.id] || 0, "question")}</span>${prog("mini", "qweek:" + w.id)}</button>`;
-    const one = g === "drugs" ? `<div class="plist">${DRUGS.map(c => `<button class="pline" data-quizcat="${c.id}"><span class="nm">${esc(c.title)}</span><span class="pnum">${plural(POOL.filter(it => it.cat === c.id && it.drug).length, "question")}</span></button>`).join("")}</div>`
+    const one = g === "drugs" ? `<div class="plist">${DRUGS.map(c => `<button class="pline" data-quizcat="${c.id}"><span class="nm">${esc(c.title)}</span><span class="pnum">${plural(POOL.filter(it => it.cat === c.id && it.drug && inR(it)).length, "question")}</span></button>`).join("")}</div>`
       : [2, 1].map(yr => { const ws = gWeeks(g).filter(w => WEEK_N[w.id] && gYr(g, w) === yr); return ws.length ? `<section class="psec"><h3>Year ${yr}</h3><div class="plist">${ws.map(line).join("")}</div></section>` : ""; }).join("");
     const own = g === "anat" ? [SP.qs.length && modeRow("spot", "Spotter", "", ""), QF.qs.length && modeRow("quick", "Nerve quick-fire", "", "")] : g === "icm" ? [modeRow("iexam", "Examinations", "", ""), SG.items.length && modeRow("signs", "Clinical signs", "", "")] : [];
     return `<div class="qz">
@@ -4291,21 +4350,23 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         ${modeRow(G.p + "due", "Review", a.due ? a.due.toLocaleString("en-GB") + " due" : "", "")}
         ${own.filter(Boolean).join("")}
       </div>
+      <section class="bld uphub" aria-label="How far these quizzes go">${upRow(g, laterN(() => POOL.filter(it => inG(it, g) && covered(it, g)).length))}</section>
       <div class="folds"><details class="fold"><summary>Quiz one ${G.unit}</summary><div class="foldlist">${one}</div></details>
       ${foldBox(`${G.name} progress`, "qyear:" + g, `<div class="prows">${prog("row", "qyear:" + g, `${G.name} questions`)}${g === "med" ? prog("row", "y1", "Year 1 LO ratings") + prog("row", "y2", "Year 2 LO ratings") : prog("row", g, g === "drugs" ? "Drug ratings" : `${G.name} LO ratings`)}</div>`)}</div>
     </div>`;
   }
-  function startSprint() { startSession({ mode: "sprint", title: "60-second sprint", items: choose(POOL.filter(it => !it.sep && MCQ.has(it.t) && inLevel(it) && covered(it)), 150), mcq: true, timed: 60, spec: { k: "sprint" }, more: startSprint }); }
+  const sprintPool = (inR = inReach()) => POOL.filter(it => !it.sep && MCQ.has(it.t) && inLevel(it) && inR(it));
+  function startSprint() { startSession({ mode: "sprint", title: "60-second sprint", items: choose(sprintPool(), 150), mcq: true, timed: 60, spec: { k: "sprint" }, more: startSprint }); }
   function startShaky() {
     const set = shakyLos();
-    const items = POOL.filter(it => !it.sep && inLevel(it) && it.los.some(k => set.has(k)) && (it.lo || it.t === "duse" || it.t === "dwhy"));
+    const inR = inReach("due"), items = POOL.filter(it => !it.sep && inLevel(it) && inR(it) && it.los.some(k => set.has(k)) && (it.lo || it.t === "duse" || it.t === "dwhy"));
     startSession({ mode: "shaky", title: "Shaky LOs", items: choose(items, 20, 2), spec: { k: "shaky", keys: [...set] }, focus: k => set.has(k), more: startShaky, empty: "Nothing to drill yet. Mark LOs as Shaky or Not yet in the week view, or answer a few more questions first." });
   }
   /* ----- Review due: you choose how many (remembered in qcfg.dueN, shared by the main and anatomy reviews) ----- */
   const DUE_OPTS = [5, 10, 20, 30, 50, "all"];
   // The main Review due takes every due question (Years 1 and 2, anatomy, ICM and drugs); the Anatomy and ICM pages
   // each have their own review of just their questions.
-  const dueItems = g => { const T = dayNum(); return POOL.filter(it => (!g || inG(it, g)) && inLevel(it) && srs[it.id] && srs[it.id][1] <= T); };
+  const dueItems = g => { const T = dayNum(), inR = inReach(g || "due"); return POOL.filter(it => (!g || inG(it, g)) && inR(it) && inLevel(it) && srs[it.id] && srs[it.id][1] <= T); };
   const dueArea = it => it.sg || it.qf ? FAM_LABEL[it.fam] : it.sp ? "Anatomy spotter" : it.ar ? "Anatomy drills" : inG(it, "icm") ? "ICM" : inG(it, "anat") ? "Anatomy" : it.drug ? "Drugs" : "Years 1 and 2";
   function dueSplit(items) {
     const by = {}; for (const it of items) by[dueArea(it)] = (by[dueArea(it)] || 0) + 1;
@@ -4317,14 +4378,14 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     startSession({ mode: "due", title: "Review due", items: choose(dueItems(false), n === "all" ? Infinity : n, 3), spec: { k: "due", n }, more: () => startDue(n), back: "due", empty: "Nothing is due right now. Try a Daily 10." });
   }
   // How many shaky LOs have questions (in one section, or anywhere).
-  function shakyIn(g) { const set = shakyLos(); return g ? new Set(POOL.filter(it => inG(it, g)).flatMap(it => it.los).filter(k => set.has(k))).size : set.size; }
+  function shakyIn(g) { const R = reach(g || "due"), set = new Set([...shakyLos()].filter(k => R.has(srcWeekOf(k)))); return g ? new Set(POOL.filter(it => inG(it, g)).flatMap(it => it.los).filter(k => set.has(k))).size : set.size; }
   function dueHTML(g) {
     const G = g && GRP[g], items = dueItems(g), due = items.length, cur = qcfg.dueN, n = dueCount(g, due), note = state.qnote; state.qnote = "";
     return `<div class="qz"><header class="week-head"><h2>${G ? G.name + " review" : "Review"}</h2>
       <div class="meta"><span>${due ? `<b>${due}</b> due${G ? "" : `: ${dueSplit(items)}`}` : "Nothing due right now"}</span></div></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
       <section class="bld" aria-label="Quiz settings">${bRow("Questions", `<div class="duepick">${bSeg(v => `data-duen="${v}"`, cur, DUE_OPTS.map(v => [v, v === "all" ? "All" : v]), "How many questions")}
-        <label class="duecustom">or <input id="due-custom" type="number" inputmode="numeric" min="1" max="999" value="${DUE_OPTS.includes(cur) ? "" : cur}" placeholder="15" aria-label="Another number of questions"></label></div>`)}</section>
+        <label class="duecustom">or <input id="due-custom" type="number" inputmode="numeric" min="1" max="999" value="${DUE_OPTS.includes(cur) ? "" : cur}" placeholder="15" aria-label="Another number of questions"></label></div>`)}${upRow(g || "due", laterN(() => dueItems(g).length))}</section>
       <div class="startbar"><button class="btn pri" id="q-due-go" data-g="${g || ""}"${n ? "" : " disabled"}>${dueLabel(n)}</button><span class="count">${n ? "Most overdue and weakest first" : `Try ${G ? `the ${G.name}` : "a"} Daily 10`}</span></div>
       ${g === "drugs" ? "" : (k => `<div class="menu">${modeRow((G ? G.p : "") + "shaky", "Drill shaky LOs", k ? plural(k, "LO") : "None yet", k ? "LOs you or the quiz marked Shaky or Not yet" : "Mark an LO Shaky or Not yet and it shows up here", { disabled: !k })}</div>`)(shakyIn(g))}
     </div>`;
@@ -4363,9 +4424,9 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     ["y2", "Year 2 medicine", DATA.y2], ["anat2", "Year 2 anatomy", DATA.anat.filter(w => yrOf(w) === 2)], ["icm", "ICM", DATA.icm || []]];
   function poolFor(cfg) {
     const fams = new Set(cfg.scope === "drugs" ? ["drug"] : cfg.fams);
-    let items = POOL.filter(it => fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && inYield(cfg, it) && !isSnoozed(it) && (cfg.scope === "weeks" || cfg.scope === "search" || !it.sep));
+    const inR = inReach("custom"); let items = POOL.filter(it => fams.has(it.fam) && inR(it) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && inYield(cfg, it) && !isSnoozed(it) && (cfg.scope === "weeks" || cfg.scope === "search" || !it.sep));
     if (cfg.scope === "search") { const t = termTest(cfg.term); items = t ? items.filter(t) : []; }
-    else if (cfg.scope === "weeks") { const ws = new Set(cfg.weeks); items = items.filter(it => inWeeks(it, ws)); }
+    else if (cfg.scope === "weeks") { const ws = new Set(cfg.weeks.filter(id => weekReached(weeksById[id], "custom"))); items = items.filter(it => inWeeks(it, ws)); }
     else if (cfg.scope === "systems") { const ss = SYSTEMS.filter(s => cfg.systems.includes(s.id)); items = items.filter(it => ss.some(s => inSystem(it, s))); }
     else if (cfg.scope === "drugs") { const cs = new Set(cfg.cats); items = items.filter(it => cs.has(it.cat)); }
     return byStatus(items, cfg);
@@ -4400,7 +4461,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     state.qscreen = m; showQuiz(true);
   }
   function showQuiz(top) {
-    state.year = "quiz"; state.query = ""; state.lvopen = false; $("#q").value = "";
+    state.year = "quiz"; state.query = ""; state.lvopen = state.upopen = false; $("#q").value = "";
     if (location.hash !== "#quiz") history.replaceState(null, "", "#quiz");
     renderNav(); renderQuiz(top);
   }
@@ -4429,24 +4490,25 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       </div>
       <section class="mgrp"><h3 class="glabel">One subject</h3><div class="menu two">${["med", "icm", "anat", "drugs"].map(g => { const a = gStats(g); return modeRow(g, GRP[g].name, a.due ? a.due.toLocaleString("en-GB") + " due" : a.doneToday ? "Daily done" : "", ""); }).join("")}</div></section>
       <div class="folds"><details class="fold"><summary>More quizzes</summary><div class="foldmenu">${wk ? modeRow("week", `Week ${wk.num}: ${esc(wk.title)}`, WEEK_N[wk.id] || "", "") : ""}${modeRow("sprint", "60-second sprint", meta.sprintBest ? `Best ${meta.sprintBest}` : "", "")}</div></details>
+      ${upFold()}
       <details class="fold"${state.lvopen ? " open" : ""} id="lvfold"><summary>Question level<span class="fnow">${lv.length === 3 ? "All levels" : esc(listAnd(lv.map(l => LEVEL_LABEL[l])))}</span></summary><div class="lvbar">${levelPicker()}<p class="lvhint">Applies to every quiz.</p></div></details>
       ${foldBox("Progress by question type", "quiz", `<div class="prows">${prog("row", "quiz", "All questions")}${["sa", "num", "list", "lad", "drug"].map(f => prog("row", "qfam:" + f, FAM_LABEL[f])).join("")}${AR.secs.length ? prog("row", "qar:all", "Anatomy drills (muscles, nerves and arteries)") : ""}${SP.qs.length ? prog("row", "qspot:all", "Anatomy spotter") : ""}${QF.qs.length ? prog("row", "qqf:all", "Nerve quick-fire") : ""}${SG.items.length ? prog("row", "qsg:all", "Clinical signs") : ""}</div>`)}
-      <details class="fold"><summary>How marking and reviews work</summary><div class="foldtext"><p>Typed answers are marked on key words and forgive small spelling slips. If one is marked wrong unfairly, tap “I was right”.</p><p>A right answer comes back after 1, 3, 7, 16, then 35 days. A miss comes back later in the round and stays in Review until you get it.</p><p>${reachedNote()}</p></div></details></div>
+      <details class="fold"><summary>How marking and reviews work</summary><div class="foldtext"><p>Typed answers are marked on key words and forgive small spelling slips. If one is marked wrong unfairly, tap “I was right”.</p><p>A right answer comes back after 1, 3, 7, 16, then 35 days. A miss comes back later in the round and stays in Review until you get it.</p><p>Weeks you haven’t reached stay out of quizzes. Change that in “How far quizzes go”, or with “Up to” on each quiz’s own page.</p></div></details></div>
       ${syncNote()}
     </div>`;
   }
   function sprintHTML() {
-    const n = POOL.filter(it => MCQ.has(it.t) && covered(it)).length;
+    const n = sprintPool().length;
     return `<div class="qz"><header class="week-head"><h2>60-second sprint</h2>
       <div class="meta"><span>Multiple choice, as many right as you can in a minute</span>${meta.sprintBest ? `<span>Best so far <b>${meta.sprintBest}</b></span>` : ""}</div></header>
-      <section class="bld" aria-label="Quiz settings">${bRow("Level", levelPicker())}</section>
+      <section class="bld" aria-label="Quiz settings">${bRow("Level", levelPicker())}${upRow("main", laterN(() => sprintPool().length))}</section>
       <div class="startbar"><button class="btn pri" id="q-sprint-go">Start the clock</button><span class="count">From ${plural(n, "question")}</span></div></div>`;
   }
   // The parts of the custom quiz screen that change as you type a search term are redrawn in place (refreshCustom), so the
   // search box keeps focus.
   function customBits(cfg) {
     const items = poolFor(cfg), match = items.length, n = cfg.n === "all" ? match : Math.min(cfg.n, match), term = (cfg.term || "").trim();
-    const picked = { weeks: cfg.weeks.filter(id => weeksById[id]).length, systems: cfg.systems.length, drugs: cfg.cats.length }[cfg.scope];
+    const picked = { weeks: cfg.weeks.filter(id => weekReached(weeksById[id], "custom")).length, systems: cfg.systems.length, drugs: cfg.cats.length }[cfg.scope];
     const unit = { weeks: "week", systems: "system", drugs: "drug group" }[cfg.scope];
     const where = unit ? ` in ${plural(picked, unit)}` : cfg.scope === "search" ? ` on “${esc(term)}”` : "";
     const text = match ? `From ${plural(match, "question")}${where}` : cfg.scope === "search" && !term ? "Type a term to search for" : unit && !picked ? `Pick at least one ${unit}`
@@ -4466,22 +4528,23 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return {
       review: statusHTML(cfg, id => poolFor({ ...cfg, status: [id] }).length, id => `data-qstat="${id}"`),
       start: bStart('id="q-start"', n, text),
+      upto: upNote("custom", laterN(() => poolFor(cfg).length)),
       found
     };
   }
   function refreshCustom() {
     const bits = customBits(qcfg);
-    for (const [id, html] of [["c-review", bits.review], ["c-start", bits.start], ["c-found", bits.found]]) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+    for (const [id, html] of [["c-review", bits.review], ["c-start", bits.start], ["c-found", bits.found], ["c-upto", bits.upto]]) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
   }
   const FAMS_ALL = ["sa", "num", "list", "lad", "drug"], FAMS_G = ["sa", "num", "list", "lad"];
   function customHTML() {
     const cfg = qcfg, fams = new Set(cfg.scope === "drugs" ? ["drug"] : cfg.fams), bits = customBits(cfg), search = cfg.scope === "search";
-    const has = pred => POOL.some(it => fams.has(it.fam) && !isSnoozed(it) && pred(it));
+    const inR = inReach("custom"), has = pred => POOL.some(it => fams.has(it.fam) && inR(it) && !isSnoozed(it) && pred(it));
     let pick = "";
     if (cfg.scope === "weeks") {
-      const any = cfg.weeks.some(id => weeksById[id]);
+      const any = cfg.weeks.some(id => weekReached(weeksById[id], "custom"));
       pick = weekGroups().map(([y, label, weeks]) => {
-        const ws = weeks.filter(w => { const one = new Set([w.id]); return has(it => inWeeks(it, one)); }), p = ws.filter(w => cfg.weeks.includes(w.id)).length;
+        const ws = weeks.filter(w => weekReached(w, "custom")).filter(w => { const one = new Set([w.id]); return has(it => inWeeks(it, one)); }), p = ws.filter(w => cfg.weeks.includes(w.id)).length;
         return ws.length ? bGroup({ key: "w-" + y, title: label, n: ws.length, picked: p, open: any ? p > 0 && p < ws.length : y === "y2", all: `data-qall="${y}"`, none: `data-qnone="${y}"`, items: ws.map(w => bPick(`data-qweek="${w.id}"`, cfg.weeks.includes(w.id), w.yr ? `${w.title} (Year ${w.yr})` : w.title, w.yr ? "" : w.num)).join("") }) : "";
       }).join("");
     }
@@ -4495,6 +4558,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       <section class="bld" aria-label="Quiz settings">
         ${bRow("Cover", bSeg(v => `data-qscope="${v}"`, cfg.scope, [["all", "All medicine"], ["weeks", "Weeks"], ["systems", "Systems"], ["drugs", "Drugs"], ["search", "Search"]], "Cover"))}
         ${pick ? `<div class="bpick">${pick}</div>` : ""}
+        ${bRow("Up to", `${upSel("custom")}<p class="spmixn" id="c-upto">${bits.upto}</p>`)}
         ${yieldRow()}
         ${bRow("Questions", bSeg(v => `data-qn="${v}"`, cfg.n, N_OPTS, "How many questions"))}
         ${bFilters(filterText(cfg, cfg.levels, cfg.scope === "drugs" ? [] : FAMS_ALL), rows, "custom")}
@@ -4619,9 +4683,9 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function saveCfg() { store.set("qcfg", qcfg); store.set("acfg", acfg); store.set("icfg", icfg); store.set("mcfg", mcfg); store.set("dcfg", dcfg); store.set("xcfg", xcfg); const m = $("#main").scrollTop, y = window.scrollY, back = focusKey(); renderQuiz(); $("#main").scrollTop = m; window.scrollTo(0, y); back(); return true; }
   // Settings redraw the page; this puts the keyboard focus back on the control that was pressed.
   function focusKey() {
-    const a = document.activeElement, on = a && a.closest && a.closest(".bld, .lvbar");
+    const a = document.activeElement, on = a && a.closest && a.closest(".bld, .lvbar, .upbox");
     const key = on && [...a.attributes].filter(x => x.name.startsWith("data-")).map(x => `[${x.name}="${x.value.replace(/["\\\\]/g, "")}"]`).join("");
-    return () => { const el = key && document.querySelector(`.qz :is(button, input)${key}`); if (el) el.focus({ preventScroll: true }); };
+    return () => { const el = key && document.querySelector(`.qz :is(button, input, select)${key}`); if (el) el.focus({ preventScroll: true }); };
   }
   const toggleIn = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); };
 
@@ -4680,6 +4744,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       case "h-retry": histRetry(); return true;
       case "h-again": { const e = histList().find(x => x.uid === state.histUid), m = e && sessionHooks(e.spec).more; if (m) m(); return true; }
       case "q-sprint-go": startSprint(); return true;
+      case "up-same": for (const [t] of UPTO) delete upto[t]; state.upopen = true; store.set("upto", upto); renderNav(); return saveCfg();
     }
     const pg = t.closest("[data-pgo]"); if (pg) { pgo[pg.dataset.pgo] = !pgo[pg.dataset.pgo]; return saveCfg(); }
     if (t.closest("[data-bfil]")) { state.bfil = !state.bfil; return saveCfg(); }
@@ -4689,7 +4754,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const yl = t.closest("[data-qyld]"); if (yl) { const v = +yl.dataset.qyld; if (!(qcfg.yld.length === 1 && qcfg.yld[0] === v)) toggleIn(qcfg.yld, v); return saveCfg(); }
     const wk = t.closest("[data-qweek]"); if (wk) { toggleIn(qcfg.weeks, wk.dataset.qweek); return saveCfg(); }
     const grp = id => (weekGroups().find(g => g[0] === id) || [, , []])[2];
-    const ya = t.closest("[data-qall]"); if (ya) { qcfg.weeks = [...new Set([...qcfg.weeks, ...grp(ya.dataset.qall).filter(w => WEEK_N[w.id]).map(w => w.id)])]; return saveCfg(); }
+    const ya = t.closest("[data-qall]"); if (ya) { qcfg.weeks = [...new Set([...qcfg.weeks, ...grp(ya.dataset.qall).filter(w => WEEK_N[w.id] && weekReached(w, "custom")).map(w => w.id)])]; return saveCfg(); }
     const yn = t.closest("[data-qnone]"); if (yn) { const ids = new Set(grp(yn.dataset.qnone).map(w => w.id)); qcfg.weeks = qcfg.weeks.filter(w => !ids.has(w)); return saveCfg(); }
     const sy = t.closest("[data-qsys]"); if (sy) { toggleIn(qcfg.systems, sy.dataset.qsys); return saveCfg(); }
     const ca = t.closest("[data-qcat]"); if (ca) { toggleIn(qcfg.cats, ca.dataset.qcat); return saveCfg(); }
