@@ -31,8 +31,8 @@ why: The posterior tibial pulse is felt behind the medial malleolus.
 External iliac artery > Femoral artery > Profunda femoris artery > Medial circumflex femoral artery > Retinacular arteries along the neck of the femur
 why: A displaced fracture inside the capsule tears the retinacular arteries, so the head can die.
 = Arteries from the thigh to the lateral side of the heel | lower | y2-210-62 | Fibular (peroneal) artery; Fibular artery
-Femoral artery > Popliteal artery > Posterior tibial artery > Fibular artery > Lateral calcaneal branches
-why: The fibular artery runs deep in the back of the leg, close to the fibula.
+Femoral artery > Popliteal artery > Posterior tibial artery > Fibular artery
+why: The fibular artery runs deep in the back of the leg, close to the fibula, and ends at the outer side of the heel.
 = The aorta and its end branches, from the heart down | thorax | a-134-1 | Thoracic aorta; Aorta
 Ascending aorta > Arch of the aorta > Descending thoracic aorta {from T4/T5} > Abdominal aorta {from T12} > Common iliac arteries {from L4}
 why: The arch begins and ends at the level of the sternal angle (T4/T5).
@@ -509,7 +509,7 @@ why: Go in at L3/L4 or L4/L5, below the end of the cord.
 Rostrum > Genu > Body > Splenium
 why: The splenium joins the two occipital lobes, so damage there affects reading.
 = Layers from the insula to the middle of the brain | neuro | y2-230-13 | Putamen
-Insula > Extreme capsule > Claustrum > External capsule > Putamen > Globus pallidus > Internal capsule > Thalamus > Third ventricle
+Insula > Putamen > Globus pallidus > Internal capsule > Thalamus > Third ventricle
 why: The putamen and globus pallidus together are the lentiform nucleus.
 = The brainstem and its neighbours, from the top down | neuro | a-119-3 | Pons; Midbrain
 Thalamus > Midbrain > Pons > Medulla oblongata > Spinal cord

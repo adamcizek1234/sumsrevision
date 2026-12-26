@@ -34,10 +34,10 @@ The warnings appear because the app isn't signed with a paid Apple or Microsoft 
 
 - **Learning outcomes**: notes for all 972 Year 1 and Year 2 learning outcomes, week by week. Rate each one and edit the notes to make them your own.
 - **Anatomy**: 51 topics, plus reference cards for 192 muscles, 46 nerves and 72 arteries with drills on each.
-- **Anatomy spotter**: pinned 3D models and lab photos you can zoom, with a written answer at every station. It asks about the structures on the university's lab models unless you choose everything. There is a practice mode, a timed exam mode, and one that takes you through every pin on one model. Where there is no photo of a model yet, a 3D picture stands in.
+- **Anatomy spotter**: pinned 3D models and lab photos you can zoom, with a written answer at every station. It asks about the structures on the university's lab models unless you choose everything. There is a practice mode, a timed exam mode, and one that takes you through every pin on one model. A slider sets how much of a round comes from Year 1 and how much from Year 2. Where there is no photo of a model yet, a 3D picture stands in.
 - **ICM**: notes arranged by body system and core skill, and 166 clinical signs with pictures.
 - **Drugs**: 138 drugs and drug classes, with how each one works, uses, side effects and contraindications.
-- **Quiz**: over 19,000 questions, each labelled Year 1 or Year 2 and high, mid or low yield. Every line of the notes has a question. Modes include Daily 10, a 60-second sprint, nerve quick-fire, put-in-order questions, spaced repetition and quizzes you build yourself, with a yield filter.
+- **Quiz**: nearly 19,000 questions, each labelled Year 1 or Year 2 and high, mid or low yield. Every line of the notes has a question. Modes include Daily 10, a 60-second sprint, nerve quick-fire, put-in-order questions, spaced repetition and quizzes you build yourself, with a yield filter.
 - **My notes**: quick notes filed under the conditions in the GMC's MLA content map, each turned into questions for you.
 - **Home page**: a countdown to the next exam, placement or deadline of the 2026/27 Year 2 calendar.
 - **Progress**: how far you've got in every year, week and topic.

@@ -834,7 +834,7 @@ a-104-3 | Name the other organ, besides the stomach, that the pinned vessel supp
 a-104-3 | Name the two terminal branches of the pinned vessel. | gastroduodenal + hepatic | The gastroduodenal artery and the hepatic artery proper. | The hepatic artery proper gives the right and left hepatic arteries.
 + va: Superior mesenteric artery | Superior mesenteric artery | a-superior-mesenteric-artery
 a-135-10 | At which vertebral level does the pinned vessel leave the aorta? | l1 / 1 | L1. | Coeliac trunk T12, superior mesenteric L1, inferior mesenteric L3.
-a-104-5 | A clot blocks the pinned vessel. Name the part of the gut, from start to finish, that is at risk. | duoden / jejun / ileum / small + transverse / colon | The midgut: from the second part of the duodenum to two-thirds of the way along the transverse colon. | Severe pain with few signs, often in someone with atrial fibrillation.
+a-135-10 | A clot blocks the pinned vessel. Name the part of the gut, from start to finish, that is at risk. | duoden / jejun / ileum / small + transverse / colon | The midgut: from the second part of the duodenum to two-thirds of the way along the transverse colon. | Severe pain with few signs, often in someone with atrial fibrillation.
 
 = mesenteric | Arteries of the bowel | abdomen | 0 0 | fv .05
 whole: sk: @trunk

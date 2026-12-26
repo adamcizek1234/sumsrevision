@@ -1,5 +1,6 @@
 ## y2-219-26
 2.44f | Which nerve supplies the skin of the tip of the nose? | nasal / nasociliary / v1 / ophthalmic | The external nasal nerve (V1)
+4.9d9 | Which two branches of V2 supply the skin over the cheekbone and the front of the temple? | zygomaticofacial + zygomaticotemporal | The zygomaticofacial and zygomaticotemporal nerves
 6.386 | Which nerve supplies the skin of the cheek over buccinator? | buccal | The buccal nerve (V3)
 ## y2-219-27
 5.e79 | Why do cuts on the face gape? | muscle | Facial muscles attach to the skin and pull the edges apart

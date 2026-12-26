@@ -982,11 +982,12 @@ def parse_spotter(folder, los, ents):
         seen.add(i); qs.append([i, on, lo, q, acc, model, why])
     read("stations.md")
     models = add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues, read) if (folder / "rhodri" / "data.json").exists() else []
+    cut = add_cuts(folder, pins, qs, issues)
     asked = {q[1] for q in qs}
     issues += [f"spotter: {p[1]} on {p[0]} has no question" for i, p in enumerate(pins) if i not in asked]
     if (folder / "names.md").exists(): add_names(folder, pins, qs, issues)
     okinds, order = add_orders(folder, los, views, pins, issues)
-    guides, lv = add_guides(folder, views, pins, qs, models, issues)
+    guides, lv = add_guides(folder, views, pins, qs, models, cut, issues)
     return {"regs": SPOT_REGIONS, "views": views, "pins": pins, "qs": qs, "okinds": okinds, "ord": order, "models": models, "guides": guides, "lv": lv}, issues
 
 def add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues, read):
@@ -1046,6 +1047,20 @@ def add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues, read):
     return R["models"]
 
 
+def add_cuts(folder, pins, qs, issues):
+    """cut.txt: structures that no learning outcome covers. Their questions and pins are dropped here, and their guide numbers in add_guides."""
+    cut = {l.split(" | ")[0].strip() for l in (folder / "cut.txt").read_text().split("\n") if l.strip() and not l.startswith("#")}
+    name = lambda q: pins[q[1]][1] if q[1] >= 0 else q[7]["n"]
+    issues += [f"cut.txt: the spotter has no {n}" for n in sorted(cut - {name(q) for q in qs})]
+    n0 = len(qs); qs[:] = [q for q in qs if name(q) not in cut]; at = {-1: -1}
+    for i, p in enumerate(pins):
+        if p[1] not in cut: at[i] = len(at) - 1
+    for q in qs: q[1] = at[q[1]]
+    pins[:] = [p for p in pins if p[1] not in cut]
+    print(f"spotter: {n0 - len(qs)} questions left out, on {len(cut)} structures that no LO covers")
+    return cut
+
+
 def add_names(folder, pins, qs, issues):
     """A naming question (names.md) for each pin that has none, so that every pin on a model can be named."""
     N = {}
@@ -1070,7 +1085,7 @@ def _sp_norm(s):
     for a, b in [(r"\bcn [ivx]+\b", ""), (r"\bv[123]\b", ""), (r"\b(left|right|muscles?|bone|the|of|to|and|in|part|cartilage|gland|body)\b", ""), ("peroneal", "fibular"), ("profunda femoris", "deep femoral"), ("profunda brachii", "deep brachial"), ("scalenus", "scalene"), (r"s\b", "")]: s = re.sub(a, b, s)
     return " ".join(sorted(s.split()))
 
-def add_guides(folder, views, pins, qs, models, issues):
+def add_guides(folder, views, pins, qs, models, cut, issues):
     """The numbers in the lab models' guides (guides.md) → [[id, model, model number, region, lab model id or "", [[number, pin or -1, name]]]],
     and how close each pin is to the real spotter, one digit a pin: 2 = numbered in a guide, 1 = on another lab model, 0 = neither.
     A question with no picture gets "l": 1 if its structure is on a lab model but has no number in a guide."""
@@ -1089,6 +1104,7 @@ def add_guides(folder, views, pins, qs, models, issues):
             else: also.add(at["|".join(f)])
             continue
         if len(f) != 3 or not out: issues.append(f"{where}: needs number | picture | name"); continue
+        if f[2] in cut: continue
         no = f"{sec} {f[0]}".strip(); i = -1 if f[1] == "-" else at.get(f"{f[1]}|{f[2]}")
         if i is None: issues.append(f"{where}: no pin for {f[2]} on {f[1]}"); continue
         if any(r[0] == no for r in out[-1][5]): issues.append(f"{where}: number {no} is there twice")

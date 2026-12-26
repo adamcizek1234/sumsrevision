@@ -10,6 +10,8 @@
   add view names to redraw just those. Lines starting `!!` need looking at
   (known and fine: neck-front and carotids, where the real front of the skull covers the inside of the skull; and two skull-side pins). Review sheets go to the temp folder (`spotter-out`).
 
+- `cut.txt`: structures left out because no learning outcome covers them. `build.py` drops their questions, their pins and their numbers in the
+  guides. The questions stay in the source files, so deleting a line here brings a structure back.
 - `guides.md`: every number in the university's guides to its 34 lab models (1,420), and the pin that shows it. The app uses it for
   "One model, every pin" and for the quiz setting "On the lab models", which is the default because the real spotter pins the models.
   A number our photos of the model don't show points to a stand-in: a 3D picture, or a photo of another lab model. A `-` means nothing shows
@@ -73,6 +75,8 @@ have no university key, so they were checked against anatomy only.
 
 ## Every number on every model (2026-12-26)
 
+- Later the same day the questions were checked against the learning outcomes. 17 structures that none covers were left out (`cut.txt`): 57 questions,
+  7 pins and 18 guide numbers. 137 other questions moved to an outcome that fits them better. The counts below are from before that.
 - All 1,420 numbers in the 34 guides were paired with a pin, and each pair was read against the guide's wording. 1,295 have a picture: 552 on our
   photos of that model, 743 on a stand-in. 125 have none. 16 of the models have no photos here yet: MS7, MB20, BS8/1, DS1, DS3, DS17, NS13, NS18, NS20, CS7,
   BS9, GS4, GS5, JS5, FS3 and QS55/6.

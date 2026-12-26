@@ -1,0 +1,19 @@
+# Structures left out of the spotter because no learning outcome covers them: structure | why.
+# build.py drops their questions, pins and guide numbers. The questions stay in the source files, so deleting a line here brings a structure back.
+Anterior auricular muscle | ear muscles aren't in any LO
+Posterior auricular muscle | ear muscles aren't in any LO
+Superior auricular muscle | ear muscles aren't in any LO
+Anterior auricular nerve | a small branch of the auriculotemporal nerve, which has its own questions
+Branches of the deep auricular artery | the ear's blood supply isn't in any LO
+Interfoveolar ligament | the inguinal canal's back wall is in the LOs, but not this ligament
+Lateral calcaneal branches of fibular artery | y2-210-62 asks for the major arteries only
+Medial calcaneal branches of posterior tibial artery | y2-210-62 asks for the major arteries only
+Ramus communicans (communicating branch) | y2-210-62 asks for the major arteries only
+Diploic vein | skull bone structure isn't in any LO
+Diploë | skull bone structure isn't in any LO
+Granular foveolae of arachnoid granulations | the arachnoid granulations are in the LOs, but not the pits they leave in the skull
+Arcuate eminence of the petrous part of the temporal bone | a bump on the skull floor, not one of the parts of the ear listed in y2-208-22
+Long levator costarum muscle | a-106-3 covers the intercostal muscles only
+Claustrum | a-119-5 lists the internal capsule, but not this
+External capsule | a-119-5 lists the internal capsule, but not this
+Pharyngoepiglottic fold | not in any LO on the pharynx

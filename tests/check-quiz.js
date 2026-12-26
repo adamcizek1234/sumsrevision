@@ -619,7 +619,7 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
   const k = T.topicKey(sp[0]); T.setSnooze(k, 7); ok(k.startsWith("sp:") && T.isSnoozed(sp[0]) && T.topicItems(k).every(it => it.spn === sp[0].spn) && T.spPool({ regs: [], yr: "all", ask: "write", status: [] }).length === sp.filter(it => !it.nm).length - T.topicItems(k).filter(it => !it.nm).length, "snoozing a pin takes its questions out"); T.setSnz({});
   // Rhodri's questions and lab photos.
   const base = { regs: [], yr: "all", ask: "write", status: [] }, pool = x => T.spPool({ ...base, ...x }), rd = sp.filter(it => it.set === 1), ph = Object.keys(V).filter(k => /^ph\d/.test(k)), none = sp.filter(it => it.spn == null);
-  ok(rd.length > 4300 && ph.length === 107 && P.filter(p => /^ph\d/.test(p[0])).length === 762, `${rd.length} of Rhodri's questions, and ${P.filter(p => /^ph\d/.test(p[0])).length} pins on ${ph.length} lab photos`);
+  ok(rd.length > 4200 && ph.length === 107 && P.filter(p => /^ph\d/.test(p[0])).length === 757, `${rd.length} of Rhodri's questions, and ${P.filter(p => /^ph\d/.test(p[0])).length} pins on ${ph.length} lab photos`);
   ok(pool({ set: "app" }).length + pool({ set: "rd" }).length === pool({}).length + sp.filter(it => it.set === 2).length && pool({ set: "app" }).every(it => it.set !== 1) && pool({ set: "rd" }).every(it => it.set), "you can pick this app's questions, Rhodri's or both");
   ok(pool({}).every(it => !it.nm) && pool({ names: "only" }).every(it => it.nm) && pool({ names: "only" }).length > 900 && pool({ names: "on" }).length === sp.length, `questions that ask for the name (${sp.filter(it => it.nm).length}) are left out unless you ask for them`);
   ok(pool({ pics: "lab" }).every(it => /^ph\d/.test(it.sp[0])) && pool({ pics: "3d" }).every(it => it.spn != null && !/^ph\d/.test(it.sp[0])) && pool({ pics: "none" }).every(it => it.spn == null) && pool({ pics: "lab" }).length + pool({ pics: "3d" }).length + pool({ pics: "none" }).length === pool({}).length && pool({ pics: "lab" }).length > 2000, `the picture filter works (${pool({ pics: "lab" }).length} on lab photos, ${pool({ pics: "3d" }).length} on 3D models, ${none.length} with no picture)`);
@@ -667,6 +667,21 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
   ok(oq({}).length === ord.length && oq({ oks: ["vein"] }).every(it => it.ok === "vein") && oq({ oks: ["vein"] }).length > 20 && oq({ set: "rd", names: "only" }).length === ord.length && oq({ how: "exam" }).length === ord.length && oq({ regs: ["upper"] }).every(it => it.reg === "upper"), "you can practise only order questions, or only some kinds");
   const mix = x => T.spPicked({ regs: [], yr: "all", ask: "all", status: [], n: 20, ...x }), n0 = l => l.filter(it => it.t === "order").length;
   ok(n0(mix({})) === 4 && n0(mix({ n: 10 })) === 2 && mix({}).length === 20 && new Set(mix({ n: 40 })).size === 40 && n0(mix({ how: "exam" })) === 0 && n0(mix({ ask: "write" })) === 0 && n0(mix({ ask: "order" })) === 20 && mix({ n: "all" }).length === T.spPool({ regs: [], yr: "all", ask: "all", status: [] }).length, "a mixed round has one order question in five, and an exam has none unless you pick them");
+
+  {
+  // Year 1 against Year 2: the slider sets the share of each round.
+  const ones = l => l.filter(it => it.lvl === 1).length, offMix = [];
+  for (const how of ["practice", "exam"]) for (const n of [10, 20, 40]) for (const m of [0, 5, 25, 30, 50, 70, 95, 100]) { const l = mix({ mix: m, n, how }), want = m % 100 ? Math.max(1, Math.min(n - 1, Math.round(n * m / 100))) : n * m / 100; if (l.length !== n || new Set(l).size !== n || ones(l) !== want) offMix.push(`${m}% of ${n} (${how}): ${ones(l)} of ${l.length}`); }
+  ok(!offMix.length && mix({ mix: 50 }).every(it => (it.lvl === 1) === !it.slo.startsWith("y2-")) && n0(mix({ mix: 50 })) === 4, `the year mix gives the share you set${offMix.length ? ": not " + offMix.slice(0, 3).join("; ") : ""}`);
+  const fewQ = { mix: 70, n: "all", regs: ["neuro"], ask: "order" }, pf = T.spPool({ yr: "all", status: [], ...fewQ }), f1 = ones(pf), f2 = pf.length - f1, r1 = mix({ ...fewQ, mix: 95, n: f1 + 4 }), r2 = mix({ ...fewQ, mix: 5, n: f2 + 4 });
+  ok(f1 > 5 && f2 > 5 && ones(r1) === f1 && r1.length === f1 + 4 && ones(r2) === 4 && r2.length === f2 + 4 && mix(fewQ).length === pf.length, `if one year runs short, the other fills the rest (${f1} and ${f2} order questions on the nervous system)`);
+  const allMix = mix({ mix: 70, n: "all" }), blocks = Math.floor(Math.min(ones(allMix) / 14, (allMix.length - ones(allMix)) / 6)); ok(new Set(allMix).size === T.spPool({ regs: [], yr: "all", ask: "all", status: [] }).length && blocks > 50 && Array.from({ length: blocks }, (_, i) => ones(allMix.slice(i * 20, i * 20 + 20))).every(k => k === 14), `asking everything keeps to the mix for the first ${blocks * 20} stations, then finishes the other year`);
+  ok(ones(mix({ yr: "1" })) === 20 && ones(mix({ yr: "2" })) === 0 && T.spcfg.mix === 50, "a round saved before there was a mix keeps its year, and a new one starts at half and half");
+
+  // Structures that no LO covers are left out, questions and all.
+  const cutN = fs.readFileSync(path.join(__dirname, "../spotter/cut.txt"), "utf8").split("\n").filter(l => l && l[0] !== "#").map(l => l.split(" | ")[0]), stillIn = new Set([...P.map(p => p[1]), ...sp.map(it => it.what), ...G.flatMap(g => g[5].map(r => r[1] < 0 ? r[2] : ""))]);
+  ok(cutN.length > 10 && !cutN.some(n => stillIn.has(n)) && !T.POOL.some(it => it.t === "order" && it.sp && it.steps.some(x => cutN.includes(x))) && T.POOL.filter(it => it.sp).every(it => T.loByKey[it.slo]), `the ${cutN.length} structures no LO covers are gone, and every station has a real LO`);
+  }
 }
 
 /* ---------- Nerve quick-fire and clinical signs ---------- */

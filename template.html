@@ -458,9 +458,17 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .mdm { padding: 0 4px; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .mdp { align-self: end; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 4px 0; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .spout { fill: rgba(35, 200, 110, .45); stroke: #0a5a30; stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }  /* green: no tissue in the pictures uses it */
-.spwhat { margin: 0; } .spwhat b { font-weight: 600; font-size: 1.0625rem; } .spwhat small { display: block; font-size: .8125rem; color: var(--muted); }
+.spwhat { margin: 0; } .fb .spans { font-weight: 600; font-size: 1.0625rem; } .spwhat small { display: block; font-size: .8125rem; color: var(--muted); }
 .spwas, .miss .spwas, .hq .spwas { display: block; font: 400 .8125rem/1.4 var(--f-body); color: var(--muted); }
 .spclock { color: var(--ink); font-weight: 600; } .spclock.low { color: var(--bad); }
+.spmix { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; max-width: 480px; font-size: .9375rem; }
+.spmix b { display: inline-block; min-width: 2.75em; font-weight: 500; font-variant-numeric: tabular-nums; }
+.spmixn { margin: 4px 0 0; font-size: .875rem; color: var(--muted); }
+#sp-mix { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 40px; margin: 0; background: transparent; cursor: pointer; --at: calc(12px + (100% - 24px) * var(--p) / 100); }
+#sp-mix::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--at), var(--band) var(--at)); }
+#sp-mix::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--at), var(--band) var(--at)); }
+#sp-mix::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border: 0; border-radius: 50%; background: var(--thumb); box-shadow: 0 0 0 1px var(--line), 0 1px 4px rgba(20, 32, 48, .28); }
+#sp-mix::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--thumb); box-shadow: 0 0 0 1px var(--line), 0 1px 4px rgba(20, 32, 48, .28); }
 .bnote { margin: 0; padding: 0 24px 12px 136px; font-size: .875rem; color: var(--muted); }
 .spzoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #ebeff4; overflow: hidden; }
 .spzoom[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
@@ -1035,6 +1043,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   .bpick { padding: 0 16px 12px; }
   .bftog { grid-template-columns: auto minmax(0, 1fr) 14px; gap: 12px; padding: 8px; }
   .bfbody .brow { padding: 8px 16px; } .breset { margin-left: 8px; }
+  .spmix { grid-template-columns: 1fr auto; gap: 0 12px; max-width: none; } .spmix input { grid-row: 2; grid-column: 1 / -1; } .spmix span:last-child b { min-width: 0; }
   .bld .seg { display: flex; flex-wrap: nowrap; } .bld .seg button { flex: 1 1 auto; min-height: 40px; padding: 4px; font-size: .875rem; }
   .startbar { flex-wrap: nowrap; } .startbar .btn { flex: none; } .startbar .count { line-height: 1.3; }
   .bld .chip, .lvbar .chip { min-height: 40px; }
@@ -2450,7 +2459,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (it.t === "order") return { ...inst({ ...it, sp: null }, {}), ...base, prompt: `Put in order: <b>${esc(it.title)}</b>${pic && !/\bpinned\b/i.test(it.title) ? `<small>The pinned structure is one of the steps.</small>` : ""}`, why: esc(it.why),
       hint: { first: true, text: `${pic ? `The pin is on: ${it.what}. ` : ""}The first step is in place for you.` } };
     return { ...base, kind: "typed", prompt: esc(it.q),
-      answerText: it.model, answerHTML: () => esc(it.model) + mineHTML(it.id), why: esc(it.why),
+      answerText: it.model, answerHTML: () => `<b class="spans">${esc(it.model)}</b>` + mineHTML(it.id), why: esc(it.why),
       grade: a => { if (spGrade(it, a)) return { ok: true }; const m = mineMatch(it, a); return { ok: m >= 0, mine: m }; },
       hint: { text: it.nm ? `It starts with “${first(it.model)}”.` : pic ? `The pin is on: ${it.what}.` : `The answer starts with “${first(it.model)}”.` } };
   }
@@ -2534,6 +2543,9 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
 
   let spcfg = Object.assign({ regs: [], yr: "all", n: 20, how: "practice", secs: 60, status: [], on: "lab", pics: "all", set: "all", names: "off", ask: "all", oks: [], view: "mix", mreg: "upper", mask: "one" }, store.get("spcfg", {}));
+  // mix: Year 1's share of the stations, in percent; the rest are Year 2's. Rounds saved before there was a mix have yr instead.
+  if (spcfg.mix == null) { spcfg.mix = spcfg.yr === "1" ? 100 : spcfg.yr === "2" ? 0 : 50; spcfg.yr = "all"; }
+  const spYr = (cfg, it) => { const y = cfg.mix == null ? cfg.yr : cfg.mix === 100 ? 1 : cfg.mix === 0 ? 2 : "all"; return y === "all" || it.lvl === +y; };
   const SP_SECS = [[45, "45 s"], [60, "1 min"], [90, "1 min 30"], [120, "2 min"]];
   // An exam only has stations with a picture, unless the ones without are all that's picked.
   const spPics = (cfg, it) => { const p = cfg.pics || "all", none = it.spn == null; return p === "all" ? !none || cfg.how !== "exam" : p === "none" ? none : !none && (p === "lab") === spShot(it); };
@@ -2542,11 +2554,41 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     : a !== "order" && (cfg.names === "only" ? it.nm : cfg.names === "on" || !it.nm) && (cfg.set === "rd" ? it.set > 0 : cfg.set !== "app" || it.set !== 1); };
   // The real spotter pins the lab models, so that is all a round covers unless everything is asked for.
   const spOn = (cfg, it) => cfg.on !== "lab" || it.onm > 0;
-  const spAll = cfg => POOL.filter(it => it.sp && spOn(cfg, it) && inYield(cfg, it) && !isSnoozed(it) && (!cfg.regs.length || cfg.regs.includes(it.reg)) && (cfg.yr === "all" || (cfg.yr === "1") === it.slo.startsWith("a-")) && spAsk(cfg, it) && spPics(cfg, it));
+  const spAll = cfg => POOL.filter(it => it.sp && spOn(cfg, it) && inYield(cfg, it) && !isSnoozed(it) && (!cfg.regs.length || cfg.regs.includes(it.reg)) && spYr(cfg, it) && spAsk(cfg, it) && spPics(cfg, it));
   const spPool = cfg => { const st = statusPick(cfg), all = spAll(cfg); return st.length ? all.filter(it => st.includes(statusOf(it))) : all; };
   // There are far fewer ordering questions than written ones, so a mixed round saves them one place in five.
   function spPicked(cfg) {
-    const pool = spPool(cfg), n = cfg.n === "all" ? Infinity : +cfg.n || 20, ord = pool.filter(it => it.t === "order"), rest = pool.filter(it => it.t !== "order");
+    const pool = spPool(cfg), n = cfg.n === "all" ? Infinity : +cfg.n || 20; if (cfg.mix == null || !(cfg.mix % 100)) return spTake(pool, n);
+    const y1 = pool.filter(it => it.lvl === 1), y2 = pool.filter(it => it.lvl !== 1), k = spSplit(cfg, y1.length, y2.length), a = spTake(y1, k[0]), b = spTake(y2, k[1]); if (n < pool.length) return shuffle(a.concat(b));
+    // Every question: each 20 stations keep to the mix until one year runs out.
+    const out = [], m = Math.max(1, Math.min(19, Math.round(cfg.mix / 5))); while (a.length && b.length) out.push(...shuffle(a.splice(0, m).concat(b.splice(0, 20 - m)))); return out.concat(a, b);
+  }
+  // How many stations come from each year, given how many questions each has. If one year runs short, the other fills the rest.
+  function spSplit(cfg, a, b) {
+    const n = cfg.n === "all" ? a + b : Math.min(+cfg.n || 20, a + b); if (n === a + b) return [a, b];
+    let k = Math.round(n * cfg.mix / 100); if (n > 1 && cfg.mix % 100) k = Math.max(1, Math.min(n - 1, k));
+    k = Math.min(a, Math.max(k, n - b)); return [k, n - k];
+  }
+  function spMixText(cfg, pool) {
+    if (!pool.length) return cfg.mix % 100 ? "" : `Year ${cfg.mix ? 1 : 2} LOs only.`;
+    const a = pool.filter(it => it.lvl === 1).length, b = pool.length - a, [k1, k2] = spSplit(cfg, a, b), num = v => v.toLocaleString("en-GB");
+    if (!(cfg.mix % 100)) return `Year ${cfg.mix ? 1 : 2} LOs only.`;
+    if (!a || !b) return `Only Year ${a ? 1 : 2} questions match your other choices.`;
+    if (cfg.n === "all") return `Every question that matches: ${num(a)} from Year 1 and ${num(b)} from Year 2, in this mix until one year runs out.`;
+    const want = Math.max(1, Math.min(k1 + k2 - 1, Math.round((k1 + k2) * cfg.mix / 100))), text = `${k1} from Year 1 and ${k2} from Year 2.`; return k1 === want ? text : `${text} Year ${k1 < want ? 1 : 2} has no more that match.`;
+  }
+  const spCount = (cfg, pool) => { const n = cfg.n === "all" ? pool.length : Math.min(+cfg.n, pool.length); return `<button class="btn pri" id="sp-start"${n ? "" : " disabled"}>${n ? `Start ${plural(n, "station")}` : "Start"}</button><span class="count">${n ? (cfg.how === "exam" ? `About ${plural(Math.max(1, Math.round(n * cfg.secs / 60)), "minute")}` : `From ${plural(pool.length, "question")}`) : "Nothing matches"}</span>`; };
+  const spMixSay = v => `${v}% Year 1, ${100 - v}% Year 2`;
+  // Moving the slider updates the page in place, so it can be dragged; letting go redraws it.
+  document.addEventListener("input", e => {
+    if (e.target.id !== "sp-mix") return;
+    const el = e.target, v = +el.value, box = el.closest(".spmix"), cfg = { ...spcfg, mix: v, yld: qcfg.yld }, pool = spPool(cfg);
+    spcfg.mix = v; store.set("spcfg", spcfg); el.style.setProperty("--p", v); el.setAttribute("aria-valuetext", spMixSay(v)); const [y1, y2] = box.querySelectorAll("b"); y1.textContent = v + "%"; y2.textContent = 100 - v + "%";
+    $("#sp-mixn").textContent = spMixText(cfg, pool); $("#sp-go").innerHTML = spCount(cfg, pool);
+  });
+  document.addEventListener("change", e => { if (e.target.id === "sp-mix") saveCfg(); });
+  function spTake(pool, n) {
+    const ord = pool.filter(it => it.t === "order"), rest = pool.filter(it => it.t !== "order");
     if (n >= pool.length || !ord.length || !rest.length) return choose(pool, n, 1);
     const k = Math.min(ord.length, Math.max(Math.round(n / 5), n - rest.length)); return shuffle(choose(ord, k, 1).concat(choose(rest, n - k, 1)));
   }
@@ -2606,8 +2648,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   function spotHTML() {
     if (spcfg.view === "one") return modelsHTML();
-    const cfg = { ...spcfg, yld: qcfg.yld }, pool = spPool(cfg), all = spAll(cfg), n = cfg.n === "all" ? pool.length : Math.min(+cfg.n, pool.length), exam = cfg.how === "exam", ord = cfg.ask === "order", st = statusPick(cfg), note = state.qnote; state.qnote = "";
-    const mins = Math.round(n * cfg.secs / 60), filters = [{ lab: "lab photos only", "3d": "3D models only", none: "without a picture" }[cfg.pics] || "", ord ? "" : { rd: "Rhodri’s questions", app: "this app’s questions" }[cfg.set] || "", ord ? "" : { on: "with naming questions", only: "naming questions only" }[cfg.names] || "", cfg.yr === "all" ? "" : `Year ${cfg.yr} LOs`, yieldText(cfg), st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())) : ""].filter(Boolean).join(", ").replace(/^./, x => x.toUpperCase());
+    const cfg = { ...spcfg, yld: qcfg.yld }, pool = spPool(cfg), all = spAll(cfg), exam = cfg.how === "exam", ord = cfg.ask === "order", st = statusPick(cfg), note = state.qnote; state.qnote = "";
+    const filters = [{ lab: "lab photos only", "3d": "3D models only", none: "without a picture" }[cfg.pics] || "", ord ? "" : { rd: "Rhodri’s questions", app: "this app’s questions" }[cfg.set] || "", ord ? "" : { on: "with naming questions", only: "naming questions only" }[cfg.names] || "", yieldText(cfg), st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())) : ""].filter(Boolean).join(", ").replace(/^./, x => x.toUpperCase());
     return `<div class="qz"><header class="week-head"><h2>Anatomy spotter</h2>
       <div class="meta"><span>A pinned lab photo or 3D model at each station, and an answer to write or put in order</span></div>
       <div class="prows">${prog("row", "qspot:all", "Stations")}</div></header>
@@ -2620,12 +2662,13 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         ${bRow("Structures", bSeg(v => `data-spon="${v}"`, cfg.on, [["lab", "On the lab models"], ["all", "Everything"]], "Which structures"))}
         ${yieldRow()}
         ${bRow("Stations", bSeg(v => `data-spn="${v}"`, cfg.n, N_OPTS, "How many stations"))}
+        ${bRow("Year mix", `<div class="spmix"><span>Year 1 <b>${cfg.mix}%</b></span><input type="range" id="sp-mix" data-spmix min="0" max="100" step="5" value="${cfg.mix}" style="--p:${cfg.mix}" aria-label="Share of stations from Year 1" aria-valuetext="${spMixSay(cfg.mix)}"><span>Year 2 <b>${100 - cfg.mix}%</b></span></div><p class="spmixn" id="sp-mixn">${spMixText(cfg, pool)}</p>`)}
         ${bRow("Mode", bSeg(v => `data-sphow="${v}"`, cfg.how, [["practice", "Practice"], ["exam", "Exam"]], "Mode"))}
         ${exam ? bRow("Each station", bSeg(v => `data-spsecs="${v}"`, cfg.secs, SP_SECS, "Time at each station")) : ""}
         <p class="bnote">${cfg.on === "lab" ? "Only structures on the lab models, since those are what the real spotter pins." : "Also has structures that aren’t on any lab model, such as cross-sections of the cord."} ${exam ? `The clock moves you on when time runs out. There are no hints, and the answers come at the end.${cfg.ask === "all" ? " Every answer is written, like the real thing." : ""}` : `No clock. You see the answer after each station, and hints name the structure.${cfg.pics === "all" && !ord ? " Some questions have no picture yet, so they name the structure instead." : ""}`}</p>
-        ${bFilters(filters, [["Pictures", bSeg(v => `data-sppics="${v}"`, cfg.pics, [["all", "All"], ["lab", "Lab photos"], ["3d", "3D models"], ["none", "No picture"]], "Which pictures")], ord ? null : ["Questions", bSeg(v => `data-spset="${v}"`, cfg.set, [["all", "Both sets"], ["app", "This app’s"], ["rd", "Rhodri’s"]], "Whose questions")], ord ? null : ["Name the structure", bSeg(v => `data-spnames="${v}"`, cfg.names, [["off", "Leave out"], ["on", "Include"], ["only", "Only these"]], "Questions that ask for the structure's name")], ["LOs from", bSeg(v => `data-spyr="${v}"`, cfg.yr, [["all", "Both years"], ["1", "Year 1"], ["2", "Year 2"]], "LOs from")], ["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-spstat="${id}"`)]].filter(Boolean), "spot")}
+        ${bFilters(filters, [["Pictures", bSeg(v => `data-sppics="${v}"`, cfg.pics, [["all", "All"], ["lab", "Lab photos"], ["3d", "3D models"], ["none", "No picture"]], "Which pictures")], ord ? null : ["Questions", bSeg(v => `data-spset="${v}"`, cfg.set, [["all", "Both sets"], ["app", "This app’s"], ["rd", "Rhodri’s"]], "Whose questions")], ord ? null : ["Name the structure", bSeg(v => `data-spnames="${v}"`, cfg.names, [["off", "Leave out"], ["on", "Include"], ["only", "Only these"]], "Questions that ask for the structure's name")], ["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-spstat="${id}"`)]].filter(Boolean), "spot")}
       </section>
-      <div class="startbar"><button class="btn pri" id="sp-start"${n ? "" : " disabled"}>${n ? `Start ${plural(n, "station")}` : "Start"}</button><span class="count">${n ? (exam ? `About ${plural(Math.max(1, mins), "minute")}` : `From ${plural(pool.length, "question")}`) : "Nothing matches"}</span></div>
+      <div class="startbar" id="sp-go">${spCount(cfg, pool)}</div>
       <p class="foot-note">The lab photos, and the ideas for most of the questions, come from <a href="https://rhodridavies7.github.io/swansea-gem-anatomy/library.html" target="_blank" rel="noopener">Rhodri Davies’s Swansea GEM anatomy app</a>. The questions are reworded here, and the pins are this app’s own. The 3D pictures show textbook bodies, so real specimens will vary. Their pale grey parts only show where you are in the body: they are always drawn behind the model, even when they would really be in front. Most 3D pictures were made for this app from the <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> models by Lluís Vinent and contributors, which are based on BodyParts3D, © The Database Center for Life Science, and are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The female pelvis and breast were made from the <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> models by Kristen Browne, Heidi Schlehlein and colleagues, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The male perineum, the arteries of the bladder, the gap under the inguinal ligament and psoas minor were made from the <a href="https://anatomytool.org/node/63844" target="_blank" rel="noopener">Pelvic Floor and Perineum</a> model by Marco DeRuiter, Eungyeol Lee, Daniël Jansma and colleagues at Leiden University Medical Center, which builds on Z-Anatomy and is shared under CC BY-SA too. The lab photos aren’t under any of these licences.</p></div>`;
   }
   function spClick(t) {
@@ -2635,7 +2678,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const md = t.closest("[data-spmdl]"); if (md) { startModel(md.dataset.spmdl); return true; }
     const set = (a, fn) => { const b = t.closest(`[data-${a}]`); if (!b) return false; fn(b.dataset[a]); store.set("spcfg", spcfg); saveCfg(); return true; };
     return set("spmreg", v => { spcfg.mreg = v; }) || set("spmask", v => { spcfg.mask = v; }) || set("spreg", v => toggleIn(spcfg.regs, v)) || set("spn", v => { spcfg.n = v === "all" ? "all" : +v; }) || set("sphow", v => { spcfg.how = v; }) || set("spsecs", v => { spcfg.secs = +v; })
-      || set("spyr", v => { spcfg.yr = v; }) || set("sppics", v => { spcfg.pics = v; }) || set("spon", v => { spcfg.on = v; }) || set("spset", v => { spcfg.set = v; }) || set("spnames", v => { spcfg.names = v; }) || set("spask", v => { spcfg.ask = v; }) || set("spok", v => toggleIn(spcfg.oks, v)) || set("spstat", v => { spcfg.status = statusPick(spcfg).slice(); toggleIn(spcfg.status, v); });
+      || set("sppics", v => { spcfg.pics = v; }) || set("spon", v => { spcfg.on = v; }) || set("spset", v => { spcfg.set = v; }) || set("spnames", v => { spcfg.names = v; }) || set("spask", v => { spcfg.ask = v; }) || set("spok", v => toggleIn(spcfg.oks, v)) || set("spstat", v => { spcfg.status = statusPick(spcfg).slice(); toggleIn(spcfg.status, v); });
   }
 
   /* ----- Nerve quick-fire: type the answer, press Enter, on to the next ----- */
@@ -3545,7 +3588,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const bStart = (attrs, n, text) => `<button class="btn pri" ${attrs}${n ? "" : " disabled"}>${n ? `Start ${plural(n, "question")}` : "Start"}</button><span class="count">${text}</span>`;
   function resetFilters(what) {
     if (what === "quick") { qkcfg.status = []; store.set("qkcfg", qkcfg); return; }
-    if (what === "spot") { spcfg.status = []; spcfg.yr = spcfg.set = spcfg.pics = "all"; spcfg.names = "off"; spcfg.oks = []; qcfg.yld = YLD_ALL.slice(); store.set("spcfg", spcfg); return; }
+    if (what === "spot") { spcfg.status = []; spcfg.set = spcfg.pics = "all"; spcfg.names = "off"; spcfg.oks = []; qcfg.yld = YLD_ALL.slice(); store.set("spcfg", spcfg); return; }
     const c = { custom: qcfg, exam: xcfg, ...GCFG }[what]; if (!c) return;
     c.status = []; delete c.learning; c.fams = what === "drugs" ? ["drug"] : what === "custom" ? ["sa", "num", "list", "lad", "drug"] : ["sa", "num", "list", "lad"]; qcfg.levels = [1, 2, 3]; qcfg.yld = YLD_ALL.slice();
   }
@@ -4464,10 +4507,10 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function feedbackHTML(c, review) {
     const q = c.q, ok = c.ok;
     let body = "";
-    if (q.what) body = `<p class="spwhat"><span class="lbl">Pinned structure</span><b>${esc(q.what)}</b>${spNumber(q.fig) ? `<small>${esc(spNumber(q.fig))}</small>` : ""}</p>`;
+    if (q.what) body = `<p class="spwhat"><span class="lbl">Pinned structure</span>${esc(q.what)}${spNumber(q.fig) ? `<small>${esc(spNumber(q.fig))}</small>` : ""}</p>`;
     if (q.kind === "typed") body += `${!c.skipped ? `<div class="yours">Your answer: ${esc(c.given)}</div>` : ""}<div class="model">${q.answerHTML(c.hit)}</div>`;
     else if (q.kind === "list") body = listResultHTML(c);
-    else if (q.kind === "order") body += `<div class="model"><span class="lbl">Correct order${q.whys.some(Boolean) ? ", and why" : ""}</span><ol class="ladder">${q.steps.map((s, i) => { const good = c.given[i] === i; return `<li class="${good ? "ok" : "bad"}">${esc(s)}${q.whys[i] ? `<span class="lw">${esc(q.whys[i])}</span>` : ""}${good ? "" : `<span class="yp">${c.given[i] == null ? "you left this one out" : `you put: ${esc(q.steps[c.given[i]])}`}</span>`}</li>`; }).join("")}</ol></div>`;
+    else if (q.kind === "order") body += `<div class="model"><span class="lbl">Correct order${q.whys.some(Boolean) ? ", and why" : ""}</span><ol class="ladder">${q.steps.map((s, i) => { const good = c.given[i] === i; return `<li class="${good ? "ok" : "bad"}">${c.it.sp ? `<b>${esc(s)}</b>` : esc(s)}${q.whys[i] ? `<span class="lw">${esc(q.whys[i])}</span>` : ""}${good ? "" : `<span class="yp">${c.given[i] == null ? "you left this one out" : `you put: ${esc(q.steps[c.given[i]])}`}</span>`}</li>`; }).join("")}</ol></div>`;
     else if (q.explain) body = `<div class="model">${q.explain}</div>`;
     body += learnedHTML(c);
     if (c.firstFixed) body += `<div class="learned">Your first try was the same answer, so it counts as right too.</div>`;
@@ -4578,7 +4621,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function focusKey() {
     const a = document.activeElement, on = a && a.closest && a.closest(".bld, .lvbar");
     const key = on && [...a.attributes].filter(x => x.name.startsWith("data-")).map(x => `[${x.name}="${x.value.replace(/["\\\\]/g, "")}"]`).join("");
-    return () => { const el = key && document.querySelector(".qz button" + key); if (el) el.focus({ preventScroll: true }); };
+    return () => { const el = key && document.querySelector(`.qz :is(button, input)${key}`); if (el) el.focus({ preventScroll: true }); };
   }
   const toggleIn = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); };
 
