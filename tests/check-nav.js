@@ -41,7 +41,7 @@ for (const [p, name, list] of [["med", "Medicine", 3], ["icm", "ICM", 4], ["anat
   if (document.getElementById("q-home")) { ok(document.getElementById("q-home").textContent === name + " quiz", "ending a round offers the way back to that section's quiz"); click("#q-home"); ok(h2() === name + " quiz", "and goes there"); }
 }
 click("#yr-quiz"); ok(part() === "quiz" && !subs() && h2() === "Quiz" && rail().filter(x => !/Snoozed/.test(x)).join(", ") === "Quiz home, Build a quiz, Review, Quiz history", "Quiz has four entries: home, build a quiz, review and history");
-const vis = $$("#view button").filter(b => b.offsetParent && !b.closest("details:not([open])") && !b.closest(".resume")); ok(vis.length === 8, `and its page shows eight buttons: ${vis.length}`);
+const vis = $$("#view button").filter(b => b.offsetParent && !b.closest("details:not([open])") && !b.closest(".resume")); ok(vis.length === 9 && !!$("#view [data-qfindgo]"), `and its page shows the search and eight buttons: ${vis.length}`);
 ok(["sprint", "med", "icm", "anat", "drugs", "custom", "due", "daily", "cont"].every(m => $(`#view [data-qmode="${m}"]`)), "with the sprint tucked under More quizzes");
 click('#view [data-qmode="custom"]'); ok(h2() === "Build a quiz" && ["all", "weeks", "systems", "drugs", "search"].every(s => $(`[data-qscope="${s}"]`)), "Build a quiz still covers weeks, systems, drugs and search");
 click('#weeks [data-qmode="due"]'); ok(h2() === "Review" && !!$('#view [data-qmode="shaky"]'), "Review also has the shaky LOs");
@@ -73,6 +73,21 @@ $("#q").value = ""; $("#q").dispatchEvent(new Event("input", { bubbles: true }))
   pick("custom", "all"); await sleep(50); ok(from() > 20 && note() === "", "and finds them once the limit is lifted"); click('[data-qscope="all"]');
   click("#yr-icm"); click('[data-sub="icm:signs"]'); await sleep(50); const n = from(); pick("signs", "y1"); await sleep(50); ok(val("signs") === "y1" && from() < n && E.state.year === "signs", "clinical signs too, without leaving the page");
   E.goMode("home"); await sleep(50); $("#upfold").open = true; click("#up-same"); await sleep(50); ok($("#upfold").open && $("#upfold .fnow").textContent === "Up to week 208" && !$("#up-same") && val("spot") === "", "they can all be put back to the same"); pick("every", "auto"); await sleep(50); }
+
+// The search on each quiz page: typing narrows it in place, and Enter starts it.
+{ const box = () => $("#view [data-qfind]"), from = () => +((($(".startbar .count") || {}).textContent || "").match(/[\d,]+/) || ["0"])[0].replace(",", ""), its = () => { const q = E.QS(); return q.cur ? [q.cur.it, ...q.queue] : q.queue; };
+  const type = async v => { const b = box(); b.focus(); b.value = v; b.dispatchEvent(new Event("input", { bubbles: true })); await late(450); return b; }, enter = () => box().dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+  for (const [m, word, what] of [["mcustom", "asthma", "medicine"], ["icustom", "murmur", "ICM"], ["acustom", "brachial plexus", "anatomy"], ["dcustom", "heparin", "drugs"], ["iexam", "tremor", "examinations"], ["spotmix", "radial nerve", "spotter"], ["quick", "facial nerve", "quick-fire"]]) {
+    E.goMode(m); await sleep(30); const n = from(), html = $("#view").children.length, b = await type(word), n1 = from();
+    ok(document.activeElement === b && document.contains(b) && b.value === word && n1 > 0 && (n1 < n || !n) && $("#view").children.length === html && $$("#view [data-qfind]").length === 1, `${what}: typing “${word}” goes from ${n} to ${n1} questions and stays in the box`);
+    enter(); await sleep(30); ok(E.state.qscreen === "session" && E.QS().title.includes(word) && its().length > 0, `Enter starts it (${E.QS().title}, ${its().length})`); E.goMode(m); await sleep(30); ok(box().value === word, "and the word is still there afterwards"); await type(""); ok(from() === n, "clearing it brings everything back");
+  }
+  click("#yr-icm"); click('[data-sub="icm:signs"]'); await sleep(30); { const n = from(), b = await type("clubbing"); ok(document.activeElement === b && from() > 0 && from() < n && E.state.year === "signs", `signs: ${n} to ${from()}`); await type(""); }
+  click("#yr-anat"); click('[data-sub="anat:aref"]'); await sleep(30); { const n = from(), b = await type("biceps"); ok(document.activeElement === b && from() > 0 && from() < n && E.state.year === "aref", `muscle, nerve and artery drills: ${n} to ${from()}`); await type(""); }
+  E.goMode("spotone"); await sleep(30); { const b = await type("ulnar nerve"); ok(document.activeElement === b && $$(".mdl").length > 0 && !$("[data-spmreg]"), `one model: ${$$(".mdl").length} with “ulnar nerve”`); await type(""); ok(!!$("[data-spmreg]"), "and the regions come back"); }
+  E.goMode("mcustom"); await sleep(30); await type("zzqxv"); ok($("#g-start").disabled && /Nothing here on “zzqxv”/.test($("#view .qsearch").textContent), "a word that isn't there says so"); await type("supraspinatus"); if ($("[data-qfindall]")) click("[data-qfindall]"); else { E.goMode("search"); }
+  await sleep(50); ok(h2() === "Build a quiz" && !!$("#q-term") && document.activeElement === $("#q-term"), "Search every quiz opens the search of everything"); const qt = $("#q-term"); qt.value = "radial nerve"; qt.dispatchEvent(new Event("input", { bubbles: true })); await late(450); ok(/spotter/.test($("#c-found").textContent) && /anatomy drills/.test($("#c-found").textContent), "which finds the spotter and drills too: " + $("#c-found").textContent);
+  E.goMode("mcustom"); await sleep(30); await type(""); click("#yr-quiz"); E.goMode("home"); await sleep(30); click("#view [data-qfindgo]"); await sleep(30); ok(document.activeElement === $("#q-term"), "Quiz home's search button goes straight to it"); E.goMode("med"); await sleep(30); click("#view [data-qfindgo]"); await sleep(30); ok(h2() === "Build a medicine quiz" && document.activeElement === box(), "and Medicine quiz's to its own"); E.qcfg().scope = "all"; }
 
 };
 await Promise.race([run().catch(e => out.push("ERROR " + e)), late(55000).then(() => out.push("timeout after the last line"))]);

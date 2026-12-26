@@ -8,7 +8,7 @@ const html = fs.readFileSync(file, "utf8");
 const dataTxt = html.match(/<script id="lo-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
 const data = JSON.parse(dataTxt.replace(/<\\\//g, "</"));
 let js = html.match(/<script>\n([\s\S]*?)<\/script>\s*$/)[1];
-js = js.replace("  initSync();\n", "  globalThis.__T = { whyNot, POOL, inst, rootSet, yearTag, SGN, SG, QF, loYr, accScore, gradeSA, gradeNum, gradeList, keyToks, record, progressOf, SCOPE_KEYS, DATA, DRUGS, dayNum, getSrs: () => srs, setSrs: v => { srs = v; }, autoRate, quizVerdict, RATE_ITEMS, BY_LO, getConf: () => conf, getConfT: () => confT, sameIdea, isVariant, mineMatch, learnAnswer, mine, setAcc: v => { accT = v; }, covered, weekReached, weeksById, reachedNote, setUp: v => { upto = v; }, upOf, upName, upNote, upFold, UPTO, itWeeks, laterN, recentWeeks, quizWeek, qkPool, sgPool, gHTML, quickHTML, signsHub, modelsHTML, sprintHTML, dueHTML, homeHTML, startWeekQuiz, startQuick, startSigns, startModel, startGDaily, startGDue, startGShaky, startShaky, examIn, sprintPool, shakyIn, isLinked, ANAT_REGIONS, poolForAnat, poolForG, poolFor, statusOf, CATS, LINK, listAdd, listOk, listSeq, accScore, listInOrder, listOos, EXAMS, examPool, examKeys, loByKey, notePick, usualPick, excludedHit, multiAlts, setPicks: v => { pickT = v; }, contPlan, contScore, contTopics, setSeenW: v => { seenW = v; }, ITEM, dueItems, stats, isSnoozed, setSnooze, wake, getSnz: () => snzT, setSnz: v => { snzT = v; snzC = null; }, suggestHeads, mentionsIn, condItems, headOf, CONDS, noteHTML, setMy: v => { myT = v; myIdx = null; }, similarNote, mergeText, genQs, makeQs, dropQs, ensureQs, buildMyPool, myGrade, getMyQ: () => myQ, setMyQ: v => { myQ = v; }, AE, ARS, AR_IT, arWrong, arVal, quizItemsFor, topicKey, topicItems, startArQuiz: null, SP, spGrade, spPool, spAll, spPicked, spSVG, multiAlts, dueArea, MDL, PIN_IT, PINS_OF, PIN_NO, NO_PIC, modelItems, GRP, inG, gStats, gWeeks, calAt, calHTML, CAL, filterText, choose, sessionHooks, startCustom, startGCustom, startExamQuiz, startSpot, startDaily, startDue, startSprint, contPlan, customHTML, gCustomHTML, examHTML, spotHTML, cardInner, resetFilters, buildMyPool, qcfg, spcfg, xcfg, GCFG, getQS: () => QS, clearQS: () => { QS = null; }, state };\n  initSync();\n");
+js = js.replace("  initSync();\n", "  globalThis.__T = { whyNot, POOL, inst, rootSet, yearTag, SGN, SG, QF, loYr, accScore, gradeSA, gradeNum, gradeList, keyToks, record, progressOf, SCOPE_KEYS, DATA, DRUGS, dayNum, getSrs: () => srs, setSrs: v => { srs = v; }, autoRate, quizVerdict, RATE_ITEMS, BY_LO, getConf: () => conf, getConfT: () => confT, sameIdea, isVariant, mineMatch, learnAnswer, mine, setAcc: v => { accT = v; }, covered, weekReached, weeksById, reachedNote, setUp: v => { upto = v; }, upOf, upName, upNote, upFold, UPTO, itWeeks, laterN, recentWeeks, quizWeek, qkPool, sgPool, gHTML, quickHTML, signsHub, modelsHTML, sprintHTML, dueHTML, homeHTML, startWeekQuiz, startQuick, startSigns, startModel, startGDaily, startGDue, startGShaky, startShaky, examIn, sprintPool, shakyIn, isLinked, ANAT_REGIONS, poolForAnat, poolForG, poolFor, statusOf, CATS, LINK, listAdd, listOk, listSeq, accScore, listInOrder, listOos, EXAMS, examPool, examKeys, loByKey, notePick, usualPick, excludedHit, multiAlts, setPicks: v => { pickT = v; }, contPlan, contScore, contTopics, setSeenW: v => { seenW = v; }, ITEM, dueItems, stats, isSnoozed, setSnooze, wake, getSnz: () => snzT, setSnz: v => { snzT = v; snzC = null; }, suggestHeads, mentionsIn, condItems, headOf, CONDS, noteHTML, setMy: v => { myT = v; myIdx = null; }, similarNote, mergeText, genQs, makeQs, dropQs, ensureQs, buildMyPool, myGrade, getMyQ: () => myQ, setMyQ: v => { myQ = v; }, AE, ARS, AR_IT, arWrong, arVal, quizItemsFor, topicKey, topicItems, startArQuiz, arDrillPool, refHubHTML, arcfg, qfind, termTest, startMyqQuiz, myqHTML, famsOf, SP, spGrade, spPool, spAll, spPicked, spSVG, multiAlts, dueArea, MDL, PIN_IT, PINS_OF, PIN_NO, NO_PIC, modelItems, GRP, inG, gStats, gWeeks, calAt, calHTML, CAL, filterText, choose, sessionHooks, startCustom, startGCustom, startExamQuiz, startSpot, startDaily, startDue, startSprint, contPlan, customHTML, gCustomHTML, examHTML, spotHTML, cardInner, resetFilters, buildMyPool, qcfg, spcfg, xcfg, GCFG, getQS: () => QS, clearQS: () => { QS = null; }, state };\n  initSync();\n");
 
 const el = new Proxy(function () {}, { get: (t, p) => p === "textContent" ? dataTxt : p === "value" ? "" : p === "dataset" ? {} : el, set: () => true, apply: () => el });
 global.document = { getElementById: () => ({ textContent: dataTxt }), querySelector: () => el, querySelectorAll: () => [], addEventListener() {}, visibilityState: "visible" };
@@ -879,6 +879,72 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
   T.setUp({ every: "y2-205", spot: "all", drugs: "y2-205", quick: "y1" }); const f = T.upFold();
   ok((f.match(/data-upto=/g) || []).length === 12 && /Up to week 205, 2 differ</.test(f) && /id="up-same"/.test(f), "Quiz home lists every limit and says how many differ"); T.setUp({}); ok(!/differs?<|up-same/.test(T.upFold()) && T.homeHTML().includes('id="upfold"'), "and nothing extra when they're all the same");
   T.setSrs(srs); T.clearQS(); document.querySelector = query;
+}
+
+// Search on every quiz: each page has one, it narrows that quiz and nothing else, and the round keeps to it.
+{
+  const L = [1, 2, 3], fams = ["sa", "num", "list", "lad"], srs = T.getSrs(), F = T.qfind, wipe = () => { for (const k in F) delete F[k]; }, same = (a, b) => a.length === b.length && new Set(a.concat(b)).size === a.length;
+  const query = document.querySelector; document.querySelector = q => q.startsWith(".spfig") ? null : el;
+  T.setUp({ every: "all" }); T.qcfg.levels = L; T.qcfg.yld = [3, 2, 1]; const was = JSON.stringify([T.qcfg, T.GCFG, T.xcfg, T.spcfg, T.arcfg]);
+  T.setMyQ({}); T.setMy({ s1: ["asthma", "Asthma is treated with salbutamol", 1, 1], s2: ["gout", "Gout is treated with colchicine", 1, 1] }); T.ensureQs(); T.buildMyPool(true);
+  T.setSrs(Object.fromEntries(T.POOL.map(it => [it.id, [0, T.dayNum() - 1, 3, 0, 0, 0]])));
+  Object.assign(T.spcfg, { view: "mix", ask: "all", on: "all", regs: [], n: "all", how: "practice", status: [] }); for (const g in T.GCFG) Object.assign(T.GCFG[g], { scope: "all", status: [], n: "all" }); T.xcfg.exams = []; T.xcfg.n = "all"; Object.assign(T.arcfg, { k: "n", secs: [], qs: [], n: "all" });
+  const go = f => { T.clearQS(); f(); return T.getQS(); }, all = q => q ? [...new Set([q.cur && q.cur.it, ...q.items, ...q.queue].filter(Boolean))] : [];
+  // page: [what's typed under, a word it has, its page, the way to start it, everything it could ask]
+  const pages = {
+    medicine: ["med", "asthma", () => T.gCustomHTML("med"), () => T.startGCustom("med"), () => T.poolForG("med", { ...T.GCFG.med, levels: L })],
+    ICM: ["icm", "murmur", () => T.gCustomHTML("icm"), () => T.startGCustom("icm"), () => T.poolForG("icm", { ...T.GCFG.icm, levels: L })],
+    anatomy: ["anat", "brachial plexus", () => T.gCustomHTML("anat"), () => T.startGCustom("anat"), () => T.poolForG("anat", { ...T.GCFG.anat, levels: L })],
+    drugs: ["drugs", "heparin", () => T.gCustomHTML("drugs"), () => T.startGCustom("drugs"), () => T.poolForG("drugs", { ...T.GCFG.drugs, levels: L })],
+    examinations: ["iexam", "tremor", T.examHTML, () => T.startExamQuiz(), () => T.examPool({ ...T.xcfg, exams: T.EXAMS.map(e => e.id), levels: L })],
+    signs: ["signs", "clubbing", T.signsHub, () => T.startSigns({ secs: [], ask: "all", yr: "all", status: [], n: "all", term: F.signs }), () => T.sgPool({ secs: [], ask: "all", yr: "all", status: [] })],
+    spotter: ["spot", "radial nerve", T.spotHTML, () => T.startSpot(), () => T.spPool(T.spcfg)],
+    "quick-fire": ["quick", "facial nerve", T.quickHTML, () => T.startQuick({ tops: [], yr: "all", status: [], n: "all", how: "fire", term: F.quick }), () => T.qkPool({ tops: [], yr: "all", status: [] })],
+    "muscle, nerve and artery drills": ["aref", "median nerve", T.refHubHTML, () => T.startArQuiz({ ...T.arcfg, term: F.aref }), () => T.arDrillPool(T.arcfg)],
+    sprint: ["main", "diabetes", T.sprintHTML, () => T.startSprint(), () => T.sprintPool()],
+    review: ["due", "kidney", () => T.dueHTML(null), () => T.startDue("all"), () => T.dueItems(null)],
+    "medicine review": ["mdue", "asthma", () => T.dueHTML("med"), () => T.startGDue("med", "all"), () => T.dueItems("med")],
+    "ICM review": ["idue", "murmur", () => T.dueHTML("icm"), () => T.startGDue("icm", "all"), () => T.dueItems("icm")],
+    "anatomy review": ["adue", "kidney", () => T.dueHTML("anat"), () => T.startGDue("anat", "all"), () => T.dueItems("anat")],
+    "drugs review": ["ddue", "heparin", () => T.dueHTML("drugs"), () => T.startGDue("drugs", "all"), () => T.dueItems("drugs")],
+    "my questions": ["myq", "asthma", T.myqHTML, () => T.startMyqQuiz(null), () => T.POOL.filter(it => it.my)]
+  };
+  const bad = [], sizes = [];
+  for (const [name, [k, word, page, start, pool]] of Object.entries(pages)) {
+    wipe(); const box = page(); if ((box.match(/data-qfind="/g) || []).length !== 1 || !box.includes(`data-qfind="${k}"`)) bad.push(`${name} has no search`);
+    const every = pool(); F[k] = word; const t = T.termTest(word), want = every.filter(t), q = go(start), got = all(q);
+    if (!want.length || want.length >= every.length) bad.push(`${name}: “${word}” finds ${want.length} of ${every.length}`);
+    if (!got.length || !got.every(t)) bad.push(`${name}: the round has ${got.filter(it => !t(it)).length} of ${got.length} not on “${word}”`);
+    if (!["sprint", "my questions"].includes(name) && !same(got, want)) bad.push(`${name}: the round has ${got.length}, not ${want.length}`);
+    if (!q || !q.title.includes(`: “${word}”`)) bad.push(`${name}: the round isn't named after the search (${q && q.title})`);
+    if (!page().includes(`value="${word}"`)) bad.push(`${name}: the word isn't kept in the box`);
+    // the same again, after the box has been cleared: the round keeps its own copy
+    const spec = q && JSON.parse(JSON.stringify(q.spec)); wipe(); if (spec) { const again = all(go(T.sessionHooks(spec).more)); if (!again.length || !again.every(t)) bad.push(`${name}: another round forgets the search`); }
+    F[k] = "zzqxv"; const none = page(); if (!/Search every quiz<\/button>/.test(none) || !/<button class="btn pri"[^>]* disabled/.test(none)) bad.push(`${name}: a word it doesn't have should say so and turn Start off`);
+    F[k] = " , "; if (name === "examinations" ? all(go(start)).length : all(go(start)).length < got.length) bad.push(`${name}: a blank search should change nothing`);
+    for (const o of Object.keys(pages)) if (o !== name) { F[k] = word; delete F[pages[o][0]]; if (pages[o][2]().includes(`value="${word}"`)) bad.push(`${name}'s search shows on ${o}`); }
+    sizes.push(`${name} ${want.length}/${every.length}`);
+  }
+  wipe(); ok(!bad.length, `every quiz page has a search that narrows that quiz only (${Object.keys(pages).length} pages)${bad.length ? ": " + bad.slice(0, 6).join("; ") : ""}`); console.log("     " + sizes.join(", "));
+  // What the search finds, and what it leaves for the settings to say.
+  F.spot = "radial nerve"; const st = all(go(() => T.startSpot())); ok(st.some(it => it.t === "order") && st.some(it => it.t === "sa") && st.every(T.termTest("radial nerve")), "a spotter search covers order questions too");
+  const med = T.GCFG.med; F.med = "asthma"; med.scope = "weeks"; med.weeks = []; const wide = T.poolForG("med", { ...med, levels: L, term: "asthma" }).length; med.weeks = ["y2-204"]; const nar = T.poolForG("med", { ...med, levels: L, term: "asthma" }).length; ok(wide > nar && !/Pick at least one/.test((med.weeks = [], T.gCustomHTML("med"))), `with no week picked a search covers them all (${wide}), and picking one narrows it (${nar})`); delete F.med;
+  ok(/Pick at least one/.test(T.gCustomHTML("med")), "without a search you still pick a week"); med.scope = "all";
+  T.setUp({ every: "y1" }); const here = T.poolForG("med", { ...med, levels: L }), seen = new Set(here), w2 = [...new Set(T.POOL.filter(it => it.gw.med.length && !seen.has(it) && it.t === "sa").slice(0, 400).flatMap(it => it.model.match(/[a-z]{9,}/g) || []))].find(w => !here.some(T.termTest(w))); F.med = w2; ok(/only comes up here in weeks you haven’t reached/.test(T.gCustomHTML("med")) && T.poolForG("med", { ...med, levels: L, term: w2 }).length === 0, "and none of its questions are asked"); ok(!!w2, `a word that's only in later weeks says so (${w2})`); T.setUp({ every: "all" }); wipe();
+  F.spot = "radial nerve"; T.spcfg.view = "one"; T.spcfg.mreg = "head"; const m1 = T.modelsHTML(), names = [...m1.matchAll(/data-spmdl="([^"]+)"/g)].map(m => m[1]); ok(names.length && names.every(id => T.MDL[id].pins.some(n => /radial nerve/i.test(T.SP.pins[n][1])) || /radial nerve/i.test(T.MDL[id].name)) && !m1.includes("data-spmreg"), `one model at a time finds the models with it, in any region (${names.length})`); T.spcfg.view = "mix"; wipe();
+  // Build a quiz: its search covers every quiz.
+  const own = it => !it.sp && !it.sg && !it.qf && !it.ar;
+  const S = (term, sf = T.famsOf({ scope: "search", sf: T.qcfg.sf })) => T.poolFor({ scope: "search", term, fams, sf, levels: L }), rn = S("radial nerve"), kinds = [["spotter", it => it.sp], ["drills", it => it.ar], ["quick-fire", it => it.qf], ["anatomy", it => !it.sep && it.gw.anat.length]];
+  ok(kinds.every(([, f]) => rn.some(f)) && S("clubbing").some(it => it.sg) && S("asthma").some(it => it.my) && S("heparin").some(it => it.drug), `“Search every quiz” does: “radial nerve” is in ${kinds.map(([n, f]) => `${n} ${rn.filter(f).length}`).join(", ")}`);
+  ok(S("radial nerve", ["spot"]).every(it => it.sp) && same(S("radial nerve", ["spot"]), T.spPool({ ...T.spcfg, term: "radial nerve" })), "it asks the same stations as the spotter would"); T.spcfg.on = "lab"; ok(S("radial nerve", ["spot"]).every(it => it.onm > 0) && same(S("radial nerve", ["spot"]), T.spPool({ ...T.spcfg, term: "radial nerve" })), "with the spotter's own settings");
+  ok(T.poolFor({ scope: "search", term: "radial nerve", fams, levels: L }).every(own), "a search saved before keeps the question types it had"); ok(T.poolFor({ scope: "all", fams, levels: L }).every(own), "and Build a quiz without a search still leaves the spotter, signs and drills to their own pages");
+  T.qcfg.scope = "search"; T.qcfg.term = "radial nerve"; const cu = T.customHTML(); ok(/\d+ spotter/.test(cu) && /\d+ anatomy drills/.test(cu), "it says how many come from each");
+  T.qcfg.sf = ["sa"]; T.resetFilters("custom"); ok(T.qcfg.sf.length === 9, "Reset filters puts every type back");
+  // Nothing typed can break the page.
+  F.med = '"><img src=x onerror=1>'; ok(!T.gCustomHTML("med").includes("<img src=x"), "what's typed is shown as plain text"); wipe();
+  const t0 = Date.now(); for (const w of ["heart", "nerve", "renal"]) S(w); ok(Date.now() - t0 < 1500, `three searches of everything take ${Date.now() - t0} ms`);
+  { const [q, g, x, sp, ar] = JSON.parse(was); Object.assign(T.qcfg, q); for (const k in g) Object.assign(T.GCFG[k], g[k]); Object.assign(T.xcfg, x); Object.assign(T.spcfg, sp); Object.assign(T.arcfg, ar); }
+  T.setMy({}); T.setMyQ({}); T.buildMyPool(true); T.setSrs(srs); T.setUp({}); T.clearQS(); document.querySelector = query;
 }
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nall checks passed");
