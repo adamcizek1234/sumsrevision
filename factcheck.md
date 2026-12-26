@@ -27,6 +27,20 @@ Method: read every line; look up doubtful or time-sensitive facts (NICE, BNF, SI
 Total: 195 lines changed on 2026-12-23. No question wording changed, so no progress was reset.
 `roots` check: every nerve root in the app (213 mentions) was compared with its nerve card by script.
 
+## Second round (2026-12-26)
+
+Questions were added until every line of the notes had one, and every question in the app was then read again, tagged high, mid or low yield and
+marked if it looked wrong, out of date, unfair, repeated or pointless. 755 were removed: 487 repeats, 226 too easy, 30 that couldn't be answered
+fairly and 12 off topic. The facts below were corrected in the notes, questions and drug cards.
+
+- Looked up: asplenia vaccines (Green Book), HIV and exposure-prone procedures (UKAP, under 200 copies/mL), CT within 8 hours for head injury on
+  anticoagulants (NG232), solid lung nodules (BTS), crown-rump length 7 mm (NG126), thrombectomy benefit (HERMES), cystic fibrosis survival (UK CF
+  Registry 2024), type 2 diabetes targets (NG28, Feb 2026), tetanus treatment (UKHSA), pneumonia recovery (NICE), common mental health
+  conditions (APMS 2023/4), skin lesion sizes (PCDS), driving after bypass surgery (DVLA), same-day blood pressure referral (NG136), Paxlovid in kidney disease (SmPC).
+- From general knowledge: stone visibility on X-ray (80 to 90%), nerve roots to obturator internus and quadratus femoris, nasal cannula flow, normal
+  QT, BMI thresholds by ethnicity, long COVID terms, varicocele imaging, L5 root and common fibular palsy, asthma reliever use, sinusitis steroid
+  spray, cephalosporins in penicillin allergy (BNF 0.5 to 6.5%), detemir being withdrawn, marginal mandibular nerve injury.
+
 ## Limits
 - Looked up in current sources: the main guideline and law changes. Judged from general knowledge, not looked up line by line: anatomy,
   signs, quick-fire, order questions and most mechanism questions.

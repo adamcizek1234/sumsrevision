@@ -178,7 +178,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
             item("Enter Full Screen", #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control]),
         ])
         var sections: [NSMenuItem] = []
-        for (n, (title, id)) in [("Year 1", "yr-y1"), ("Year 2", "yr-y2"), ("Drugs", "yr-drugs"), ("Quiz", "yr-quiz"), ("Progress", "open-progress"), ("Mastered", "go-mastered"), ("Anatomy", "yr-anat")].enumerated() {
+        for (n, (title, id)) in [("Medicine", "yr-med"), ("ICM", "yr-icm"), ("Anatomy", "yr-anat"), ("Drugs", "yr-drugs"), ("Quiz", "yr-quiz"), ("My Notes", "yr-mine"), ("Progress", "open-progress"), ("Mastered", "go-mastered")].enumerated() {
             let i = item(title, #selector(openSection(_:)), String(n + 1), target: self)
             i.representedObject = id
             sections.append(i)

@@ -270,7 +270,7 @@ ok(E.mine(sa.id).length === 0 && /Removed/.test(document.querySelector(".learned
   const id = Object.keys(E.myT()).find(k => E.myT()[k][0] === "pulmonary-embolism");
   ok(document.getElementById("qn").hidden && !!id && !document.getElementById("toast").hidden, "Save files the note and says where");
   document.querySelector("#toast [data-mcond]").click();
-  ok(location.hash === "#mine-pulmonary-embolism" && /Pulmonary embolism/.test(document.querySelector(".mine h2").textContent) && !!document.querySelector('.mtext a[data-mcond="deep-vein-thrombosis"]'), "its page shows the note, with deep vein thrombosis linked");
+  ok(location.hash === "#mine-pulmonary-embolism" && /Pulmonary embolism/.test(document.querySelector(".mypage h2").textContent) && !!document.querySelector('.mtext a[data-mcond="deep-vein-thrombosis"]'), "its page shows the note, with deep vein thrombosis linked");
   ok(!!document.querySelector('.weeks [data-mcond="pulmonary-embolism"][aria-selected="true"]') && /Heart and vasculature/.test(document.getElementById("weeks").textContent), "the side bar lists it under its body system");
   document.querySelector(`[data-medit="${id}"]`).click();
   ok(!document.getElementById("qn").hidden && ta.value.startsWith("Wells"), "Edit or move opens the note");
@@ -345,9 +345,9 @@ ok(E.mine(sa.id).length === 0 && /Removed/.test(document.querySelector(".learned
   document.getElementById("qn-open").click(); ta.value = "STEMI within 12 hours of onset -> primary PCI if it can be done within 120 minutes, otherwise thrombolysis"; ta.dispatchEvent(new Event("input", { bubbles: true })); await sleep(250);
   document.getElementById("qn-save").click();
   const nid = Object.keys(E.myT()).find(k => /^STEMI within/.test(E.myT()[k][1] || "")), qs = ofNote(nid);
-  ok(qs.length >= 2 && new RegExp(qs.length + " questions made").test(document.getElementById("toast").textContent) && document.getElementById("myq-count").textContent === String(live()), "saving a note makes questions and says how many (" + qs.length + ")");
-  document.getElementById("yr-myq").click();
-  ok(location.hash === "#myq" && !!document.getElementById("mqh-acute-coronary-syndromes") && /Heart and vasculature/.test(document.getElementById("view").textContent) && !!document.querySelector('#weeks [data-myqh="acute-coronary-syndromes"]') && document.getElementById("yr-myq").getAttribute("aria-pressed") === "true", "My questions lists them under their MLA heading and body system");
+  ok(qs.length >= 2 && new RegExp(qs.length + " questions made").test(document.getElementById("toast").textContent) && E.liveQs().length === live(), "saving a note makes questions and says how many (" + qs.length + ")");
+  document.getElementById("yr-mine").click(); document.querySelector('[data-sub="mine:myq"]').click();
+  ok(location.hash === "#myq" && !!document.getElementById("mqh-acute-coronary-syndromes") && /Heart and vasculature/.test(document.getElementById("view").textContent) && !!document.querySelector('#weeks [data-myqh="acute-coronary-syndromes"]') && document.querySelector('[data-sub="mine:myq"]').getAttribute("aria-pressed") === "true" && document.querySelector('[data-sub="mine:myq"] small').textContent === String(live()) && document.getElementById("yr-mine").getAttribute("aria-pressed") === "true", "My questions (My notes > Questions) lists them under their MLA heading and body system");
   const qid = qs.find(([, x]) => x[4] === "gap")[0];
   document.querySelector(`[data-mqedit="${qid}"]`).click();
   ok(document.activeElement.id === "mqe-q", "Edit opens the question for editing");
@@ -363,13 +363,13 @@ ok(E.mine(sa.id).length === 0 && /Removed/.test(document.querySelector(".learned
   E.openMine("acute-coronary-syndromes");
   ok(!!document.querySelector('[data-myqopen="acute-coronary-syndromes"]'), "the heading's notes page links to its questions");
   document.querySelector(`[data-mdel="${nid}"]`).click(); document.querySelector("[data-mdelyes]").click();
-  ok(ofNote(nid).length === 0 && document.getElementById("myq-count").textContent === String(live() || ""), "deleting the note deletes its questions"); }
+  ok(ofNote(nid).length === 0 && E.liveQs().length === live(), "deleting the note deletes its questions"); }
 // Muscles, nerves and arteries: the Anatomy tab links to the reference; a region page lists its cards, whose nerve and
 // artery names open their own cards; Self-test hides the answers until tapped; Quiz me runs that card's drills; search
 // finds a card by any of its details and opens it with the words marked; Back returns.
 { document.querySelector('.years [data-year="anat"]').click(); await sleep(100);
-  const refBtn = document.querySelector('#weeks [data-arsec=""]');
-  ok(!!refBtn && /Muscles, nerves and arteries/.test(refBtn.textContent), "the Anatomy tab lists Muscles, nerves and arteries");
+  const refBtn = document.querySelector('[data-sub="anat:aref"]');
+  ok(!!refBtn && /Reference/.test(refBtn.textContent), "the Anatomy section has a Reference sub-tab");
   refBtn.click(); await sleep(100);
   ok(location.hash === "#ref" && document.querySelectorAll(".arreg").length === 15 && !!document.getElementById("ar-go") && document.querySelector('.years [data-year="anat"]').getAttribute("aria-pressed") === "true", "the overview shows every region and the drill builder, with Anatomy still selected");
   document.querySelector('[data-arsec="m-upper"]').click(); await sleep(100);

@@ -9,7 +9,7 @@ Note files live in notes/y1/<week>.md and notes/y2/<week>.md. Each LO's notes st
   plain line          paragraph
 Inline: **bold**, *italic*.
 """
-import base64, fcntl, hashlib, html, json, os, re, sys, unicodedata
+import datetime, base64, fcntl, hashlib, html, json, os, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -204,6 +204,28 @@ def parse_notes(path):
     return blocks
 
 
+def note_lines(lines):
+    """A note's lines in order, as (line, intro line it sits under or None): every bullet, sub-bullet, step, table row (without
+    the header) and paragraph. quiz/cover-*.md numbers these from 1 to say which ones a question asks about."""
+    out, tab, par = [], 0, None
+    for line in lines:
+        s = line.strip()
+        if not s: tab = 0; continue
+        if s.startswith("|"):
+            if re.fullmatch(r"[|\-: ]+", s): tab = 2; continue
+            if not tab: tab = 1; continue
+            cells = [c.strip() for c in s.strip("|").split("|")]
+            out.append((cells[0] + ": " + "; ".join(c for c in cells[1:] if c), None)); continue
+        tab = 0
+        under = line.startswith(("  ", "\t"))
+        out.append((re.sub(r"^([-*] |\d+\. )", "", s), par if under else None))
+        if not under: par = len(out) - 1
+    return [(re.sub(r"\*\*|__|`", "", t), u) for t, u in out]
+
+
+NOTE_LINES = {}  # LO key → its note's lines
+
+
 def plain(html_s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", html_s))).strip()
 
@@ -302,11 +324,10 @@ for yk, weeks in data.items():
             total += 1
             if lo["n"] in blocks and any(l.strip() for l in blocks[lo["n"]]):
                 lo["html"] = render([LOREF_RE.sub(lo_ref, l) for l in blocks[lo["n"]]]); done += 1
+                NOTE_LINES[f"{w['id']}-{lo['n']}"] = note_lines([LOREF_RE.sub(lo_ref, l) for l in blocks[lo["n"]]])
             else:
                 lo["html"] = ""
                 if f.exists() and lo["section"] != "Practical" and (not only or lo["n"] in only): problems.append(f"{yk}/{w['num']}: LO {lo['n']} has no notes")
-            lo["plain"] = plain(lo["html"])
-            lo["search"] = (lo["text"] + " " + " ".join(lo["sessions"]) + " " + lo["plain"]).lower()
         w["hasNotes"] = any(lo["html"] for lo in w["los"])
         if only: w["partial"] = True  # only the anatomy LOs are written so far
 problems += sorted(set(_ref_issues))
@@ -384,6 +405,98 @@ if drug_file.exists():
 def qid(prefix, text):
     """Stable id from the question text, so SRS history survives answer edits."""
     return prefix + hashlib.sha1(text.encode()).hexdigest()[:8]
+
+
+def line_id(t): return hashlib.sha1(t.encode()).hexdigest()[:3]
+
+
+def parse_cover(qdir, lo_keys, quiz, seen):
+    """quiz/cover-*.md: the questions that make sure every line of every note is asked about. Under "## <lo key>":
+      3a1f 5b2c | Question? | marking | Answer     the lines it asks about, each as its number and a check of its wording ("3.a1f")
+      3.a1f | Question? | Answer                   marking left out: the answer itself is what's accepted
+      - 4.c0d                                      a line that isn't asked about (a pointer, or it repeats another line)
+    The explanation is those note lines, and the hint is how the answer starts. Returns (LO key → lines dealt with, issues)."""
+    issues, claimed = [], {}
+    for f in sorted(qdir.glob("cover-*.md")):
+        key = None
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            where = f"{f.name}:{i}"
+            if m := re.match(r"^## ([\w-]+)$", line):
+                key = m.group(1)
+                if key not in lo_keys: issues.append(f"{where}: {key} is not an LO")
+                continue
+            if not line.strip() or line.startswith("#"): continue
+            skip = line.startswith("- "); parts = [x.strip() for x in (line[2:] if skip else line).split(" | ")]
+            own = NOTE_LINES.get(key, []); at = []
+            for ref in parts[0].split():
+                n, _, h = ref.partition(".")
+                if not n.isdigit() or not 1 <= int(n) <= len(own): issues.append(f"{where}: {key} has no note line {n}"); continue
+                if h and h != line_id(own[int(n) - 1][0]): issues.append(f"{where}: note line {n} of {key} has changed: check the question, then run build.py pin")
+                at.append(int(n) - 1)
+            claimed.setdefault(key, set()).update(at)
+            if skip: continue
+            lvl = int(parts.pop()[1]) if re.fullmatch(r"L[123]", parts[-1]) else (1 if key.startswith(("y1-", "a-", "i-")) else 2)
+            if len(parts) == 3: parts.insert(2, re.sub(r"\s*\([^)]*\)", "", parts[2]).strip().rstrip(".").lower())
+            if len(parts) != 4 or not all(parts) or not at: issues.append(f"{where}: needs lines | question | marking | answer"); continue
+            q, acc, model = parts[1:]; ident = qid("s", q)
+            if ident in seen: issues.append(f"{where}: duplicate question: {q}")
+            seen.add(ident)
+            why = []
+            for n in at:
+                t, u = own[n]
+                if u is not None and u not in at and re.search(r":$", own[u][0]) and len(own[u][0]) < 60: t = own[u][0] + " " + t
+                why.append(t if re.search(r"[.!?:]$", t) else t + ".")
+            w = re.findall(r"[A-Za-z0-9µ≥≤<>~]\S*", re.sub(r"\([^)]*\)", "", model))
+            hint = f"It starts with “{w[0][0].upper()}”" + (f" and is {len(w)} words." if 1 < len(w) < 5 else "." if len(w) == 1 else f": “{w[0]}…”.") if w else ""
+            quiz["sa"].append([ident, key, q, acc, model, lvl, hint, " ".join(why)])
+    return claimed, issues
+
+
+def pin_cover(qdir):
+    """Adds or refreshes the wording check after each line number in quiz/cover-*.md (python3 build.py pin)."""
+    for f in qdir.glob("cover-*.md"):
+        key, out = None, []
+        for line in f.read_text().splitlines():
+            if m := re.match(r"^## ([\w-]+)$", line): key = m.group(1)
+            elif m := re.match(r"^((?:- )?)((?:\d+(?:\.\w+)? ?)+)(.*)$", line):
+                own = NOTE_LINES.get(key, [])
+                refs = [f"{n}.{line_id(own[int(n) - 1][0])}" if int(n) <= len(own) else n for n in re.findall(r"(\d+)(?:\.\w+)?(?: |$)", m.group(2))]
+                line = m.group(1) + " ".join(refs) + (" " + m.group(3) if m.group(3) else "")
+            out.append(line)
+        f.write_text("\n".join(out) + "\n")
+
+
+# Which note lines does a question ask about? Those named in cover-*.md, and any that share enough words, including the
+# answer's, with a question on the same LO.
+_COMMON = set("the a an and or of in on to is are be by for with from at as it its this that which what who when how why not no if than then into over under may can has have most more less very usually often such eg ie etc also only both each other name give two three one first main common pinned structure after before during between due any all but does do per vs up out your you they their there these those was were will".split())
+def _stems(s):
+    s = s.lower().replace("æ", "ae").replace("oe", "e").replace("ae", "e")
+    return {t[:6] for t in re.findall(r"[a-z0-9]+", s) if t not in _COMMON and (len(t) > 2 or t.isdigit())}
+def _flat(x): return x if isinstance(x, str) else " ".join(_flat(y) for y in x) if isinstance(x, (list, tuple)) else ""
+
+def uncovered(claimed):
+    """LO key → numbers (from 1) of the note lines no question asks about."""
+    by = {}
+    def add(key, text, ans): by.setdefault(key, []).append((_stems(_flat(text)), _stems(_flat(ans))))
+    q = data["quiz"]
+    for r in q["sa"]: add(r[1], [r[2], r[4], r[7]], r[4])
+    for r in q["num"]: add(r[1], [r[2], r[3], r[7]], r[3])
+    for r in q["lad"]: add(r[1], r[2:], r[3])
+    for r in q["list"]: add(r[1], r[2:], r[3])
+    sp = data.get("spot") or {"qs": [], "pins": [], "ord": []}
+    for r in sp["qs"]:
+        x = r[7] if len(r) > 7 else {}
+        if not x.get("nm"): n = x.get("n") or (sp["pins"][r[1]][1] if r[1] >= 0 else ""); add(r[2], [n, r[3], r[5], r[6]], [r[5], n])
+    for r in sp["ord"]: add(r[2], r[5:], r[6])
+    for r in (data.get("quick") or {"qs": []})["qs"]: add(r[3], [r[4], r[6:]], r[6])
+    left = {}
+    for key, own in NOTE_LINES.items():
+        for n, (t, _) in enumerate(own):
+            s = _stems(t)
+            intro = t.endswith(":") and len(s) <= 5 and any(u == n for _, u in own)
+            if n in claimed.get(key, ()) or len(s) < 2 or intro: continue
+            if not any(a & s and len(w & s) >= .3 * max(3, min(len(w), len(s))) for w, a in by.get(key, [])): left.setdefault(key, []).append(n + 1)
+    return left
 
 
 def parse_quiz(qdir, lo_keys):
@@ -535,12 +648,14 @@ def parse_quiz(qdir, lo_keys):
                 if bad: issues.append(f"lists.md: hint for {li[2]} gives away {bad}")
             shown = [it[0].lower() for it in li[3]]
             if len(set(shown)) != len(shown): issues.append(f"lists.md: {li[2]} repeats an item")
-    return quiz, issues
+    claimed, more = parse_cover(qdir, lo_keys, quiz, seen)
+    return quiz, issues + more, claimed
 
 
 qdir = ROOT / "quiz"
 if qdir.exists():
-    data["quiz"], quiz_issues = parse_quiz(qdir, lo_keys)
+    if "pin" in sys.argv: pin_cover(qdir)
+    data["quiz"], quiz_issues, cover_claims = parse_quiz(qdir, lo_keys)
     q = data["quiz"]
     lv = [r[5] for r in q["sa"]] + [r[6] for r in q["num"]] + [r[4] for r in q["lad"]] + [r[5] for r in q["list"]]
     print(f"quiz: {len(q['sa'])} short answer · {len(q['num'])} numbers · {len(q['list'])} full lists · {len(q['lad'])} ladders · levels Y1 {lv.count(1)} / Y2 {lv.count(2)} / stretch {lv.count(3)}")
@@ -814,14 +929,24 @@ SPOT_MARK = {"~latrot": _rot("lateral", "external"), "~medrot": _rot("medial", "
 def parse_spotter(folder, los, ents):
     """{"regs": [...], "views": {id: [title, region, w, h, image, whole-model image, its place [x, y, w, h] in the close-up's units]}, "pins": [[view, name, aref id, x, y, dx, dy, outline, kind]], "qs": [[id, pin, LO, question, marking, answer, why, extra]]}"""
     pins_at = json.loads((folder / "pins.json").read_text())
-    views, pins, qs, issues, view, seen, whole = {}, [], [], [], None, set(), set()
+    views, pins, qs, issues, seen, whole = {}, [], [], [], set(), set()
     regs = {r for r, _ in SPOT_REGIONS}
-    for n, raw in enumerate((folder / "stations.md").read_text().split("\n"), 1):
-        line = raw.rstrip(); where = f"stations.md:{n}"
+    def read(fname):
+      view, on = None, None   # the picture and the pin that the next lines are about
+      for n, raw in enumerate((folder / fname).read_text().split("\n"), 1):
+        line = raw.rstrip(); where = f"{fname}:{n}"
         if line.startswith("whole:"): whole.add(view)
         if not line.strip() or line.startswith("#") or re.match(r"^(frame|show|ghost|cut|whole):", line): continue
+        if line.startswith("& "):   # more pins, or questions, for a picture that is already there
+            view, on = line[2:].strip(), None
+            if view not in views: issues.append(f"{where}: no picture called {view}")
+            continue
+        if line.startswith("@ "):
+            on = next((i for i, p in enumerate(pins) if p[:2] == [view, line[2:].strip()]), None)
+            if on is None: issues.append(f"{where}: no pin on {view} for {line[2:]}")
+            continue
         if line.startswith("= "):
-            f = [x.strip() for x in line[2:].split(" | ")]; view = f[0]
+            f = [x.strip() for x in line[2:].split(" | ")]; view, on = f[0], None
             o = dict(re.findall(r"\b(w|h) (\d+)", f[4] if len(f) > 4 else ""))
             if view in views: issues.append(f"{where}: two views called {view}")
             if f[2] not in regs: issues.append(f"{where}: unknown region {f[2]}")
@@ -841,6 +966,8 @@ def parse_spotter(folder, los, ents):
             if not at: issues.append(f"{where}: {f[1]} has no pin on {view}"); at = {"x": 0, "y": 0, "d": [0, 0], "o": ""}
             W, H = views[view][2:4]
             if not (0 < at["x"] < W and 0 < at["y"] < H): issues.append(f"{where}: the pin for {f[1]} is off the picture")
+            if any(p[:2] == [view, f[1]] for p in pins): issues.append(f"{where}: {f[1]} is on {view} twice")
+            on = len(pins)
             pins.append([view, f[1], ref, round(at["x"]), round(at["y"]), at["d"][0], at["d"][1], at["o"], SPOT_SYS.get(f[0][:2], "structure")]); continue
         f = [x.strip() for x in line.split(" | ")]
         if len(f) != 5: issues.append(f"{where}: needs 5 parts: '{line[:60]}'"); continue
@@ -849,16 +976,20 @@ def parse_spotter(folder, los, ents):
         q = SPOT_ASK.get(q, q)
         for k, v in SPOT_MARK.items(): acc = acc.replace(k, v)
         if "~" in acc: issues.append(f"{where}: unknown marking word in '{acc}'")
-        i = qid("sp", f"{view}|{pins[-1][1]}|{q}")
+        if on is None: issues.append(f"{where}: a question with no pin"); continue
+        i = qid("sp", f"{view}|{pins[on][1]}|{q}")
         if i in seen: issues.append(f"{where}: the same question twice on one pin")
-        seen.add(i); qs.append([i, len(pins) - 1, lo, q, acc, model, why])
-    for i, p in enumerate(pins):
-        if not any(q[1] == i for q in qs): issues.append(f"spotter: {p[1]} on {p[0]} has no question")
-    if (folder / "rhodri" / "data.json").exists(): add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues)
+        seen.add(i); qs.append([i, on, lo, q, acc, model, why])
+    read("stations.md")
+    models = add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues, read) if (folder / "rhodri" / "data.json").exists() else []
+    asked = {q[1] for q in qs}
+    issues += [f"spotter: {p[1]} on {p[0]} has no question" for i, p in enumerate(pins) if i not in asked]
+    if (folder / "names.md").exists(): add_names(folder, pins, qs, issues)
     okinds, order = add_orders(folder, los, views, pins, issues)
-    return {"regs": SPOT_REGIONS, "views": views, "pins": pins, "qs": qs, "okinds": okinds, "ord": order}, issues
+    guides, lv = add_guides(folder, views, pins, qs, models, issues)
+    return {"regs": SPOT_REGIONS, "views": views, "pins": pins, "qs": qs, "okinds": okinds, "ord": order, "models": models, "guides": guides, "lv": lv}, issues
 
-def add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues):
+def add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues, read):
     """The questions ported from Rhodri Davies's anatomy app (rhodri/data.json), with his lab photos and the extra pins and
     pictures in rhodri.md. A question's eighth part says {"s": 1 his or 2 in both sets, "nm": asks for the name, "r": region,
     "n"/"c": name and reference card when there is no picture (its pin is -1)}."""
@@ -893,6 +1024,9 @@ def add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues):
         v = views[p[0]]
         if not (0 < p[2] < v[2] and 0 < p[3] < v[3]): issues.append(f"rhodri: the pin for {k} is off the photo")
         at[k] = len(pins); pins.append([p[0], p[1], p[7] if p[7] in ents else "", round(p[2]), round(p[3]), p[4], p[5], "", p[6]])
+    if (folder / "standins.md").exists():   # 3D pictures for what the lab photos don't show
+        n0 = len(pins); read("standins.md")
+        for i in range(n0, len(pins)): at[f"{pins[i][0]}|{pins[i][1]}"] = i
     both = set(R["both"])
     for q in qs: q.append({"s": 2} if q[0] in both else {})
     for slug, pin, lo, q, acc, model, why, reg, name, ref, nm, _ in R["qs"]:
@@ -906,6 +1040,65 @@ def add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues):
         elif pins[at[pin]][1] != name: x["n"] = name
         if not pin or views[pins[at[pin]][0]][1] != reg: x["r"] = reg
         qs.append([i, at[pin] if pin else -1, lo, q, acc, model, why, x])
+    # The lab's models: [id, name, model number, region, its photos, the photo on its card]. Every photo belongs to one.
+    ofm = [p for m in R["models"] for p in m[4]]
+    if sorted(ofm) != sorted(R["photos"]): issues.append(f"rhodri: models and photos don't match: {sorted(set(ofm) ^ set(R['photos'])) or 'one is listed twice'}")
+    return R["models"]
+
+
+def add_names(folder, pins, qs, issues):
+    """A naming question (names.md) for each pin that has none, so that every pin on a model can be named."""
+    N = {}
+    for n, raw in enumerate((folder / "names.md").read_text().split("\n"), 1):
+        if not raw.strip() or raw.startswith("#"): continue
+        f = raw.split(" | ")
+        if len(f) != 3 or f[0] in N: issues.append(f"names.md:{n}: {'needs three parts' if len(f) != 3 else f[0] + ' is there twice'}"); continue
+        N[f[0]] = f[1:]
+    has, lo, used = {q[1] for q in qs if q[7].get("nm")}, {}, set()
+    for q in qs: lo.setdefault(q[1], q[2])
+    for i, p in enumerate(pins):
+        if i in has or i not in lo: continue
+        if p[1] not in N: issues.append(f"names.md: nothing for {p[1]} ({p[0]})"); continue
+        what, acc = N[p[1]]; used.add(p[1])
+        qs.append([qid("sn", f"{p[0]}|{p[1]}"), i, lo[i], what if what.endswith("?") else f"Name the pinned {what}.", acc, p[1] + ".", "", {"nm": 1}])
+    if set(N) - used: issues.append(f"names.md: not needed: {', '.join(sorted(set(N) - used))}")
+
+
+def _sp_norm(s):
+    """A structure's name without the words that differ from list to list: "Pectoralis minor muscle" and "Pectoralis minor"."""
+    s = re.sub(r"[^a-z0-9 ]", " ", re.sub(r"\(.*?\)", "", s.lower()))
+    for a, b in [(r"\bcn [ivx]+\b", ""), (r"\bv[123]\b", ""), (r"\b(left|right|muscles?|bone|the|of|to|and|in|part|cartilage|gland|body)\b", ""), ("peroneal", "fibular"), ("profunda femoris", "deep femoral"), ("profunda brachii", "deep brachial"), ("scalenus", "scalene"), (r"s\b", "")]: s = re.sub(a, b, s)
+    return " ".join(sorted(s.split()))
+
+def add_guides(folder, views, pins, qs, models, issues):
+    """The numbers in the lab models' guides (guides.md) → [[id, model, model number, region, lab model id or "", [[number, pin or -1, name]]]],
+    and how close each pin is to the real spotter, one digit a pin: 2 = numbered in a guide, 1 = on another lab model, 0 = neither.
+    A question with no picture gets "l": 1 if its structure is on a lab model but has no number in a guide."""
+    at = {f"{p[0]}|{p[1]}": i for i, p in enumerate(pins)}; out, named, also, labs, sec = [], set(), set(), {m[0]: m for m in models}, ""
+    for n, raw in enumerate((folder / "guides.md").read_text().split("\n"), 1):
+        line, where = raw.strip(), f"guides.md:{n}"
+        if not line or line.startswith("#"): continue
+        if line.startswith("@ "): sec = line[2:].strip(); continue
+        f = [x.strip() for x in line[2:].split(" | ")] if line.startswith("= ") else [x.strip() for x in line.replace("also: ", "").split(" | ")]
+        if line.startswith("= "):
+            if len(f) != 5 or f[3] not in dict(SPOT_REGIONS) or f[4] != "-" and f[4] not in labs: issues.append(f"{where}: needs guide | model | number | region | lab model or -"); continue
+            if f[4] != "-" and labs[f[4]][2] != f[2]: issues.append(f"{where}: {f[4]} is model {labs[f[4]][2]}, not {f[2]}")
+            out.append([f[0], f[1], f[2], f[3], "" if f[4] == "-" else f[4], []]); sec = ""; continue
+        if line.startswith("also: "):
+            if "|".join(f) not in at: issues.append(f"{where}: no pin {f}")
+            else: also.add(at["|".join(f)])
+            continue
+        if len(f) != 3 or not out: issues.append(f"{where}: needs number | picture | name"); continue
+        no = f"{sec} {f[0]}".strip(); i = -1 if f[1] == "-" else at.get(f"{f[1]}|{f[2]}")
+        if i is None: issues.append(f"{where}: no pin for {f[2]} on {f[1]}"); continue
+        if any(r[0] == no for r in out[-1][5]): issues.append(f"{where}: number {no} is there twice")
+        out[-1][5].append([no, i, f[2]] if i < 0 else [no, i]); named.add(_sp_norm(f[2]))
+        if i >= 0: also.add(i)
+    lab = {q[1] for q in qs if q[7].get("s")}; photo = {_sp_norm(p[1]) for p in pins if re.match(r"ph\d", p[0])}
+    lv = "".join("2" if i in also or _sp_norm(p[1]) in named else "1" if i in lab or _sp_norm(p[1]) in photo else "0" for i, p in enumerate(pins))
+    for q in qs:
+        if q[1] < 0 and _sp_norm(q[7]["n"]) not in named: q[7]["l"] = 1
+    return out, lv
 
 
 SPOT_ORGANS = set("heart lung liver stomach spleen pancreas kidney gallbladder rectum uterus ovary testis duodenum jejunum ileum caecum oesophagus thymus tongue".split()) | {"urinary bladder", "small intestine", "ascending colon"}
@@ -1093,7 +1286,81 @@ if (ROOT / "signs").is_dir():
     print(f"signs: {len(data['signs']['items'])} signs, {sum(len(x[8]) for x in data['signs']['items'])} questions, {len(data['signs']['imgs'])} photos, {sum(bool(x[4]) and 'sgf' in x[4] for x in data['signs']['items'])} drawings ({len(json.dumps([x[4] for x in data['signs']['items']])) // 1024} KB)")
     problems += sign_issues
 
+# calendar.md → the dates the home page counts down to: [kind, first day, last day or deadline time, name, detail]. Dates
+# start at the first "## " heading; from there every line that isn't blank or a heading must be a date.
+def parse_calendar(path):
+    rows, issues, prev, started = [], [], None, False
+    def day(t):
+        try: return datetime.date.fromisoformat(t) if re.fullmatch(r"\d{4}-\d\d-\d\d", t) else None
+        except ValueError: return None
+    for i, line in enumerate(path.read_text().splitlines(), 1):
+        where, line = f"{path.name} line {i}", line.strip()
+        if line.startswith("## "): started = True
+        if not line or line.startswith("#"): continue
+        if not started:
+            if re.search(r"\|\s*\d{4}-", line): issues.append(f"{where}: a date above the first ## heading is ignored")
+            continue
+        parts = [x.strip() for x in line.split("|")]
+        if len(parts) != 5: issues.append(f"{where}: needs kind | first day | last day or time | name | detail"); continue
+        kind, first, last, name, detail = parts
+        if kind not in ("exam", "placement", "deadline", "teaching", "reading", "holiday", "results", "resit"): issues.append(f"{where}: unknown kind '{kind}'"); continue
+        a = day(first)
+        if not a: issues.append(f"{where}: bad date '{first}'"); continue
+        if not name: issues.append(f"{where}: no name"); continue
+        if last and kind in ("deadline", "resit"):
+            if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", last): issues.append(f"{where}: bad time '{last}'"); continue
+        elif last:
+            if kind in ("exam", "results"): issues.append(f"{where}: {kind} takes one day, so leave the third field empty"); continue
+            b = day(last)
+            if not b: issues.append(f"{where}: bad last day '{last}'"); continue
+            if b < a: issues.append(f"{where}: last day is before the first day"); continue
+        if prev and a < prev: issues.append(f"{where}: not in date order"); continue
+        prev = a
+        rows.append(parts)
+    if not rows: issues.append(f"{path.name}: no dates found")
+    return rows, issues
+
+if (ROOT / "calendar.md").exists():
+    data["cal"], cal_issues = parse_calendar(ROOT / "calendar.md")
+    problems += cal_issues
+
+# quiz/yield.txt: "<question id> h|m|l". Only the high and low ids go in the page; anything else counts as mid. Ids of drug
+# and anatomy drill questions are made in the page, so here only the drug or card is checked (tests/check-quiz.js does the rest).
+def parse_yield(path):
+    q = data.get("quiz", {})
+    known = {r[0] for k in ("sa", "num", "list") for r in q.get(k, [])} | {r[0] + e for r in q.get("lad", []) for e in (":o", ":x")}
+    known |= {r[0] for k in ("qs", "ord") for r in data.get("spot", {}).get(k, [])} | {r[0] for r in data.get("quick", {}).get("qs", [])}
+    known |= {x[0] for it in data.get("signs", {}).get("items", []) for x in it[8]}
+    drugs = {d["id"] for c in data.get("drugs", []) for d in c["items"]}
+    cards = data.get("aref", {}).get("ents", {})
+    def exists(i):
+        p = i.split(":")
+        if p[0] == "d": return len(p) == 3 and p[1] in drugs and p[2] in ("u", "h", "s", "c", "w")
+        if p[0] == "ar": return len(p) == 3 and p[1] in cards
+        return i in known
+    tags, bad, twice, gone = {}, [], [], []
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip(): continue
+        parts = line.split()
+        if len(parts) != 2 or parts[1] not in ("h", "m", "l"): bad.append(str(n)); continue
+        if parts[0] in tags: twice.append(parts[0]); continue
+        tags[parts[0]] = parts[1]
+        if not exists(parts[0]): gone.append(parts[0])
+    issues = [f"yield.txt: {len(x)} {what}, e.g. {', '.join(x[:5])}" for x, what in ((bad, "lines are not '<id> h|m|l' (line numbers)"), (twice, "ids are listed twice"), (gone, "ids no longer exist")) if x]
+    for i in gone: del tags[i]
+    print(f"yield: {sum(v == 'h' for v in tags.values()):,} high · {sum(v == 'l' for v in tags.values()):,} low · {sum(v == 'm' for v in tags.values()):,} listed as mid")
+    return {k: " ".join(i for i, v in tags.items() if v == k) for k in "hl"}, issues
+
+if (ROOT / "quiz" / "yield.txt").exists():
+    data["yield"], yield_issues = parse_yield(ROOT / "quiz" / "yield.txt")
+    problems += yield_issues
+
 data["icmSys"] = {"systems": ICM_SYS, "groups": ICM_GROUPS}
+if "quiz" in data:
+    left = uncovered(cover_claims)
+    print(f"cover: {sum(map(len, NOTE_LINES.values())):,} note lines, " + (f"!! {sum(map(len, left.values())):,} in {len(left)} LOs not asked about yet: python3 build.py left <file> lists them" if left else "every one asked about"))
+    if "left" in sys.argv: Path(sys.argv[sys.argv.index("left") + 1]).write_text(json.dumps({"left": left, "lines": NOTE_LINES}, ensure_ascii=False))  # for writing questions
+
 def make_page(): return (ROOT / "template.html").read_text().replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 # claude.ai adds these two lines to the web version itself. Without them a phone shows the single file as a shrunken desktop page.
 page = '<!doctype html>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + make_page()

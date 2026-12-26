@@ -20,23 +20,24 @@ const MAC = {
 };
 const byName = new Map(); for (const m of L.M) { const k = m.s + ":" + m.name; if (!byName.has(k)) byName.set(k, []); byName.get(k).push(m); }
 function sel(s, q, w) {
-  q = q.trim(); if (!q) return []; if (q[0] === "@") return splitQ(MAC[q.slice(1)] || w("no macro " + q)).flatMap(x => sel(s, x, w));
+  q = q.trim(); if (!q) return []; if (q[0] === "~") { const m = (byName.get(s + ":" + q.slice(1)) || []).filter(m => m.ni); if (!m.length) w(`no attachment ${q}`); return m; } if (q[0] === "@") return splitQ(MAC[q.slice(1)] || w("no macro " + q)).flatMap(x => sel(s, x, w));
   let r; if (q[0] === "/") { const re = new RegExp(q.slice(1, q.lastIndexOf("/"))); r = L.M.filter(m => m.s === s && m.ni && !L.isLabel(m) && !L.isAttach(m) && re.test(m.name)); }
   else { const g = n => (byName.get(s + ":" + n) || []).filter(m => m.ni); const end = q.slice(-1), b = "!><".includes(end) ? q.slice(0, -1) : q; r = end === "!" ? [...g(b + ".l"), ...g(b + ".r")] : end === ">" ? g(b + ".r") : g(b + ".l").length ? g(b + ".l") : g(b); }
   if (!r.length) w(`no mesh ${s}: ${q}`); return r;
 }
 function splitQ(t) { const o = []; let c = "", re = false; for (let i = 0; i < t.length; i++) { const ch = t[i]; if (ch === "/" && (re || !c.trim())) re = !re; if (ch === "," && !re) { o.push(c); c = ""; } else c += ch; } o.push(c); return o; }
-function parseSel(t, w) { return t.split(/;\s*/).filter(x => x.trim()).flatMap(g => { const m = g.match(/^\s*(sk|mu|ne|va|vi|jo|hf):\s*(.*)$/s); if (!m) { w("bad group " + g); return []; } return splitQ(m[2]).flatMap(q => sel(m[1], q, w)); }); }
+function parseSel(t, w) { return t.split(/;\s*/).filter(x => x.trim()).flatMap(g => { const m = g.match(/^\s*(sk|mu|ne|va|vi|jo|hf|lu):\s*(.*)$/s); if (!m) { w("bad group " + g); return []; } return splitQ(m[2]).flatMap(q => sel(m[1], q, w)); }); }
 function parse(txt) {
   const V = []; let v, p; txt.split("\n").forEach((l, i) => { if (!l.trim() || l[0] === "#") return; const w = m => { console.log(`!! line ${i + 1}: ${m}`); process.exitCode = 1; };
     if (l.startsWith("= ")) { const [id, title, reg, cam, o = ""] = l.slice(2).split(" | "); const [az, el, roll] = cam.split(" ").map(Number); v = { id, title, reg, az, el, roll: roll || 0, o: Object.fromEntries((o.match(/\S+ \S+/g) || []).map(x => x.split(" "))), pins: [], show: [], line: i + 1 }; V.push(v); return; }
+    if (/^& ph\d/.test(l)) { v = null; return; } if (!v && !l.startsWith("= ") && !l.startsWith("& ")) return; // a lab photo: nothing to draw
     if (l.startsWith("& ")) { v = V.find(x => x.id === l.slice(2).trim()); if (!v) w("no view " + l); return; } // more pins for a view that exists
     if (l.startsWith("show: ")) { v.show.push([l.slice(6), w]); return; } if (l.startsWith("frame: ")) { v.frame = [l.slice(7), w]; return; } if (l.startsWith("ghost: ")) { v.ghost = [l.slice(7), w]; return; }
     if (l.startsWith("whole: ")) { const m = l.slice(7).match(/^((?:\[[a-z]+\] )*)(.*)$/), [bh, fr] = m[2].split(" | "); v.whole = { o: m[1], sel: [bh === "self" ? "" : bh, w], real: fr ? [fr, w] : null }; return; }
     if (l.startsWith("cut: ")) { const cm = l.match(/^cut: \[([a-z ]+)\] /); v.cutS = cm ? cm[1].split(" ") : null; v.cut = (cm ? l.slice(cm[0].length) : l.slice(5)).split(";").map(c => { const [a, b, c2, d] = c.trim().split(/\s+/).map(Number); return { n: [a, b, c2], d }; }); return; }
     if (l.startsWith("+ ")) { let [t, name, ref = "", at = ""] = l.slice(2).split(/ \|(?= |$)/).map(x => x.trim()); const thru = /^in\b/.test(at); at = at.replace(/^in\s*/, ""); const part = /^part\b/.test(at); at = at.replace(/^part\s*/, ""); const abs = at[0] === "="; if (abs) at = at.slice(1); p = { t, name, ref, thru, part, abs, at: at ? at.split(" ").map(Number) : null, qs: [], line: i + 1, w }; v.pins.push(p); return; }
     p.qs.push(l); }); return V; }
-const source = () => ["stations.md", "rhodri.md"].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, "utf8")).join("\n");
+const source = () => ["stations.md", "rhodri.md", "standins.md"].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, "utf8")).join("\n");
 const DIG = ["111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001", "111100111001111", "111100111101111", "111001001001001", "111101111101111", "111101111001111"];
 function draw(r, pins) { const px = (x, y, c) => { if (x < 0 || y < 0 || x >= r.W || y >= r.H) return; const i = (y * r.W + x) * 3; r.rgb[i] = c[0]; r.rgb[i + 1] = c[1]; r.rgb[i + 2] = c[2]; };
   pins.forEach((p, k) => { if (p.x == null) return; const [dx, dy] = p.dir; for (let t = 0; t < 54; t += .5) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) px(Math.round(p.x + dx * t + a), Math.round(p.y + dy * t + b), t < 5 ? [0, 0, 0] : [10, 40, 200]);
@@ -56,7 +57,7 @@ if (require.main === module) {
   const pf = path.join(ROOT, "pins.json"), P = fs.existsSync(pf) ? JSON.parse(fs.readFileSync(pf)) : {}; const sheets = [], P0 = fs.existsSync(path.join(ROOT, "pins.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "pins.json"))) : {};
   for (const v of V) { if (want.length && !want.some(w => v.id === w || (w.endsWith("*") && v.id.startsWith(w.slice(0, -1))))) continue;
     const ms = new Map(); for (const [t, w] of v.show) for (const m of parseSel(t, w)) ms.set(m.id, m); const ghost = new Set(v.ghost ? parseSel(...v.ghost).map(m => m.id) : []); for (const id of ghost) ms.set(id, L.M[id]);
-    const fat = m => m.s === "ne" ? +(v.o.fn || 0) : m.s === "va" ? +(v.o.fv || 0) : 0;
+    const fat = m => (m.k || m.s) === "ne" ? +(v.o.fn || 0) : /^(va|vein)$/.test(m.k || m.s) ? +(v.o.fv || 0) : 0;
     P[v.id] = {}; const real = new Set(v.whole && v.whole.real ? parseSel(...v.whole.real).map(m => m.id) : []), ctx = v.whole ? [...new Set([...parseSel(...v.whole.sel), ...[...real].map(i => L.M[i])])].filter(m => !ms.has(m.id)).map(m => ({ m, fat: 0, ctx: !real.has(m.id), whole: v.whole.o.includes('[uncut]'), pale: true, c: [216, 219, 224] })) : [];
     const cam = (parts, K = 1, extra = []) => ({ parts: parts.map(m => ({ m, fat: fat(m), back: v.o.back && /bone/.test(m.name) ? +v.o.back : 0, whole: v.cutS ? !v.cutS.includes(m.s) : false, c: HL.has(m.id) ? HL.get(m.id) : ghost.has(m.id) ? [206, 206, 204] : null })).concat(extra), az: v.az, el: v.el, roll: v.roll, W: +(v.o.w || 800) * K, H: +(v.o.h || 640) * K, frame: v.frame ? parseSel(...v.frame) : parts, clip: v.o.fo ? [] : v.cut, fclip: v.cut, cap: v.o.cap, zoom: +(v.o.zoom || 1), dx: +(v.o.dx || 0), dy: +(v.o.dy || 0), pad: +(v.o.pad || .04) }), r = L.render(cam([...ms.values()]));
     const info = [];
@@ -76,7 +77,7 @@ if (require.main === module) {
       P[v.id][p.name] = { x: p.x, y: p.y, on: seen, d: p.dir.map(z => +z.toFixed(2)), o: out }; }
     const avif = (R, name, q) => { const f = path.join(OUT, name + ".png"); fs.writeFileSync(f, L.png(R.rgb, R.W, R.H)); execFileSync("sips", ["-s", "format", "avif", "-s", "formatOptions", String(q), f, "--out", path.join(ROOT, "img", name + ".avif")], { stdio: "ignore" }); };
     if (ship || args.includes("-whole")) { // the close-up, and the whole model round it on the same scale, so the app can zoom from one to the other
-      const near = L.render(cam([...ms.values()], 1.5, ctx)), u = near.sc / near.ss / 1.5; if (ship) avif(near, v.id, 40);
+      const near = L.render(cam([...ms.values()], 1.5, v.whole && v.whole.o.includes("[far]") ? [] : ctx)), u = near.sc / near.ss / 1.5; if (ship) avif(near, v.id, 40);
       let same = 0, was = 0; const s15 = near.fw / r.fw; for (let Y = 4; Y < r.fh; Y += 5) for (let X = 4; X < r.fw; X += 5) { const a = r.ID[Y * r.fw + X]; if (a < 0) continue; was++; if (near.ID[Math.round(Y * s15) * near.fw + Math.round(X * s15)] === a) same++; } if (same < was * .97) console.log(`!! ${v.id}: the grey parts hide ${(100 - same / was * 100).toFixed(1)}% of the model`);
       for (const p of v.pins) { const at = P[v.id][p.name]; if (!at) continue; const a = r.ID[Math.round(at.y * 2) * r.fw + Math.round(at.x * 2)], b = near.ID[Math.round(at.y * 3) * near.fw + Math.round(at.x * 3)]; if (a >= 0 && a !== b) console.log(`!! ${v.id} / ${p.name}: the grey parts cover the pin (${b < 0 ? "background" : L.M[b].name})`); }
       if (v.whole) { const all = [...ms.values()], c = cam(all, 1.5, ctx), W2 = near.W / 1.5 / u / 2, H2 = near.H / 1.5 / u / 2; c.frame = [...(v.whole.o.includes("[tight]") ? [] : all), ...ctx.map(x => x.m)]; if (!c.frame.length) c.frame = all; if (v.whole.o.includes("[uncut]")) c.fclip = []; c.zoom = 1; c.dx = c.dy = 0; c.pad = .03;

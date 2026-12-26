@@ -2,9 +2,10 @@
 # = id | title | region | azimuth elevation (0 front, 90 the body's left, 180 back) | render options
 # show: / frame: / ghost: / cut:   which meshes to draw (sk bones, mu muscles, ne nerves, va vessels, vi organs, jo joints);
 #   hf is the female pelvis and breast from the Human Reference Atlas; it is a different body, so never mix it with the others;
+#   lu is the pelvic floor and perineum of a man from Leiden; it is the same body as Z-Anatomy, so they can share a picture;
 # whole: the rest of the limb or region, drawn pale grey behind the model, for the second picture that shows the whole thing.
 #   The app opens on that picture and zooms in to the close-up. Views that already show everything have no whole: line.
-#   [uncut] keeps the grey parts whole where the view is cut; [tight] frames the grey parts only, not every long vessel or nerve;
+#   [uncut] keeps the grey parts whole where the view is cut; [tight] frames the grey parts only, not every long vessel or nerve; [far] leaves them out of the close-up;
 #   after " | " come parts drawn at their true depth; "whole: self" adds no grey parts. @arm, @leg, @head … are sets.
 #   a plain name means the left-side one, ">" the right, "!" both, /…/ a pattern, @… a set.
 # + system: mesh name | what it is (never shown before answering) | reference entry | pin position in the shape (0-1 0-1)
@@ -123,7 +124,6 @@ whole: sk: @arm
 frame: va: Axillary artery, Lateral thoracic artery, Suprascapular artery, Left subclavian artery, Anterior circumflex humeral artery
 show: sk: Scapula, Humerus, @ribs, @tspine, Vertebra C7, Vertebra C6; va: Left subclavian artery, Axillary artery, Thoraco-acromial artery, Pectoral branches of thoraco-acromial artery, Lateral thoracic artery, Subscapular artery, Thoracodorsal artery, Circumflex scapular artery, Anterior circumflex humeral artery, Posterior circumflex humeral artery, Brachial artery, Deep brachial artery, Suprascapular artery, Thyrocervical trunk, Internal thoracic artery, Aortic arch, Left common carotid artery, Vertebral artery
 + va: Axillary artery | Axillary artery | a-axillary-artery | .8 .6
-y2-220-23 | At the lower border of which muscle does the pinned vessel change its name, and what does it become? | teres major + brachial | Teres major; it becomes the brachial artery. | It starts at the outer border of the first rib as the continuation of the subclavian artery.
 + va: Lateral thoracic artery | Lateral thoracic artery | a-lateral-thoracic-artery | .5 .6
 y2-228-23 | Which gland does the pinned artery help to supply? | breast / mammary | The breast. | It supplies the lateral part. The internal thoracic artery supplies most of the medial part.
 + va: Subscapular artery | Subscapular artery | a-subscapular-artery
@@ -688,7 +688,6 @@ y2-237-15 | A lung tumour presses on the pinned vessel. Name one sign in the fac
 a-127-11 | Name the muscle of the neck that divides the pinned vessel into three parts. | scalen + anterior | Scalenus anterior. | The subclavian vein runs in front of the muscle, and the artery and brachial plexus behind it.
 + va: Aortic arch | Arch of the aorta | a-arch-of-the-aorta
 a-108-9 | An aneurysm of the pinned vessel makes the voice hoarse. Name the nerve that is stretched. | recurrent laryngeal | The left recurrent laryngeal nerve. | It hooks under the arch beside the ligamentum arteriosum. The right one hooks under the subclavian artery.
-a-134-1 | At which level, given by a surface landmark, does the pinned vessel begin and end? | sternal angle / louis / t4 / t5 / 2nd / second | At the sternal angle (T4–T5). | The transthoracic plane also marks the division of the trachea.
 
 = mediastinum-post | Posterior mediastinum, from the front, heart and lungs removed | thorax | 0 0 | fn .07 fv .03
 whole: sk: @chest
@@ -813,7 +812,7 @@ show: sk: @lspine, Vertebra T12, Vertebra T11, Vertebra T10; vi: Pancreas, Splee
 + vi: Spleen | Spleen
 y2-229-20 | Name the ribs that lie over the pinned organ. | 9 + 11 | The 9th, 10th and 11th ribs, on the left. | Fractures of these ribs can tear it. Its long axis follows the 10th rib.
 y2-229-22 | Name the vessel that supplies the pinned organ, and the trunk it comes from. | splenic + coeliac / celiac | The splenic artery, from the coeliac trunk. | It winds along the top of the pancreas.
-y2-229-21 | Name the two groups of infection that need vaccines after the pinned organ is removed: what do the bacteria have in common? | capsul / encapsulated | They are encapsulated bacteria (pneumococcus, meningococcus, Haemophilus influenzae type b). | The spleen clears opsonised bacteria, so patients also need standby or long-term antibiotics.
+y2-229-21 | The pinned organ has been removed. What do the bacteria that are now most dangerous have in common? | capsul / encapsulated | They are encapsulated bacteria (pneumococcus, meningococcus, Haemophilus influenzae type b). | The spleen clears opsonised bacteria, so patients also need standby or long-term antibiotics.
 + vi: Pancreas | Pancreas
 a-132-3 | A tumour in the head of the pinned organ causes painless jaundice. Name the structure it blocks. | bile duct / common bile | The (common) bile duct. | It runs through or behind the head. A palpable gallbladder with jaundice suggests a tumour, not a stone.
 a-132-7 | Name the two main arteries whose branches meet in the head of the pinned organ. | coeliac / celiac / gastroduodenal + superior mesenteric / sma | The coeliac trunk (through the gastroduodenal) and the superior mesenteric artery. | The body and tail are supplied by the splenic artery.

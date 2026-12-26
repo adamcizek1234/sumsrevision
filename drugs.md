@@ -209,7 +209,7 @@ how: Neprilysin inhibitor (↑ natriuretic peptides) + ARB
 howx: Neprilysin activator (↓ natriuretic peptides) + ARB ~ It inhibits neprilysin, so natriuretic peptides rise. | Neprilysin inhibitor (↑ natriuretic peptides) + ACE inhibitor ~ Pairing with an ACE inhibitor causes angioedema; sacubitril is paired with valsartan, an ARB. | Natriuretic peptide receptor blocker + aldosterone antagonist ~ It boosts natriuretic peptides by stopping their breakdown, and contains an ARB.
 se: Hypotension; Hyperkalaemia; ↑ creatinine / AKI; Angioedema
 sewhy: Valsartan is an ARB, so it has the ARB effects (hypotension, high potassium, rising creatinine). Sacubitril also stops neprilysin breaking down bradykinin, so angioedema is more likely than with an ARB alone, which is why an ACE inhibitor must be stopped 36 hours before starting.
-ci: ACE inhibitor in last 36 h {hf-rx} :: Both raise bradykinin → angioedema || Both block AT1 receptors → severe hypotension ~ ACE inhibitors don't block AT1; the danger is bradykinin build-up. | Both raise potassium → cardiac arrest ~ Hyperkalaemia is a caution, but the 36-hour gap is about angioedema. | ACE inhibitors displace sacubitril from plasma proteins ~ No protein-binding interaction; additive bradykinin causes angioedema.
+ci: An ACE inhibitor in the last 36 h {hf-rx} :: Both raise bradykinin → angioedema || Both block AT1 receptors → severe hypotension ~ ACE inhibitors don't block AT1; the danger is bradykinin build-up. | Both raise potassium → cardiac arrest ~ Hyperkalaemia is a caution, but the 36-hour gap is about angioedema. | ACE inhibitors displace sacubitril from plasma proteins ~ No protein-binding interaction; additive bradykinin causes angioedema.
 ci: Previous angioedema {anaphylaxis} :: Sacubitril stops bradykinin breakdown → airway swelling || Neprilysin block raises histamine → airway swelling ~ Not histamine: neprilysin breaks down bradykinin, so it accumulates. | Valsartan is cross-allergic with the original trigger ~ Not an allergy; sacubitril stops bradykinin being broken down. | Raised angiotensin II swells the airway ~ Valsartan blocks angiotensin II's effects; bradykinin causes the swelling.
 ci: Pregnancy {pregnancy} :: Contains an ARB (fetotoxic) || Contains an ACE inhibitor (teratogenic) ~ It contains valsartan, an ARB, which is fetotoxic. | Neprilysin is needed for placental growth ~ The reason is the fetotoxic ARB component. | Natriuretic peptides trigger preterm labour ~ Not the reason; it contains an ARB.
 ci: Severe liver impairment {liver} :: Reduced metabolism, raised exposure || Raised ammonia → encephalopathy ~ No ammonia effect; the liver clears it, so exposure rises. | Causes cholestatic jaundice ~ Not the reason; poor liver metabolism raises drug exposure. | Blocks albumin synthesis → oedema ~ No; the liver can't clear it, so levels rise.
@@ -383,7 +383,7 @@ sewhy: DOACs directly block factor Xa or thrombin, so bleeding (and anaemia from
 ci: Mechanical heart valve {aortic} :: Less effective than warfarin → valve thrombosis || More effective than warfarin → bleeding into the valve ring ~ They were less effective, with more valve thrombosis (and bleeding). | Bind to the valve metal and leach it into the blood ~ No; trials showed valve thrombosis on DOACs. | Cause haemolysis around the valve ~ Not the issue; they don't prevent valve thrombosis well enough.
 ci: Moderate–severe mitral stenosis with AF {mitral} :: Not studied; warfarin preferred || Worsen the stenosis; warfarin preferred ~ No effect on the valve; these patients weren't studied, so warfarin is used. | Cause valve calcification; aspirin preferred ~ No; they simply weren't studied in this group. | Speed up atrial clot formation; heparin preferred ~ They weren't studied in mitral stenosis, so warfarin is used.
 ci: Antiphospholipid syndrome (especially triple positive) {bleeding} :: More arterial clots than with warfarin || More bleeding than with warfarin ~ The trials stopped because of more arterial clots (especially strokes). | Antibodies neutralise DOACs completely ~ Not neutralised; they're simply less protective than warfarin. | They falsely prolong the INR, so dosing fails ~ DOACs aren't monitored by INR; they caused more arterial clots.
-ci: Severe renal impairment (CrCl <15) {crcl} :: Renally cleared → accumulation and bleeding || Nephrotoxic → worsening renal failure ~ Not nephrotoxic; they build up and cause bleeding. | Dialysed out, so they stop working ~ The concern is accumulation and bleeding. | Hepatically cleared, so levels drop ~ They're partly renally cleared, so they accumulate.
+ci: Severe renal impairment (CrCl <15; <30 for dabigatran) {crcl} :: Renally cleared → accumulation and bleeding || Nephrotoxic → worsening renal failure ~ Not nephrotoxic; they build up and cause bleeding. | Dialysed out, so they stop working ~ The concern is accumulation and bleeding. | Hepatically cleared, so levels drop ~ They're partly renally cleared, so they accumulate.
 ci: Pregnancy, breastfeeding {pregnancy} :: Cross the placenta; no safety data || Proven to cause limb defects ~ No proven pattern; they cross the placenta and lack safety data, so LMWH is used. | Don't cross the placenta, but cause maternal bleeding ~ They do cross the placenta. | Speed up labour ~ Not the reason; they cross the placenta and there's no safety data.
 ci: Active bleeding {bleeding} :: Prevents clot formation at the bleed || Dissolves clots that have already formed ~ That's thrombolysis; DOACs stop new clot forming. | Damages platelets at the bleed ~ Platelets are spared; clotting factors are inhibited. | Raises BP, extending the bleed ~ No BP effect; it stops clots forming.
 
@@ -1065,7 +1065,8 @@ howx: Viral protease inhibitor; ritonavir boosts it by inducing CYP3A4 ~ Ritonav
 se: Altered taste; Diarrhoea
 sewhy: Altered taste and diarrhoea are common; the main danger is ritonavir inhibiting CYP3A4, raising levels of many other drugs.
 ci: Drugs dependent on CYP3A4 (amiodarone, simvastatin, some anticoagulants, ciclosporin) {interactions} :: Ritonavir raises their levels dangerously || Ritonavir lowers their levels dangerously ~ It inhibits CYP3A4, raising levels. | They lower nirmatrelvir levels ~ The danger is their levels rising. | Ritonavir blocks their absorption ~ No; CYP3A4 inhibition raises their levels.
-ci: Severe liver or renal impairment {liver} :: Reduced clearance || Increased clearance ~ Clearance falls, raising levels. | Direct nephrotoxicity ~ Not the reason; reduced clearance. | The drug can't be activated ~ No; reduced clearance.
+ci: Severe liver impairment {liver} :: Reduced clearance || Increased clearance ~ Clearance falls, raising levels. | Direct nephrotoxicity ~ Not the reason; reduced clearance. | The drug can't be activated ~ No; reduced clearance.
+cau: Renal impairment {interactions} :: Nirmatrelvir is cleared by the kidneys: give a reduced dose || Nirmatrelvir damages the tubules: never give it ~ It isn't avoided for kidney damage; the dose is reduced because clearance falls. | Ritonavir stops working: double the dose ~ Ritonavir still boosts; the nirmatrelvir dose goes down, not up. | The kidneys clear it faster: give extra doses ~ Clearance falls in renal impairment, so the dose is reduced.
 
 ## Azole antifungals | fluconazole, voriconazole
 use: Candidiasis (step-down) {candida}; Cryptococcal disease; Aspergillosis (voriconazole) {antifungal}
@@ -1094,7 +1095,7 @@ se: Tenofovir DF: kidney damage, bone loss; Abacavir: hypersensitivity; Integras
 sewhy: Tenofovir DF accumulates in proximal tubule cells (kidney damage, bone loss), abacavir triggers HLA-B*57:01-linked hypersensitivity, and integrase inhibitors such as dolutegravir cause weight gain and sleep disturbance.
 ci: Abacavir with HLA-B 57:01 {hiv-rx} :: High risk of fatal hypersensitivity: test first || High risk of liver failure: check LFTs first ~ HLA-B*57:01 predicts abacavir hypersensitivity; test before starting. | High risk of resistance: genotype the virus first ~ It's a host gene predicting hypersensitivity. | High risk of kidney stones: check the urine first ~ No; fatal hypersensitivity.
 ci: Tenofovir DF in renal impairment {ckd} :: Proximal tubulopathy; use tenofovir alafenamide || Distal tubular acidosis; use tenofovir DF at double dose ~ It damages the proximal tubule; switch to tenofovir alafenamide (TAF). | Glomerulonephritis; stop all antiretrovirals ~ No; proximal tubulopathy, so switch to TAF. | Kidney stones; increase fluids ~ Not stones; proximal tubulopathy, so use TAF.
-cau: Dolutegravir with antacids, iron, calcium {interactions} :: Chelation stops absorption || Antacids speed its excretion ~ Polyvalent cations bind dolutegravir in the gut (chelation). | Raised pH breaks the drug down ~ No; chelation. | Antacids boost its absorption → toxicity ~ No; they reduce absorption.
+cau: With antacids, iron, calcium (dolutegravir) {interactions} :: Chelation stops absorption || Antacids speed its excretion ~ Polyvalent cations bind dolutegravir in the gut (chelation). | Raised pH breaks the drug down ~ No; chelation. | Antacids boost its absorption → toxicity ~ No; they reduce absorption.
 
 ## Primaquine
 use: Eradicate liver hypnozoites in P. vivax / P. ovale malaria {malaria}
@@ -1250,7 +1251,7 @@ ci: Absence or myoclonic seizures {epilepsy} :: Makes them worse || Makes them b
 cau: Combined pill, warfarin {interactions} :: Enzyme induction → reduced effect || Enzyme inhibition → toxicity ~ Carbamazepine induces enzymes, reducing their effect. | Chelation → reduced absorption ~ No; enzyme induction. | Protein binding → increased effect ~ No; enzyme induction reduces their effect.
 
 ## Lamotrigine and levetiracetam
-use: Epilepsy (levetiracetam broad; lamotrigine safer in pregnancy) {aed}
+use: Epilepsy (both are safer choices in pregnancy) {aed}
 how: Lamotrigine: Na⁺ channel block; levetiracetam: SV2A binding
 howx: Lamotrigine: SV2A binding; levetiracetam: Na⁺ channel block ~ Swapped: lamotrigine blocks Na⁺ channels; levetiracetam binds SV2A. | Lamotrigine: GABA-A enhancement; levetiracetam: T-type Ca²⁺ block ~ Lamotrigine blocks Na⁺ channels; levetiracetam binds SV2A. | Lamotrigine: carbonic anhydrase inhibition; levetiracetam: NMDA antagonism ~ Lamotrigine: Na⁺ channels; levetiracetam: SV2A.
 se: Lamotrigine: rash, SJS (titrate slowly); Levetiracetam: irritability, low mood, aggression, rarely psychosis
@@ -1353,7 +1354,7 @@ se: Nausea; Breast tenderness; Breakthrough bleeding; Headache; Mood change; Rai
 sewhy: Oestrogen raises clotting factors (VTE, and arterial clots in smokers over 35 or with migraine with aura) and angiotensinogen (BP), and causes nausea, breast tenderness and headache; changing hormone levels cause breakthrough bleeding and mood change.
 ci: Migraine with aura {migraine} :: ↑ ischaemic stroke || ↑ haemorrhagic stroke ~ The risk is ischaemic stroke. | ↑ migraine frequency only ~ The danger is ischaemic stroke. | ↑ retinal detachment ~ No; ischaemic stroke.
 ci: Previous VTE or known thrombophilia {vte} :: Oestrogen raises clotting factors || Oestrogen lowers clotting factors ~ It raises them. | Progestogen raises the platelet count ~ The issue is oestrogen raising clotting factors. | Oestrogen damages vein valves ~ No; it raises clotting factors.
-ci: Smoker aged ≥35 (≥15/day) {smoking} :: Arterial thrombosis (MI, stroke) || Venous thrombosis only (DVT) ~ In older smokers the concern is arterial (MI, stroke). | Lung cancer ~ No; arterial thrombosis. | Reduced contraceptive effect ~ No; arterial thrombosis.
+ci: Smokers aged ≥35 (≥15/day) {smoking} :: Arterial thrombosis (MI, stroke) || Venous thrombosis only (DVT) ~ In older smokers the concern is arterial (MI, stroke). | Lung cancer ~ No; arterial thrombosis. | Reduced contraceptive effect ~ No; arterial thrombosis.
 ci: BP ≥160/100 or vascular disease {htn} :: Arterial thrombosis || Hypokalaemia ~ No; arterial thrombosis. | Reduced pill efficacy ~ No; arterial thrombosis. | Renal artery stenosis ~ No; arterial thrombosis.
 ci: Current breast cancer {breastca} :: Hormone-sensitive tumour || Interacts with chemotherapy ~ The reason is hormone sensitivity. | Masks lumps on examination ~ No; the tumour is hormone-sensitive. | Causes lymphoedema ~ No; the tumour is hormone-sensitive.
 ci: Under 3 weeks postpartum {pregnancy} :: Postpartum hypercoagulability || Postpartum anaemia ~ No; postpartum hypercoagulability. | Delayed uterine involution ~ No; hypercoagulability. | Worse postnatal depression ~ No; hypercoagulability.
@@ -1483,7 +1484,7 @@ ci: Starting in prostate cancer without anti-androgen cover {prostate} :: Initia
 # eye | Eye
 
 ## Prostaglandin analogue eye drops | latanoprost
-use: Open-angle glaucoma, first line {eye-rx}
+use: Open-angle glaucoma, first-line drops (laser is offered first) {eye-rx}
 how: ↑ uveoscleral outflow of aqueous
 howx: ↑ aqueous production by the ciliary body ~ They increase outflow (uveoscleral), not production. | ↓ uveoscleral outflow of aqueous ~ They increase it. | Shrinks the lens to widen the drainage angle ~ No; ↑ uveoscleral outflow.
 se: Iris darkening; Eyelash growth; Red eye; Periorbital fat loss
@@ -1564,7 +1565,7 @@ howx: Removes excess chloride ~ It replaces potassium. | Replaces sodium ~ It re
 se: Phlebitis; Hyperkalaemia; Arrhythmias if given fast
 sewhy: Concentrated potassium irritates veins, and too much too fast disturbs cardiac repolarisation, causing arrhythmias and arrest.
 ci: Hyperkalaemia {ue} :: Raises K⁺ further → cardiac arrest || Lowers K⁺ too fast → cramps ~ It raises K⁺ further. | Raises sodium → oedema ~ No; it raises K⁺. | Raises K⁺ further → seizures ~ The danger is cardiac arrest.
-ci: Undiluted bolus or >10 mmol/h peripherally {ue} :: Fatal arrhythmias || Vein thrombosis ~ The danger is fatal arrhythmias. | Hypokalaemia ~ No; fatal arrhythmias. | Seizures ~ No; fatal arrhythmias.
+ci: An undiluted bolus or >10 mmol/h peripherally {ue} :: Fatal arrhythmias || Vein thrombosis ~ The danger is fatal arrhythmias. | Hypokalaemia ~ No; fatal arrhythmias. | Seizures ~ No; fatal arrhythmias.
 ci: Anuria or severe renal failure {aki} :: K⁺ can't be excreted || K⁺ is excreted too fast ~ It can't be excreted. | Chloride causes acidosis ~ Not the main issue; K⁺ can't be excreted. | Potassium damages the kidneys ~ No; it can't be excreted.
 
 ## Calcium gluconate 10%

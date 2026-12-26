@@ -164,7 +164,7 @@ sig: A white base with a curved upper edge (a meniscus) and a lost costophrenic 
 ask: What does this chest X-ray show?
 acc: effusion
 cause: Heart failure (transudate) {heart failure / cardiac failure}; Low albumin from liver or kidney disease (transudate) {albumin / liver / cirrhosis / nephrotic}; Pneumonia (exudate) {pneumonia / infection / parapneumonic}; Cancer (exudate) {cancer / malignan}; Tuberculosis (exudate) {tb / tubercul}; Pulmonary embolism (exudate) {embol / pe}
-q: Fluid protein over how many g/L makes it an exudate? | 35 / 30 | Over 35 g/L | Use Light's criteria if it is between 25 and 35.
+q: Fluid protein over how many g/L makes it an exudate? | 30 / 35 | Over 30 g/L | Use Light's criteria if it is between 25 and 35.
 = film-pneumonia | Consolidation on a chest X-ray | i-111-2 | image59
 ans: Consolidation (pneumonia)
 cq: Name a cause of white shadowing (consolidation) like this
@@ -870,36 +870,36 @@ cause: Osteoarthritis {osteoarthritis / oa}; Rheumatoid arthritis {rheumatoid / 
 
 @ skin | Skin and pregnancy
 = macule | Macule | y2-227-20 | skin macule
-sig: Flat, a change of colour only, under 1 cm.
-ask: A flat change in colour under 1 cm. Name this lesion
+sig: Flat, a change of colour only, and small.
+ask: A small, flat change in colour. Name this lesion
 acc: macule
 q: Give an example of this lesion | freckle / rash / measles / drug / rubella | A freckle | You can see it but not feel it.
 = patch | Patch | y2-227-20 | skin patch
-sig: Flat, a change of colour only, over 1 cm.
-ask: A flat change in colour over 1 cm. Name this lesion
+sig: Flat, a change of colour only, and larger than a macule.
+ask: A large, flat change in colour. Name this lesion
 acc: patch
 q: Give an example of this lesion | vitiligo / port wine / cafe | Vitiligo, a port wine stain or a café-au-lait spot
 = papule | Papule | y2-227-20 | skin papule
-sig: Raised and solid, under 1 cm.
-ask: Raised, solid and under 1 cm. Name this lesion
+sig: Raised and solid, under 0.5 cm.
+ask: Raised, solid and under 0.5 cm. Name this lesion
 acc: papule
 = plaque | Plaque | y2-227-20 | skin plaque
-sig: Raised, flat-topped and over 1 cm.
-ask: Raised, flat-topped and over 1 cm. Name this lesion
+sig: Raised, flat-topped and over 0.5 cm.
+ask: Raised, flat-topped and over 0.5 cm. Name this lesion
 acc: plaque
 q: Give an example of a disease with these lesions | psoriasis / eczema / lichen | Psoriasis
 = nodule | Nodule | y2-227-20 | skin nodule
-sig: Raised, solid and deeper, over 1 cm.
-ask: Solid, deep and over 1 cm. Name this lesion
+sig: Raised, solid and often deeper, over 0.5 cm.
+ask: Raised, rounded, solid and over 0.5 cm. Name this lesion
 acc: nodule
 = vesicle | Vesicle | y2-227-20 | skin vesicle
-sig: A blister of clear fluid under 1 cm.
-ask: A blister of clear fluid under 1 cm. Name this lesion
+sig: A blister of clear fluid under 0.5 cm.
+ask: A blister of clear fluid under 0.5 cm. Name this lesion
 acc: vesicle
 q: Name an infection with these lesions | herpes / chicken / shingles / varicella / zoster / hsv / vzv | Herpes simplex, chickenpox or shingles
 = bulla | Bulla | y2-227-20 | skin bulla
-sig: A blister of clear fluid over 1 cm.
-ask: A blister of clear fluid over 1 cm. Name this lesion
+sig: A blister of clear fluid over 0.5 cm.
+ask: A blister of clear fluid over 0.5 cm. Name this lesion
 acc: bulla / bullae
 q: Name a disease with these lesions | pemphigoid / pemphigus / burn / impetigo | Bullous pemphigoid
 = pustule | Pustule | y2-227-20 | skin pustule

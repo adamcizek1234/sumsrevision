@@ -331,7 +331,7 @@ def skin(k):
     if k not in ("erosion", "ulcer", "fissure"): o += f'<path d="{top}" fill="none" stroke="#a9674f" stroke-width="2.6"/>'
     else: a, b = {"erosion": (112, 188), "ulcer": (104, 196), "fissure": (143, 157)}[k]; o += f'<path d="M0 70H{a}M{b} 70H300" stroke="#a9674f" stroke-width="2.6"/>'
     if k in ("erosion", "ulcer", "fissure"): o = o.replace(f'<path d="{under}" fill="none" stroke="#c9735f" stroke-width="1.4"/>', "")
-    w = {"macule": (122, 178, "under 1 cm"), "patch": (62, 238, "over 1 cm"), "papule": (128, 172, "under 1 cm"), "plaque": (70, 230, "over 1 cm"), "nodule": (104, 196, "over 1 cm, and deep"), "vesicle": (124, 176, "under 1 cm"), "bulla": (86, 214, "over 1 cm")}.get(k)
+    w = {"macule": (122, 178, "small"), "patch": (62, 238, "larger"), "papule": (128, 172, "under 0.5 cm"), "plaque": (70, 230, "over 0.5 cm"), "nodule": (104, 196, "over 0.5 cm, often deep"), "vesicle": (124, 176, "under 0.5 cm"), "bulla": (86, 214, "over 0.5 cm")}.get(k)
     if w: o += p(f"M{w[0]} 160V168M{w[0]} 164H{w[1]}M{w[1]} 160V168", "m") + t((w[0] + w[1]) / 2, 182, w[2])
     return _svg(300, 188 if w else 152, o)
 

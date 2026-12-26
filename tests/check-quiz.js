@@ -8,7 +8,7 @@ const html = fs.readFileSync(file, "utf8");
 const dataTxt = html.match(/<script id="lo-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
 const data = JSON.parse(dataTxt.replace(/<\\\//g, "</"));
 let js = html.match(/<script>\n([\s\S]*?)<\/script>\s*$/)[1];
-js = js.replace("  initSync();\n", "  globalThis.__T = { POOL, inst, rootSet, yearTag, SGN, SG, QF, loYr, accScore, gradeSA, gradeNum, gradeList, keyToks, record, progressOf, SCOPE_KEYS, DATA, DRUGS, dayNum, getSrs: () => srs, setSrs: v => { srs = v; }, autoRate, quizVerdict, RATE_ITEMS, BY_LO, getConf: () => conf, getConfT: () => confT, sameIdea, isVariant, mineMatch, learnAnswer, mine, setAcc: v => { accT = v; }, covered, weekReached, weeksById, reachedNote, ANAT_REGIONS, poolForAnat, poolForG, poolFor, statusOf, CATS, LINK, listAdd, listOk, listSeq, accScore, listInOrder, listOos, EXAMS, examPool, examKeys, loByKey, notePick, usualPick, excludedHit, multiAlts, setPicks: v => { pickT = v; }, contPlan, contScore, contTopics, setSeenW: v => { seenW = v; }, ITEM, dueItems, stats, isSnoozed, setSnooze, wake, getSnz: () => snzT, setSnz: v => { snzT = v; snzC = null; }, suggestHeads, mentionsIn, condItems, headOf, CONDS, noteHTML, setMy: v => { myT = v; myIdx = null; }, similarNote, mergeText, genQs, makeQs, dropQs, ensureQs, buildMyPool, myGrade, getMyQ: () => myQ, setMyQ: v => { myQ = v; }, AE, ARS, AR_IT, arWrong, arVal, quizItemsFor, topicKey, topicItems, startArQuiz: null, SP, spGrade, spPool, spAll, spPicked, spSVG, multiAlts, dueArea };\n  initSync();\n");
+js = js.replace("  initSync();\n", "  globalThis.__T = { whyNot, POOL, inst, rootSet, yearTag, SGN, SG, QF, loYr, accScore, gradeSA, gradeNum, gradeList, keyToks, record, progressOf, SCOPE_KEYS, DATA, DRUGS, dayNum, getSrs: () => srs, setSrs: v => { srs = v; }, autoRate, quizVerdict, RATE_ITEMS, BY_LO, getConf: () => conf, getConfT: () => confT, sameIdea, isVariant, mineMatch, learnAnswer, mine, setAcc: v => { accT = v; }, covered, weekReached, weeksById, reachedNote, ANAT_REGIONS, poolForAnat, poolForG, poolFor, statusOf, CATS, LINK, listAdd, listOk, listSeq, accScore, listInOrder, listOos, EXAMS, examPool, examKeys, loByKey, notePick, usualPick, excludedHit, multiAlts, setPicks: v => { pickT = v; }, contPlan, contScore, contTopics, setSeenW: v => { seenW = v; }, ITEM, dueItems, stats, isSnoozed, setSnooze, wake, getSnz: () => snzT, setSnz: v => { snzT = v; snzC = null; }, suggestHeads, mentionsIn, condItems, headOf, CONDS, noteHTML, setMy: v => { myT = v; myIdx = null; }, similarNote, mergeText, genQs, makeQs, dropQs, ensureQs, buildMyPool, myGrade, getMyQ: () => myQ, setMyQ: v => { myQ = v; }, AE, ARS, AR_IT, arWrong, arVal, quizItemsFor, topicKey, topicItems, startArQuiz: null, SP, spGrade, spPool, spAll, spPicked, spSVG, multiAlts, dueArea, MDL, PIN_IT, PINS_OF, PIN_NO, NO_PIC, modelItems, GRP, inG, gStats, gWeeks, calAt, calHTML, CAL, filterText, choose, sessionHooks, startCustom, startGCustom, startExamQuiz, startSpot, startDaily, startDue, startSprint, contPlan, customHTML, gCustomHTML, examHTML, spotHTML, cardInner, resetFilters, buildMyPool, qcfg, spcfg, xcfg, GCFG, getQS: () => QS, clearQS: () => { QS = null; }, state };\n  initSync();\n");
 
 const el = new Proxy(function () {}, { get: (t, p) => p === "textContent" ? dataTxt : p === "value" ? "" : p === "dataset" ? {} : el, set: () => true, apply: () => el });
 global.document = { getElementById: () => ({ textContent: dataTxt }), querySelector: () => el, querySelectorAll: () => [], addEventListener() {}, visibilityState: "visible" };
@@ -56,11 +56,11 @@ for (const it of T.POOL) for (let rep = 0; rep < 3; rep++) for (const mcq of [fa
   if (!q.prompt || /undefined|null/.test(q.prompt)) probs.add(`${it.id} bad prompt`);
   if (!q.hint || !q.hint.text) noHint[it.t] = (noHint[it.t] || 0) + 1;
   const hasWhy = q.kind === "order" && !it.sp ? q.whys.length === q.steps.length && q.whys.every(Boolean) : !!q.why;
-  if (!hasWhy && it.set !== 1) noWhy[it.t] = (noWhy[it.t] || 0) + 1;
+  if (!hasWhy && it.set !== 1 && !it.nm) noWhy[it.t] = (noWhy[it.t] || 0) + 1;
 }
 ok(probs.size === 0, `${T.POOL.length} questions build cleanly ${[...probs].slice(0, 5).join("; ")}`);
 ok(!Object.keys(noHint).length, `every question has a hint ${JSON.stringify(noHint)}`);
-ok(!Object.keys(noWhy).length, `every question has an explanation (the ones ported from Rhodri's app answer in a sentence instead) ${JSON.stringify(noWhy)}`);
+ok(!Object.keys(noWhy).length, `every question has an explanation (the ones ported from Rhodri's app answer in a sentence instead, and naming questions have none) ${JSON.stringify(noWhy)}`);
 ok(!Object.keys(noNotes).length, `every wrong multiple-choice option is explained ${JSON.stringify(noNotes)}`);
 
 // 3b. Multiple-choice distractors: hand-written ones for mechanisms, reasons and short ladders; "used for" options come
@@ -336,13 +336,13 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
 // 17. "Apart from": the answer used in 2 of the last 3 right tries is excluded next time; another answer still counts.
 {
   T.setPicks({});
-  const sa = T.POOL.find(it => it.t === "sa" && /^Name a red flag in a GI history/.test(it.q));
+  const sa = T.POOL.find(it => it.t === "sa" && /^Name a red flag in a fatigue history/.test(it.q));
   ok(sa && T.multiAlts(sa), "a \"Name a…\" question with several answers qualifies");
-  T.notePick(sa, "dysphagia"); ok(!T.usualPick(sa), "one right answer doesn't exclude anything yet");
-  T.notePick(sa, "Dysphagia!"); const ex = T.usualPick(sa);
-  ok(ex && ex.key === "dysphagia" && /dysphagia/i.test(ex.label), "the same answer twice is excluded next time");
-  ok(T.excludedHit(sa, ex.key, "dysphagia") && !T.excludedHit(sa, ex.key, "weight loss") && !T.excludedHit(sa, ex.key, "dysphagia and weight loss"), "the excluded answer asks again; another answer (or both) is fine");
-  T.notePick(sa, "weight loss"); T.notePick(sa, "anaemia");
+  T.notePick(sa, "weight loss"); ok(!T.usualPick(sa), "one right answer doesn't exclude anything yet");
+  T.notePick(sa, "Weight loss!"); const ex = T.usualPick(sa);
+  ok(ex && ex.key === "weight loss" && /weight loss/i.test(ex.label), "the same answer twice is excluded next time");
+  ok(T.excludedHit(sa, ex.key, "weight loss") && !T.excludedHit(sa, ex.key, "night sweats") && !T.excludedHit(sa, ex.key, "weight loss and night sweats"), "the excluded answer asks again; another answer (or both) is fine");
+  T.notePick(sa, "night sweats"); T.notePick(sa, "fever");
   ok(!T.usualPick(sa), "varying answers lifts the exclusion");
   const dse = T.POOL.find(it => it.t === "dse" && /ACE/.test(it.drug.name));
   T.notePick(dse, "dry cough"); T.notePick(dse, "a cough");
@@ -432,8 +432,8 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
   const want = ["SOCRATES", "SPIKES", "SBAR", "ICE", "WIPER", "AMPLE", "DR ABCDE", "ACVPU", "CURB-65", "CHA₂DS₂-VASc", "HAS-BLED", "SADMANS", "CRAB", "HELLP", "FAST", "STOP-BANG", "MUDPILES", "PIRATES", "ALARMS", "PINCH ME", "TORCH", "SITS", "SCALP", "APGAR", "FeverPAIN", "SNOOP", "VITAMIN CDEF", "OARS", "FRAMES", "CAGE", "HEEADSSS", "ASEPTIC", "DANISH", "SCRIPT", "4 Hs and 4 Ts"];
   const missing = want.filter(a => !lists.some(it => it.title.includes(a) || (it.hint || "").includes(a)));
   ok(!missing.length, `the common acronyms are in the bank${missing.length ? " (missing " + missing.join(", ") + ")" : ""}`);
-  const news = lists.find(it => /NEWS2 stand/.test(it.title)), c = { it: news, q: T.inst(news, {}), log: [] };
-  T.listAdd(c, "national early warning score");
+  const news = lists.find(it => /SBAR stand/.test(it.title)), c = { it: news, q: T.inst(news, {}), log: [] };
+  T.listAdd(c, "situation background assessment recommendation");
   ok(T.listSeq(c).length === 4 && T.listOk(c), "typing the whole expansion on one line fills each letter");
   const fp = lists.find(it => /FeverPAIN/.test(it.title)), c2 = { it: fp, q: T.inst(fp, {}), log: [] };
   T.listAdd(c2, "pus on the tonsils");
@@ -517,6 +517,7 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
     ok(!T.genQs("Koplik spots", "measles").length && T.genQs("Paracetamol overdose: give NAC if level above the treatment line at 4 hours", "").every(x => x.kind === "gap"), "too short a note makes none; Unsorted ones get no which-condition");
     T.setMy({ n1: ["pulmonary-embolism", "Wells over 4: straight to CTPA for PE. If DVT signs, scan the leg first", 1, 1] });
     const before = T.POOL.length, made = T.makeQs("n1"); T.buildMyPool(true);
+    ok(T.POOL.filter(it => it.my).every(it => it.yld === 3) && T.POOL.some(it => it.my), "questions from your own notes count as high yield");
     const mine = T.POOL.filter(it => it.my), ctpa = mine.find(it => it.model === "CTPA");
     ok(made === 3 && T.POOL.length === before + 3 && mine.every(it => it.fam === "sa" && !it.sep && it.lvl === 2), "they join the bank as short answers");
     const cq = T.inst(ctpa, {});
@@ -590,20 +591,20 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
 // artery answers agree with the muscle's reference card; stations stay out of the other quizzes; the builder's filters work.
 {
   const sp = T.POOL.filter(it => it.sp && it.t !== "order"), P = T.SP.pins, V = T.SP.views;
-  const GEN = new Set("muscle nerve artery vein bone joint part branch head long short left right upper lower ligament lobe gland space tract common anterior posterior superior inferior lateral medial deep superficial great small body surface process fossa brain front back side external internal major minor muscles arteries ligaments canal foramen neck groove area segment sinus fibres bronchus kidney".split(" "));
+  const GEN = new Set("muscle nerve artery vein bone joint part branch head long short left right upper lower ligament lobe gland space tract common anterior posterior superior inferior lateral medial deep superficial great small body surface process fossa brain front back side external internal major minor muscles arteries ligaments canal foramen neck groove area segment sinus fibres bronchus kidney attachment opening tendon".split(" "));
   const words = s => s.toLowerCase().replace(/[^a-z ]/g, " ").split(" ").filter(w => w.length > 3 && !GEN.has(w)), names = (text, name) => words(name).filter(w => words(text).some(x => x.slice(0, 6) === w.slice(0, 6)));
   ok(Object.keys(V).length >= 116 && P.length >= 410 && sp.length >= 540, `the spotter has ${Object.keys(V).length} pictures, ${P.length} pins and ${sp.length} questions`);
   ok(Object.values(V).every(v => v[4].length > 4000) && P.every(p => V[p[0]] && p[3] > 5 && p[4] > 5 && p[3] < V[p[0]][2] - 5 && p[4] < V[p[0]][3] - 5) && P.every((p, i) => sp.some(it => it.spn === i)), "every pin sits inside its picture and has a question");
   ok(P.every(p => { const hx = p[3] + p[5] * 62, hy = p[4] + p[6] * 62; return hx > 12 && hy > 12 && hx < V[p[0]][2] - 12 && hy < V[p[0]][3] - 12; }), "every pin's head is inside its picture");
   const far = Object.entries(V).filter(([, v]) => v[5]), box = far.filter(([, v]) => { const [x, y, w, h] = v[6], e = 1; return !(v[5].length > 4000 && Math.abs(w / h - v[2] / v[3]) < .01 && w > v[2] * .9); }).map(x => x[0]);
   ok(far.length >= 102 && !box.length, `${far.length} close-ups also have a picture of the whole limb or region on the same scale${box.length ? ": wrong " + box.join(", ") : ""}`);
-  const FULL = "caecum-open breast-ducts pelvic-floor breast-front breast-inside colon pelvis-female-bones skull-side skull-inside brain-side brain-mid brain-below cord-section sole-1 sole-2 sole-3".split(" "), lone = Object.keys(V).filter(k => !V[k][5] && !FULL.includes(k) && !/^ph\d/.test(k)); ok(!lone.length, `every other picture already shows its whole model${lone.length ? ": no whole picture for " + lone.join(", ") : ""}`);
+  const FULL = "caecum-open brain-coronal breast-fat breast-ducts pelvic-floor breast-front breast-inside colon pelvis-female-bones skull-side skull-inside brain-side brain-mid brain-below cord-section sole-1 sole-2 sole-3".split(" "), lone = Object.keys(V).filter(k => !V[k][5] && !FULL.includes(k) && !/^ph\d/.test(k)); ok(!lone.length, `every other picture already shows its whole model${lone.length ? ": no whole picture for " + lone.join(", ") : ""}`);
   ok(P.every(p => { const [x, y, w, h] = V[p[0]][6] || [0, 0, V[p[0]][2], V[p[0]][3]]; return p[3] > x && p[4] > y && p[3] < x + w && p[4] < y + h; }), "every pin is inside the whole picture too");
-  const wrong = sp.filter(it => !T.spGrade(it, it.model)); ok(!wrong.length, `every spotter model answer is marked right${wrong.length ? ": " + wrong.slice(0, 3).map(it => it.q).join("; ") : ""}`);
+  const wrong = sp.filter(it => !T.spGrade(it, it.model)); ok(!wrong.length, `every spotter model answer is marked right${wrong.length ? ": " + wrong.slice(0, 8).map(it => `${it.q} ${it.model} [${it.acc}]`).join("; ") : ""}`);
   const blank = sp.filter(it => T.spGrade(it, "I am not sure about the pinned structure")); ok(!blank.length, `a non-answer is never marked right${blank.length ? ": " + blank.slice(0, 3).map(it => it.q).join("; ") : ""}`);
   // Names that share a word with a question for a good reason (another structure, or a place that isn't the answer).
   const FINE = /digitorum profundus|snuffbox|median nerve when|femoral (sheath|neck)|leaving the cerebellum/i;
-  const told = sp.filter(it => it.spn != null && (it.set === 1 ? it.q.toLowerCase().includes(it.what.toLowerCase().replace(/ \(.*?\)| muscles?$/g, "")) : names(it.q, it.sp[1]).length && !FINE.test(it.q))); ok(!told.length, `no question names its pinned structure${told.length ? ": " + told.slice(0, 3).map(it => it.sp[1] + " / " + it.q).join("; ") : ""}`);
+  const told = sp.filter(it => it.spn != null && (it.nm && it.set !== 1 ? T.spGrade(it, it.q) : it.set === 1 ? it.q.toLowerCase().includes(it.what.toLowerCase().replace(/ \(.*?\)| muscles?$/g, "")) : names(it.q, it.sp[1]).length && !FINE.test(it.q))); ok(!told.length, `no question names its pinned structure${told.length ? ": " + told.slice(0, 3).map(it => it.sp[1] + " / " + it.q).join("; ") : ""}`);
   ok(sp.filter(it => !it.nm).every(it => !/^(what is (this|the pinned)|name|identify)( the pinned)? ?(structure|muscle|nerve|artery|vein|bone|vessel|organ)?[?.]?$/i.test(it.q)), "no question just asks what the pinned structure is, unless naming questions are switched on");
   const early = P.map((p, i) => [p, T.spSVG(i, false), T.spSVG(i, true)]); ok(early.every(([p, a, b]) => !a.includes(`The pin is on`) && !a.includes("spout") && b.includes(`The pin is on`)), "the name and outline only appear after answering");
   const off = []; for (const it of sp) { const e = T.AE[it.sp[2]], k = /^Which nerve supplies(?!.*, and which)/.test(it.q) ? "n" : /^What is the main action/.test(it.q) ? "x" : /^Which artery supplies/.test(it.q) ? "a" : null; if (!k) continue; if (e && e.k === "m" && !T.spGrade(it, e.f[k])) off.push(`${it.sp[1]}: ${e.f[k]}`); }
@@ -618,12 +619,12 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
   const k = T.topicKey(sp[0]); T.setSnooze(k, 7); ok(k.startsWith("sp:") && T.isSnoozed(sp[0]) && T.topicItems(k).every(it => it.spn === sp[0].spn) && T.spPool({ regs: [], yr: "all", ask: "write", status: [] }).length === sp.filter(it => !it.nm).length - T.topicItems(k).filter(it => !it.nm).length, "snoozing a pin takes its questions out"); T.setSnz({});
   // Rhodri's questions and lab photos.
   const base = { regs: [], yr: "all", ask: "write", status: [] }, pool = x => T.spPool({ ...base, ...x }), rd = sp.filter(it => it.set === 1), ph = Object.keys(V).filter(k => /^ph\d/.test(k)), none = sp.filter(it => it.spn == null);
-  ok(rd.length > 4300 && ph.length === 107 && P.filter(p => /^ph\d/.test(p[0])).length === 650, `${rd.length} of Rhodri's questions, and ${P.filter(p => /^ph\d/.test(p[0])).length} pins on ${ph.length} lab photos`);
+  ok(rd.length > 4300 && ph.length === 107 && P.filter(p => /^ph\d/.test(p[0])).length === 762, `${rd.length} of Rhodri's questions, and ${P.filter(p => /^ph\d/.test(p[0])).length} pins on ${ph.length} lab photos`);
   ok(pool({ set: "app" }).length + pool({ set: "rd" }).length === pool({}).length + sp.filter(it => it.set === 2).length && pool({ set: "app" }).every(it => it.set !== 1) && pool({ set: "rd" }).every(it => it.set), "you can pick this app's questions, Rhodri's or both");
   ok(pool({}).every(it => !it.nm) && pool({ names: "only" }).every(it => it.nm) && pool({ names: "only" }).length > 900 && pool({ names: "on" }).length === sp.length, `questions that ask for the name (${sp.filter(it => it.nm).length}) are left out unless you ask for them`);
   ok(pool({ pics: "lab" }).every(it => /^ph\d/.test(it.sp[0])) && pool({ pics: "3d" }).every(it => it.spn != null && !/^ph\d/.test(it.sp[0])) && pool({ pics: "none" }).every(it => it.spn == null) && pool({ pics: "lab" }).length + pool({ pics: "3d" }).length + pool({ pics: "none" }).length === pool({}).length && pool({ pics: "lab" }).length > 2000, `the picture filter works (${pool({ pics: "lab" }).length} on lab photos, ${pool({ pics: "3d" }).length} on 3D models, ${none.length} with no picture)`);
   ok(pool({ how: "exam" }).every(it => it.spn != null) && pool({ how: "exam", pics: "none" }).length === none.length, "exam stations all have a picture, unless you pick the ones without");
-  const num = rd.filter(it => /\bpin(ned)? (number|no\.?) ?\d|\bnumber(ed)? \d|\blabel(l?ed)?\b/i.test(it.q)); ok(!num.length && ph.every(k => /^Lab model: /.test(V[k][0]) && !V[k][5]), `no question points at a printed number, and photo titles don't give anything away${num.length ? ": " + num.slice(0, 3).map(it => it.q).join("; ") : ""}`);
+  const num = rd.filter(it => /\bpin(ned)? (number|no\.?) ?\d|\bnumber(ed)? \d|\blabel(l?ed)?\b/i.test(it.q)); ok(!num.length && ph.every(k => /^Lab model [A-Z]{2}\d+(\/\d)?: /.test(V[k][0]) && !V[k][5]), `no question points at a printed number, and photo titles don't give anything away${num.length ? ": " + num.slice(0, 3).map(it => it.q).join("; ") : ""}`);
   const lost = none.filter(it => /\bpinned\b/.test(it.q)), bare = rd.filter(it => it.spn != null && !it.nm && /undefined|@|\{|\}|\|/.test(it.q + it.model + it.why)); ok(!lost.length && !bare.length, `questions without a picture never mention a pin${lost.length ? ": " + lost[0].q : ""}${bare.length ? ": " + bare[0].q : ""}`);
   // Fact check of Rhodri's set (spotter/README.md): slips that were found and fixed stay fixed.
   const pinAt = (v, n) => P.find(p => p[0] === v && p[1] === n), of = (n, re) => rd.filter(it => it.what === n && (!re || re.test(it.q))), marks = (n, a) => of(n).filter(it => it.nm).every(it => T.spGrade(it, a));
@@ -635,6 +636,26 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
   const nq = sp.find(it => it.nm && it.ways), ni = T.inst(sp.find(it => it.nm), {}); ok((!nq || nq.ways.every(w => w)) && /^It starts with/.test(ni.hint.text) && T.inst(none[0], {}).fig == null && !T.inst(none[0], {}).what, "a naming question's hint is its first letter, and a question without a picture draws none");
   ok(rd.filter(it => !it.nm && it.spn != null).every(it => !sp.some(x => !x.set && x.spn === it.spn && x.q === it.q)), "none of his questions repeats one of the app's on the same pin");
   const s0 = T.getSrs(); T.setSrs({ [sp[1].id]: [0, T.dayNum() - 1, 1, 0] }); ok(T.dueItems(false).includes(sp[1]) && T.dueArea(sp[1]) === "Anatomy spotter", "a missed station comes back in Review due"); T.setSrs(s0);
+
+  // Pins checked against the numbers printed on the lab models (the university's keys): the two that were wrong stay fixed.
+  ok(pinAt("ph31", "Anterior tibial artery")[4] < pinAt("ph31", "Dorsalis pedis artery")[4] - 100 && P.some(p => p[0] === "ph5" && /^Bursa .*teres major.*latissimus/.test(p[1])) && !P.some(p => p[0] === "ph5" && /subcoracoid/i.test(p[1])) && !!pinAt("ph3", "Subcoracoid bursa"), "on the foot model the anterior tibial artery is pinned above the ankle and dorsalis pedis below it, and the shoulder's bursae are on the right pictures");
+  // One model, every pin.
+  const lab = Object.values(T.MDL).filter(m => m.no && m.views.length), all3 = Object.values(T.MDL).filter(m => !m.no), inLab = lab.flatMap(m => m.views);
+  ok(lab.length === 21 && inLab.length === ph.length && new Set(inLab).size === ph.length && all3.length === Object.keys(V).length - ph.length && lab.every(m => m.views.includes(m.cover)), `every picture belongs to one model (${lab.length} lab models, ${all3.length} 3D)`);
+  const noName = P.map((p, n) => n).filter(n => !(T.PIN_IT[n] || []).some(it => it.nm)); ok(!noName.length, `every pin has a question that asks for its name${noName.length ? ": not " + noName.slice(0, 5).map(n => P[n].slice(0, 2).join(" ")).join("; ") : ""}`);
+  const badRun = Object.values(T.MDL).filter(m => { const pins = m.pins, pic = l => l.filter(it => it.spn != null), of1 = a => T.modelItems(m, a), nmr = of1("name"), one1 = pic(of1("one")), every = pic(of1("all")); return nmr.length !== pins.length || !nmr.every(it => it.nm) || new Set(nmr.map(it => it.spn)).size !== pins.length || one1.length !== pins.length || new Set(one1.map(it => it.spn)).size !== pins.length || new Set(every.map(it => it.spn)).size !== pins.length || new Set(every).size !== every.length; }); ok(!badRun.length, `a run through a model asks about every pin on it once${badRun.length ? ": not " + badRun.slice(0, 3).map(m => m.name).join(", ") : ""}`);
+
+  // The numbers in the university's guides: each has a pin, or a name to ask about in words; what the photos don't show is on a stand-in.
+  const G = T.SP.guides, lv = T.SP.lv, glab = Object.values(T.MDL).filter(m => m.no), nums = G.flatMap(g => g[5]), np = nums.filter(r => r[1] < 0);
+  ok(G.length === 34 && glab.length === 37 && nums.length > 1400 && np.length < 130 && G.every(g => new Set(g[5].map(r => r[0])).size === g[5].length) && nums.every(r => r[1] >= 0 ? P[r[1]] : r[2]), `the ${G.length} guides have ${nums.length} numbers: ${nums.length - np.length} have a pin and ${np.length} have no picture`);
+  const gap = G.filter(g => { const m = T.MDL[g[4] || "g-" + g[0]], run = new Set(T.modelItems(m, "one").map(it => it.spn)), all = T.modelItems(m, "all"); return !m || !m.cover || !V[m.cover] || g[5].some(r => r[1] >= 0 && (!run.has(r[1]) || !m.pins.includes(r[1]) || !T.PIN_NO[r[1]][m.id].includes(r[0]))) || new Set(all).size !== all.length; });
+  ok(!gap.length, `a run through a lab model covers every number in its guide that has a pin${gap.length ? ": not " + gap.map(g => g[1]).join(", ") : ""}`);
+  const mute = np.filter(r => !T.NO_PIC[r[2]]).map(r => r[2]); ok(mute.length <= 3, `and asks about the ones with no picture in words, but for ${mute.length}: ${mute.join(", ")}`);
+  const dup = glab.filter(m => m.extra.some(n => m.own.includes(n)) || new Set(m.extra).size !== m.extra.length); ok(!dup.length && glab.filter(m => !m.views.length).length === 16 && glab.reduce((a, m) => a + m.extra.length, 0) > 400, `${glab.reduce((a, m) => a + m.extra.length, 0)} stand-ins, 16 models with no photos yet`);
+  // What the real spotter can pin comes first.
+  ok(lv.length === P.length && /^[012]+$/.test(lv) && nums.every(r => r[1] < 0 || lv[r[1]] === "2") && P.every((p, i) => !/^ph\d/.test(p[0]) || lv[i] > 0), "every pin says whether its structure is on a lab model");
+  const onm = pool({ on: "lab", names: "on" }), offm = pool({ on: "all", names: "on" }).filter(it => !it.onm); ok(T.spcfg.on === "lab" && onm.length > 4800 && onm.every(it => it.onm > 0) && offm.length > 150 && onm.length + offm.length === sp.length && T.spPicked({ ...base, on: "lab", n: 40, how: "exam" }).every(it => it.onm), `a round keeps to the lab models unless you ask for everything (${offm.length} questions are on none)`);
+  ok(["cord-section|Anterior (ventral) horn", "parathyroid|Superior parathyroid gland", "chest-front|Cephalic vein"].every(k => lv[P.findIndex(p => p[0] + "|" + p[1] === k)] === "0") && ["biliary|Bile duct", "knee-front|Tibial (medial) collateral ligament"].every(k => lv[P.findIndex(p => p[0] + "|" + p[1] === k)] === "2"), "such as the horns of the cord, but not the bile duct, which a guide has under another name");
 
   // Order questions: steps to tap into place.
   const ord = T.POOL.filter(it => it.sp && it.t === "order"), kinds = T.SP.okinds.map(k => k[0]), low = s => s.toLowerCase().replace(/\(.*?\)|[^a-z0-9 ]/g, " ").replace(/s\b/g, "").replace(/ +/g, " ").trim(), oq = x => T.spPool({ regs: [], yr: "all", ask: "order", status: [], ...x });
@@ -691,6 +712,104 @@ ok(!dataTxt.includes("{lo:"), "every {lo:…} pointer in the notes was filled in
   }
   for (const b of bad.slice(0, 80)) console.log("     ✗", b);
   ok(!bad.length, `quick-fire (${qf.length}) and clinical signs (${sg.length} questions on ${Object.keys(T.SGN).length} signs) mark themselves properly, and all ${T.POOL.length} questions in the app show a year${bad.length ? `: ${bad.length} problems` : ""}`);
+}
+
+// The home page countdown (calendar.md), on many days.
+{
+  const at = (y, m, d, h = 12, min = 0) => T.calAt(new Date(y, m - 1, d, h, min)), names = c => c.group.map(e => e.name).join(" | ");
+  const html = (y, m, d, h = 12, min = 0) => T.calHTML(new Date(y, m - 1, d, h, min)).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const c = at(2026, 12, 26);
+  ok(c && c.days === 38 && c.next.name === "OSCE, part 1" && c.next.a === "2027-02-02", "on 26 December: 38 days to OSCE part 1 on 2 February");
+  ok(names(c) === "OSCE, part 1 | CASE 2 Data, part 1 | CASE 2 Anatomy, part 1", "the three exams on consecutive days are listed together");
+  ok(c.on.join() === "Winter break, until Sun 3 January" && c.restart.a === "2027-01-04" && c.after.map(x => x.e.name + " " + x.days).join("; ") === "Clinical Apprenticeship 3 100; SSCP case study due 129", "with what's on now, when teaching restarts and the two big things after");
+  ok(/38 days OSCE, part 1 Tue 2 February CASE 2 Data, part 1 · Wed 3 February/.test(html(2026, 12, 26)) && /Teaching restarts Mon 4 January/.test(html(2026, 12, 26)), "and the card says so");
+  ok(at(2027, 2, 1).days === 1 && /Tomorrow/.test(html(2027, 2, 1)) && at(2027, 2, 2).days === 0 && /Today OSCE, part 1 /.test(html(2027, 2, 2)), "Tomorrow and Today, and an exam still shows on its own day");
+  ok(at(2027, 2, 3).days === 0 && names(at(2027, 2, 3)) === "CASE 2 Data, part 1 | CASE 2 Anatomy, part 1" && names(at(2027, 2, 4)) === "CASE 2 Anatomy, part 1" && at(2027, 2, 5).next.name === "Clinical Apprenticeship 3", "each exam day counts to the first one still to come");
+  const pl = at(2027, 4, 14);
+  ok(pl.on.join() === "Clinical Apprenticeship 3, week 2 of 5" && pl.next.name === "SSCP case study due" && pl.days === 20 && !pl.restart, "inside a placement: its week, and the next deadline");
+  ok(at(2027, 4, 5).days === 0 && at(2027, 4, 5).next.k === "placement" && at(2027, 4, 4).days === 1 && at(2027, 4, 6).next.k === "deadline", "a placement is counted to until its first day, then is what's on");
+  ok(at(2027, 5, 4, 13, 59).next.name === "SSCP case study due" && at(2027, 5, 4, 14, 0).days === 0 && /Today SSCP case study due Tue 4 May, 14:00/.test(html(2027, 5, 4, 9)) && at(2027, 5, 4, 14, 1).next.name === "Progress Test 2, part 1", "a 14:00 deadline counts on the day until 14:00 has passed");
+  ok([0, 1, 23].every(h => at(2027, 3, 28, h, 30).days === 8) && at(2027, 3, 27, 23, 59).days === 9 && at(2027, 3, 29, 0, 0).days === 7, "the clocks going forward on 28 March don't shift the count");
+  let slips = 0, seen = 0;
+  for (let i = 0; i < 366; i++) for (const h of [0, 23]) {
+    const d = new Date(2026, 7, 31 + i, h, 30), x = T.calAt(d);
+    if (!x || !x.next) continue; seen++;
+    const to = new Date(2026, 7, 31 + i + x.days), iso = `${to.getFullYear()}-${String(to.getMonth() + 1).padStart(2, "0")}-${String(to.getDate()).padStart(2, "0")}`;
+    if (iso !== x.next.a) slips++;
+  }
+  ok(seen > 600 && !slips, `every day of the year at both ends of the day counts to the right date (${seen} moments, ${slips} wrong)`);
+  ok(at(2026, 10, 31).days === 9 && at(2027, 10, 31) === null, "31 October: counts straight in 2026, nothing left in 2027");
+  const late = at(2027, 7, 20);
+  ok(late && !late.next && late.resits.length === 6 && late.months.flatMap(m => m[1]).every(e => e.k !== "resit" && e.b >= "2027-07-20"), "after the last big thing only the list is left, with resits kept apart and nothing past");
+  ok(at(2027, 8, 2, 13).resits.length === 6 && at(2027, 8, 2, 15).resits.length === 5, "a resit due at 14:00 leaves the list after 14:00");
+  ok(at(2027, 8, 29) && at(2027, 8, 30) === null && T.calHTML(new Date(2027, 7, 30)) === "" && T.calHTML(new Date(2030, 0, 1)) === "", "after the last date the card is empty");
+  const all = T.CAL.splice(0); ok(T.calAt(new Date()) === null && T.calHTML(new Date()) === "", "with no dates there is no card and nothing breaks"); T.CAL.push(...all);
+  ok(/<details class="calfold fold"><summary>Whole year/.test(T.calHTML(new Date(2026, 11, 26))) && /<h4>Resits<\/h4>/.test(T.calHTML(new Date(2026, 11, 26))) && /class="quiet"/.test(T.calHTML(new Date(2026, 11, 26))), "the whole year is in a closed fold, results quiet, resits under their own heading");
+}
+
+// "2 of:" marking, every LO with notes has questions, and drug prompts read properly.
+{
+  const m = "2 of: heat + flood / drown + malaria / dengue";
+  ok(T.gradeSA("floods and heat", m) && T.gradeSA("heat, dengue", m) && !T.gradeSA("heat", m) && !T.gradeSA("flood, drowning", m), "\"2 of:\" needs two different items, in any order");
+  const los = ["y1", "y2", "anat", "icm"].flatMap(k => T.DATA[k] || []).flatMap(w => w.los), review = ["i-139-3", "i-140-1", "y2-230-8"],  // revision sessions: a list of topics to revisit, with no facts of their own
+    bare = los.filter(l => l.html && !review.includes(l.key) && !(T.BY_LO[l.key] || []).length);
+  ok(los.length > 1000 && !bare.length, `every LO that has notes has a question, except three revision sessions${bare.length ? ": not " + bare.slice(0, 8).map(l => l.key).join(", ") : ""}`);
+  const why = T.POOL.filter(it => it.t === "dwhy").flatMap(it => it.drug.ci.map(ci => T.whyNot(it.drug, ci).replace(/<[^>]+>/g, ""))), odd = why.filter(w => /\bin (with|stopping|starting|taking|only|give|not|driving|combined|can't|under|elderly|eGFR|warfarin|live vaccines|alcohol during|smoking)\b/i.test(w));
+  ok(why.length > 200 && !odd.length, `drug caution prompts read properly (${why.length})${odd.length ? ": " + odd[0] : ""}`);
+}
+
+// Yield tags, and the filter in each quiz builder.
+{
+  const pageTags = Object.values(data.yield || {}).join(" ").split(" ").filter(Boolean), gone = pageTags.filter(id => !T.ITEM[id]);
+  ok(!gone.length, `every id tagged in quiz/yield.txt is a question in the app (${pageTags.length} high or low)${gone.length ? ": not " + gone.slice(0, 5).join(", ") : ""}`);
+  const hi = new Set(((data.yield || {}).h || "").split(" ")), lo = new Set(((data.yield || {}).l || "").split(" "));
+  ok(T.POOL.every(it => it.yld === (hi.has(it.id) ? 3 : lo.has(it.id) ? 1 : 2)), "every question is high, mid or low, mid if untagged");
+  const was = T.POOL.map(it => it.yld), srs = T.getSrs(), Q = T.qcfg;
+  T.POOL.forEach((it, i) => { it.yld = 1 + i % 3; }); T.setSrs({});
+  const L = [1, 2, 3], fams = ["sa", "num", "list", "lad"], sorted = a => a.map(it => it.id).sort().join();
+  const pools = {
+    "Build a quiz": y => T.poolFor({ scope: "all", fams: fams.concat("drug"), levels: L, yld: y }),
+    Medicine: y => T.poolForG("med", { scope: "all", fams, levels: L, yld: y }),
+    ICM: y => T.poolForG("icm", { scope: "all", fams, levels: L, yld: y }),
+    Anatomy: y => T.poolForG("anat", { scope: "all", fams, levels: L, yld: y }),
+    Drugs: y => T.poolForG("drugs", { scope: "all", fams: ["drug"], levels: L, yld: y }),
+    "ICM examinations": y => T.examPool({ exams: ["knee", "cn", "cvs"], fams, levels: L, yld: y }),
+    "Anatomy spotter": y => T.spPool({ regs: [], yr: "all", ask: "all", status: [], yld: y })
+  };
+  for (const [name, pool] of Object.entries(pools)) {
+    const all = pool(undefined), parts = [3, 2, 1].map(v => pool([v]));
+    ok(all.length > 20 && parts.every((p, i) => p.length && p.every(it => it.yld === 3 - i)) && parts.reduce((n, p) => n + p.length, 0) === all.length && sorted(pool([3, 2, 1])) === sorted(all) && sorted(pool([3, 1])) === sorted(all.filter(it => it.yld !== 2)),
+      `${name}: each yield gives only its own questions, together they give all ${all.length}`);
+  }
+  // Each builder starts a quiz with the shared setting, and a repeat keeps it.
+  T.GCFG.anat.cats = []; T.xcfg.exams = ["knee", "cn", "cvs"];
+  const run = (start, y) => { T.clearQS(); Q.yld = y; start(); return T.getQS(); };
+  const query = document.querySelector; document.querySelector = q => q.startsWith(".spfig") ? null : el;  // the stub page has no spotter picture to draw
+  const starts = { "Build a quiz": () => T.startCustom(), Medicine: () => T.startGCustom("med"), ICM: () => T.startGCustom("icm"), Anatomy: () => T.startGCustom("anat"), Drugs: () => T.startGCustom("drugs"), "ICM examinations": () => T.startExamQuiz(), "Anatomy spotter": () => T.startSpot() };
+  for (const [name, start] of Object.entries(starts)) {
+    const s = run(start, [3]), only = q => q && q.items.length > 0 && q.items.every(it => it.yld === 3);
+    const first = only(s), spec = JSON.parse(JSON.stringify(s.spec));
+    Q.yld = [1]; s.more(); const again = only(T.getQS()); T.clearQS(); T.sessionHooks(spec).more(); const reopened = only(T.getQS());
+    delete spec.cfg.yld; T.clearQS(); T.sessionHooks(spec).more(); const old = new Set(T.getQS().items.map(it => it.yld)).size > 1;
+    ok(first && again && reopened && old, `${name}: a High quiz repeats as High; settings saved without a yield take every question`);
+  }
+  // Everything outside the builders ignores it.
+  const mixed = q => new Set(q.items.map(it => it.yld)).size > 1;
+  ok(mixed(run(() => T.startDaily(), [3])) && mixed(run(() => T.startSprint(), [3])) && T.contPlan(20).items.some(it => it.yld !== 3), "Daily 10, the sprint and Continue learning ignore the yield setting");
+  T.setSrs(Object.fromEntries(T.POOL.slice(0, 30).map(it => [it.id, [1, T.dayNum() - 1, 1, 1, 0, 0]])));
+  Q.yld = [3]; ok(new Set(T.dueItems(null).map(it => it.yld)).size === 3, "and so do reviews");
+  T.setSrs({});
+  // Wording, the row on each screen, Reset, and the tag on a question.
+  const ft = y => T.filterText({ status: [], fams: [], yld: y }, L, []);
+  ok(ft([3]) === "High yield" && ft([2, 3]) === "High and mid yield" && ft([1]) === "Low yield" && ft([3, 2, 1]) === "" && T.filterText({ status: [], fams: [], yld: [3] }, [2], []) === "Year 2, high yield", "the filters line says which yields are on");
+  Q.yld = [3];
+  const screens = [T.customHTML(), ...["med", "icm", "anat", "drugs"].map(g => T.gCustomHTML(g)), T.examHTML(), T.spotHTML()];
+  ok(screens.every(h => /data-qyld="3" aria-pressed="true"/.test(h) && /data-qyld="2" aria-pressed="false"/.test(h) && /data-qyld="1" aria-pressed="false"/.test(h) && h.indexOf("data-qyld") < (h.indexOf('class="bfil"') < 0 ? Infinity : h.indexOf('class="bfil"'))), "all seven builders have the Yield row, above Filters");
+  T.resetFilters("custom"); ok(Q.yld.join() === "3,2,1", "Reset filters puts every yield back");
+  const it = T.POOL.find(x => x.t === "sa" && x.lvl === 2 && !x.sep); it.yld = 3;
+  ok(T.cardInner({ it, q: T.inst(it, {}), placed: [], log: [] }, T.inst(it, {})).includes(">Year 2</b> · High yield<"), "a question shows its year and yield");
+  T.POOL.forEach((x, i) => { x.yld = was[i]; }); T.setSrs(srs); T.clearQS();
+  document.querySelector = query;
 }
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nall checks passed");

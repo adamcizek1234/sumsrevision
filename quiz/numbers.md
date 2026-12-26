@@ -2,7 +2,6 @@
 # Optional last field L1/L2/L3 sets the level (default: the LO's year; L3 = stretch, beyond Year 2).
 y1-102-1 | Chronic diarrhoea lasts longer than how many weeks? | >4 weeks | 4 | >1 week; >2 weeks; >12 weeks | why: Acute is under 14 days (mostly infective), persistent 14–30 days, chronic over 4 weeks, which shifts the differential towards IBD, coeliac, malabsorption and cancer.
 y1-102-6 | Total body water in a 70 kg man is about how many litres? | ~42 L (60% of body weight) | 42 | ~28 L (40% of body weight); ~35 L (50% of body weight); ~56 L (80% of body weight) | why: Water is about 60% of body weight in an adult man (70 × 0.6 ≈ 42 L): two-thirds intracellular, one-third extracellular.
-y1-103-3 | FEV1/FVC ratio below which airflow obstruction is diagnosed? | <0.7 | 0.7 | <0.5; <0.6; <0.8 | why: A ratio under 0.7 means FEV1 is disproportionately reduced, the hallmark of airflow obstruction.
 y1-103-4 | LTOT is offered if PaO₂ is below what (kPa) on two readings? | <7.3 kPa | 7.3 | <5.5 kPa; <6.5 kPa; <8.5 kPa | why: Long-term oxygen improves survival in COPD only if PaO₂ is below 7.3 kPa (or 7.3–8 with polycythaemia, pulmonary hypertension or oedema), measured twice 3 weeks apart when stable.
 y1-103-4 | Target oxygen saturations in a COPD patient at risk of CO₂ retention? | 88–92% | 88 92 | 85–88%; 90–94%; 92–96% | why: A lower target of 88–92% avoids worsening hypercapnia in patients who retain CO₂.
 y1-103-4 | Prednisolone dose for a COPD exacerbation? | 30 mg daily for 5 days | 30 5 | 10 mg daily for 5 days; 40 mg daily for 14 days; 60 mg daily for 3 days | why: 30 mg for 5 days speeds recovery and reduces treatment failure in COPD exacerbations; longer courses add side effects without benefit.
@@ -77,8 +76,8 @@ y2-204-8 | Acute severe asthma: PEF as % best? | 33–50% | 33 50 | 10–20%; 50
 y2-204-8 | Life-threatening asthma: sats below? | <92% | 92 | <85%; <88%; <95% | why: Sats below 92% in acute asthma are a life-threatening feature, so check a blood gas.
 y2-204-7 | IV magnesium sulfate dose in acute severe asthma? | 2 g over 20 minutes | 2 20 | 1 g over 2 minutes; 4 g over 5 minutes; 8 g over 1 hour | why: A single 2 g IV dose of magnesium sulfate over 20 minutes relaxes bronchial smooth muscle in acute severe asthma.
 y2-204-19 | Cardiothoracic ratio above which the heart is enlarged (PA film)? | >0.5 | 0.5 | >0.4; >0.6; >0.75 | why: On a PA film, a heart wider than half the chest width (CTR above 0.5) means cardiomegaly; AP films exaggerate heart size.
-y2-205-1 | Neutropenic sepsis: neutrophils below? | <0.5 × 10⁹/L | 0.5 | <0.1 × 10⁹/L; <1.5 × 10⁹/L; <4.0 × 10⁹/L | why: Neutrophils below 0.5 × 10⁹/L with fever or sepsis means neutropenic sepsis, needing IV antibiotics within an hour.
-y2-205-11 | AIDS-defining CD4 count? | <200 cells/μL | 200 | <50 cells/μL; <500 cells/μL; <1000 cells/μL | why: A CD4 count below 200 cells/μL defines AIDS and greatly raises the risk of opportunistic infections such as PCP.
+y2-205-1 | Neutropenic sepsis: neutrophils below? | <0.5 × 10⁹/L | 0.5 | <0.1 × 10⁹/L; <1.5 × 10⁹/L; <4.0 × 10⁹/L | why: Neutrophils of 0.5 × 10⁹/L or lower with fever or sepsis means neutropenic sepsis, needing IV antibiotics within an hour.
+y2-205-11 | AIDS-defining CD4 count? | <200 cells/μL | 200 | <50 cells/μL; <500 cells/μL; <1000 cells/μL | why: A CD4 count below 200 cells/μL counts as AIDS or advanced HIV (in the UK, AIDS is usually diagnosed by an AIDS-defining illness) and greatly raises the risk of opportunistic infections such as PCP.
 y2-205-12 | PEP must start within how many hours? | 72 hours | 72 | 12 hours; 24 hours; 7 days | why: PEP must start within 72 hours, ideally within 24, to stop the virus establishing infection.
 y2-205-20 | Fixed-rate insulin dose in DKA? | 0.1 units/kg/h | 0.1 | 0.05 units/kg/h; 0.5 units/kg/h; 1 unit/kg/h | why: A fixed-rate infusion of 0.1 units/kg/h switches off ketone production regardless of glucose level.
 y2-205-20 | Add 10% glucose in DKA when glucose falls below? | 14 mmol/L | 14 | 4 mmol/L; 8 mmol/L; 20 mmol/L | why: Once glucose falls below 14 mmol/L, 10% glucose is added (and insulin may be halved to 0.05 units/kg/h) so insulin can continue clearing ketones without causing hypoglycaemia.
@@ -99,7 +98,7 @@ y2-210-41 | ABPI below which PAD is diagnosed? | <0.9 | 0.9 | <0.5; <1.2; <1.4 |
 y2-210-41 | ABPI at or above which full compression is safe? | ≥0.8 | 0.8 | ≥0.3; ≥0.5; ≥1.0 | why: Full compression is generally safe when ABPI is 0.8 or above; below that, arterial supply may be too poor.
 y2-210-41 | ABPI suggesting calcified incompressible arteries? | >1.3 | 1.3 | >0.9; >1.0; >1.1 | why: An ABPI above 1.3 suggests calcified, incompressible arteries (diabetes, CKD) and is unreliable.
 y2-210-12 | Compartment syndrome: ΔP (diastolic − compartment) below? | <30 mmHg | 30 | <5 mmHg; <60 mmHg; <90 mmHg | why: A perfusion pressure (diastolic minus compartment pressure) below 30 mmHg indicates compartment syndrome needing fasciotomy. | L3
-y2-210-29 | Hip fracture surgery should happen within? | 36 hours | 36 | 6 hours; 72 hours; 7 days | why: Surgery within 36 hours reduces mortality and complications after hip fracture.
+y2-210-29 | Hip fracture surgery should happen within? | 36 hours | 36 | 6 hours; 72 hours; 7 days | why: Surgery within 36 hours (NICE: the day of admission or the day after) reduces mortality and complications after hip fracture.
 y2-211-2 | NT-proBNP above which echo is needed within 2 weeks? | >2000 ng/L | 2000 | >125 ng/L; >400 ng/L; >10000 ng/L | why: NT-proBNP above 2000 ng/L means a high chance of heart failure, so echo and specialist review within 2 weeks.
 y2-211-2 | HFrEF: LVEF at or below? | ≤40% | 40 | ≤20%; ≤55%; ≤65% | why: An LVEF of 40% or below defines HFrEF.
 y2-211-4 | ICD for primary prevention if LVEF at or below? | ≤35% | 35 | ≤15%; ≤45%; ≤55% | why: An ICD is considered for primary prevention when LVEF is 35% or below despite optimal treatment, because the risk of sudden arrhythmic death is high. | L3
@@ -123,50 +122,39 @@ a-111-4 | Approximate length of the adult ureter? | ~25 cm | 25 | ~10 cm; ~40 cm
 a-111-5 | Normal adult bladder capacity? | ~500 mL | 500 | ~150 mL; ~1000 mL; ~1500 mL | why: Roughly 400–600 mL; the first urge to void comes at about 150–300 mL.
 a-111-7 | Length of the female urethra? | ~4 cm | 4 | ~1 cm; ~8 cm; ~12 cm | why: Short and straight, so UTIs are commoner in women and catheterisation is easier.
 a-111-7 | Total length of the male urethra? | ~20 cm | 20 | ~6 cm; ~10 cm; ~35 cm | why: About 18–22 cm: prostatic (3–4 cm), membranous (1–2 cm) and spongy (~15 cm) parts.
-a-112-1 | Total degrees of midgut rotation around the SMA? | 270° | 270 | 90°; 180°; 360° | why: 90° while herniated and 180° on returning, all anticlockwise viewed from the front.
 a-112-1 | Week by which the herniated midgut has returned to the abdomen? | Week 10 | 10 | Week 4; Week 6; Week 16 | why: It herniates in week 6, rotates, and is back by the end of week 10.
 a-112-1 | Meckel's diverticulum lies about how far from the ileocaecal valve? | ~60 cm (2 feet) | 60 2 | ~6 cm (2 inches); ~150 cm (5 feet); ~3 cm (1 inch) | why: Rule of 2s: 2% of people, 2 feet from the ileocaecal valve, 2 inches long, 2 tissue types.
-a-113-4 | Number of tendons passing through the carpal tunnel? | 9 | 9 | 4; 6; 12 | why: Four FDS, four FDP and FPL, plus the median nerve.
 a-113-14 | Number of carpal bones in one wrist? | 8 | 8 | 5; 7; 10 | why: Proximal row: scaphoid, lunate, triquetrum, pisiform; distal row: trapezium, trapezoid, capitate, hamate.
 a-113-15 | Number of phalanges in one hand? | 14 | 14 | 10; 12; 15 | why: Two in the thumb and three in each finger.
 a-114-7 | Gestation at which the uterine fundus reaches the umbilicus? | ~20 weeks | 20 | ~12 weeks; ~28 weeks; ~36 weeks | why: It reaches the symphysis at ~12 weeks and the xiphisternum at ~36 weeks.
 a-114-7 | Distance of the ureter from the cervix? | ~2 cm | 2 | ~0.5 cm; ~5 cm; ~8 cm | why: About 1.5–2 cm lateral to the supravaginal cervix, under the uterine artery, so it is at risk at hysterectomy.
 a-115-8 | Swelling within how many hours of a knee injury suggests haemarthrosis? | ~2 hours | 2 | ~12 hours; ~24 hours; ~48 hours | why: Rapid swelling means bleeding (ACL tear, fracture); a meniscal tear swells slowly over a day.
 a-125-3 | Age at which the triradiate cartilage of the acetabulum fuses? | ~15–17 years | 15 17 | ~2–4 years; ~6–8 years; ~20–25 years | why: The ilium, ischium and pubis meet here; it fuses after puberty.
-a-125-4 | Position of the great saphenous vein at the ankle relative to the medial malleolus? | ~1 cm anterior and superior | 1 | ~3 cm anterior and superior; ~5 cm posterior and inferior; ~3 cm posterior and inferior | why: A constant position, used for emergency venous cut-down even when veins are collapsed.
 a-126-4 | Tracheal rings covered by the thyroid isthmus? | Rings 2–4 | 2 4 | Rings 1–2; Rings 5–7; Rings 7–9 | why: The isthmus may need dividing at surgical tracheostomy.
 a-127-1 | Vertebral level of the hyoid bone? | C3 | 3 | C1; C5; C7 | why: The thyroid cartilage is at C4–5 and the cricoid at C6.
-a-127-6 | Vertebral level of the common carotid bifurcation? | C4 | 4 | C2; C6; T1 | why: At the upper border of the thyroid cartilage.
 a-127-12 | Distance above the clavicle at which the accessory nerve enters trapezius? | ~5 cm | 5 | ~1 cm; ~10 cm; ~20 cm | why: It crosses the posterior triangle superficially and is easily cut in lymph node biopsy.
 a-127-15 | Distance from the incisor teeth to the upper oesophageal sphincter? | ~15 cm | 15 | ~8 cm; ~25 cm; ~40 cm | why: Cricopharyngeus at C6; the lower sphincter is about 40 cm from the teeth.
 a-128-1 | Gestation from which surfactant is adequate in most fetuses? | ~34–35 weeks | 34 35 | ~20–24 weeks; ~28–29 weeks; ~38–40 weeks | why: Type II pneumocytes start making it at ~20–24 weeks; antenatal steroids are given if preterm birth is expected.
 a-128-1 | Age by which most alveoli have formed? | ~8 years | 8 | ~6 months; ~2 years; ~16 years | why: Most alveoli form after birth, through early childhood.
-a-133-2 | Number of pairs of spinal nerves? | 31 | 31 | 24; 33; 36 | why: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal.
 a-133-12 | Vertebral level at which the adult spinal cord ends? | L1/2 | 1 2 | T11/12; L3/4; L5/S1 | why: It ends at about L3 at birth; lumbar puncture is done at L3/4 or L4/5.
 a-133-12 | Vertebral level at which the dural sac ends? | S2 | 2 | L1; L5; S4 | why: The subarachnoid space with the cauda equina continues down to S2.
-a-134-1 | Vertebral level at which the arch of the aorta begins and ends? | T4/5 | 4 5 | T1/2; T7/8; T9/10 | why: At the sternal angle, which also marks the tracheal bifurcation and the 2nd costal cartilage.
 a-134-7 | Volume of rapidly collecting fluid that can cause cardiac tamponade? | ~100–200 mL | 100 200 | ~10–20 mL; ~500–1000 mL; ~1500–2000 mL | why: The fibrous pericardium can't stretch quickly; a slow effusion can reach litres before tamponade.
 a-134-2 | Proportion of hearts that are right-dominant? | ~70% | 70 | ~10%; ~30%; ~50% | why: The RCA gives the posterior descending artery in most people; ~10% are left-dominant, the rest co-dominant.
 a-135-10 | Vertebral level of the aortic bifurcation? | L4 | 4 | L1; L2; S1 | why: About the level of the umbilicus and iliac crests.
 a-135-10 | Vertebral level of the coeliac trunk? | T12 | 12 | T6; T10; L2 | why: SMA at L1, renal arteries at L1/2, gonadal at L2, IMA at L3.
 a-135-10 | Vertebral level of the inferior mesenteric artery? | L3 | 3 | T10; L1; S1 | why: Coeliac T12, SMA L1, IMA L3.
-a-135-11 | Vertebral level at which the IVC passes through the diaphragm? | T8 | 8 | T4; T6; T10 | why: "I 8 10 eggs at 12": IVC T8, oesophagus T10, aorta T12.
 a-135-11 | Vertebral level at which the IVC is formed? | L5 | 5 | L1; L2; S2 | why: The common iliac veins join behind the right common iliac artery.
 a-135-10 | Aortic diameter at which elective AAA repair is usually considered? | ≥5.5 cm | 5.5 | ≥3.0 cm; ≥4.0 cm; ≥7.5 cm | why: Above 5.5 cm the rupture risk outweighs the risk of surgery; 3.0 cm defines an aneurysm.
 a-135-1 | Approximate length of an adult kidney? | ~11 cm | 11 | ~5 cm; ~20 cm; ~25 cm | why: About 10–12 cm; a difference of more than 2 cm between sides is significant.
 a-136-2 | Number of deciduous teeth? | 20 | 20 | 16; 24; 32 | why: Five per quadrant: 2 incisors, 1 canine, 2 molars.
 a-136-2 | Age at which the first permanent molars erupt? | ~6 years | 6 | ~2 years; ~10 years; ~14 years | why: They erupt behind the deciduous teeth without replacing any.
 a-136-13 | Age at which the anterior fontanelle usually closes? | ~18 months | 18 | ~2 months; ~6 months; ~36 months | why: The posterior fontanelle closes at about 2–3 months.
-a-139-11 | Vertebral level of cricopharyngeus? | C6 | 6 | C2; C4; T2 | why: The pharynx becomes the oesophagus and the larynx becomes the trachea at C6.
 a-141-12 | Time within which a torted testis should be untwisted to give the best chance of saving it? | ~6 hours | 6 | ~1 hour; ~24 hours; ~72 hours | why: Salvage falls sharply after 6 hours; both testes are fixed at surgery.
-a-141-11 | Vertebral level of origin of the testicular arteries? | L2 | 2 | T10; L4; S1 | why: The testes develop on the posterior abdominal wall and bring their arteries with them.
 a-141-7 | How far below core temperature are the testes kept? | ~2–3 °C | 2 3 | ~0.5–1 °C; ~5–6 °C; ~8–10 °C | why: The pampiniform plexus and the dartos and cremaster muscles keep the testes cool for spermatogenesis.
 a-142-1 | Number of bones forming the orbit? | 7 | 7 | 4; 5; 9 | why: Frontal, sphenoid, ethmoid, lacrimal, maxilla, zygomatic and palatine.
-y2-204-28 | Proportion of salivary stones that form in the submandibular gland? | ~80% | 80 | ~10%; ~30%; ~50% | why: Its saliva is thicker and more alkaline, and its duct is long and runs uphill.
 y2-204-30 | Number of circumvallate papillae on the tongue? | 8–12 | 8 12 | 2–4; 20–30; 50–60 | why: They form a V in front of the sulcus terminalis and carry many taste buds; supplied by the glossopharyngeal nerve.
 y2-208-34 | Roughly how much does the middle ear increase sound pressure? | ~20 times | 20 | ~2 times; ~5 times; ~100 times | why: The eardrum is about 17 times the area of the stapes footplate, and the ossicles add a small lever gain, matching air to fluid.
 y2-208-25 | Length of the adult auditory tube? | ~3.5 cm | 3.5 | ~1 cm; ~7 cm; ~10 cm | why: In infants it is about half as long and more horizontal, so middle ear infections are commoner.
-y2-212-35 | Typical subpubic angle in a female pelvis? | ~90° | 90 | ~30°; ~60°; ~120° | why: The male angle is narrower (about 50–60°), like the angle between two spread fingers versus thumb and index finger.
 y2-213-22 | Normal pulmonary artery pressure? | ~25/10 mmHg | 25 10 | ~60/30 mmHg; ~120/80 mmHg; ~180/110 mmHg | why: The pulmonary circulation is a low-pressure, low-resistance system, so the right ventricle is thin-walled.
 y2-213-26 | Thickness of the alveolar–capillary barrier? | ~0.5 µm | 0.5 | ~5 µm; ~20 µm; ~50 µm | why: Type I pneumocytes and capillary endothelium share a fused basement membrane, so gases diffuse quickly.
 y2-213-26 | Approximate number of alveoli in adult lungs? | ~300 million | 300 | ~3 million; ~30 million; ~3000 million | why: They give a gas exchange surface of about 70 m².
@@ -174,7 +162,6 @@ y2-220-19 | Normal carrying angle of the elbow? | ~10–15° | 10 15 | ~0–5°;
 y2-221-15 | Daily production of cerebrospinal fluid? | ~500 mL/day | 500 | ~50 mL/day; ~1500 mL/day; ~3000 mL/day | why: Made by the choroid plexus; the CSF is replaced about 3–4 times a day.
 y2-221-15 | Total volume of cerebrospinal fluid at any time? | ~150 mL | 150 | ~30 mL; ~75 mL; ~1000 mL | why: About 25 mL is in the ventricles and the rest in the subarachnoid space.
 y2-221-14 | Normal CSF opening pressure at lumbar puncture (lying on the side)? | 10–20 cmH₂O | 10 20 | 1–5 cmH₂O; 30–40 cmH₂O; 50–60 cmH₂O | why: Raised in idiopathic intracranial hypertension, meningitis and venous sinus thrombosis.
-y2-228-25 | How often are women screened with mammography in the NHS? | Every 3 years | 3 | Every 1 year; Every 2 years; Every 5 years | why: From 50 up to the 71st birthday; younger high-risk women may be screened yearly with MRI.
 y2-229-20 | Typical length of the adult spleen? | ~12 cm | 12 | ~5 cm; ~20 cm; ~30 cm | why: "1, 3, 5, 7, 9, 11": about 1 × 3 × 5 inches, 7 oz, lying under ribs 9–11; over ~13 cm on ultrasound is splenomegaly.
 y2-229-24 | Vertebral level of the oesophageal hiatus? | T10 | 10 | T6; T8; T12 | why: "I 8 10 Eggs At 12": IVC T8, oesophagus T10, aorta T12.
 y2-229-19 | Portal hypertension is a hepatic venous pressure gradient above what? | >5 mmHg | 5 | >1 mmHg; >20 mmHg; >40 mmHg | why: At 10 mmHg or more it is clinically significant (varices can form); above 12 mmHg varices can bleed.

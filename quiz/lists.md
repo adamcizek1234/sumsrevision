@@ -1171,21 +1171,6 @@ also: deformit / unwell / tb / hiv / gait disturbance / unsteady / numb / sensor
 why: They point to cauda equina, cancer, infection or fracture: cauda equina needs an emergency MRI.
 hint: Three for cauda equina, then the patient's years, three for a tumour, two for sepsis or a broken bone, and a site.
 
-## What do you examine in a foot and ankle examination? | y2-237-11
-- Look standing: arches (flat or high), hindfoot alignment | arch / standing / pes planus / pes cavus / flat foot / hindfoot
-- Toes: hallux valgus, claw or hammer toes | hallux / bunion / claw / hammer
-- Tiptoe test (heels should swing into varus) | tiptoe / tip toe / heel raise
-- Gait | gait / walk
-- Skin, nails, calluses and ulcers | callus / skin / nail / ulcer
-- Feel: malleoli, base of 5th metatarsal, navicular | feel / palpat / malleol / navicular / metatarsal / ottawa
-- MTP squeeze test | squeeze / mtp :: Rheumatoid arthritis
-- Move: dorsiflexion, plantarflexion, inversion, eversion | dorsiflex / plantarflex / inversion / eversion / move
-- Simmonds' (Thompson's) test | simmond / thompson / achilles rupture / calf squeeze
-- Neurovascular: pulses, monofilament sensation | pulses / dorsalis pedis / posterior tibial / monofilament / neurovascular / sensation
-also: ankle reflex / achilles / plantar fascia / heel / windlass / jack / coleman / calcane / subtalar / midtarsal / shoe / footwear / wear
-why: Look standing and walking first; the Ottawa points (malleoli, 5th metatarsal base, navicular) decide on an X-ray after injury.
-hint: The foot's shape, the digits, rising onto the balls of the feet, moving about, the surface, bony points, a forefoot compression, four directions of motion, a calf test, and nerves and vessels.
-
 ## Foot and ankle examination: the full routine, in order | y2-237-11 | ordered
 - Introduce, consent, expose below the knees | introduc / consent / expose / exposure / wash / wiper
 - Look standing: alignment, arches, toes | standing / alignment / arch / hallux / toes
@@ -1199,18 +1184,6 @@ hint: The foot's shape, the digits, rising onto the balls of the feet, moving ab
 also: pain / chaperone / ottawa / achilles / reflex
 why: Look standing and walking first (arches, hindfoot, the heels swinging into varus on tiptoe); always check sensation and pulses, especially in diabetes.
 hint: Courtesy, a visual check upright, moving about, a visual check on the couch, hands-on, four directions of motion, a calf test, the supply, then neighbouring joints and what they wear.
-
-## What do you examine in an elbow examination? | y2-228-19
-- Look: carrying angle, swelling, nodules, psoriatic plaques | carrying angle / look / nodule / psoria / swelling
-- Feel: epicondyles, olecranon, radial head | epicondyle / olecranon / radial head / feel
-- Ulnar nerve in the cubital tunnel | ulnar nerve / cubital / tinel
-- Move: flexion and extension | flexion / extension / move
-- Pronation and supination | pronat / supinat
-- Tennis elbow tests (Cozen's, Mill's) | cozen / mill / tennis / lateral epicondylitis
-- Golfer's elbow test (resisted wrist flexion) | golfer / medial epicondylitis / resisted wrist flexion
-also: pulses / neurovascular / function / shoulder / neck / wrist / x ray / effusion / bursitis / bursa / valgus / varus / stress / milking
-why: Nodules and psoriatic plaques sit on the extensor surface; lateral and medial epicondylitis are the commonest causes of elbow pain.
-hint: The angle and surface, three bony points, a nerve, two pairs of motions, and two named tendon problems.
 
 ## Elbow examination: the full routine, in order | y2-228-19 | ordered
 - Introduce, consent, expose both arms | introduc / consent / expose / exposure / wash / wiper
@@ -1512,11 +1485,11 @@ why: Distribution first (flexural, extensor, sun-exposed, dermatomal), then the 
 hint: Courtesy in a well-lit room, how much skin you see, the overall layout, a detailed description, hands-on, a hand-held magnifier, four other places to check, glands, then records and next steps.
 
 ## What are the primary skin lesion terms? | y2-227-20
-- Macule: flat, under 1 cm | macule
-- Patch: flat, over 1 cm | patch
-- Papule: raised, under 1 cm | papule
-- Plaque: raised, over 1 cm | plaque
-- Nodule: deep and solid, over 1 cm | nodule
+- Macule: flat, small | macule
+- Patch: flat, larger | patch
+- Papule: raised, under 0.5 cm | papule
+- Plaque: raised and flat-topped, over 0.5 cm | plaque
+- Nodule: raised and solid, over 0.5 cm, often deeper | nodule
 - Vesicle: fluid-filled, under 0.5 cm | vesicle
 - Bulla: fluid-filled, over 0.5 cm | bulla
 - Pustule: pus-filled | pustule
@@ -2439,14 +2412,6 @@ hint: Prepare, try it, look at the results, and decide what to change.
 why: Offer a DOAC at a score of 2 or more (consider it at 1 in men), weighing bleeding risk (NICE NG196 uses ORBIT for that).
 hint: The pump failing, pressure, two age bands, sugar, a previous brain event, arterial disease, and gender.
 
-## What does NEWS2 stand for? | i-139-3 | letters
-- N: National | national
-- E: Early | early
-- W: Warning | warning
-- S: Score | score
-why: The Royal College of Physicians' track-and-trigger score; 2 is the second version (2017), with a second SpO₂ scale and new confusion added.
-hint: Country-wide, before it's too late, an alert, and a number.
-
 ## What does PICO stand for? | y1-107-7 | letters
 - P: Population (patient or problem) | population / patient / problem / participants
 - I: Intervention | intervention / exposure / treatment
@@ -2454,14 +2419,6 @@ hint: Country-wide, before it's too late, an alert, and a number.
 - O: Outcome | outcome
 why: PICO turns a clinical question into a searchable one.
 hint: Who, what's done, against what, and what's measured.
-
-## What are the X-ray signs of osteoarthritis (LOSS)? | y1-115-1 | letters
-- L: Loss of joint space | joint space / narrow / loss of joint
-- O: Osteophytes | osteophyt
-- S: Subchondral sclerosis | sclerosis / sclerotic
-- S: Subchondral cysts | cyst
-why: Cartilage loss narrows the joint space (unevenly, unlike rheumatoid arthritis); bone remodelling forms osteophytes, sclerosis and cysts.
-hint: Less room between the bones, bony spurs, denser bone under the cartilage, and fluid-filled holes in it.
 
 ## What does CURB-65 stand for? | y1-116-1 | letters
 - C: Confusion (new) | confus / amts / disorient
@@ -3806,12 +3763,6 @@ hint: Both ventricular.
 why: Current passes through the heart.
 hint: One high on one side of the chest, one low at the side under the armpit.
 
-## How do you test the accessory nerve (XI)? | i-141-2
-- Shrug the shoulders against resistance (trapezius) | shrug / trapezius
-- Turn the head against resistance (sternocleidomastoid) | turn / sternocleidomastoid / scm / rotat
-why: Tests trapezius and sternocleidomastoid.
-hint: Two movements of the neck and shoulders.
-
 ## Which two inhaler classes are combined at step 2 in COPD without asthmatic features? | y1-103-4
 - LABA | laba / long acting beta / salmeterol / formoterol
 - LAMA | lama / long acting muscarinic / tiotropium
@@ -3931,14 +3882,6 @@ hint: No aldosterone.
 - Malignancy | malignan / cancer
 why: Outpatient hypercalcaemia is usually primary hyperparathyroidism, inpatient usually malignancy (bone metastases or PTH-related peptide).
 hint: One gland and one disease.
-
-## Which cytokines reset the hypothalamic set point in fever? | y1-130-1
-- IL-1 | il 1 / il1 / interleukin 1
-- IL-6 | il 6 / il6 / interleukin 6
-- TNF-α | tnf / tumour necrosis
-also: pge2 / prostaglandin
-why: Pyrogenic cytokines act on the hypothalamus to make prostaglandin E2, which raises the set point; that's why NSAIDs and paracetamol reduce fever.
-hint: Endogenous pyrogens from macrophages.
 
 ## Congenital rubella causes which triad? | y1-131-1
 - Deafness | deaf / hearing
@@ -4190,10 +4133,10 @@ hint: One from the midgut, one from the spleen.
 ## Which vaccinations are needed after splenectomy? | y2-229-21
 - Pneumococcal | pneumococc
 - Meningococcal (MenACWY and MenB) | meningococc / men
-- Haemophilus influenzae type b (Hib) | haemophilus / hib
-also: influenza / flu / annual flu
-why: The spleen clears encapsulated bacteria.
-hint: The encapsulated bacteria.
+- Influenza, every year | influenza / flu
+also: haemophilus / hib / covid
+why: The spleen clears encapsulated bacteria. An extra Hib dose is no longer advised, because childhood vaccination controls it (Green Book, chapter 7).
+hint: Two for encapsulated bacteria, and one every winter.
 
 ## Which structures pass through the aortic hiatus? | y2-229-25
 - Aorta | aorta
@@ -4490,12 +4433,6 @@ hint: An IM injection plus two oral drugs for 14 days.
 - Sacrotuberous | sacrotuberous
 why: Sacrospinous and sacrotuberous ligaments convert the sciatic notches into the greater and lesser sciatic foramina.
 hint: Two from the sacrum.
-
-## The perineum divides into which two triangles? | y2-212-36
-- Urogenital triangle | urogenital
-- Anal triangle | anal
-why: A line between the ischial tuberosities divides the diamond-shaped perineum into the urogenital triangle in front and the anal triangle behind.
-hint: Front and back.
 
 ## Name the two blood supplies of the lung. | y2-213-22
 - Pulmonary circulation | pulmonary

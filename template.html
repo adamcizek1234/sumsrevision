@@ -63,14 +63,21 @@ button { cursor: pointer; transition: background-color .14s var(--ease), border-
 .brand { display: flex; align-items: center; gap: 8px; padding: 0 0 4px 8px; }
 .brand h1 { font: 600 1.0625rem/1.2 var(--f-body); margin: 0; }
 .brand span { font: 400 .8125rem/1.2 var(--f-body); color: var(--muted); }
-.years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--on-glass); border-radius: 12px; padding: 4px; gap: 2px; }
-.years button { border: 0; background: transparent; border-radius: 8px; height: 32px; padding: 0 4px; line-height: 1.2; text-align: center; }
+.years { display: grid; grid-template-columns: 1.3fr .8fr 1.2fr 1fr; background: var(--on-glass); border-radius: 12px; padding: 4px; gap: 2px; }
+.years button { border: 0; background: transparent; border-radius: 8px; height: 32px; padding: 0 2px; line-height: 1.2; text-align: center; }
 .years button b { font-size: .875rem; font-weight: 500; }
-.years button small, .years button .ppct { display: none; }
 .years button:hover b { color: var(--accent); }
 .years button[aria-pressed="true"] { background: var(--on-glass-on); box-shadow: 0 1px 2px rgba(20, 32, 48, .12); }
 .years button[aria-pressed="true"] b { font-weight: 600; }
-.years .pwrap { display: none; }
+.years .onphone { display: none; }
+/* the chosen section's own pages */
+.subtabs { display: flex; gap: 0 4px; padding: 0 4px; border-bottom: 1px solid var(--line); }
+.subtabs[hidden] { display: none; }
+.subtabs button { flex: 0 1 auto; border: 0; background: none; height: 32px; padding: 0 7px; font-size: .8125rem; color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.subtabs.five { justify-content: space-between; padding: 0; gap: 0; }
+.subtabs.five button { padding: 0 4px; }
+.subtabs button:hover { color: var(--ink); }
+.subtabs button[aria-pressed="true"] { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
 .search { position: relative; }
 .search input { width: 100%; height: 36px; padding: 0 12px 0 36px; border: 1px solid transparent; border-radius: 12px; background: var(--on-glass); font-size: .9375rem; }
 .search input:focus { outline: none; border-color: var(--accent); background: var(--surface); }
@@ -380,6 +387,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .mode .mb { grid-column: 2; grid-row: 1 / span 2; font: 400 .875rem var(--f-body); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 .mode:disabled .mb { color: var(--muted); }
 .mode .mchev { grid-column: 3; grid-row: 1 / span 2; width: 16px; height: 16px; color: var(--muted); }
+.mode:not(:has(.md)) .mb, .mode:not(:has(.md)) .mchev { grid-row: 1; }
 /* A section you can open: progress by question type and the like. */
 .fold { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); }
 .fold > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: baseline; gap: 12px; font-weight: 600; font-size: .92rem; }
@@ -388,6 +396,13 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .fold[open] > summary::before { transform: rotate(90deg); }
 .fold > summary .ppct { margin-left: auto; font: 600 .82rem var(--f-mono); color: var(--accent); }
 .fold > .prows { padding: 4px 16px 16px; }
+.fold > .lvbar { padding: 4px 16px 16px; }
+.fold .fnow { margin-left: auto; font-weight: 400; color: var(--muted); }
+.foldlist { padding: 0 16px 16px; display: grid; gap: 16px; }
+.foldlist .psec, .foldlist .plist { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+.foldlist .psec h3 { margin: 0 0 4px; font-size: .9375rem; }
+.foldmenu { padding: 0 0 8px; }
+.subtabs small { font: 400 .75rem var(--f-mono); color: var(--muted); }
 .lvbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
 .lvbar > .lbl { margin: 0; }
 .lvbar .levels { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
@@ -433,8 +448,17 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .sppin { fill: none; stroke: #14191f; stroke-width: 3; stroke-linecap: round; }
 .sphead { fill: #14191f; stroke: #fff; stroke-width: 3; }
 .sptip { fill: #14191f; stroke: #fff; stroke-width: 1.5; }
+/* One model at a time: a card for each. The pictures are light in both themes, and shown whole. */
+.mdls { display: grid; gap: 12px; } .mdls h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+.mdgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+.mdl { display: grid; grid-template-rows: auto auto auto 1fr; align-content: start; gap: 4px; padding: 8px 8px 12px; border: 0; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-align: left; min-width: 0; }
+.mdl:hover { background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
+.mdl img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: contain; border-radius: 8px; background: #ebeff4; }
+.mdn { padding: 4px 4px 0; font-size: .9375rem; font-weight: 500; line-height: 1.3; } .mdn small { font: 400 .8125rem var(--f-mono); color: var(--muted); }
+.mdm { padding: 0 4px; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mdp { align-self: end; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 4px 0; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .spout { fill: rgba(35, 200, 110, .45); stroke: #0a5a30; stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }  /* green: no tissue in the pictures uses it */
-.spwhat { margin: 0; } .spwhat b { font-weight: 600; font-size: 1.0625rem; }
+.spwhat { margin: 0; } .spwhat b { font-weight: 600; font-size: 1.0625rem; } .spwhat small { display: block; font-size: .8125rem; color: var(--muted); }
 .spwas, .miss .spwas, .hq .spwas { display: block; font: 400 .8125rem/1.4 var(--f-body); color: var(--muted); }
 .spclock { color: var(--ink); font-weight: 600; } .spclock.low { color: var(--bad); }
 .bnote { margin: 0; padding: 0 24px 12px 136px; font-size: .875rem; color: var(--muted); }
@@ -588,6 +612,24 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .dweeks .dlink:hover .dl-name { color: inherit; }
 @media (max-width: 960px) { .dash { grid-template-columns: minmax(0, 1fr); } }
 .dcard.wide { grid-column: 1 / -1; }
+.cal p, .cal ul { margin: 0; padding: 0; list-style: none; }
+.cal-top { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: flex-start; }
+.cal-main { display: grid; gap: 4px; min-width: 0; flex: 1 1 16rem; }
+.cal-n { color: var(--muted); font-size: 1rem; }
+.cal-n b { font: 600 3rem/1.05 var(--f-body); letter-spacing: -.02em; color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.cal-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.cal-what b { font-weight: 600; font-size: 1.125rem; }
+.cal-what span, .cal-group { color: var(--muted); font-size: .9375rem; }
+.cal-side { display: grid; gap: 12px; min-width: 0; flex: 0 1 18rem; font-size: .875rem; }
+.cal-lab { display: block; color: var(--muted); font-size: .8125rem; }
+.cal .calfold { background: none; box-shadow: none; border-radius: 0; border-top: 1px solid var(--line); margin-bottom: -8px; }
+.cal .calfold > summary { padding: 12px 0 4px; }
+.cal-year h4 { margin: 12px 0 4px; font: 500 .875rem/1.4 var(--f-body); color: var(--muted); }
+.cal-year li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0 16px; padding: 4px 0; font-size: .875rem; }
+.cal-year .cal-d { color: var(--muted); }
+.cal-year small { display: block; color: var(--muted); font-size: .8125rem; }
+.cal-year li.quiet { color: var(--muted); }
+@media (max-width: 600px) { .cal-year li { grid-template-columns: minmax(0, 1fr); } .cal-side { flex-basis: 100%; } }
 .dcard h3 { margin: 0; font: 600 1.125rem/1.3 var(--f-body); }
 .dcard .dtitle { font-size: 1.5rem; letter-spacing: -.01em; }
 .num { font: 400 .85em var(--f-mono); color: var(--muted); margin-right: 8px; }
@@ -625,7 +667,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .levels { display: grid; gap: 6px; }
 .levels .lvhint { font-size: .78rem; color: var(--muted); }
 /* The year each question belongs to. */
-.qtag .lvl { margin-left: auto; padding: 1px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 600; white-space: nowrap; }
+.qtag .qlv { margin-left: auto; white-space: nowrap; }
+.qtag .lvl { padding: 1px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 600; white-space: nowrap; }
 .qtag .lvl-2 { background: var(--fill); color: var(--ink); }
 .qyr, .miss span.qyr, .hq .qyr { font: 500 .8125rem/1.4 var(--f-body); color: var(--muted); }
 /* Fast rounds: the last right answer, under the next question. */
@@ -727,12 +770,12 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .snzlist .when { display: block; font: 400 .8125rem var(--f-body); font-variant-numeric: tabular-nums; color: var(--accent); margin-top: 4px; }
 
 /* ---------- My notes ---------- */
-.minebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto; gap: 4px; }
+.minebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: 4px; }
 .minebar button { border: 0; height: 32px; background: transparent; border-radius: 10px; padding: 0 8px; font-size: .875rem; font-weight: 400; display: flex; align-items: center; gap: 4px; color: var(--ink); }
 .minebar button:hover { background: var(--on-glass); }
-.minebar #yr-mine[aria-pressed="true"], .minebar #yr-myq[aria-pressed="true"] { background: var(--on-glass-on); box-shadow: 0 1px 2px rgba(20, 32, 48, .12); font-weight: 500; }
-.minebar #yr-mine span, .minebar #yr-myq span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.minebar #yr-mine small, .minebar #yr-myq small { margin-left: auto; font: 400 .75rem var(--f-mono); color: var(--muted); }
+.minebar #yr-quiz[aria-pressed="true"], .minebar #yr-mine[aria-pressed="true"] { background: var(--on-glass-on); box-shadow: 0 1px 2px rgba(20, 32, 48, .12); font-weight: 500; }
+.minebar #yr-mine span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.minebar #yr-mine small { margin-left: auto; font: 400 .75rem var(--f-mono); color: var(--muted); }
 .minebar #qn-open { padding: 0 8px; background: var(--accent); color: var(--on-accent); }
 .minebar #qn-open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .minebar svg { width: 16px; height: 16px; flex: none; }
@@ -745,7 +788,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .qn-x { border: 0; background: var(--on-glass); width: 32px; height: 32px; padding: 0; display: inline-grid; place-items: center; color: var(--ink); border-radius: 50%; }
 .qn-x:hover { background: var(--on-glass-on); }
 .qn-panel textarea { width: 100%; resize: vertical; min-height: 7.5rem; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font: inherit; font-size: 1rem; line-height: 1.5; background: var(--surface); color: var(--ink); }
-.qn-panel .lbl, .mine .lbl { display: block; font: 500 .8125rem/1.4 var(--f-body); color: var(--muted); margin-bottom: 6px; }
+.qn-panel .lbl, .mypage .lbl { display: block; font: 500 .8125rem/1.4 var(--f-body); color: var(--muted); margin-bottom: 6px; }
 .qn-other input, .mfind input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--paper); color: var(--ink); }
 .qn-none { font-size: .84rem; color: var(--muted); }
 .qn-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
@@ -760,7 +803,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 45; border-radius: 22px; padding: 12px 20px; font-size: .9375rem; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; max-width: calc(100% - 32px); }
 .toast[hidden] { display: none; }
 .toast button { border: 0; background: none; color: var(--accent); font-weight: 500; padding: 0; }
-.mine { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.mypage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .mine-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .mfind input { background: var(--surface); padding: 8px 12px; }
 .mngroup h3 { font: 500 .8125rem/1.4 var(--f-body); color: var(--muted); margin: 0 0 8px; }
@@ -798,10 +841,10 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .mq.editing { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .mqq { font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
 .mqa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: .9rem; overflow-wrap: anywhere; }
-.mine .mqa .lbl { display: inline; margin: 0; }
+.mypage .mqa .lbl { display: inline; margin: 0; }
 .mqalso { color: var(--muted); font-size: .82rem; }
 .mqf { display: grid; gap: 4px; }
-.mine .mqf .lbl { margin: 0; }
+.mypage .mqf .lbl { margin: 0; }
 .mqf small { font: 400 .75rem var(--f-body); }
 .mqf textarea, .mqf input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: .92rem; background: var(--paper); color: var(--ink); }
 .mqf textarea { resize: vertical; min-height: 4.5rem; line-height: 1.45; }
@@ -942,11 +985,16 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   .rail-head { padding: 12px 16px 8px; }
   .brand { padding-left: 0; }
   .search input { height: 40px; background: var(--surface); font-size: 1rem; }
-  /* the six sections: a glass tab bar at the thumb */
-  .years { position: fixed; z-index: 21; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; padding: 4px; border-radius: 26px; background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: var(--glass-shadow); }
+  /* the four sections and Quiz: a glass tab bar at the thumb */
+  .years { position: fixed; z-index: 21; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); grid-template-columns: 1.25fr .8fr 1.15fr .9fr .8fr; gap: 0; padding: 4px; border-radius: 26px; background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: var(--glass-shadow); }
   .years button { height: 44px; padding: 0; border-radius: 22px; }
   .years button b { font-size: .8125rem; }
-  .minebar { grid-template-columns: auto auto 1fr; }
+  .years .onphone { display: block; }
+  .minebar #yr-quiz { display: none; }
+  .minebar { grid-template-columns: auto 1fr; }
+  .subtabs, .subtabs.five { justify-content: flex-start; gap: 0 8px; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .subtabs button, .subtabs.five button { height: 40px; padding: 0 8px; font-size: .9375rem; }
   .minebar button { height: 40px; padding: 0 12px; background: var(--surface); box-shadow: var(--shadow); }
   .minebar #qn-open { justify-self: end; padding: 0 16px 0 12px; font-weight: 500; box-shadow: none; }
   .minebar #qn-open span { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
@@ -1008,19 +1056,19 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>
         <input id="q" type="search" placeholder="Search LOs, signs, drugs and notes" autocomplete="off" aria-label="Search learning outcomes, drugs and your notes">
       </label>
-      <div class="years" role="group" aria-label="Section">
-        <button id="yr-y1" data-year="y1" aria-pressed="false"><b>Year 1</b><small data-prog="y1" data-pk="pct"></small><span data-prog="y1" data-pk="bar"></span></button>
-        <button id="yr-y2" data-year="y2" aria-pressed="false"><b>Year 2</b><small data-prog="y2" data-pk="pct"></small><span data-prog="y2" data-pk="bar"></span></button>
-        <button id="yr-anat" data-year="anat" aria-pressed="false"><b>Anatomy</b><small data-prog="anat" data-pk="pct"></small><span data-prog="anat" data-pk="bar"></span></button>
-        <button id="yr-icm" data-year="icm" aria-pressed="false"><b>ICM</b><small data-prog="icm" data-pk="pct"></small><span data-prog="icm" data-pk="bar"></span></button>
-        <button id="yr-drugs" data-year="drugs" aria-pressed="false"><b>Drugs</b><small data-prog="drugs" data-pk="pct"></small><span data-prog="drugs" data-pk="bar"></span></button>
-        <button id="yr-quiz" data-year="quiz" aria-pressed="false"><b>Quiz</b><small data-prog="quiz" data-pk="pct"></small><span data-prog="quiz" data-pk="bar"></span></button>
-      </div>
       <div class="minebar">
-        <button id="yr-mine" aria-pressed="false" title="Your quick notes, sorted by condition"><span>My notes</span><small id="mine-count"></small></button>
-        <button id="yr-myq" aria-pressed="false" title="Questions made from your quick notes"><span>My questions</span><small id="myq-count"></small></button>
+        <button id="yr-quiz" data-year="quiz" aria-pressed="false" title="Mixed quizzes on everything"><span>Quiz</span></button>
+        <button id="yr-mine" aria-pressed="false" title="Your quick notes, sorted by condition, and the questions made from them"><span>My notes</span><small id="mine-count"></small></button>
         <button id="qn-open" title="Quick note (N or Cmd+N)" aria-label="Quick note"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span>Quick note</span></button>
       </div>
+      <div class="years" role="group" aria-label="Section">
+        <button id="yr-med" data-year="med" aria-pressed="false"><b>Medicine</b></button>
+        <button id="yr-icm" data-year="icm" aria-pressed="false"><b>ICM</b></button>
+        <button id="yr-anat" data-year="anat" aria-pressed="false"><b>Anatomy</b></button>
+        <button id="yr-drugs" data-year="drugs" aria-pressed="false"><b>Drugs</b></button>
+        <button id="yr-quiz2" class="onphone" data-year="quiz" aria-pressed="false"><b>Quiz</b></button>
+      </div>
+      <div class="subtabs" id="subtabs" role="group" aria-label="In this section" hidden></div>
     </div>
     <ul class="weeks" id="weeks" role="tablist" aria-label="Learning weeks"></ul>
     <div class="rail-foot">
@@ -1125,8 +1173,75 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 
   const ring = w => prog("ring", "week:" + w.id);
 
+  /* ----- Side tab: four sections, each with its own pages, and Quiz (mixed) and My notes beside them ----- */
+  const PARTS = { y1: "med", y2: "med", anat: "anat", aref: "anat", icm: "icm", signs: "icm", drugs: "drugs", mine: "mine", myq: "mine" };
+  const PART_SUBS = {
+    med: () => [["y1", "Year 1"], ["y2", "Year 2"], ["quiz", "Quiz"]],
+    icm: () => [["1", "Year 1"], ["2", "Year 2"], SG.items.length ? ["signs", "Signs"] : null, ["quiz", "Quiz"]],
+    anat: () => [["1", "Year 1"], ["2", "Year 2"], AR.secs.length ? ["aref", "Reference"] : null, SP.qs.length ? ["spot", "Spotter"] : null, ["quiz", "Quiz"]],
+    drugs: () => [["cats", "Drug groups"], ["quiz", "Quiz"]],
+    mine: () => [["mine", "Notes"], ["myq", "Questions", liveQs().length || ""]]
+  };
+  // The section a quiz belongs to: by the page it's on, or for a round by what it was started from.
+  function quizAt(live = state.qscreen === "session" && QS) {
+    const m = live ? QS.mode : state.qscreen, sp = live && QS.spec || {}, wk = weeksById[sp.w] || (loByKey[sp.key] || {}).w;
+    if (GRP[m]) return [m, "quiz"];
+    if (GMODE[m]) return [GMODE[m][0], "quiz"];
+    if (m === "spot" || (live && sp.k === "model")) return ["anat", "spot"];
+    if (m === "quick") return ["anat", "quiz"];
+    if (live && sp.k === "aref") return ["anat", "aref"];
+    if (live && sp.k === "signs") return ["icm", "signs"];
+    if (live && sp.k === "drug") return ["drugs", "quiz"];
+    if (live && (sp.k === "myq" || sp.k === "cond")) return ["mine", sp.k === "myq" ? "myq" : "mine"];
+    if (live && wk) return [PARTS[wk.year] || "quiz", "quiz"];
+    return ["quiz", ""];
+  }
+  // Where a finished round goes back to: its section's quiz page, or the Quiz home.
+  const homeOf = () => { const [p, s] = quizAt(); return s === "spot" ? ["spot", "Back to the spotter"] : GRP[p] ? [p, `${GRP[p].name} quiz`] : ["home", "Quiz home"]; };
+  function navAt() {
+    if (state.query.trim()) return ["", ""];
+    const y = state.year;
+    if (y === "quiz") return quizAt();
+    const sub = y === "anat" || y === "icm" ? String(yrOf(weeksById[state.week])) : y === "drugs" ? "cats" : y;
+    return [PARTS[y] || "", sub];
+  }
+  function renderSubs(part, sub) {
+    const box = $("#subtabs"), subs = PART_SUBS[part] ? PART_SUBS[part]().filter(Boolean) : [];
+    box.hidden = !subs.length; box.classList.toggle("five", subs.length > 4);
+    box.innerHTML = subs.map(([id, label, n]) => `<button data-sub="${part}:${id}" aria-pressed="${sub === id}">${label}${n ? ` <small>${n}</small>` : ""}</button>`).join("");
+  }
+  // Opening a section goes to the week you were last on there.
+  function openPart(p) {
+    if (p === "quiz") { if (state.year === "quiz" && navAt()[0] === "quiz") state.qscreen = "home"; else if (!(QS && !QS.done && state.qscreen === "session")) state.qscreen = "home"; return showQuiz(true); }
+    if (p === "drugs") return openDrugs(state.cat);
+    if (p === "mine") return openMine();
+    const yr = store.get("last-sub-" + p, null);
+    return openSub(p, p === "med" ? (yr === "y1" ? "y1" : "y2") : yr === "1" ? "1" : yr === "2" ? "2" : p === "icm" || p === "anat" ? "2" : "1");
+  }
+  function openSub(p, s) {
+    if (s === "quiz") { state.qscreen = p; return showQuiz(true); }
+    if (s === "spot") return goMode("spot");
+    if (s === "aref") return openRef("");
+    if (s === "signs") return openSigns("");
+    if (s === "cats") return openDrugs(state.cat);
+    if (s === "mine") return openMine();
+    if (s === "myq") return openMyq();
+    const ws = p === "med" ? DATA[s] : DATA[p].filter(w => String(yrOf(w)) === s);
+    const last = weeksById[store.get(p === "med" ? "last-" + s : `last-${p}-${s}`, null)];
+    state.filter = "All";
+    openWeek((last && ws.includes(last) ? last : s === "y2" && NOW ? NOW : ws[0]).id);
+  }
+  // Remembers the week per section and year, so each sub-tab reopens where you were.
+  function noteSub(w) {
+    const p = PARTS[w.year]; if (!p) return;
+    const s = p === "med" ? w.year : String(yrOf(w));
+    store.set("last-sub-" + p, s); store.set(p === "med" ? "last-" + s : `last-${p}-${s}`, w.id);
+  }
+
   function renderNav() {
-    for (const b of document.querySelectorAll(".years button")) b.setAttribute("aria-pressed", b.dataset.year === state.year || (state.year === "aref" && b.dataset.year === "anat") || (state.year === "signs" && b.dataset.year === "icm"));
+    const [part, sub] = navAt();
+    for (const b of document.querySelectorAll("button[data-year]")) b.setAttribute("aria-pressed", b.dataset.year === part);
+    renderSubs(part, sub);
     updateMineCount();
     const ul = $("#weeks"); ul.classList.toggle("cnt", !YEARS.includes(state.year));
     if (state.year === "mine") {
@@ -1147,10 +1262,17 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     $("#go-home").setAttribute("aria-pressed", state.year === "home" && !state.query.trim());
     $("#go-mastered").setAttribute("aria-pressed", state.year === "mastered" && !state.query.trim());
     if (state.year === "quiz") {
-      const s = stats(), cur = state.query.trim() ? "" : state.qscreen === "session" ? (QS ? QS.mode : "") : state.qscreen;
-      const sel = GMODE[cur] ? GMODE[cur][0] : cur === "custom" && state.qscreen === "custom" && qcfg.scope === "search" ? "search" : cur;
-      const modes = [["home", "Quiz home", ""], ["daily", "Daily 10", s.doneToday ? "done" : "10"], ["cont", "Continue learning", ""], "Practise", ["due", "Review due", s.due], ["shaky", "Drill shaky LOs", shakyLos().size], ["sprint", "60-second sprint", "60s"], "Choose your own", ["custom", "Custom quiz", ""], ["search", "Search quiz", ""], ["hist", "Quiz history", histList().length || ""], ["snoozed", "Snoozed", snzActive().size || ""], "By subject", ["anat", "Anatomy quiz", gStats("anat").doneToday ? "done" : ""], ["icm", "ICM quiz", gStats("icm").doneToday ? "done" : ""]]; if (SP.qs.length) modes.splice(-1, 0, ["spot", "Anatomy spotter", ""]); if (QF.qs.length) modes.splice(-1, 0, ["quick", "Nerve quick-fire", ""]); if (SG.items.length) modes.push(["signs", "Clinical signs", ""]);
-      ul.innerHTML = modes.map(m => typeof m === "string" ? `<li class="wk-group">${m}</li>` : `<li><button role="tab" data-qmode="${m[0]}" aria-selected="${sel === m[0]}"><span class="wk-num">${m[2]}</span><span class="wk-title">${m[1]}</span></button></li>`).join("");
+      const cur = state.query.trim() ? "" : state.qscreen === "session" ? (QS ? QS.mode : "") : state.qscreen, snz = snzActive().size, due = g => { const n = g ? gStats(g).due : stats().due; return n || ""; };
+      const li = ([id, label, n], on) => `<li><button role="tab" data-qmode="${id}" aria-selected="${on}"><span class="wk-num">${n}</span><span class="wk-title">${label}</span></button></li>`;
+      if (sub === "spot") {
+        const v = cur !== "spot" ? "" : spcfg.view === "one" ? "spotone" : spcfg.ask === "order" ? "spotorder" : "spotmix";
+        ul.innerHTML = [["spotmix", "Mixed stations", ""], ["spotone", "One model, every pin", ""], (SP.ord || []).length ? ["spotorder", "Put in order", ""] : null].filter(Boolean).map(m => li(m, state.qscreen !== "session" && v === m[0])).join("");
+        return;
+      }
+      const G = GRP[part], list = G ? [[part, `${G.name} quiz`, ""], [G.p + "custom", "Build a quiz", ""], [G.p + "due", "Review", due(part)], part === "icm" ? ["iexam", "Examinations", ""] : null, part === "anat" && QF.qs.length ? ["quick", "Nerve quick-fire", ""] : null]
+        : [["home", "Quiz home", ""], ["custom", "Build a quiz", ""], ["due", "Review", due()], ["hist", "Quiz history", ""], snz ? ["snoozed", "Snoozed", snz] : null];
+      const sel = cur === "histone" ? "hist" : cur;
+      ul.innerHTML = list.filter(Boolean).map(m => li(m, sel === m[0])).join("");
       return;
     }
     if (state.year === "mastered") {
@@ -1189,10 +1311,10 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       return;
     }
     const isNow = w => NOW && (NOW.id === w.id || NOW.id === w.link || (w.links && w.links.has(NOW.id)));
-    const gname = w => `Year ${yrOf(w)}${w.yr ? (w.core ? " · core skills" : " · systems") : ""}`;
-    const group = (w, i, all) => (state.year === "anat" || state.year === "icm") && (i === 0 || gname(w) !== gname(all[i - 1])) ? `<li class="wk-group">${gname(w)}</li>` : "";
-    const ref = state.year === "anat" && AR.secs.length ? `<li class="wk-group">Reference and spotter</li><li><button role="tab" data-arsec="" aria-selected="false" title="Attachments, nerve and blood supply of the muscles; what the major nerves and arteries supply"><span class="wk-num">${Object.keys(AE).length}</span><span class="wk-title">Muscles, nerves and arteries</span></button></li>${SP.qs.length ? `<li><button role="tab" data-qmode="spot" aria-selected="false" title="Pinned models with written answers, like the exam"><span class="wk-num">${SP.qs.length}</span><span class="wk-title">Anatomy spotter</span></button></li>` : ""}${QF.qs.length ? `<li><button role="tab" data-qmode="quick" aria-selected="false" title="Typed questions on cranial and spinal nerves, one after another"><span class="wk-num">${QF.qs.length}</span><span class="wk-title">Nerve quick-fire</span></button></li>` : ""}` : state.year === "icm" && SG.items.length ? `<li class="wk-group">Pictures</li><li><button role="tab" data-sgsec="" aria-selected="false" title="Photos and drawings of signs, with their causes and a picture quiz"><span class="wk-num">${SG.items.length}</span><span class="wk-title">Clinical signs</span></button></li>` : "";
-    ul.innerHTML = ref + DATA[state.year].map((w, i, all) => `${group(w, i, all)}<li><button role="tab" id="tab-${w.id}" data-week="${w.id}" class="${w.hasNotes ? "" : "pending"}" aria-selected="${w.id === state.week && !state.query}" title="${esc(w.yr ? `Year ${w.yr} ${w.title}: ${w.los.length} LOs` : w.num + " " + w.title)}"><span class="wk-num">${w.yr ? w.los.length : w.num}</span><span class="wk-title">${esc(w.title)}${isNow(w) ? '<span class="wk-now">now</span>' : ""}${!w.hasNotes ? '<span class="wk-soon">soon</span>' : w.partial ? '<span class="wk-soon">anatomy</span>' : ""}</span>${ring(w)}</button></li>`).join("");
+    const two = state.year === "anat" || state.year === "icm", yr = two && yrOf(weeksById[state.week]), list = two ? DATA[state.year].filter(w => yrOf(w) === yr) : DATA[state.year];
+    const gname = w => w.core ? "Core skills" : "Systems";
+    const group = (w, i, all) => w.yr && all.some(x => x.core) && (i === 0 || gname(w) !== gname(all[i - 1])) ? `<li class="wk-group">${gname(w)}</li>` : "";
+    ul.innerHTML = list.map((w, i, all) => `${group(w, i, all)}<li><button role="tab" id="tab-${w.id}" data-week="${w.id}" class="${w.hasNotes ? "" : "pending"}" aria-selected="${w.id === state.week && !state.query}" title="${esc(w.yr ? `Year ${w.yr} ${w.title}: ${w.los.length} LOs` : w.num + " " + w.title)}"><span class="wk-num">${w.yr ? w.los.length : w.num}</span><span class="wk-title">${esc(w.title)}${isNow(w) ? '<span class="wk-now">now</span>' : ""}${!w.hasNotes ? '<span class="wk-soon">soon</span>' : w.partial ? '<span class="wk-soon">anatomy</span>' : ""}</span>${ring(w)}</button></li>`).join("");
     const sel = ul.querySelector('[aria-selected="true"]');
     if (sel) sel.scrollIntoView({ block: "nearest", inline: "center" });
   }
@@ -1369,7 +1491,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (w.hidden) { const pg = visibleWeek(id); return pg && pg !== w ? openWeek(pg.id, loKey, terms) : undefined; }  // an old ICM week link
     state.year = w.year; state.week = id; state.query = ""; $("#q").value = "";
     if (loKey) state.filter = "All";
-    store.set("last", id); noteSeen(id);
+    store.set("last", id); noteSub(w); noteSeen(id);
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     render();
     if (loKey) { const el = document.getElementById("lo-" + loKey); if (el) { el.classList.remove("closed", "reveal-hint"); el.scrollIntoView({ block: "start" }); el.classList.add("flash"); showTerms(el, terms); } }
@@ -1381,10 +1503,11 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   // ("note-<key>") and the state document carries an index {loKey: [time, hasText]} so other devices know what to fetch.
   let notesT = store.get("notes", {});
   const ED = { key: null, body: null, prev: null, changed: false, timer: null, range: null };
-  for (const k in loByKey) { const lo = loByKey[k].lo; lo.html0 = lo.html; lo.plain0 = lo.plain; }
   const hashStr = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   const unesc = s => s.replace(/&(amp|lt|gt|quot|nbsp|#39);/g, (m, k) => ({ amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", "#39": "'" }[k]));
   const textOf = h => unesc(h.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  // The plain text for search and answer checks is worked out here, so the page doesn't carry it.
+  for (const k in loByKey) { const lo = loByKey[k].lo; lo.html0 = lo.html; lo.plain = lo.plain0 = textOf(lo.html); lo.search = (lo.text + " " + lo.sessions.join(" ") + " " + lo.plain).toLowerCase(); }
   function applyNote(key) {
     const h = loByKey[key]; if (!h) return;
     const lo = h.lo, e = notesT[key];
@@ -1749,15 +1872,17 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const lc1 = s => s.replace(/^([A-Z])(?=[a-z]+\b(?!['’]))/, c => c.toLowerCase());  // keeps eponyms (Parkinson's)
 
   let srs = store.get("srs", {});
-  let meta = Object.assign({ daily: { last: 0, streak: 0, best: 0 }, adaily: { last: 0, streak: 0, best: 0 }, idaily: { last: 0, streak: 0, best: 0 }, sprintBest: 0, t: 0 }, store.get("qmeta", {}));
+  let meta = Object.assign({ daily: { last: 0, streak: 0, best: 0 }, adaily: { last: 0, streak: 0, best: 0 }, idaily: { last: 0, streak: 0, best: 0 }, mdaily: { last: 0, streak: 0, best: 0 }, ddaily: { last: 0, streak: 0, best: 0 }, sprintBest: 0, t: 0 }, store.get("qmeta", {}));
   let qcfg = Object.assign({ scope: "all", weeks: [], systems: [], cats: [], fams: ["sa", "num", "list", "lad", "drug"], n: 20, dueN: 20 }, store.get("qcfg", {}));
   let acfg = Object.assign({ scope: "all", weeks: [], cats: [], fams: ["sa", "num", "list", "lad"], n: 20 }, store.get("acfg", {}));
   if (acfg.regions && !acfg.cats.length) acfg.cats = acfg.regions; if (acfg.scope === "regions") acfg.scope = "cats";
   let icfg = Object.assign({ scope: "all", weeks: [], cats: [], fams: ["sa", "num", "list", "lad"], n: 20 }, store.get("icfg", {}));
+  let mcfg = Object.assign({ scope: "all", weeks: [], cats: [], fams: ["sa", "num", "list", "lad"], n: 20, listV: 1 }, store.get("mcfg", {}));
+  let dcfg = Object.assign({ scope: "all", weeks: [], cats: [], fams: ["drug"], n: 20, listV: 1 }, store.get("dcfg", {}));
   for (const c of [qcfg, icfg]) c.weeks = c.weeks.filter(id => weeksById[id] && !weeksById[id].hidden);  // saved ICM weeks (now system pages) drop out
   for (const c of [qcfg, acfg, icfg]) if (!c.listV) { if (!c.fams.includes("list")) c.fams.push("list"); c.listV = 1; }  // full-list questions came later
-  for (const c of [qcfg, acfg, icfg]) { if (!Array.isArray(c.status)) c.status = c.learning ? ["learning"] : []; delete c.learning; }  // review filter (was "Learning only")
-  const GCFG = { anat: acfg, icm: icfg };
+  for (const c of [qcfg, acfg, icfg, mcfg, dcfg]) { if (!Array.isArray(c.status)) c.status = c.learning ? ["learning"] : []; delete c.learning; }  // review filter (was "Learning only")
+  const GCFG = { anat: acfg, icm: icfg, med: mcfg, drugs: dcfg };
   let xcfg = Object.assign({ exams: [], fams: ["sa", "num", "list", "lad"], n: 20, status: [] }, store.get("xcfg", {}));
   function saveSrs() { store.set("srs", srs); schedulePush("srs"); updateProgressUI(); }
   function saveMeta() { meta.t = nowS(); store.set("qmeta", meta); schedulePush("state"); }
@@ -1780,7 +1905,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     let metaChanged = false, metaBehind = !sd.meta;
     if (sd.meta) {
       const rm = sd.meta, rt = rm.t || 0;
-      if (rt > meta.t) { meta.daily = Object.assign({}, meta.daily, rm.daily || {}); meta.adaily = Object.assign({}, meta.adaily, rm.adaily || {}); meta.idaily = Object.assign({}, meta.idaily, rm.idaily || {}); meta.t = rt; metaChanged = true; }
+      if (rt > meta.t) { for (const k of ["daily", "adaily", "idaily", "mdaily", "ddaily"]) meta[k] = Object.assign({}, meta[k], rm[k] || {}); meta.t = rt; metaChanged = true; }
       else if (meta.t > rt) metaBehind = true;
       const best = Math.max(meta.sprintBest || 0, rm.sprintBest || 0);
       if (best > (meta.sprintBest || 0)) { meta.sprintBest = best; metaChanged = true; }
@@ -1928,6 +2053,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   // "a / b + c" = (a or b) and c
   const gradeSA = (ans, acc) => {
+    const some = /^(\d) of: /.exec(acc); if (some) return acc.slice(6).split(" + ").filter(g => gradeSA(ans, g)).length >= +some[1];  // "2 of: a / b + c + d": any two
     const A = parseAns(ans), AJ = parseAns(joinLD(A.s));
     return !!A.s && acc.split(" + ").every(g => g.split(" / ").some(alt => { const n = norm(alt); return altMatch(n, A) || altMatch(joinLD(n), AJ); }));
   };
@@ -1994,9 +2120,13 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const MCQ = new Set(["num", "next", "duse", "dhow", "dwhy"]);
   const weekOf = k => { const h = k && loByKey[k]; return h ? h.w.id : null; };
   const gweekOf = (g, k) => LINK[g][k] || weekOf(k);
+  // Yield tags (quiz/yield.txt): 3 high, 2 mid (and anything untagged), 1 low. Your own questions count as high.
+  const YLD = new Map(), YLD_NAME = { 3: "High", 2: "Mid", 1: "Low" }, YLD_ALL = [3, 2, 1];
+  for (const [k, v] of [["h", 3], ["l", 1]]) for (const id of ((DATA.yield || {})[k] || "").split(" ")) YLD.set(id, v);
   const POOL = [], ITEM = {}, BY_LO = {}, WEEK_N = {}, FAMN = { sa: 0, num: 0, list: 0, lad: 0, drug: 0 };
   function addItem(it) {
     it.fam = FAM[it.t];
+    it.yld = it.my ? 3 : YLD.get(it.id) || 2;
     it.los = it.lo ? [it.lo] : (it.los || []);
     it.weeks = [...new Set(it.los.map(srcWeekOf).filter(Boolean))];  // teaching weeks (an ICM LO's hidden week, not its page)
     it.sep = it.weeks.length > 0 && it.weeks.every(w => weeksById[w] && weeksById[w].sep);  // Year 1 anatomy/ICM: kept out of the main modes
@@ -2005,6 +2135,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     for (const g of ["anat", "icm"]) it.gw[g] = it.drug ? [] : [...new Set(it.los.map(k => LINK[g][k] || (loByKey[k] && loByKey[k].w.year === g ? loByKey[k].w.id : null)).filter(Boolean))];
     POOL.push(it); ITEM[it.id] = it; FAMN[it.fam]++;
     for (const k of it.los) (BY_LO[k] ||= []).push(it);
+    it.gw.drugs = it.drug ? [it.cat] : [];
+    it.gw.med = it.drug || it.sep || it.gw.anat.length || it.gw.icm.length ? [] : it.weeks.filter(w => weeksById[w] && PARTS[weeksById[w].year] === "med");
     for (const w of new Set([...it.weeks, ...it.gw.anat, ...it.gw.icm])) WEEK_N[w] = (WEEK_N[w] || 0) + 1;
   }
   for (const [id, lo, q, acc, model, lvl, hint, why] of QZ.sa) addItem({ id, t: "sa", lo, q, acc, model, grp: id, lvl, hint, why });
@@ -2296,16 +2428,19 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   // " || " parts whole other ways to answer. more: s = 1 from Rhodri's app, 2 in both sets; nm = asks for the structure's name;
   // r = region, n = name, c = reference card, where they differ from the pin's. Pin -1 = no picture. Views called ph… are lab photos.
   // SP.ord: steps to tap into place: [id, pin, LO, region, kind (SP.okinds), title, steps, a note for each step, why].
+  // SP.guides: the numbers in the university's guides to its lab models: [id, name, model number, region, SP.models id or "",
+  // [[number, pin or -1 for no picture, name if no pin]]]. SP.lv: a digit for each pin: 2 = its structure has a number in a
+  // guide, 1 = it is on another lab model, 0 = it is on none, so the real spotter can't pin it. more.l = 1 the same, with no picture.
   const SP = DATA.spot || { regs: [], views: {}, pins: [], qs: [] }, SPR = Object.fromEntries(SP.regs);
   FAM_LABEL.spot = "Anatomy spotter"; FAMN.spot = 0;
   for (const [id, p, lo, q, acc, model, why, x = {}] of SP.qs) {
     const pin = p < 0 ? ["", x.n, x.c || ""] : SP.pins[p], two = acc.startsWith("2 of: ") ? acc.slice(6).split(" / ").map(g => g.split(", ")) : null, ways = acc.includes(" || ") ? acc.split(" || ") : null;
-    addItem({ id, t: "sa", sp: pin, spn: p < 0 ? null : p, slo: lo, reg: x.r || SP.views[pin[0]][1], set: x.s || 0, nm: !!x.nm, what: x.n || pin[1], two, ways, q, acc: two ? two.flat().join(" / ") : ways ? ways[0] : acc, model, why, grp: "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo) });
+    addItem({ id, t: "sa", sp: pin, spn: p < 0 ? null : p, slo: lo, reg: x.r || SP.views[pin[0]][1], set: x.s || 0, nm: !!x.nm, what: x.n || pin[1], onm: p < 0 ? (x.l ? 1 : 2) : +SP.lv[p], two, ways, q, acc: two ? two.flat().join(" / ") : ways ? ways[0] : acc, model, why, grp: "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo) });
     const it = ITEM[id]; FAMN.sa--; FAMN.spot++; it.fam = "spot"; it.sep = true;
   }
   for (const [id, p, lo, reg, kind, title, steps, whys, why] of SP.ord || []) {
     const pin = p < 0 ? ["", title, ""] : SP.pins[p];
-    addItem({ id, t: "order", sp: pin, spn: p < 0 ? null : p, slo: lo, reg, set: 0, nm: false, ok: kind, what: pin[1], title, steps, whys, why, grp: p < 0 ? id : "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo) });
+    addItem({ id, t: "order", sp: pin, spn: p < 0 ? null : p, slo: lo, reg, set: 0, nm: false, ok: kind, what: pin[1], onm: p < 0 ? 0 : +SP.lv[p], title, steps, whys, why, grp: p < 0 ? id : "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo) });
     const it = ITEM[id]; FAMN.lad--; FAMN.spot++; it.fam = "spot"; it.sep = true;
   }
   const spGrade = (it, a) => it.two ? it.two.filter(g => g.some(x => gradeSA(a, x))).length >= 2 : (it.ways || [it.acc]).some(x => gradeSA(a, x));
@@ -2398,14 +2533,16 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     fit(); addEventListener("resize", fit);
   }
 
-  let spcfg = Object.assign({ regs: [], yr: "all", n: 20, how: "practice", secs: 60, status: [], pics: "all", set: "all", names: "off", ask: "all", oks: [] }, store.get("spcfg", {}));
+  let spcfg = Object.assign({ regs: [], yr: "all", n: 20, how: "practice", secs: 60, status: [], on: "lab", pics: "all", set: "all", names: "off", ask: "all", oks: [], view: "mix", mreg: "upper", mask: "one" }, store.get("spcfg", {}));
   const SP_SECS = [[45, "45 s"], [60, "1 min"], [90, "1 min 30"], [120, "2 min"]];
   // An exam only has stations with a picture, unless the ones without are all that's picked.
   const spPics = (cfg, it) => { const p = cfg.pics || "all", none = it.spn == null; return p === "all" ? !none || cfg.how !== "exam" : p === "none" ? none : !none && (p === "lab") === spShot(it); };
   // The filters for whose questions and for naming are about written ones. An exam is all written, unless only ordering is picked.
   const spAsk = (cfg, it) => { const a = cfg.ask || "all"; return it.t === "order" ? a === "order" ? !(cfg.oks || []).length || cfg.oks.includes(it.ok) : a === "all" && cfg.how !== "exam" && cfg.set !== "rd" && cfg.names !== "only"
     : a !== "order" && (cfg.names === "only" ? it.nm : cfg.names === "on" || !it.nm) && (cfg.set === "rd" ? it.set > 0 : cfg.set !== "app" || it.set !== 1); };
-  const spAll = cfg => POOL.filter(it => it.sp && !isSnoozed(it) && (!cfg.regs.length || cfg.regs.includes(it.reg)) && (cfg.yr === "all" || (cfg.yr === "1") === it.slo.startsWith("a-")) && spAsk(cfg, it) && spPics(cfg, it));
+  // The real spotter pins the lab models, so that is all a round covers unless everything is asked for.
+  const spOn = (cfg, it) => cfg.on !== "lab" || it.onm > 0;
+  const spAll = cfg => POOL.filter(it => it.sp && spOn(cfg, it) && inYield(cfg, it) && !isSnoozed(it) && (!cfg.regs.length || cfg.regs.includes(it.reg)) && (cfg.yr === "all" || (cfg.yr === "1") === it.slo.startsWith("a-")) && spAsk(cfg, it) && spPics(cfg, it));
   const spPool = cfg => { const st = statusPick(cfg), all = spAll(cfg); return st.length ? all.filter(it => st.includes(statusOf(it))) : all; };
   // There are far fewer ordering questions than written ones, so a mixed round saves them one place in five.
   function spPicked(cfg) {
@@ -2413,13 +2550,64 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (n >= pool.length || !ord.length || !rest.length) return choose(pool, n, 1);
     const k = Math.min(ord.length, Math.max(Math.round(n / 5), n - rest.length)); return shuffle(choose(ord, k, 1).concat(choose(rest, n - k, 1)));
   }
-  function startSpot(cfg = spcfg) {
-    const c = { ...cfg, regs: cfg.regs.slice(), status: (cfg.status || []).slice(), oks: (cfg.oks || []).slice() }, exam = c.how === "exam", one = c.regs.length === 1 ? ": " + SPR[c.regs[0]].toLowerCase() : "";
+  function startSpot(cfg = { ...spcfg, yld: qcfg.yld }) {
+    const c = { ...cfg, yld: (cfg.yld || YLD_ALL).slice(), regs: cfg.regs.slice(), status: (cfg.status || []).slice(), oks: (cfg.oks || []).slice() }, exam = c.how === "exam", one = c.regs.length === 1 ? ": " + SPR[c.regs[0]].toLowerCase() : "";
     startSession({ mode: "spot", title: (exam ? "Spotter exam" : "Anatomy spotter") + one, items: spPicked(c), exam: exam ? c.secs : 0, spec: { k: "spot", cfg: c }, back: "spot", more: () => startSpot(c), empty: "No stations match that." });
   }
+  // One model at a time: every pin on it, photo by photo. SP.models are the lab's: [id, name, model number, region, photos,
+  // the photo on its card]. A number in the model's guide that its photos don't show gets a stand-in: a 3D picture, or a photo of
+  // another lab model. A guide to a model with no photos is a model too, all on stand-ins. What nothing shows is asked in words.
+  // Each 3D picture also counts as a model of its own.
+  const MDL = {}, PIN_IT = {}, PINS_OF = {}, NO_PIC = {}, PIN_NO = {}, mdlLab = m => m.no !== "";
+  for (const id in ITEM) { const it = ITEM[id]; if (it.sp) (it.spn != null ? PIN_IT[it.spn] ||= [] : NO_PIC[it.what] ||= []).push(it); }
+  SP.pins.forEach((p, n) => (PINS_OF[p[0]] ||= []).push(n));
+  for (const [id, name, no, reg, views, cover] of [...(SP.models || []), ...Object.keys(SP.views).filter(v => !/^ph\d/.test(v)).map(v => [v, SP.views[v][0], "", SP.views[v][1], [v]])]) { const own = views.flatMap(v => PINS_OF[v] || []); MDL[id] = { id, name, no, reg, views, cover, own, extra: [], none: [], pins: own }; }
+  for (const [gid, name, no, reg, lab, nums] of SP.guides || []) {
+    const m = lab ? MDL[lab] : MDL["g-" + gid] = { id: "g-" + gid, name, no, reg, views: [], own: [], extra: [], none: [], pins: [] };
+    for (const [num, n, what] of nums) { if (n < 0) m.none.push(what); else { ((PIN_NO[n] ||= {})[m.id] ||= []).push(num); if (!m.own.includes(n) && !m.extra.includes(n)) m.extra.push(n); } }
+    m.pins = m.own.concat(m.extra);
+    if (!m.cover && m.extra.length) { const by = {}; for (const n of m.extra) { const v = SP.pins[n][0]; by[v] = (by[v] || 0) + (/^ph\d/.test(v) ? .001 : 1); } m.cover = Object.keys(by).reduce((x, v) => by[v] > by[x] ? v : x); }
+  }
+  // The model a round is on, if it's one of the lab's; and whether this pin is only a stand-in on it.
+  const spModel = () => { let s = QS && QS.spec; while (s && s.k === "retry") s = s.parent; const m = s && s.k === "model" && MDL[s.id]; return m && mdlLab(m) ? m : null; };
+  const spStand = n => { const m = n != null && spModel(); return !!m && !m.own.includes(n); };
+  // Where the pinned structure is numbered: on the model being run through, or else on up to three.
+  function spNumber(n) {
+    const by = PIN_NO[n], m = spModel(); if (!by) return "";
+    const ids = m && by[m.id] ? [m.id] : m && !m.own.includes(n) ? [] : Object.keys(by).slice(0, 3);
+    return ids.length ? `Numbered ${listAnd(ids.map(id => `${listAnd(by[id].slice(0, 3))} on ${MDL[id].no}`))}` : "";
+  }
+  const MASK = [["one", "One question a pin"], ["name", "Name each pin"], ["all", "Every question"]];
+  // ask: one = a question on each pin, about the name only if there is nothing else; name = just the name; all = the name, then the rest.
+  const modelItems = (m, ask) => {
+    const of = its => { its = (its || []).filter(it => !isSnoozed(it)); const nm = its.filter(it => it.nm).slice(0, 1), rest = its.filter(it => !it.nm), w = rest.filter(it => it.t !== "order"); return ask === "name" ? nm : ask === "all" ? nm.concat(shuffle(rest)) : choose(w.length ? w : its, 1); };
+    return m.views.flatMap(v => shuffle((PINS_OF[v] || []).slice())).concat(m.extra).flatMap(n => of(PIN_IT[n])).concat([...new Set(m.none)].flatMap(s => of(NO_PIC[s])));
+  };
+  function startModel(id, ask = spcfg.mask) {
+    const m = MDL[id]; if (!m) return;
+    startSession({ mode: "spot", title: m.name + (mdlLab(m) ? ` (${m.no})` : ""), items: modelItems(m, ask), spec: { k: "model", id, ask }, back: "spot", more: () => startModel(id, ask), empty: "Nothing to ask on that model." });
+  }
+  const pinRight = n => (PIN_IT[n] || []).some(it => srs[it.id] && srs[it.id][0] > 0);
+  function modelsHTML() {
+    const cfg = spcfg, note = state.qnote; state.qnote = "";
+    const card = m => { const ok = m.pins.filter(pinRight).length, n = m.pins.length, v = SP.views[m.cover || m.views[0]];
+      return `<button class="mdl" data-spmdl="${m.id}"><img src="${spSrc(v[4])}" alt="" width="${v[2]}" height="${v[3]}" loading="lazy" decoding="async"><span class="mdn">${esc(m.name)}${mdlLab(m) ? ` <small>${esc(m.no)}</small>` : ""}</span><span class="mdm">${mdlLab(m) ? (m.views.length ? `${plural(m.views.length, "photo")}, ` : "No photos yet, ") : ""}${plural(n, "pin")}${m.own.length && m.extra.length ? ` (${m.extra.length} on stand-ins)` : ""}</span>${ok ? `<span class="mdp"><span class="pbar thin" aria-hidden="true"><i class="b-ok" style="width:${(ok / n * 100).toFixed(1)}%"></i></span><span>${ok} right</span></span>` : ""}</button>`; };
+    const all = Object.values(MDL).filter(m => m.reg === cfg.mreg && m.pins.length), sec = (title, ms) => ms.length ? `<section class="mdls"><h3>${title}</h3><div class="mdgrid">${ms.map(card).join("")}</div></section>` : "";
+    return `<div class="qz"><header class="week-head"><h2>Anatomy spotter</h2>
+      <div class="meta"><span>Pick one model and go through every pin on it</span></div></header>
+      ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
+      <section class="bld" aria-label="Model settings">
+        ${bRow("Region", bChips(v => `data-spmreg="${v}"`, v => v === cfg.mreg, SP.regs, "Region"))}
+        ${bRow("Ask", bSeg(v => `data-spmask="${v}"`, cfg.mask, MASK, "What to ask"))}
+        <p class="bnote">${{ one: "One question on every pin, a different one each time you come back.", name: "Type the name of every structure that has a pin.", all: "The name of each structure, then everything else about it." }[cfg.mask]} Leave part way and you can carry on from Quiz home.</p>
+        <p class="bnote">A number the photos don’t show gets a stand-in: a 3D picture, or a photo of another lab model. A few that nothing shows clearly are asked in words at the end.</p>
+      </section>
+      ${sec("Lab models", all.filter(mdlLab))}${sec("3D models", all.filter(m => !mdlLab(m)))}</div>`;
+  }
   function spotHTML() {
-    const cfg = spcfg, pool = spPool(cfg), all = spAll(cfg), n = cfg.n === "all" ? pool.length : Math.min(+cfg.n, pool.length), exam = cfg.how === "exam", ord = cfg.ask === "order", st = statusPick(cfg), note = state.qnote; state.qnote = "";
-    const mins = Math.round(n * cfg.secs / 60), filters = [ord ? "" : { rd: "Rhodri’s questions", app: "this app’s questions" }[cfg.set] || "", ord ? "" : { on: "with naming questions", only: "naming questions only" }[cfg.names] || "", cfg.yr === "all" ? "" : `Year ${cfg.yr} LOs`, st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())) : ""].filter(Boolean).join(", ").replace(/^./, x => x.toUpperCase());
+    if (spcfg.view === "one") return modelsHTML();
+    const cfg = { ...spcfg, yld: qcfg.yld }, pool = spPool(cfg), all = spAll(cfg), n = cfg.n === "all" ? pool.length : Math.min(+cfg.n, pool.length), exam = cfg.how === "exam", ord = cfg.ask === "order", st = statusPick(cfg), note = state.qnote; state.qnote = "";
+    const mins = Math.round(n * cfg.secs / 60), filters = [{ lab: "lab photos only", "3d": "3D models only", none: "without a picture" }[cfg.pics] || "", ord ? "" : { rd: "Rhodri’s questions", app: "this app’s questions" }[cfg.set] || "", ord ? "" : { on: "with naming questions", only: "naming questions only" }[cfg.names] || "", cfg.yr === "all" ? "" : `Year ${cfg.yr} LOs`, yieldText(cfg), st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())) : ""].filter(Boolean).join(", ").replace(/^./, x => x.toUpperCase());
     return `<div class="qz"><header class="week-head"><h2>Anatomy spotter</h2>
       <div class="meta"><span>A pinned lab photo or 3D model at each station, and an answer to write or put in order</span></div>
       <div class="prows">${prog("row", "qspot:all", "Stations")}</div></header>
@@ -2429,23 +2617,25 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         <div class="bpick">${bPicks(SP.regs.map(([id, name]) => bPick(`data-spreg="${id}"`, cfg.regs.includes(id), name)).join(""))}</div>
         ${(SP.ord || []).length ? bRow("Answers", bSeg(v => `data-spask="${v}"`, cfg.ask, [["all", "Both"], ["write", "Written"], ["order", "Put in order"]], "How you answer")) : ""}
         ${ord ? bRow("Orders of", bChips(v => `data-spok="${v}"`, v => cfg.oks.includes(v), SP.okinds, "What to put in order")) : ""}
-        ${bRow("Pictures", bSeg(v => `data-sppics="${v}"`, cfg.pics, [["all", "All"], ["lab", "Lab photos"], ["3d", "3D models"], ["none", "No picture"]], "Which pictures"))}
+        ${bRow("Structures", bSeg(v => `data-spon="${v}"`, cfg.on, [["lab", "On the lab models"], ["all", "Everything"]], "Which structures"))}
+        ${yieldRow()}
         ${bRow("Stations", bSeg(v => `data-spn="${v}"`, cfg.n, N_OPTS, "How many stations"))}
         ${bRow("Mode", bSeg(v => `data-sphow="${v}"`, cfg.how, [["practice", "Practice"], ["exam", "Exam"]], "Mode"))}
         ${exam ? bRow("Each station", bSeg(v => `data-spsecs="${v}"`, cfg.secs, SP_SECS, "Time at each station")) : ""}
-        <p class="bnote">${exam ? `The clock moves you on when time runs out. There are no hints, and the answers come at the end.${cfg.ask === "all" ? " Every answer is written, like the real thing." : ""}` : `No clock. You see the answer after each station, and hints name the structure.${cfg.pics === "all" && !ord ? " Some questions have no picture yet, so they name the structure instead." : ""}`}</p>
-        ${bFilters(filters, [ord ? null : ["Questions", bSeg(v => `data-spset="${v}"`, cfg.set, [["all", "Both sets"], ["app", "This app’s"], ["rd", "Rhodri’s"]], "Whose questions")], ord ? null : ["Name the structure", bSeg(v => `data-spnames="${v}"`, cfg.names, [["off", "Leave out"], ["on", "Include"], ["only", "Only these"]], "Questions that ask for the structure's name")], ["LOs from", bSeg(v => `data-spyr="${v}"`, cfg.yr, [["all", "Both years"], ["1", "Year 1"], ["2", "Year 2"]], "LOs from")], ["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-spstat="${id}"`)]].filter(Boolean), "spot")}
+        <p class="bnote">${cfg.on === "lab" ? "Only structures on the lab models, since those are what the real spotter pins." : "Also has structures that aren’t on any lab model, such as cross-sections of the cord."} ${exam ? `The clock moves you on when time runs out. There are no hints, and the answers come at the end.${cfg.ask === "all" ? " Every answer is written, like the real thing." : ""}` : `No clock. You see the answer after each station, and hints name the structure.${cfg.pics === "all" && !ord ? " Some questions have no picture yet, so they name the structure instead." : ""}`}</p>
+        ${bFilters(filters, [["Pictures", bSeg(v => `data-sppics="${v}"`, cfg.pics, [["all", "All"], ["lab", "Lab photos"], ["3d", "3D models"], ["none", "No picture"]], "Which pictures")], ord ? null : ["Questions", bSeg(v => `data-spset="${v}"`, cfg.set, [["all", "Both sets"], ["app", "This app’s"], ["rd", "Rhodri’s"]], "Whose questions")], ord ? null : ["Name the structure", bSeg(v => `data-spnames="${v}"`, cfg.names, [["off", "Leave out"], ["on", "Include"], ["only", "Only these"]], "Questions that ask for the structure's name")], ["LOs from", bSeg(v => `data-spyr="${v}"`, cfg.yr, [["all", "Both years"], ["1", "Year 1"], ["2", "Year 2"]], "LOs from")], ["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-spstat="${id}"`)]].filter(Boolean), "spot")}
       </section>
       <div class="startbar"><button class="btn pri" id="sp-start"${n ? "" : " disabled"}>${n ? `Start ${plural(n, "station")}` : "Start"}</button><span class="count">${n ? (exam ? `About ${plural(Math.max(1, mins), "minute")}` : `From ${plural(pool.length, "question")}`) : "Nothing matches"}</span></div>
-      <p class="foot-note">The lab photos, and the ideas for most of the questions, come from <a href="https://rhodridavies7.github.io/swansea-gem-anatomy/library.html" target="_blank" rel="noopener">Rhodri Davies’s Swansea GEM anatomy app</a>. The questions are reworded here, and the pins are this app’s own. The 3D pictures show textbook bodies, so real specimens will vary. Their pale grey parts only show where you are in the body: they are always drawn behind the model, even when they would really be in front. Most 3D pictures were made for this app from the <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> models by Lluís Vinent and contributors, which are based on BodyParts3D, © The Database Center for Life Science, and are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The female pelvis and breast were made from the <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> models by Kristen Browne, Heidi Schlehlein and colleagues, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The lab photos aren’t under either licence.</p></div>`;
+      <p class="foot-note">The lab photos, and the ideas for most of the questions, come from <a href="https://rhodridavies7.github.io/swansea-gem-anatomy/library.html" target="_blank" rel="noopener">Rhodri Davies’s Swansea GEM anatomy app</a>. The questions are reworded here, and the pins are this app’s own. The 3D pictures show textbook bodies, so real specimens will vary. Their pale grey parts only show where you are in the body: they are always drawn behind the model, even when they would really be in front. Most 3D pictures were made for this app from the <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> models by Lluís Vinent and contributors, which are based on BodyParts3D, © The Database Center for Life Science, and are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The female pelvis and breast were made from the <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> models by Kristen Browne, Heidi Schlehlein and colleagues, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The male perineum, the arteries of the bladder, the gap under the inguinal ligament and psoas minor were made from the <a href="https://anatomytool.org/node/63844" target="_blank" rel="noopener">Pelvic Floor and Perineum</a> model by Marco DeRuiter, Eungyeol Lee, Daniël Jansma and colleagues at Leiden University Medical Center, which builds on Z-Anatomy and is shared under CC BY-SA too. The lab photos aren’t under any of these licences.</p></div>`;
   }
   function spClick(t) {
     const to = t.closest("[data-spto]"); if (to) { spTo(to.closest(".spfig").querySelector(".spbox"), to.dataset.spto); return true; }
     const z = t.closest("[data-spzoom]"); if (z) { spZoom(+z.dataset.spzoom, !!z.dataset.spshown); return true; }
     if (t.closest("#sp-start")) { startSpot(); return true; }
+    const md = t.closest("[data-spmdl]"); if (md) { startModel(md.dataset.spmdl); return true; }
     const set = (a, fn) => { const b = t.closest(`[data-${a}]`); if (!b) return false; fn(b.dataset[a]); store.set("spcfg", spcfg); saveCfg(); return true; };
-    return set("spreg", v => toggleIn(spcfg.regs, v)) || set("spn", v => { spcfg.n = v === "all" ? "all" : +v; }) || set("sphow", v => { spcfg.how = v; }) || set("spsecs", v => { spcfg.secs = +v; })
-      || set("spyr", v => { spcfg.yr = v; }) || set("sppics", v => { spcfg.pics = v; }) || set("spset", v => { spcfg.set = v; }) || set("spnames", v => { spcfg.names = v; }) || set("spask", v => { spcfg.ask = v; }) || set("spok", v => toggleIn(spcfg.oks, v)) || set("spstat", v => { spcfg.status = statusPick(spcfg).slice(); toggleIn(spcfg.status, v); });
+    return set("spmreg", v => { spcfg.mreg = v; }) || set("spmask", v => { spcfg.mask = v; }) || set("spreg", v => toggleIn(spcfg.regs, v)) || set("spn", v => { spcfg.n = v === "all" ? "all" : +v; }) || set("sphow", v => { spcfg.how = v; }) || set("spsecs", v => { spcfg.secs = +v; })
+      || set("spyr", v => { spcfg.yr = v; }) || set("sppics", v => { spcfg.pics = v; }) || set("spon", v => { spcfg.on = v; }) || set("spset", v => { spcfg.set = v; }) || set("spnames", v => { spcfg.names = v; }) || set("spask", v => { spcfg.ask = v; }) || set("spok", v => toggleIn(spcfg.oks, v)) || set("spstat", v => { spcfg.status = statusPick(spcfg).slice(); toggleIn(spcfg.status, v); });
   }
 
   /* ----- Nerve quick-fire: type the answer, press Enter, on to the next ----- */
@@ -2651,6 +2841,11 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const LEVEL_TIP = { 1: "Expected by the end of Year 1", 2: "Expected by the end of Year 2", 3: "Finals-level detail" };
   if (!Array.isArray(qcfg.levels) || !qcfg.levels.length) qcfg.levels = [1, 2, 3];
   const inLevel = it => qcfg.levels.includes(it.lvl) && !isSnoozed(it);  // snoozed questions are out everywhere
+  // Yield is for the quiz builders only, so it's part of a quiz's settings (cfg.yld); settings without it take every question.
+  if (!Array.isArray(qcfg.yld) || !qcfg.yld.some(v => YLD_ALL.includes(v))) qcfg.yld = YLD_ALL.slice();
+  const inYield = (cfg, it) => !cfg.yld || cfg.yld.includes(it.yld);
+  const yieldText = cfg => { const y = cfg.yld || YLD_ALL, on = YLD_ALL.filter(v => y.includes(v)); return on.length < 3 ? listAnd(on.map(v => YLD_NAME[v].toLowerCase())) + " yield" : ""; };
+  const yieldRow = () => bRow("Yield", bChips(v => `data-qyld="${v}"`, v => qcfg.yld.includes(v), YLD_ALL.map(v => [v, YLD_NAME[v]]), "Yield"));
   function levelPicker() {
     return `<div class="chips" role="group" aria-label="Level">${[1, 2, 3].map(l => `<button class="chip" data-qlevel="${l}" aria-pressed="${qcfg.levels.includes(l)}" title="${LEVEL_TIP[l]}">${LEVEL_LABEL[l]}</button>`).join("")}</div>`;
   }
@@ -2706,6 +2901,18 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return { hint: FIFTY, ...base, kind: "mcq", opts: opts.map(o => o.h), notes: opts.map(o => o.note), right: opts.findIndex(o => o.ok) };
   }
   const works = d => `${dname(d)} ${isPl(d) ? "work" : "works"}`;
+  // "Why is X avoided in asthma?", worded to suit cautions that aren't a condition ("With gentamicin", "Stopping abruptly").
+  function whyNot(d, ci) {
+    const c = esc(lc1(ci.c)).replace(/^Can(?=['’]t|&)/, "can"), x = `<b>${dname(d)}</b>`, be = isPl(d) ? "are" : "is";
+    if (/^(stopping|starting|smoking|abacavir|isoniazid|lamotrigine|levetiracetam|tenofovir|oestrogen alone|an undiluted)\b/.test(c)) return `${x.replace(/^<b>./, m => m.toUpperCase())}: why ${ci.cau ? "be careful with" : "avoid"} <b>${c}</b>?`;
+    if (/^give /.test(c)) return `Why do you give ${x} <b>${c.slice(5)}</b>?`;
+    if (/^only /.test(c)) return `Why ${be} ${x} used <b>${c}</b>?`;
+    const lead = [[/^with /, ""], [/^(driving|combined with)\b/, "when "], [/^(taking|not in|hla-b)\b/i, "in someone "], [/^can(['’]|&#?\w+;)t/, "in someone who "], [/^under \d+$/, "in people "], [/^under 3 weeks/, "in women "], [/^elderly/, "in the "],
+      [/^(major|planned)\b.*surgery/, "before "], [/^psa/i, "during "], [/^egfr/i, "at an "], [/^bp /i, "with a "],
+      [/^(an ace inhibitor|alcohol during|clarithromycin|warfarin|rifampicin|iodinated|live vaccines|other qt|drugs dependent|tyramine|combined pill|long-acting opioids)\b/i, "with "]].find(l => l[0].test(c));
+    const j = lead ? lead[1] : "in ";
+    return `Why ${be} ${x} ${ci.cau ? "used with caution" : "avoided"} ${j}<b>${c}</b>?`;
+  }
   function inst(it, S) {
     if (it.my) return myInst(it);
     if (it.ar) return arInst(it, S);
@@ -2768,7 +2975,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
           answerHTML: hit => `<div class="tbl kv ci"><table><tbody>${d.ci.map((x, i) => `<tr class="${i === hit ? "hit" : ""}"><th scope="row"><span class="pill ${x.cau ? "cau" : "no"}">${x.cau ? "Caution" : "Avoid"}</span>${loLink(x.c, x.k)}</th><td>${esc(x.why)}</td></tr>`).join("")}</tbody></table></div>${mineHTML(it.id)}` };
       case "dwhy": {
         const ci = pickFocused(d.ci.filter(x => x.why && x.x && x.x.length), S);
-        return mcq({ tag: ci.cau ? "Cautions" : "Contraindications", src, prompt: `Why ${isPl(d) ? "are" : "is"} <b>${dname(d)}</b> ${ci.cau ? "used with caution" : "avoided"} in <b>${esc(lc1(ci.c))}</b>?`, lo: ci.k, drug: d, answerText: ci.why,
+        return mcq({ tag: ci.cau ? "Cautions" : "Contraindications", src, prompt: whyNot(d, ci), lo: ci.k, drug: d, answerText: ci.why,
             why: d.how ? `How ${works(d)}: ${esc(d.how)}.` : "" },
           esc(ci.why), ci.x.map(x => esc(x[0])), xNotes(ci.x));
       }
@@ -3134,7 +3341,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   function pickKey(it, ans) {  // which accepted answer a right answer used
     if (it.sg) { const i = sgHit(it.sg, ans); return i < 0 ? null : "#" + i; }
-    if (it.t === "sa") { let best = null, len = 0; for (const alt of it.acc.split(" / ")) { const n = norm(alt); if (n.length > len && gradeSA(ans, alt)) { best = alt; len = n.length; } } return best; }
+    if (it.t === "sa") { if (/^\d of: /.test(it.acc)) return null; let best = null, len = 0; for (const alt of it.acc.split(" / ")) { const n = norm(alt); if (n.length > len && gradeSA(ans, alt)) { best = alt; len = n.length; } } return best; }
     if (it.t === "dse" || it.t === "dci") { const r = gradeList(ans, multiAlts(it) || []); return r.ok ? "#" + r.hit : null; }
     return null;
   }
@@ -3186,7 +3393,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return KA.length > 0 && KB.length > 0 && KA.every(t => KB.some(u => looseNear(t, u))) && KB.every(u => KA.some(t => looseNear(t, u)));
   }
   function isVariant(it, a) {
-    const alts = it.t === "sa" ? [it.model, ...it.acc.split(" + ").flatMap(g => g.split(" / "))] : it.t === "dse" ? it.drug.se : it.drug.ci.map(x => x.c);
+    const alts = it.t === "sa" ? [it.model, ...it.acc.replace(/^\d of: /, "").split(" + ").flatMap(g => g.split(" / "))] : it.t === "dse" ? it.drug.se : it.drug.ci.map(x => x.c);
     return alts.concat(mine(it.id).map(x => x[0])).some(alt => sameIdea(a, alt));
   }
   function coveredBy(a, text) { const K = keyToks(a), T = keyToks(text || ""); return K.length > 0 && K.every(k => T.some(t => looseNear(k, t))); }
@@ -3324,6 +3531,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function filterText(cfg, levels, fams) {
     const st = statusPick(cfg), on = fams.filter(f => cfg.fams.includes(f)), bits = [];
     if (levels.length < 3) bits.push(listAnd(levels.map(l => LEVEL_LABEL[l])));
+    if (yieldText(cfg)) bits.push(yieldText(cfg));
     if (on.length < fams.length) bits.push(listAnd(on.map(f => FAM_LABEL[f].toLowerCase())));
     if (st.length) bits.push(st.length === 3 ? "not mastered yet" : listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())));
     const s = bits.join(", "); return s ? s[0].toUpperCase() + s.slice(1) : "";
@@ -3337,9 +3545,9 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const bStart = (attrs, n, text) => `<button class="btn pri" ${attrs}${n ? "" : " disabled"}>${n ? `Start ${plural(n, "question")}` : "Start"}</button><span class="count">${text}</span>`;
   function resetFilters(what) {
     if (what === "quick") { qkcfg.status = []; store.set("qkcfg", qkcfg); return; }
-    if (what === "spot") { spcfg.status = []; spcfg.yr = spcfg.set = "all"; spcfg.names = "off"; spcfg.oks = []; store.set("spcfg", spcfg); return; }
-    const c = { custom: qcfg, anat: acfg, icm: icfg, exam: xcfg }[what]; if (!c) return;
-    c.status = []; delete c.learning; c.fams = what === "custom" ? ["sa", "num", "list", "lad", "drug"] : ["sa", "num", "list", "lad"]; qcfg.levels = [1, 2, 3];
+    if (what === "spot") { spcfg.status = []; spcfg.yr = spcfg.set = spcfg.pics = "all"; spcfg.names = "off"; spcfg.oks = []; qcfg.yld = YLD_ALL.slice(); store.set("spcfg", spcfg); return; }
+    const c = { custom: qcfg, exam: xcfg, ...GCFG }[what]; if (!c) return;
+    c.status = []; delete c.learning; c.fams = what === "drugs" ? ["drug"] : what === "custom" ? ["sa", "num", "list", "lad", "drug"] : ["sa", "num", "list", "lad"]; qcfg.levels = [1, 2, 3]; qcfg.yld = YLD_ALL.slice();
   }
   function choose(items, n, perGroup = 1) {
     const T = dayNum(), due = [], fresh = [], rest = [];
@@ -3541,7 +3749,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const left = !QS.timed && (QS.queue.length || (QS.cur && !QS.cur.answered)) ? snapSession(QS) : null;
     if (QS.cur && QS.cur.answered) QS.past.push(QS.cur);
     QS.done = true; QS.cur = null; QS.view = null; QS.early = !!early;
-    if ((QS.mode === "daily" || QS.mode === "adaily" || QS.mode === "idaily") && !early) {
+    if (/^[aimd]?daily$/.test(QS.mode) && !early) {
       const T = dayNum(), d = meta[QS.mode];
       if (d.last !== T) { d.streak = d.last === T - 1 ? d.streak + 1 : 1; d.last = T; d.best = Math.max(d.best || 0, d.streak); saveMeta(); }
     }
@@ -3573,6 +3781,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       case "myq": return { more: () => startMyqQuiz(sp.id) };
       case "aref": return { more: () => startArQuiz(sp.cfg || { k: "m", secs: [], qs: [], order: "mix", n: 20 }) };
       case "spot": { const c = Object.assign({ regs: [], yr: "all", n: 20, how: "practice", secs: 60, status: [] }, sp.cfg); return { more: () => startSpot(c) }; }
+      case "model": return { more: () => startModel(sp.id, sp.ask) };
       case "quick": { const c = Object.assign({ tops: [], yr: "all", n: 20, how: "fire", status: [] }, sp.cfg); return { fast: true, more: () => startQuick(c) }; }
       case "signs": { const c = Object.assign({ secs: [], ask: "all", yr: "all", n: 20, status: [] }, sp.cfg); return { more: () => startSigns(c) }; }
       case "sprint": return { more: startSprint };
@@ -3829,12 +4038,15 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   /* ----- Section quizzes (Anatomy, ICM): own Daily 10 with its own streak, review, drills, custom quiz, quiz a week ----- */
   // Mode names use the section's letter (adaily, aextra, adue, ashaky, acustom; idaily, …) so saved streaks and history match.
   const GRP = {
+    med: { p: "m", name: "Medicine", low: "medicine", src: "Year 1 and 2 LOs", catLabel: "Systems", catHint: "weeks or systems", unit: "week", unitLabel: "Weeks" },
+    drugs: { p: "d", name: "Drugs", low: "drug", src: "drug cards", catLabel: "Drug groups", catHint: "drug groups", unit: "drug group", unitLabel: "" },
     anat: { p: "a", name: "Anatomy", low: "anatomy", src: "Human Structure LOs", catLabel: "Body regions", catHint: "anatomy weeks or body regions", unit: "week", unitLabel: "Weeks" },
     icm: { p: "i", name: "ICM", low: "ICM", src: "ICM LOs", catLabel: "Skill types", catHint: "ICM systems or skill types", unit: "system", unitLabel: "Systems" }
   };
   const GMODE = {}; for (const g in GRP) for (const m of ["daily", "extra", "due", "shaky", "custom"]) GMODE[GRP[g].p + m] = [g, m];
   GMODE.iexam = ["icm", "exam"];  // ICM quiz > Examinations
   const inG = (it, g) => it.gw[g].length > 0;
+  const gWeeks = g => g === "med" ? [...DATA.y1, ...DATA.y2] : DATA[g] || [], gYr = (g, w) => g === "med" ? (w.year === "y2" ? 2 : 1) : yrOf(w);
   function gStats(g) {
     const T = dayNum(); let due = 0, mastered = 0, seen = 0, n = 0;
     for (const it of POOL) { if (!inG(it, g)) continue; n++; const e = srs[it.id]; if (!e) continue; seen++; if (e[1] <= T && inLevel(it)) due++; if (e[0] >= 4) mastered++; }
@@ -3849,7 +4061,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     let items = extra ? [] : choose(pool.filter(it => srs[it.id] && srs[it.id][1] <= T), 6);
     const fill = list => { if (items.length < 10) { const have = new Set(items); items = items.concat(choose(list.filter(it => !have.has(it)), 10 - items.length)); } };
     fill(pool.filter(it => !srs[it.id])); fill(pool);
-    startSession({ mode, title: extra ? `10 more ${G.low}` : `${G.name} Daily 10`, items: shuffle(items), spec: { k: G.p + "daily" }, more: () => startGDaily(g, true), back: g, empty: `No ${G.low} questions at this level.` });
+    startSession({ mode, title: extra ? `10 more ${G.low} questions` : `${G.name} Daily 10`, items: shuffle(items), spec: { k: G.p + "daily" }, more: () => startGDaily(g, true), back: g, empty: `No ${G.low} questions at this level.` });
   }
   function startGDue(g, n = qcfg.dueN) {
     const G = GRP[g];
@@ -3912,6 +4124,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   ].map(([id, title, group, keys]) => ({ id, title, group, keys: new Set(keys.split(" ")) }));
   const CATS = {
     anat: ANAT_REGIONS.map(r => ({ id: r.id, title: r.title, test: it => it.gw.anat.some(w => r.weeks.has(w)), focus: k => r.weeks.has(gweekOf("anat", k)) })),
+    med: SYSTEMS.map(s => ({ id: s.id, title: s.title, test: it => inSystem(it, s), focus: k => s.weeks.has(weekOf(k)) })),
+    drugs: DRUGS.map(c => ({ id: c.id, title: c.title, test: it => it.cat === c.id, focus: () => false })),
     icm: (() => {
       const sets = Object.fromEntries(ICM_SKILLS.map(([id]) => [id, new Set()])), other = new Set();
       for (const w of DATA.icm || []) for (const lo of w.los) { const s = lo.text + " " + lo.sessions.join(" "); let hit = false; for (const [id, , re] of ICM_SKILLS) if (re.test(s)) { sets[id].add(lo.key); hit = true; } if (!hit) other.add(lo.key); }
@@ -3921,7 +4135,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   };
   function poolForG(g, cfg) {
     const fams = new Set(cfg.fams), cats = cfg.cats || cfg.regions || [];
-    let items = POOL.filter(it => inG(it, g) && fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && !isSnoozed(it));
+    let items = POOL.filter(it => inG(it, g) && fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && inYield(cfg, it) && !isSnoozed(it));
     if (cfg.scope === "weeks") { const ws = new Set(cfg.weeks); items = items.filter(it => it.gw[g].some(w => ws.has(w))); }
     else if (cfg.scope === "cats" || cfg.scope === "regions") { const cs = CATS[g].filter(c => cats.includes(c.id)); items = items.filter(it => cs.some(c => c.test(it))); }
     return byStatus(items, cfg);
@@ -3933,32 +4147,33 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (cfg.scope === "cats" || cfg.scope === "regions") { const cats = cfg.cats || cfg.regions || [], cs = CATS[g].filter(c => cats.includes(c.id)); return k => cs.some(c => c.focus(k)); }
     return null;
   }
-  function startGCustom(g, cfg = { ...JSON.parse(JSON.stringify(GCFG[g])), levels: qcfg.levels.slice() }) {
+  function startGCustom(g, cfg = { ...JSON.parse(JSON.stringify(GCFG[g])), levels: qcfg.levels.slice(), yld: qcfg.yld.slice() }) {
     const G = GRP[g], n = cfg.n === "all" ? Infinity : cfg.n, spec = { k: G.p + "custom", cfg };
-    startSession({ mode: G.p + "custom", title: `Custom ${G.low} quiz${statusTitle(cfg)}`, items: choose(poolForG(g, cfg), n), spec, ...sessionHooks(spec), back: G.p + "custom", empty: `No ${G.low} questions match. Pick at least one ${G.unit} or ${G.catLabel.toLowerCase().replace(/s$/, "")}.` });
+    startSession({ mode: G.p + "custom", title: `Custom ${G.low} quiz${statusTitle(cfg)}`, items: choose(poolForG(g, cfg), n), spec, ...sessionHooks(spec), back: G.p + "custom", empty: `No ${G.low} questions match. Pick at least one ${[...new Set([G.unit, G.catLabel.toLowerCase().replace(/s$/, "")])].join(" or ")}.` });
   }
   function gCustomHTML(g) {
-    const G = GRP[g], cfg = { ...GCFG[g], levels: qcfg.levels }, fams = new Set(cfg.fams), match = poolForG(g, cfg).length;
+    const G = GRP[g], cfg = { ...GCFG[g], levels: qcfg.levels, yld: qcfg.yld }, fams = new Set(cfg.fams), match = poolForG(g, cfg).length;
     const n = cfg.n === "all" ? match : Math.min(cfg.n, match), note = state.qnote; state.qnote = "";
     const has = pred => POOL.some(it => inG(it, g) && fams.has(it.fam) && !isSnoozed(it) && pred(it));
     const at = k => v => `data-g="${g}" data-gk="${k}" data-gv="${v}"`;
     let pick = "";
     const any = cfg.weeks.some(id => weeksById[id]);
     if (cfg.scope === "weeks") pick = [1, 2].map(yr => {
-      const ws = DATA[g].filter(w => yrOf(w) === yr && has(it => it.gw[g].includes(w.id))), p = ws.filter(w => cfg.weeks.includes(w.id)).length;
+      const ws = gWeeks(g).filter(w => gYr(g, w) === yr && has(it => it.gw[g].includes(w.id))), p = ws.filter(w => cfg.weeks.includes(w.id)).length;
       return ws.length ? bGroup({ key: `${g}-${yr}`, title: `Year ${yr}`, n: ws.length, picked: p, open: any ? p > 0 && p < ws.length : yr === 2, all: at("all")(yr), none: at("none")(yr), items: ws.map(w => bPick(at("week")(w.id), cfg.weeks.includes(w.id), w.title, w.yr ? "" : w.num)).join("") }) : "";
     }).join("");
     if (cfg.scope === "cats") pick = bPicks(CATS[g].map(c => bPick(at("cat")(c.id), cfg.cats.includes(c.id), c.title)).join(""));
     const picked = cfg.scope === "weeks" ? cfg.weeks.filter(id => weeksById[id]).length : cfg.cats.length, unit = cfg.scope === "weeks" ? G.unit : G.catLabel.toLowerCase().replace(/s$/, "");
-    const ft = filterText(cfg, cfg.levels, FAMS_G);
+    const kinds = g === "drugs" ? [] : FAMS_G, ft = filterText(cfg, cfg.levels, kinds);
     const text = match ? `From ${plural(match, "question")}${cfg.scope === "all" ? "" : ` in ${plural(picked, unit)}`}` : cfg.scope !== "all" && !picked ? `Pick at least one ${unit}` : "Nothing matches your filters";
-    return `<div class="qz"><header class="week-head"><h2>Custom ${G.low} quiz</h2></header>
+    return `<div class="qz"><header class="week-head"><h2>Build ${/^[AI]/i.test(G.low) ? "an" : "a"} ${G.low} quiz</h2></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
       <section class="bld" aria-label="Quiz settings">
-        ${bRow("Cover", bSeg(at("scope"), cfg.scope, [["all", "Everything"], ["weeks", G.unitLabel], ["cats", G.catLabel]], "Cover"))}
+        ${bRow("Cover", bSeg(at("scope"), cfg.scope, [["all", "Everything"], ...(G.unitLabel ? [["weeks", G.unitLabel]] : []), ["cats", G.catLabel]], "Cover"))}
         ${pick ? `<div class="bpick">${pick}</div>` : ""}
+        ${yieldRow()}
         ${bRow("Questions", bSeg(at("n"), cfg.n, N_OPTS, "How many questions"))}
-        ${bFilters(ft, [["Level", levelPicker()], ["Types", bChips(at("fam"), f => fams.has(f), FAMS_G.map(f => [f, FAM_LABEL[f]]), "Question types")], ["Progress", statusHTML(cfg, id => poolForG(g, { ...cfg, status: [id] }).length, at("stat"))]], g)}
+        ${bFilters(ft, [["Level", levelPicker()], ...(kinds.length ? [["Types", bChips(at("fam"), f => fams.has(f), kinds.map(f => [f, FAM_LABEL[f]]), "Question types")]] : []), ["Progress", statusHTML(cfg, id => poolForG(g, { ...cfg, status: [id] }).length, at("stat"))]], g)}
       </section>
       <div class="startbar">${bStart(`id="g-start" data-g="${g}"`, n, text)}</div>
     </div>`;
@@ -3967,19 +4182,19 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function examKeys(cfg) { return new Set(EXAMS.filter(e => cfg.exams.includes(e.id)).flatMap(e => [...e.keys])); }
   function examPool(cfg) {
     const fams = new Set(cfg.fams), keys = examKeys(cfg), lv = cfg.levels || [1, 2, 3];
-    return byStatus(POOL.filter(it => fams.has(it.fam) && lv.includes(it.lvl) && !isSnoozed(it) && it.los.some(k => keys.has(k))), cfg);
+    return byStatus(POOL.filter(it => fams.has(it.fam) && lv.includes(it.lvl) && inYield(cfg, it) && !isSnoozed(it) && it.los.some(k => keys.has(k))), cfg);
   }
   function examTitle(cfg) {
     const names = EXAMS.filter(e => cfg.exams.includes(e.id)).map(e => e.title.replace(/ \(.*\)$/, ""));
     return "ICM exams: " + (names.length > 3 ? names.slice(0, 3).join(", ") + ` and ${names.length - 3} more` : names.join(", ").replace(/, ([^,]*)$/, " and $1"));
   }
-  function startExamQuiz(cfg = { ...JSON.parse(JSON.stringify(xcfg)), levels: qcfg.levels.slice() }) {
+  function startExamQuiz(cfg = { ...JSON.parse(JSON.stringify(xcfg)), levels: qcfg.levels.slice(), yld: qcfg.yld.slice() }) {
     const n = cfg.n === "all" ? Infinity : cfg.n, keys = examKeys(cfg), spec = { k: "iexam", cfg };
     startSession({ mode: "iexam", title: examTitle(cfg) + statusTitle(cfg), items: choose(examPool(cfg), n), spec, focus: k => keys.has(k), more: () => startExamQuiz(cfg), back: "iexam", empty: "No questions match. Pick at least one examination." });
   }
   const ALL_EXAM_KEYS = new Set(EXAMS.flatMap(e => [...e.keys]));
   function examHTML() {
-    const cfg = { ...xcfg, levels: qcfg.levels }, fams = new Set(cfg.fams), match = examPool(cfg).length, n = cfg.n === "all" ? match : Math.min(cfg.n, match), note = state.qnote; state.qnote = "";
+    const cfg = { ...xcfg, levels: qcfg.levels, yld: qcfg.yld }, fams = new Set(cfg.fams), match = examPool(cfg).length, n = cfg.n === "all" ? match : Math.min(cfg.n, match), note = state.qnote; state.qnote = "";
     const at = k => v => `data-xk="${k}" data-xv="${v}"`;
     const groups = EXAM_GROUPS.map(([gid, title]) => { const es = EXAMS.filter(e => e.group === gid), p = es.filter(e => cfg.exams.includes(e.id)).length; return bGroup({ key: "x-" + gid, title, n: es.length, picked: p, open: true, all: at("all")(gid), none: at("none")(gid), items: es.map(e => bPick(at("exam")(e.id), cfg.exams.includes(e.id), e.title)).join("") }); }).join("");
     const text = match ? `From ${plural(match, "question")} on ${plural(cfg.exams.length, "examination")}` : !cfg.exams.length ? "Pick at least one examination" : "Nothing matches your filters";
@@ -3987,6 +4202,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
       <section class="bld" aria-label="Quiz settings">
         <div class="bpick">${groups}</div>
+        ${yieldRow()}
         ${bRow("Questions", bSeg(at("n"), cfg.n, N_OPTS, "How many questions"))}
         ${bFilters(filterText(cfg, cfg.levels, FAMS_G), [["Level", levelPicker()], ["Types", bChips(at("fam"), f => fams.has(f), FAMS_G.map(f => [f, FAM_LABEL[f]]), "Question types")], ["Progress", statusHTML(cfg, id => examPool({ ...cfg, status: [id] }).length, at("stat"))]], "exam")}
       </section>
@@ -4007,8 +4223,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const cfg = GCFG[g];
     if (k === "scope") cfg.scope = v;
     else if (k === "week") toggleIn(cfg.weeks, v);
-    else if (k === "all") { const y2 = v === "2"; cfg.weeks = [...new Set([...cfg.weeks, ...DATA[g].filter(w => WEEK_N[w.id] && yrOf(w) === (y2 ? 2 : 1)).map(w => w.id)])]; }
-    else if (k === "none") { const y2 = v === "2"; cfg.weeks = cfg.weeks.filter(id => weeksById[id] && yrOf(weeksById[id]) !== (y2 ? 2 : 1)); }
+    else if (k === "all") { const y2 = v === "2"; cfg.weeks = [...new Set([...cfg.weeks, ...gWeeks(g).filter(w => WEEK_N[w.id] && gYr(g, w) === (y2 ? 2 : 1)).map(w => w.id)])]; }
+    else if (k === "none") { const y2 = v === "2"; cfg.weeks = cfg.weeks.filter(id => weeksById[id] && gYr(g, weeksById[id]) !== (y2 ? 2 : 1)); }
     else if (k === "cat") toggleIn(cfg.cats, v);
     else if (k === "stat") { cfg.status = statusPick(cfg).slice(); toggleIn(cfg.status, v); delete cfg.learning; }
     else if (k === "fam") { if (!(cfg.fams.length === 1 && cfg.fams[0] === v)) toggleIn(cfg.fams, v); }
@@ -4018,24 +4234,22 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function gHTML(g) {
     const G = GRP[g], a = gStats(g), note = state.qnote; state.qnote = "";
     const line = w => `<button class="pline" data-quizweek="${w.id}"><span class="nm">${w.yr ? "" : `<span class="num">${w.num}</span>`}${esc(w.title)}</span><span class="pnum">${plural(WEEK_N[w.id] || 0, "question")}</span>${prog("mini", "qweek:" + w.id)}</button>`;
+    const one = g === "drugs" ? `<div class="plist">${DRUGS.map(c => `<button class="pline" data-quizcat="${c.id}"><span class="nm">${esc(c.title)}</span><span class="pnum">${plural(POOL.filter(it => it.cat === c.id && it.drug).length, "question")}</span></button>`).join("")}</div>`
+      : [2, 1].map(yr => { const ws = gWeeks(g).filter(w => WEEK_N[w.id] && gYr(g, w) === yr); return ws.length ? `<section class="psec"><h3>Year ${yr}</h3><div class="plist">${ws.map(line).join("")}</div></section>` : ""; }).join("");
+    const own = g === "anat" ? [SP.qs.length && modeRow("spot", "Spotter", "", ""), QF.qs.length && modeRow("quick", "Nerve quick-fire", "", "")] : g === "icm" ? [modeRow("iexam", "Examinations", "", ""), SG.items.length && modeRow("signs", "Clinical signs", "", "")] : [];
     return `<div class="qz">
       <header class="week-head"><h2>${G.name} quiz</h2>
         <div class="meta">${a.streak ? `<span><b>${a.streak}</b>-day streak</span>` : ""}<span><b>${a.n.toLocaleString("en-GB")}</b> questions</span>${a.mastered ? `<span><b>${a.mastered.toLocaleString("en-GB")}</b> mastered</span>` : ""}</div></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
+      ${QS && !QS.done && quizAt(QS)[0] === g ? resumeRow() : ""}
       ${heroMode(G.p + "daily", a.doneToday ? "Done today" : "About 3 minutes", `${G.name} Daily 10`, `Due ${G.low} reviews first, then new ones`, a.doneToday)}
       <div class="menu two">
-        ${modeRow(G.p + "custom", `Custom ${G.low} quiz`, "", "")}
-        ${modeRow(G.p + "due", "Review due", a.due ? a.due.toLocaleString("en-GB") : "None", "", { disabled: !a.due })}
-        ${g === "icm" ? modeRow("iexam", "Examinations", "", "") : ""}
-        ${modeRow(G.p + "shaky", `Drill shaky ${G.low}`, "", "")}
-        ${g === "anat" && SP.qs.length ? modeRow("spot", "Anatomy spotter", "", "") : ""}
-        ${g === "anat" && (SP.ord || []).length ? modeRow("spotorder", "Put in order: vessels, nerves and lymph", "", "") : ""}
-        ${g === "anat" && QF.qs.length ? modeRow("quick", "Nerve quick-fire", "", "") : ""}
-        ${g === "icm" && SG.items.length ? modeRow("signs", "Clinical signs: pictures", "", "") : ""}
-        ${g === "anat" && AR.secs.length ? `<button class="mode" data-arsec=""><span class="mt">Muscles, nerves and arteries</span>${CHEV}</button>` : ""}
+        ${modeRow(G.p + "custom", "Build a quiz", "", "")}
+        ${modeRow(G.p + "due", "Review", a.due ? a.due.toLocaleString("en-GB") + " due" : "", "")}
+        ${own.filter(Boolean).join("")}
       </div>
-      ${[2, 1].map(yr => { const ws = DATA[g].filter(w => WEEK_N[w.id] && yrOf(w) === yr); return ws.length ? `<section class="psec"><h3>Year ${yr}</h3><div class="plist">${ws.map(line).join("")}</div></section>` : ""; }).join("")}
-      ${foldBox(`${G.name} progress`, "qyear:" + g, `<div class="prows">${prog("row", "qyear:" + g, `${G.name} questions`)}${prog("row", g, `${G.name} LO ratings`)}</div>`)}
+      <div class="folds"><details class="fold"><summary>Quiz one ${G.unit}</summary><div class="foldlist">${one}</div></details>
+      ${foldBox(`${G.name} progress`, "qyear:" + g, `<div class="prows">${prog("row", "qyear:" + g, `${G.name} questions`)}${g === "med" ? prog("row", "y1", "Year 1 LO ratings") + prog("row", "y2", "Year 2 LO ratings") : prog("row", g, g === "drugs" ? "Drug ratings" : `${G.name} LO ratings`)}</div>`)}</div>
     </div>`;
   }
   function startSprint() { startSession({ mode: "sprint", title: "60-second sprint", items: choose(POOL.filter(it => !it.sep && MCQ.has(it.t) && inLevel(it) && covered(it)), 150), mcq: true, timed: 60, spec: { k: "sprint" }, more: startSprint }); }
@@ -4059,14 +4273,17 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function startDue(n = qcfg.dueN) {
     startSession({ mode: "due", title: "Review due", items: choose(dueItems(false), n === "all" ? Infinity : n, 3), spec: { k: "due", n }, more: () => startDue(n), back: "due", empty: "Nothing is due right now. Try a Daily 10." });
   }
+  // How many shaky LOs have questions (in one section, or anywhere).
+  function shakyIn(g) { const set = shakyLos(); return g ? new Set(POOL.filter(it => inG(it, g)).flatMap(it => it.los).filter(k => set.has(k))).size : set.size; }
   function dueHTML(g) {
     const G = g && GRP[g], items = dueItems(g), due = items.length, cur = qcfg.dueN, n = dueCount(g, due), note = state.qnote; state.qnote = "";
-    return `<div class="qz"><header class="week-head"><h2>${G ? G.name + " review due" : "Review due"}</h2>
+    return `<div class="qz"><header class="week-head"><h2>${G ? G.name + " review" : "Review"}</h2>
       <div class="meta"><span>${due ? `<b>${due}</b> due${G ? "" : `: ${dueSplit(items)}`}` : "Nothing due right now"}</span></div></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
       <section class="bld" aria-label="Quiz settings">${bRow("Questions", `<div class="duepick">${bSeg(v => `data-duen="${v}"`, cur, DUE_OPTS.map(v => [v, v === "all" ? "All" : v]), "How many questions")}
         <label class="duecustom">or <input id="due-custom" type="number" inputmode="numeric" min="1" max="999" value="${DUE_OPTS.includes(cur) ? "" : cur}" placeholder="15" aria-label="Another number of questions"></label></div>`)}</section>
       <div class="startbar"><button class="btn pri" id="q-due-go" data-g="${g || ""}"${n ? "" : " disabled"}>${dueLabel(n)}</button><span class="count">${n ? "Most overdue and weakest first" : `Try ${G ? `the ${G.name}` : "a"} Daily 10`}</span></div>
+      ${g === "drugs" ? "" : (k => `<div class="menu">${modeRow((G ? G.p : "") + "shaky", "Drill shaky LOs", k ? plural(k, "LO") : "None yet", k ? "LOs you or the quiz marked Shaky or Not yet" : "Mark an LO Shaky or Not yet and it shows up here", { disabled: !k })}</div>`)(shakyIn(g))}
     </div>`;
   }
   // Typing a number updates the button straight away (no re-render, so the box keeps focus); it's saved as you type.
@@ -4103,7 +4320,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     ["y2", "Year 2 medicine", DATA.y2], ["anat2", "Year 2 anatomy", DATA.anat.filter(w => yrOf(w) === 2)], ["icm", "ICM", DATA.icm || []]];
   function poolFor(cfg) {
     const fams = new Set(cfg.scope === "drugs" ? ["drug"] : cfg.fams);
-    let items = POOL.filter(it => fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && !isSnoozed(it) && (cfg.scope === "weeks" || cfg.scope === "search" || !it.sep));
+    let items = POOL.filter(it => fams.has(it.fam) && (cfg.levels || [1, 2, 3]).includes(it.lvl) && inYield(cfg, it) && !isSnoozed(it) && (cfg.scope === "weeks" || cfg.scope === "search" || !it.sep));
     if (cfg.scope === "search") { const t = termTest(cfg.term); items = t ? items.filter(t) : []; }
     else if (cfg.scope === "weeks") { const ws = new Set(cfg.weeks); items = items.filter(it => inWeeks(it, ws)); }
     else if (cfg.scope === "systems") { const ss = SYSTEMS.filter(s => cfg.systems.includes(s.id)); items = items.filter(it => ss.some(s => inSystem(it, s))); }
@@ -4131,14 +4348,16 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     }
     if (m === "shaky") return startShaky();
     if (m === "signs") return openSigns("");
-    if (m === "spotorder") { spcfg.ask = "order"; spcfg.oks = []; store.set("spcfg", spcfg); m = "spot"; }
+    if (m === "spotmix") { spcfg.view = "mix"; if (spcfg.ask === "order") spcfg.ask = "all"; store.set("spcfg", spcfg); m = "spot"; }
+    if (m === "spotone") { spcfg.view = "one"; store.set("spcfg", spcfg); m = "spot"; }
+    if (m === "spotorder") { spcfg.ask = "order"; spcfg.oks = []; spcfg.view = "mix"; store.set("spcfg", spcfg); m = "spot"; }
     if (m === "due" || m === "adue") { if (QS && !QS.done && QS.mode === m) { state.qscreen = "session"; return showQuiz(true); } state.qscreen = m; return showQuiz(true); }
     if (m === "week") { const w = quizWeek(); return w && startWeekQuiz(w.id); }
     if (m === "search") { qcfg.scope = "search"; store.set("qcfg", qcfg); state.qscreen = "custom"; showQuiz(true); const el = $("#q-term"); if (el) el.focus(); return; }
     state.qscreen = m; showQuiz(true);
   }
   function showQuiz(top) {
-    state.year = "quiz"; state.query = ""; $("#q").value = "";
+    state.year = "quiz"; state.query = ""; state.lvopen = false; $("#q").value = "";
     if (location.hash !== "#quiz") history.replaceState(null, "", "#quiz");
     renderNav(); renderQuiz(top);
   }
@@ -4151,32 +4370,25 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const modeGroup = (label, rows) => `<section class="mgrp"><h3 class="glabel">${label}</h3><div class="menu">${rows.filter(Boolean).join("")}</div></section>`;
   const heroMode = (mode, kicker, title, text, done) => `<button class="hero${done ? " done" : ""}" data-qmode="${mode}"><span class="hero-txt"><span class="hero-k">${kicker}</span><b>${title}</b><span class="hero-d">${text}</span></span><span class="btn${done ? "" : " pri"}">${done ? "10 more" : "Start"}</span></button>`;
   const foldBox = (title, scope, inner) => `<details class="fold"><summary>${title}${prog("pct", scope)}</summary>${inner}</details>`;
+  const resumeRow = () => QS && !QS.done ? liveRow() || `<div class="resume"><span><b>${esc(QS.title)}</b> ${QS.n} answered</span><button class="btn pri" id="q-resume">Resume</button></div>` : (r => r ? `<div class="resume"><span><b>${esc(r.title)}</b> ${r.n} answered, ${r.left} left</span><button class="btn pri" data-carry="${r.uid}">Carry on</button></div>` : "")(resumable());
   function homeHTML() {
-    const s = stats(), wk = quizWeek(), shaky = shakyLos().size, note = state.qnote; state.qnote = "";
-    const ad = gStats("anat").doneToday, id = gStats("icm").doneToday;
+    const s = stats(), wk = quizWeek(), note = state.qnote, lv = qcfg.levels; state.qnote = "";
     return `<div class="qz">
       <header class="week-head"><h2>Quiz</h2>
         <div class="meta">${s.streak ? `<span><b>${s.streak}</b>-day streak</span>` : ""}${s.seen ? `<span><b>${Math.round(s.right / s.seen * 100)}%</b> right from ${plural(s.seen, "answer")}</span>` : `<span><b>${POOL.length.toLocaleString("en-GB")}</b> questions</span>`}${s.mastered ? `<span><b>${s.mastered.toLocaleString("en-GB")}</b> mastered</span>` : ""}</div></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
-      ${QS && !QS.done ? liveRow() || `<div class="resume"><span><b>${esc(QS.title)}</b> ${QS.n} answered</span><button class="btn pri" id="q-resume">Resume</button></div>` : (r => r ? `<div class="resume"><span><b>${esc(r.title)}</b> ${r.n} answered, ${r.left} left</span><button class="btn pri" data-carry="${r.uid}">Carry on</button></div>` : "")(resumable())}
+      ${resumeRow()}
       <div class="heroes">${heroMode("daily", s.doneToday ? "Done today" : "About 3 minutes", "Daily 10", "Due reviews first, then your recent weeks", s.doneToday)}
         ${(cp => `<button class="hero alt" data-qmode="cont"${cp.items.length ? "" : " disabled"}><span class="hero-txt"><span class="hero-k">${cp.close ? `${cp.close.toLocaleString("en-GB")} new questions` : "New questions"}</span><b>Continue learning</b><span class="hero-d">${esc(contText(cp))}</span></span><span class="btn">Continue</span></button>`)(contPlan())}</div>
       <div class="menu two">
-        ${modeRow("custom", "Custom quiz", "", "")}
-        ${modeRow("due", "Review due", s.due ? s.due.toLocaleString("en-GB") : "None", "", { disabled: !s.due })}
-        ${modeRow("search", "Search quiz", "", "")}
-        ${modeRow("shaky", "Drill shaky LOs", shaky || "None", "", { disabled: !shaky })}
-        ${modeRow("anat", "Anatomy quiz", ad ? "Daily done" : "", "")}
-        ${SP.qs.length ? modeRow("spot", "Anatomy spotter", "", "") : ""}
-        ${QF.qs.length ? modeRow("quick", "Nerve quick-fire", "", "") : ""}
-        ${SG.items.length ? modeRow("signs", "Clinical signs", "", "") : ""}
-        ${wk ? modeRow("week", `Week ${wk.num}: ${esc(wk.title)}`, WEEK_N[wk.id] || "", "") : ""}
-        ${modeRow("icm", "ICM quiz", id ? "Daily done" : "", "")}
-        ${modeRow("sprint", "60-second sprint", meta.sprintBest ? `Best ${meta.sprintBest}` : "", "")}
+        ${modeRow("custom", "Build a quiz", "", "Pick weeks, systems, drugs or a search")}
+        ${modeRow("due", "Review", s.due ? s.due.toLocaleString("en-GB") + " due" : "", "What you got wrong or rated shaky")}
       </div>
-      <div class="lvbar"><span class="lbl">Level for every quiz</span>${levelPicker()}</div>
-      <div class="folds">${foldBox("Progress by question type", "quiz", `<div class="prows">${prog("row", "quiz", "All questions")}${["sa", "num", "list", "lad", "drug"].map(f => prog("row", "qfam:" + f, FAM_LABEL[f])).join("")}${AR.secs.length ? prog("row", "qar:all", "Anatomy drills (muscles, nerves and arteries)") : ""}${SP.qs.length ? prog("row", "qspot:all", "Anatomy spotter") : ""}${QF.qs.length ? prog("row", "qqf:all", "Nerve quick-fire") : ""}${SG.items.length ? prog("row", "qsg:all", "Clinical signs") : ""}</div>`)}
-      <details class="fold"><summary>How marking and reviews work</summary><div class="foldtext"><p>Typed answers are marked on key words and forgive small spelling slips. If one is marked wrong unfairly, tap “I was right”.</p><p>A right answer comes back after 1, 3, 7, 16, then 35 days. A miss comes back later in the round and stays in Review due until you get it.</p><p>${reachedNote()}</p></div></details></div>
+      <section class="mgrp"><h3 class="glabel">One subject</h3><div class="menu two">${["med", "icm", "anat", "drugs"].map(g => { const a = gStats(g); return modeRow(g, GRP[g].name, a.due ? a.due.toLocaleString("en-GB") + " due" : a.doneToday ? "Daily done" : "", ""); }).join("")}</div></section>
+      <div class="folds"><details class="fold"><summary>More quizzes</summary><div class="foldmenu">${wk ? modeRow("week", `Week ${wk.num}: ${esc(wk.title)}`, WEEK_N[wk.id] || "", "") : ""}${modeRow("sprint", "60-second sprint", meta.sprintBest ? `Best ${meta.sprintBest}` : "", "")}</div></details>
+      <details class="fold"${state.lvopen ? " open" : ""} id="lvfold"><summary>Question level<span class="fnow">${lv.length === 3 ? "All levels" : esc(listAnd(lv.map(l => LEVEL_LABEL[l])))}</span></summary><div class="lvbar">${levelPicker()}<p class="lvhint">Applies to every quiz.</p></div></details>
+      ${foldBox("Progress by question type", "quiz", `<div class="prows">${prog("row", "quiz", "All questions")}${["sa", "num", "list", "lad", "drug"].map(f => prog("row", "qfam:" + f, FAM_LABEL[f])).join("")}${AR.secs.length ? prog("row", "qar:all", "Anatomy drills (muscles, nerves and arteries)") : ""}${SP.qs.length ? prog("row", "qspot:all", "Anatomy spotter") : ""}${QF.qs.length ? prog("row", "qqf:all", "Nerve quick-fire") : ""}${SG.items.length ? prog("row", "qsg:all", "Clinical signs") : ""}</div>`)}
+      <details class="fold"><summary>How marking and reviews work</summary><div class="foldtext"><p>Typed answers are marked on key words and forgive small spelling slips. If one is marked wrong unfairly, tap “I was right”.</p><p>A right answer comes back after 1, 3, 7, 16, then 35 days. A miss comes back later in the round and stays in Review until you get it.</p><p>${reachedNote()}</p></div></details></div>
       ${syncNote()}
     </div>`;
   }
@@ -4206,7 +4418,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         for (const it of items) { const h = !it.drug && loByKey[it.los[0]], area = it.drug ? "drugs" : h ? areaOf(it, h.w.year) : "other"; by[area] = (by[area] || 0) + 1; }
         const also = searchAlso(term);
         found = listAnd(["Year 1 medicine", "Year 1 anatomy", "Year 2 medicine", "Year 2 anatomy", "ICM", "drugs", "other"].filter(a => by[a]).map(a => `${by[a]} ${a}`)) + (also.length ? `. Also finds ${listAnd(also.slice(0, 4).concat(also.length > 4 ? [`${also.length - 4} more`] : []))}` : "");
-      } else found = `Nothing on “${esc(term)}”. Try a shorter word or another spelling.`;
+      } else found = filterText(cfg, cfg.levels, FAMS_ALL) ? `Nothing on “${esc(term)}” with your filters.` : `Nothing on “${esc(term)}”. Try a shorter word or another spelling.`;
     }
     return {
       review: statusHTML(cfg, id => poolFor({ ...cfg, status: [id] }).length, id => `data-qstat="${id}"`),
@@ -4236,10 +4448,11 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const rows = [["Level", levelPicker()]];
     if (cfg.scope !== "drugs") rows.push(["Types", bChips(f => `data-qfam="${f}"`, f => fams.has(f), FAMS_ALL.map(f => [f, FAM_LABEL[f]]), "Question types")]);
     rows.push(["Progress", bits.review, "c-review"]);
-    return `<div class="qz"><header class="week-head"><h2>${search ? "Search quiz" : "Custom quiz"}</h2></header>
+    return `<div class="qz"><header class="week-head"><h2>Build a quiz</h2></header>
       <section class="bld" aria-label="Quiz settings">
-        ${bRow("Cover", bSeg(v => `data-qscope="${v}"`, cfg.scope, [["all", "Everything"], ["weeks", "Weeks"], ["systems", "Systems"], ["drugs", "Drugs"], ["search", "Search"]], "Cover"))}
+        ${bRow("Cover", bSeg(v => `data-qscope="${v}"`, cfg.scope, [["all", "All medicine"], ["weeks", "Weeks"], ["systems", "Systems"], ["drugs", "Drugs"], ["search", "Search"]], "Cover"))}
         ${pick ? `<div class="bpick">${pick}</div>` : ""}
+        ${yieldRow()}
         ${bRow("Questions", bSeg(v => `data-qn="${v}"`, cfg.n, N_OPTS, "How many questions"))}
         ${bFilters(filterText(cfg, cfg.levels, cfg.scope === "drugs" ? [] : FAMS_ALL), rows, "custom")}
       </section>
@@ -4251,7 +4464,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function feedbackHTML(c, review) {
     const q = c.q, ok = c.ok;
     let body = "";
-    if (q.what) body = `<p class="spwhat"><span class="lbl">Pinned structure</span><b>${esc(q.what)}</b></p>`;
+    if (q.what) body = `<p class="spwhat"><span class="lbl">Pinned structure</span><b>${esc(q.what)}</b>${spNumber(q.fig) ? `<small>${esc(spNumber(q.fig))}</small>` : ""}</p>`;
     if (q.kind === "typed") body += `${!c.skipped ? `<div class="yours">Your answer: ${esc(c.given)}</div>` : ""}<div class="model">${q.answerHTML(c.hit)}</div>`;
     else if (q.kind === "list") body = listResultHTML(c);
     else if (q.kind === "order") body += `<div class="model"><span class="lbl">Correct order${q.whys.some(Boolean) ? ", and why" : ""}</span><ol class="ladder">${q.steps.map((s, i) => { const good = c.given[i] === i; return `<li class="${good ? "ok" : "bad"}">${esc(s)}${q.whys[i] ? `<span class="lw">${esc(q.whys[i])}</span>` : ""}${good ? "" : `<span class="yp">${c.given[i] == null ? "you left this one out" : `you put: ${esc(q.steps[c.given[i]])}`}</span>`}</li>`; }).join("")}</ol></div>`;
@@ -4302,7 +4515,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   function cardInner(c, q) {
     const opts = c.answered && q.kind === "mcq" && QS.view != null ? `<div class="opts">${q.opts.map((h, i) => `<button class="opt${i === q.right ? " right" : i === c.choice ? " wrong" : " dim"}" disabled><kbd>${i + 1}</kbd><span>${h}</span></button>`).join("")}</div>` : "";
-    return `<div class="qtag"><span>${esc(q.tag)}</span>${q.src ? `<span>${esc(q.src)}</span>` : ""}${c.again ? `<span class="again">Second try</span>` : ""}<span class="lvl lvl-${c.it.lvl}">${yearTag(c.it)}</span></div>
+    return `<div class="qtag"><span>${esc(q.tag)}</span>${q.src ? `<span>${esc(q.src)}</span>` : ""}${spStand(q.fig) ? `<span>Stand-in for ${esc(spModel().no)}</span>` : ""}${c.again ? `<span class="again">Second try</span>` : ""}<span class="qlv"><b class="lvl lvl-${c.it.lvl}">${yearTag(c.it)}</b> · ${YLD_NAME[c.it.yld]} yield</span></div>
       <p class="qprompt">${q.prompt}</p>${c.excl ? `<p class="apart">Apart from <b>${esc(c.excl.label)}</b>, which you've given the last few times.</p>` : ""}${c.hinted ? `<div class="hintbox"><b>Hint</b><span>${esc(q.hint.text)}</span></div>` : ""}${opts}`;
   }
   function ratedHTML() {
@@ -4318,7 +4531,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const firstRight = [...firsts.values()].filter(r => r.ok && !r.hinted).length, withHint = [...firsts.values()].filter(r => r.ok && r.hinted).length, s = stats();
     let sub = "";
     if (QS.mode === "daily" && !QS.early) sub = `Daily 10 done · ${s.streak}-day streak${meta.daily.best > s.streak ? ` (best ${meta.daily.best})` : ""}`;
-    if ((QS.mode === "adaily" || QS.mode === "idaily") && !QS.early) { const g = GMODE[QS.mode][0], a = gStats(g); sub = `${GRP[g].name} Daily 10 done · ${a.streak}-day streak${a.best > a.streak ? ` (best ${a.best})` : ""}`; }
+    if (/^[aimd]daily$/.test(QS.mode) && !QS.early) { const g = GMODE[QS.mode][0], a = gStats(g); sub = `${GRP[g].name} Daily 10 done · ${a.streak}-day streak${a.best > a.streak ? ` (best ${a.best})` : ""}`; }
     if (QS.mode === "quick" && QS.timed) sub = QS.right > QS.prevBest ? (QS.prevBest ? `A new best. The last one was ${QS.prevBest}.` : "Your first score to beat.") : QS.prevBest ? `Your best is ${QS.prevBest}.` : "";
     if (QS.mode === "sprint") sub = QS.right > QS.prevBest ? (QS.prevBest ? `A new best. The last one was ${QS.prevBest}.` : "Your first score to beat.") : `Your best is ${meta.sprintBest}.`;
     if (QS.exam && QS.n) sub = `${Math.round(QS.right / QS.n * 100)}% at ${clock(QS.exam)} a station`;
@@ -4328,7 +4541,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const saved = QS.early && !QS.timed && histList().find(x => x.uid === QS.uid && x.resume);
     return `<div class="qz"><header class="week-head"><div class="eyebrow">${esc(QS.title)} · ${QS.early ? "ended early" : "finished"}</div><h2>${h}</h2>${sub ? `<div class="meta"><span>${sub}</span></div>` : ""}</header>
       ${saved ? `<div class="resume"><span>${leftIn(saved.resume)} questions left. They're saved in your quiz history.</span><button class="btn pri" data-carry="${QS.uid}">Carry on</button></div>` : ""}
-      <div class="fb-actions">${miss.length ? `<button class="btn pri" id="q-retry">Retry ${miss.length === 1 ? "the 1" : `the ${miss.length}`} I missed or needed a hint for</button>` : ""}${QS.more ? `<button class="btn${miss.length ? "" : " pri"}" id="q-more">${/^(daily|extra|[ai]daily|[ai]extra)$/.test(QS.mode) ? "10 more" : "Another round"}</button>` : ""}${QS.past.length > 1 && !QS.timed ? `<button class="btn ghost" id="q-review">Review all ${QS.past.length} ${QS.mode === "spot" ? "stations" : "questions"}</button>` : ""}<button class="btn ghost" id="q-home">Quiz home</button></div>
+      <div class="fb-actions">${miss.length ? `<button class="btn pri" id="q-retry">Retry ${miss.length === 1 ? "the 1" : `the ${miss.length}`} I missed or needed a hint for</button>` : ""}${QS.more ? `<button class="btn${miss.length ? "" : " pri"}" id="q-more">${/^[aimd]?(daily|extra)$/.test(QS.mode) ? "10 more" : "Another round"}</button>` : ""}${QS.past.length > 1 && !QS.timed ? `<button class="btn ghost" id="q-review">Review all ${QS.past.length} ${QS.mode === "spot" ? "stations" : "questions"}</button>` : ""}<button class="btn ghost" id="q-home">${homeOf()[1]}</button></div>
       ${ratedHTML()}
       ${miss.length ? `<section class="misses"><h3 class="subhead">Worth another look</h3>${miss.map(it => { const r = QS.results.find(x => x.it === it); const hinted = QS.results.some(x => x.it === it && x.hinted) && !QS.results.some(x => x.it === it && !x.ok); return `<div class="miss">${r.q.pic || ""}${r.q.what ? `<span class="spwas">Pinned: ${esc(r.q.what)}</span>` : ""}<b>${plain(r.q.prompt)}${hinted ? `<span class="hinted">hint used</span>` : ""}</b><span>${esc(r.q.answerText)}</span>${r.q.why ? `<span class="mwhy">${r.q.why}</span>` : ""}<span class="qyr">${yearTag(it)}</span>${r.q.lo && loByKey[r.q.lo] ? loLink("Open the notes", r.q.lo) : ""}</div>`; }).join("")}</section>` : `<p class="pending-note">Clean sweep: nothing to repeat.</p>`}
     </div>`;
@@ -4360,7 +4573,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   // Redraw the quiz without losing what's typed in the answer box.
   function renderKeep() { const inp = $("#qans") || $("#qlist"), typed = inp ? inp.value : null; renderQuiz(); const again = $("#qans") || $("#qlist"); if (again && typed != null) again.value = typed; }
-  function saveCfg() { store.set("qcfg", qcfg); store.set("acfg", acfg); store.set("icfg", icfg); store.set("xcfg", xcfg); const m = $("#main").scrollTop, y = window.scrollY, back = focusKey(); renderQuiz(); $("#main").scrollTop = m; window.scrollTo(0, y); back(); return true; }
+  function saveCfg() { store.set("qcfg", qcfg); store.set("acfg", acfg); store.set("icfg", icfg); store.set("mcfg", mcfg); store.set("dcfg", dcfg); store.set("xcfg", xcfg); const m = $("#main").scrollTop, y = window.scrollY, back = focusKey(); renderQuiz(); $("#main").scrollTop = m; window.scrollTo(0, y); back(); return true; }
   // Settings redraw the page; this puts the keyboard focus back on the control that was pressed.
   function focusKey() {
     const a = document.activeElement, on = a && a.closest && a.closest(".bld, .lvbar");
@@ -4415,7 +4628,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       case "q-end": finish(true); renderNav(); renderQuiz(true); return true;
       case "q-retry": { const items = missedItems(); startSession({ mode: "retry", title: "Missed questions", items: shuffle(items), mcq: QS.mcq, spec: { k: "retry", parent: QS.spec || null }, focus: QS.focus, more: QS.more }); return true; }
       case "q-more": QS.more(); return true;
-      case "q-home": state.qscreen = "home"; renderNav(); renderQuiz(true); return true;
+      case "q-home": state.qscreen = homeOf()[0]; renderNav(); renderQuiz(true); return true;
       case "q-resume": state.qscreen = "session"; renderNav(); renderQuiz(true); return true;
       case "q-start": startCustom(); return true;
       case "g-start": startGCustom(b.dataset.g); return true;
@@ -4429,7 +4642,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (t.closest("[data-bfil]")) { state.bfil = !state.bfil; return saveCfg(); }
     const br = t.closest("[data-breset]"); if (br) { resetFilters(br.dataset.breset); renderNav(); return saveCfg(); }
     const sc = t.closest("[data-qscope]"); if (sc) { qcfg.scope = sc.dataset.qscope; return saveCfg(); }
-    const lv = t.closest("[data-qlevel]"); if (lv) { const l = +lv.dataset.qlevel; if (!(qcfg.levels.length === 1 && qcfg.levels[0] === l)) toggleIn(qcfg.levels, l); qcfg.levels.sort(); renderNav(); return saveCfg(); }
+    const lv = t.closest("[data-qlevel]"); if (lv) { state.lvopen = !!lv.closest("#lvfold"); const l = +lv.dataset.qlevel; if (!(qcfg.levels.length === 1 && qcfg.levels[0] === l)) toggleIn(qcfg.levels, l); qcfg.levels.sort(); renderNav(); return saveCfg(); }
+    const yl = t.closest("[data-qyld]"); if (yl) { const v = +yl.dataset.qyld; if (!(qcfg.yld.length === 1 && qcfg.yld[0] === v)) toggleIn(qcfg.yld, v); return saveCfg(); }
     const wk = t.closest("[data-qweek]"); if (wk) { toggleIn(qcfg.weeks, wk.dataset.qweek); return saveCfg(); }
     const grp = id => (weekGroups().find(g => g[0] === id) || [, , []])[2];
     const ya = t.closest("[data-qall]"); if (ya) { qcfg.weeks = [...new Set([...qcfg.weeks, ...grp(ya.dataset.qall).filter(w => WEEK_N[w.id]).map(w => w.id)])]; return saveCfg(); }
@@ -4509,8 +4723,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return [...m].sort((a, b) => groupRank(a[0]) - groupRank(b[0]));
   }
   function updateMineCount() {
-    const n = liveNotes().length, el = $("#mine-count"), q = liveQs().length, qe = $("#myq-count"); if (el) el.textContent = n || ""; if (qe) qe.textContent = q || "";
-    $("#yr-mine").setAttribute("aria-pressed", state.year === "mine" && !state.query.trim()); $("#yr-myq").setAttribute("aria-pressed", state.year === "myq" && !state.query.trim());
+    const n = liveNotes().length, el = $("#mine-count"); if (el) el.textContent = n || "";
+    $("#yr-mine").setAttribute("aria-pressed", navAt()[0] === "mine");
   }
   function saveMy() { store.set("mynotes", myT); myIdx = null; schedulePush("mynotes"); updateMineCount(); }
 
@@ -4833,13 +5047,13 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function mineHomeHTML() {
     const heads = [...noteHeads().values()], all = liveNotes(), n = all.length;
     const row = h => `<button class="mrow" data-mcond="${h.id}"><b>${esc(h.name)}</b><small>${h.notes.length} note${h.notes.length === 1 ? "" : "s"} · last added ${dShort(Math.max(...h.notes.map(x => x.at)))}</small><span class="msnip">${esc(firstLine(h.notes[h.notes.length - 1].text))}</span></button>`;
-    return `<div class="mine">
+    return `<div class="mypage">
       <header class="week-head"><h2>My notes</h2><div class="meta"><span>${n ? `<b>${n}</b> note${n === 1 ? "" : "s"} under <b>${heads.length}</b> heading${heads.length === 1 ? "" : "s"}` : "No notes yet"}</span><span>Headings from the GMC's MLA content map, by body system</span></div></header>
       <div class="mine-actions"><button class="btn pri" data-qnopen>+ Quick note</button></div>
       <label class="mfind"><span class="lbl">Find</span><input id="mn-find" type="search" placeholder="A condition, or anything in your notes" autocomplete="off"></label>
       <div class="mres" id="mn-res"></div>
       <div class="mres" id="mn-body">${n ? `${headGroups(heads).map(([g, hs]) => `<section class="mngroup"><h3>${esc(g)}</h3><div class="mrows">${hs.map(row).join("")}</div></section>`).join("")}`
-        : `<p class="pending-note">Got a Quesmed question wrong? Press <b>N</b> or <b>Cmd+N</b> (or <b>+ Quick note</b>), write what you learned, and it's filed under the right condition from the MLA content map. Notes on the same condition build up together, every condition a note mentions is linked, each note makes a few questions for the quiz bank (see My questions), and each condition has a quiz of the app's questions on it.</p>`}</div>
+        : `<p class="pending-note">Got a Quesmed question wrong? Press <b>N</b> or <b>Cmd+N</b> (or <b>+ Quick note</b>), write what you learned, and it's filed under the right condition from the MLA content map. Notes on the same condition build up together, every condition a note mentions is linked, each note makes a few questions for the quiz bank (see Questions above), and each condition has a quiz of the app's questions on it.</p>`}</div>
     </div>`;
   }
   function mineFind(q) {
@@ -4861,7 +5075,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const note = n => `<li class="mnote" id="mn-${n.id}"><div class="mtext">${noteHTML(n.text, id)}</div>${state.mdel === n.id
       ? `<div class="mdel">Delete this note? <button class="btn" data-mdelyes="${n.id}">Delete</button><button class="btn ghost" data-mdelno>Keep it</button></div>`
       : `<div class="mfoot"><time>${dShort(n.at)}${n.t - n.at > 60 ? ` · edited ${dShort(n.t)}` : ""}</time><button class="linkbtn" data-medit="${n.id}">Edit or move</button><button class="linkbtn" data-mdel="${n.id}">Delete</button></div>`}</li>`;
-    return `<div class="mine">
+    return `<div class="mypage">
       <header class="week-head">${histBackLink({ v: "mine", cond: id }, ["mine", "myq", "quiz", "week", "search", "drugs"])}<div class="eyebrow">My notes · ${esc(h.group)}</div><h2>${esc(h.name)}</h2>${h.syn.length ? `<p class="minc">Includes ${esc(h.syn.slice(0, 10).join(", "))}${h.syn.length > 10 ? "…" : ""}</p>` : ""}</header>
       <div class="mine-actions"><button class="btn pri" data-qnadd="${esc(h.key)}">+ Add a note</button>${id === "unsorted" ? "" : `<button class="btn" data-quizcond="${id}"${nq ? "" : " disabled"}>${nq ? `Quiz this condition · ${nq}` : "No questions on this yet"}</button>`}${myqN ? `<button class="btn" data-myqopen="${id}">Questions from these notes · ${myqN}</button>` : ""}</div>
       ${notes.length ? `<ol class="mnotes">${notes.map(note).join("")}</ol>` : `<p class="pending-note">No notes on ${esc(h.name)} yet. Add one here, or press <b>N</b> any time.</p>`}
@@ -4901,7 +5115,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   function myqHTML() {
     const heads = [...myqHeads().values()], n = heads.reduce((a, h) => a + h.qs.length, 0), notes = new Set(liveQs().map(x => x.note)).size;
-    return `<div class="mine">
+    return `<div class="mypage">
       <header class="week-head"><h2>My questions</h2><div class="meta"><span>${n ? `<b>${n}</b> question${n === 1 ? "" : "s"} from <b>${notes}</b> note${notes === 1 ? "" : "s"}` : "No questions yet"}</span><span>Made from your quick notes, by the GMC's MLA content map</span></div></header>
       ${n ? `<div class="mine-actions"><button class="btn pri" data-myqquiz="">Quiz all · ${n}</button></div>
       ${headGroups(heads).map(([g, hs]) => `<section class="mngroup"><h3>${esc(g)}</h3>${hs.map(h => `<div class="mqh" id="mqh-${h.id}"><div class="mqh-top"><button class="mqh-name" data-mcond="${h.id}" title="Open your notes on ${esc(h.name)}">${esc(h.name)}</button><span class="ct">${h.qs.length}</span><button class="linkbtn" data-myqquiz="${h.id}">Quiz these</button></div><ol class="mqs">${h.qs.map(myqRow).join("")}</ol></div>`).join("")}</section>`).join("")}`
@@ -4929,7 +5143,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const el = document.getElementById("mq-" + id); if (el) el.classList.add("flash");
   }
   function myqClick(t) {
-    if (t.closest("#yr-myq")) { openMyq(); return true; }
     const mo = t.closest("[data-myqopen]"); if (mo) { openMyq(mo.dataset.myqopen); return true; }
     const mh = t.closest("[data-myqh]"); if (mh) {
       for (const b of document.querySelectorAll("[data-myqh]")) b.setAttribute("aria-selected", b === mh);
@@ -5081,6 +5294,63 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     logView();
   }
 
+  /* ----- Countdown: the year's dates (calendar.md, via build.py) ----- */
+  // Days are counted between calendar dates (as UTC midnights), so the clocks changing can't shift a count.
+  const CAL = (DATA.cal || []).map(([k, a, last, name, detail]) => ({ k, a, b: last.includes("-") ? last : a, time: last.includes(":") ? last : "", name, detail }));
+  const CAL_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], CAL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const calNum = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8)) / 864e5;
+  const calDate = s => `${CAL_DAYS[new Date(calNum(s) * 864e5).getUTCDay()]} ${+s.slice(8)} ${CAL_MONTHS[+s.slice(5, 7) - 1]}`;
+  const calWhen = e => e.b !== e.a ? `${calDate(e.a)} to ${calDate(e.b)}` : calDate(e.a) + (e.time ? `, ${e.time}` : "");
+  const calIn = d => d === 0 ? "Today" : d === 1 ? "Tomorrow" : `${d} days`;
+  // What the home page shows at a moment, or null once every date has passed.
+  function calAt(date) {
+    const two = n => String(n).padStart(2, "0");
+    const today = `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`, time = `${two(date.getHours())}:${two(date.getMinutes())}`;
+    const left = CAL.filter(e => e.b > today || (e.b === today && !(e.time && time > e.time)));
+    if (!left.length) return null;
+    const days = e => calNum(e.a) - calNum(today), big = left.filter(e => ["exam", "placement", "deadline"].includes(e.k) && e.a >= today);
+    const group = big.slice(0, 1);
+    while (group.length && group[0].k === "exam") { const last = group[group.length - 1], n = big.find(e => e.k === "exam" && !group.includes(e) && calNum(e.a) - calNum(last.a) <= 1); if (!n) break; group.push(n); }
+    const now = left.filter(e => ["teaching", "reading", "holiday", "placement"].includes(e.k) && e.a <= today);
+    const on = now.map(e => e.k === "placement" ? `${e.name}, week ${Math.floor(-days(e) / 7) + 1} of ${Math.ceil((calNum(e.b) - calNum(e.a) + 1) / 7)}` : `${e.name}, until ${calDate(e.b)}`);
+    const restart = now.some(e => e.k === "holiday") && left.find(e => e.k === "teaching" && e.a > today) || null;
+    const months = [];
+    for (const e of left.filter(e => e.k !== "resit")) {
+      const m = `${CAL_MONTHS[+e.a.slice(5, 7) - 1]} ${e.a.slice(0, 4)}`;
+      if (!months.length || months[months.length - 1][0] !== m) months.push([m, []]);
+      months[months.length - 1][1].push(e);
+    }
+    return { next: group[0] || null, days: group.length ? days(group[0]) : null, group, on, restart, after: big.filter(e => !group.includes(e)).slice(0, 2).map(e => ({ e, days: days(e) })), months, resits: left.filter(e => e.k === "resit") };
+  }
+  function calHTML(date) {
+    const c = calAt(date); if (!c) return "";
+    const n = c.next, row = e => `<li${e.k === "results" ? ` class="quiet"` : ""}><span class="cal-d">${calWhen(e)}</span><span>${esc(e.name)}${e.detail ? `<small>${esc(e.detail)}</small>` : ""}</span></li>`;
+    const main = n ? `<div class="cal-main">
+          <p class="cal-n">${c.days > 1 ? `<b>${c.days}</b> days` : `<b>${calIn(c.days)}</b>`}</p>
+          <p class="cal-what"><b>${esc(n.name)}</b><span>${calDate(n.a)}${n.time ? `, ${n.time}` : ""}</span></p>
+          ${c.group.length > 1 ? `<ul class="cal-group">${c.group.slice(1).map(e => `<li>${esc(e.name)} · ${calDate(e.a)}</li>`).join("")}</ul>` : ""}</div>` : "";
+    const side = c.on.length || c.after.length ? `<div class="cal-side">
+          ${c.on.length ? `<p><span class="cal-lab">Now</span>${c.on.map(esc).join("<br>")}${c.restart ? `<br>Teaching restarts ${calDate(c.restart.a)}` : ""}</p>` : ""}
+          ${c.after.length ? `<p><span class="cal-lab">${n ? "After that" : "Next"}</span>${c.after.map(x => `${esc(x.e.name)} · ${calIn(x.days).toLowerCase()}`).join("<br>")}</p>` : ""}</div>` : "";
+    return `<section class="dcard wide cal" aria-label="Countdown">
+        ${main || side ? `<div class="cal-top">${main}${side}</div>` : ""}
+        <details class="calfold fold"><summary>Whole year</summary><div class="cal-year">
+          ${c.months.map(([m, es]) => `<h4>${m}</h4><ul>${es.map(row).join("")}</ul>`).join("")}
+          ${c.resits.length ? `<h4>Resits</h4><ul>${c.resits.map(row).join("")}</ul>` : ""}</div></details>
+      </section>`;
+  }
+  // The page can stay open overnight, or past a deadline: redraw Home when the countdown would now read differently.
+  let calShown = "";
+  function calCheck() {
+    if (state.year !== "home" || state.query.trim() || document.visibilityState === "hidden" || calHTML(new Date()) === calShown) return;
+    const open = !!($(".calfold") || {}).open, m = $("#main").scrollTop, y = window.scrollY;
+    renderHome();
+    if (open && $(".calfold")) $(".calfold").open = true;
+    $("#main").scrollTop = m; window.scrollTo(0, y);
+  }
+  setInterval(calCheck, 60000);
+  document.addEventListener("visibilitychange", calCheck);
+
   /* ---------------- Home dashboard ---------------- */
   function openHome() {
     state.year = "home"; state.query = ""; $("#q").value = "";
@@ -5100,7 +5370,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   function renderHome() {
     const s = stats(), hw = homeWeek();
-    const today = TODAY.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    const now = new Date(), today = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    calShown = calHTML(now);
     const last = visibleWeek(store.get("last", null));
     const flagged = DATA.y1.concat(DATA.y2).flatMap(w => w.los).filter(lo => conf[lo.key] === 1 || conf[lo.key] === 2);
     const trouble = weekAccuracy().slice(0, 4);
@@ -5164,6 +5435,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     $("#view").innerHTML = `
       <header class="week-head"><h2>${today}</h2>
         <div class="meta"><span>Year 2${idx ? ` · week ${idx} of ${DATA.y2.length}` : ""}</span><span><b>${pct(progressOf("total").score)}</b> overall</span></div></header>
+      ${calShown}
       ${thisWeek}
       <div class="dash"><div class="dcol">${todayCard}${histCard}${focusCard}</div><div class="dcol">${continueCard}${progressCard}${comingCard}</div></div>`;
     $("#main").scrollTop = 0;
@@ -5315,7 +5587,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (e.v === "signs") return SGS[e.sec] ? `Signs: ${lc1(SGS[e.sec])}` : "Clinical signs";
     if (e.v === "aref") return e.sec && ARS[e.sec] ? `${ARS[e.sec].title}: ${AR_KIND[ARS[e.sec].k].toLowerCase()}` : "Muscles, nerves and arteries";
     if (e.v === "drugs") return e.drug && drugById[e.drug] ? drugById[e.drug].name : (catById[e.cat] || DRUGS[0]).title;
-    if (e.v === "quiz") return e.screen === "session" && QS ? "Quiz: " + QS.title + (QS.done ? " (results)" : "") : { custom: "Custom quiz", sprint: "60-second sprint", spot: "Anatomy spotter", quick: "Nerve quick-fire", anat: "Anatomy quiz", acustom: "Custom anatomy quiz", due: "Review due", adue: "Anatomy review due", icm: "ICM quiz", icustom: "Custom ICM quiz", iexam: "ICM examination quiz", idue: "ICM review due", hist: "Quiz history", histone: "Quiz history", snoozed: "Snoozed questions" }[e.screen] || "Quiz home";
+    if (e.v === "quiz") return e.screen === "session" && QS ? "Quiz: " + QS.title + (QS.done ? " (results)" : "") : { custom: "Build a quiz", sprint: "60-second sprint", spot: "Spotter", quick: "Nerve quick-fire", due: "Review", iexam: "Examinations", hist: "Quiz history", histone: "Quiz history", snoozed: "Snoozed questions" }[e.screen] || (GRP[e.screen] ? `${GRP[e.screen].name} quiz` : GMODE[e.screen] ? `${GRP[GMODE[e.screen][0]].name}: ${GMODE[e.screen][1] === "due" ? "review" : "build a quiz"}` : "Quiz home");
     const w = weeksById[e.week]; return w ? `${w.num} ${w.title}` : "Back";
   }
   // Where Back would go from `view`, whether or not `view` has been recorded yet.
@@ -5395,8 +5667,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (e.target.closest("#q-mastered")) { startMasteredQuiz(); return; }
     const hn = e.target.closest("[data-hnav]");
     if (hn) { const v = hn.dataset.hnav; if (v === "home") openHome(); else if (v === "progress") openProgress(); else if (v === "mastered") openMastered(); else if (v.startsWith("week:")) { state.filter = "All"; openWeek(v.slice(5)); } else goMode(v); return; }
+    const qc = e.target.closest("[data-quizcat]"); if (qc) { startGCustom("drugs", { ...dcfg, scope: "cats", cats: [qc.dataset.quizcat], status: [], levels: qcfg.levels.slice() }); return; }
     const qw = e.target.closest("[data-quizweek]"); if (qw) { startWeekQuiz(qw.dataset.quizweek); return; }
-    const yg = e.target.closest("[data-yeargo]"); if (yg) { $("#yr-" + yg.dataset.yeargo).click(); return; }
     const gw = e.target.closest("[data-goweek]"); if (gw) { state.filter = "All"; openWeek(gw.dataset.goweek); return; }
     const gc = e.target.closest("[data-gocat]"); if (gc) { openDrugs(gc.dataset.gocat); return; }
     const ps = e.target.closest("[data-psec]"); if (ps) { const el = document.getElementById("psec-" + ps.dataset.psec); if (el) el.scrollIntoView({ block: "start" }); return; }
@@ -5407,12 +5679,10 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (od) { const d = drugById[od.dataset.opendrug]; if (d) openDrugs(d.cat, d.id, od.closest(".results") ? searchTerms() : null); return; }
     const cbtn = e.target.closest(".weeks button[data-cat]");
     if (cbtn) { openDrugs(cbtn.dataset.cat); return; }
-    const yb = e.target.closest(".years button");
-    if (yb && yb.dataset.year === "quiz") { if (state.year === "quiz" && !state.query.trim()) state.qscreen = "home"; showQuiz(true); return; }
-    if (yb && yb.dataset.year === "drugs") { if (state.year !== "drugs" || state.query) openDrugs(state.cat); return; }
-    if (yb) { const y = yb.dataset.year; if (y !== state.year) { const last = store.get("last-" + y, null); openWeek(last && weeksById[last] ? last : (y === "y2" && NOW ? NOW.id : DATA[y][0].id)); } return; }
+    const yb = e.target.closest("button[data-year]"); if (yb) { openPart(yb.dataset.year); return; }
+    const sb = e.target.closest("[data-sub]"); if (sb) { const [p, s] = sb.dataset.sub.split(":"); openSub(p, s); return; }
     const wb = e.target.closest(".weeks button");
-    if (wb) { state.filter = "All"; openWeek(wb.dataset.week); store.set("last-" + state.year, wb.dataset.week); return; }
+    if (wb) { state.filter = "All"; openWeek(wb.dataset.week); return; }
     const chip = e.target.closest(".chip");
     if (chip) { state.filter = chip.dataset.filter; renderWeek(); return; }
     const cb = e.target.closest(".conf");

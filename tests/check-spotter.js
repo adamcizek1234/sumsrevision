@@ -11,7 +11,7 @@ const run = async () => {
 { const $1 = s => document.querySelector(s), click = s => { const e = $1(s); if (!e) throw new Error("no " + s); e.click(); }, answer = t => { $1("#qans").value = t; $1("#qform").requestSubmit(); };
   E.goMode("spot"); await sleep(100);
   ok(document.querySelectorAll("[data-spreg]").length === 7 && !!$1("#sp-start") && /CC BY-SA/.test($1(".foot-note").textContent), "the spotter builder shows seven regions and the credits for the models");
-  click('[data-spn="10"]'); click('[data-sphow="practice"]'); click('[data-sppics="3d"]'); click('[data-spask="write"]'); click('[data-spreg="upper"]'); await sleep(50); click("#sp-start"); await sleep(150);
+  click('[data-spn="10"]'); click('[data-sphow="practice"]'); if (!$1('[data-sppics]')) click('[data-bfil]'); await sleep(50); click('[data-sppics="3d"]'); click('[data-spask="write"]'); click('[data-spreg="upper"]'); await sleep(50); click("#sp-start"); await sleep(150);
   let c = E.QS().cur;
   const im = $1(".spfig .spnear"), pic = new Image(); pic.src = im.getAttribute("href"); await pic.decode().catch(() => {});
   ok(E.QS().queue.length === 9 && c.it.reg === "upper" && !!$1(".spfig .sptip") && !$1(".spout") && !$1("#view").textContent.includes("Pinned structure"), "a practice station shows the pinned picture without naming it");

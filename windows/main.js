@@ -31,7 +31,7 @@ function setZoom(z) {
 }
 
 function buildMenu() {
-  const sections = [["Year 1", "yr-y1"], ["Year 2", "yr-y2"], ["Drugs", "yr-drugs"], ["Quiz", "yr-quiz"], ["Progress", "open-progress"], ["Mastered", "go-mastered"], ["Anatomy", "yr-anat"]];
+  const sections = [["Medicine", "yr-med"], ["ICM", "yr-icm"], ["Anatomy", "yr-anat"], ["Drugs", "yr-drugs"], ["Quiz", "yr-quiz"], ["My notes", "yr-mine"], ["Progress", "open-progress"], ["Mastered", "go-mastered"]];
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: "&File", submenu: [{ label: "New Quick Note", accelerator: "CmdOrCtrl+N", click: () => click("qn-open") }, { type: "separator" }, { role: "quit", label: "Exit" }] },
     { label: "&Edit", submenu: [

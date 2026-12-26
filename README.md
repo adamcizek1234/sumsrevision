@@ -34,11 +34,12 @@ The warnings appear because the app isn't signed with a paid Apple or Microsoft 
 
 - **Learning outcomes**: notes for all 972 Year 1 and Year 2 learning outcomes, week by week. Rate each one and edit the notes to make them your own.
 - **Anatomy**: 51 topics, plus reference cards for 192 muscles, 46 nerves and 72 arteries with drills on each.
-- **Anatomy spotter**: pinned 3D models and lab photos you can zoom, with a written answer at every station. There is a practice mode and a timed exam mode.
+- **Anatomy spotter**: pinned 3D models and lab photos you can zoom, with a written answer at every station. It asks about the structures on the university's lab models unless you choose everything. There is a practice mode, a timed exam mode, and one that takes you through every pin on one model. Where there is no photo of a model yet, a 3D picture stands in.
 - **ICM**: notes arranged by body system and core skill, and 166 clinical signs with pictures.
 - **Drugs**: 138 drugs and drug classes, with how each one works, uses, side effects and contraindications.
-- **Quiz**: over 12,000 questions, each labelled Year 1 or Year 2. Modes include Daily 10, a 60-second sprint, nerve quick-fire, put-in-order questions, spaced repetition and quizzes you build yourself.
+- **Quiz**: over 19,000 questions, each labelled Year 1 or Year 2 and high, mid or low yield. Every line of the notes has a question. Modes include Daily 10, a 60-second sprint, nerve quick-fire, put-in-order questions, spaced repetition and quizzes you build yourself, with a yield filter.
 - **My notes**: quick notes filed under the conditions in the GMC's MLA content map, each turned into questions for you.
+- **Home page**: a countdown to the next exam, placement or deadline of the 2026/27 Year 2 calendar.
 - **Progress**: how far you've got in every year, week and topic.
 
 The app starts empty. Ratings, quiz history and notes are saved on your own device, and installing a newer version keeps them. It needs no internet connection and no account.
@@ -53,6 +54,7 @@ Five anatomy outcomes about recognising structures on scans and X-rays don't hav
 
 - **Lab photos**, and the questions based on them: Rhodri Davies, [Swansea GEM anatomy](https://rhodridavies7.github.io/swansea-gem-anatomy/). The models shown belong to the medical school.
 - **3D anatomy pictures**: adapted from the [Z-Anatomy](https://www.z-anatomy.com) atlas by Lluis Vinent and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The adapted pictures are shared under the same licence.
+- **Male perineum, bladder arteries, groin gap and psoas minor**: adapted from the Pelvic Floor and Perineum model by Marco DeRuiter, Eungyeol Lee, Daniël Jansma and colleagues, Leiden University Medical Center, CC BY-SA. The adapted pictures are shared under the same licence.
 - **Spleen model**: BodyParts3D, © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Female pelvis and breast models**: [Human Reference Atlas](https://humanatlas.io/3d-reference-library), HuBMAP, by Kristen Browne, Heidi Schlehlein and colleagues, CC BY 4.0.
 - **Clinical sign photos**: collected from the web for revision, and their owners aren't recorded. If one is yours and you'd like it credited or removed, please [open an issue](https://github.com/adamcizek1234/sumsrevision/issues).

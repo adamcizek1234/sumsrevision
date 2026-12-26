@@ -39,28 +39,28 @@ x: Laterally rotates the extended hip; abducts the flexed hip
 ## Superior gemellus
 o: Ischial spine
 i: Medial surface of the greater trochanter, with the obturator internus tendon
-n: Nerve to obturator internus (L5–S1)
+n: Nerve to obturator internus (L5–S2)
 a: Inferior gluteal artery
 x: Laterally rotates the extended hip, with obturator internus
 
 ## Obturator internus
 o: Inner surface of the obturator membrane and the bone around it
 i: Medial surface of the greater trochanter, after leaving through the lesser sciatic foramen
-n: Nerve to obturator internus (L5–S1)
+n: Nerve to obturator internus (L5–S2)
 a: Internal pudendal and obturator arteries
 x: Laterally rotates the extended hip; abducts the flexed hip
 
 ## Inferior gemellus
 o: Upper part of the ischial tuberosity
 i: Medial surface of the greater trochanter, with the obturator internus tendon
-n: Nerve to quadratus femoris (L5–S1)
+n: Nerve to quadratus femoris (L4–S1)
 a: Medial circumflex femoral artery
 x: Laterally rotates the extended hip, with obturator internus
 
 ## Quadratus femoris
 o: Lateral border of the ischial tuberosity
 i: Quadrate tubercle on the intertrochanteric crest of the femur
-n: Nerve to quadratus femoris (L5–S1)
+n: Nerve to quadratus femoris (L4–S1)
 a: Medial circumflex femoral artery
 x: Laterally rotates the hip
 
