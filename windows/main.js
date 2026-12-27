@@ -1,7 +1,7 @@
 // GEM Revision for Windows: a window around the same page as the web and Mac versions, served offline from inside the
 // app at app://gem/ (a fixed address, so the page's saved progress stays put between runs and updates).
 // Built by build-windows.sh. `--selftest` loads the page hidden, prints a JSON health check and quits.
-const { app, BrowserWindow, Menu, dialog, nativeTheme, net, protocol, session, shell } = require("electron");
+const { app, BrowserWindow, Menu, dialog, nativeTheme, net, protocol, screen, session, shell } = require("electron");
 const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
@@ -68,8 +68,10 @@ function contextMenu(params) {
 
 function createWindow() {
   prefs = loadPrefs();
+  // Where it was last time, unless that screen is gone: at least a corner of the title bar has to be on one that's there.
+  const seen = screen.getAllDisplays().some(({ workArea: a }) => prefs.x + (prefs.w || 1240) > a.x + 80 && prefs.x < a.x + a.width - 80 && prefs.y >= a.y - 10 && prefs.y < a.y + a.height - 40);
   win = new BrowserWindow({
-    width: prefs.w || 1240, height: prefs.h || 820, x: prefs.x, y: prefs.y, minWidth: 380, minHeight: 480, show: false, title: NAME,
+    width: prefs.w || 1240, height: prefs.h || 820, ...(seen ? { x: prefs.x, y: prefs.y } : {}), minWidth: 380, minHeight: 480, show: false, title: NAME,
     backgroundColor: nativeTheme.shouldUseDarkColors ? "#0f1319" : "#f4f6f9",
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true, spellcheck: true },
   });
@@ -84,7 +86,14 @@ function createWindow() {
   win.webContents.on("context-menu", (e, params) => contextMenu(params));
   win.webContents.on("render-process-gone", () => win.reload());
 
+  // A backup saves through the usual Save As window (Electron's own); the self-test puts it in the temp folder instead.
+  const kept = path.join(app.getPath("temp"), "gem-revision-selftest.json");
+  if (selfTest) win.webContents.session.on("will-download", (e, item) => item.setSavePath(kept));
+
   if (selfTest) win.webContents.on("did-finish-load", () => setTimeout(async () => {
+    fs.rmSync(kept, { force: true });
+    await win.webContents.executeJavaScript(`location.hash = ""; document.getElementById("open-progress").click(); document.querySelector("[data-bksave]").click()`, true).catch(() => {});
+    await new Promise(r => setTimeout(r, 1500)); let backup = null; try { backup = JSON.parse(fs.readFileSync(kept, "utf8")).app; } catch {}
     const out = await win.webContents.executeJavaScript(`(() => {
       const prev = localStorage.getItem('lorev:selftest');
       localStorage.setItem('lorev:selftest', String(Date.now()));
@@ -93,7 +102,7 @@ function createWindow() {
         errors: window.GEMREV_ERRORS ? window.GEMREV_ERRORS() : null, fontsLoaded: fonts,
         syncNote: (document.querySelector('#sync-note') || {}).innerText || null, app: window.GEMREV_APP || null });
     })()`).catch(e => JSON.stringify({ error: String(e) }));
-    console.log(out);
+    console.log(JSON.stringify({ ...JSON.parse(out), backup, onScreen: screen.getAllDisplays().some(({ bounds: a }) => { const b = win.getBounds(); return b.x < a.x + a.width && b.x + b.width > a.x && b.y < a.y + a.height && b.y >= a.y; }) }));
     await session.defaultSession.flushStorageData();
     setTimeout(() => app.exit(0), 800);
   }, 2000));

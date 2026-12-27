@@ -12,27 +12,18 @@ WIN="$ROOT/windows"
 WORK="$HOME/Library/Caches/gem-revision-windows"
 STAGE="$WORK/app"
 
-python3 "$ROOT/build.py"
-[ -f "$ROOT/mac/fonts/fonts.css" ] || python3 "$ROOT/mac/fetch_fonts.py"
-
 # Stage the app: wrapper code, the page (pointed at the bundled fonts instead of Google Fonts) and the fonts.
 mkdir -p "$STAGE"
 rm -rf "$STAGE/web" "$STAGE/build" "$STAGE/dist"
 mkdir -p "$STAGE/web" "$STAGE/build"
+python3 "$ROOT/build.py" --strict --offline "$STAGE/web/index.html"  # stops here if the content has a problem
+[ -f "$ROOT/mac/fonts/fonts.css" ] || python3 "$ROOT/mac/fetch_fonts.py"
 cp "$WIN/main.js" "$WIN/preload.js" "$STAGE/"
 python3 - "$WIN/package.json" "$STAGE/package.json" <<'PY'
 import json, sys, time
 p = json.load(open(sys.argv[1]))
 t = time.localtime(); p["version"] = f"{t.tm_year}.{t.tm_mon}.{t.tm_mday}"
 json.dump(p, open(sys.argv[2], "w"), indent=2)
-PY
-python3 - "$ROOT/lo-revision.html" "$STAGE/web/index.html" <<'PY'
-import re, sys
-page = open(sys.argv[1]).read()
-page = re.sub(r'<link rel="preconnect"[^>]*>\n', "", page)
-page, n = re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">', '<link rel="stylesheet" href="fonts/fonts.css">', page)
-assert n == 1, "font stylesheet link not found"
-open(sys.argv[2], "w").write(page)
 PY
 cp -R "$ROOT/mac/fonts" "$STAGE/web/fonts"
 

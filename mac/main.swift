@@ -3,6 +3,7 @@
 // gemrev:// origin, so it works offline and localStorage (quiz progress, confidence ratings) persists.
 // Built by mac/build-mac.sh. `--selftest` loads the page hidden, prints a JSON health check and quits.
 import AppKit
+import UniformTypeIdentifiers
 import WebKit
 
 let appName = "GEM Revision"
@@ -37,7 +38,7 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
 }
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandlerWithReply {
     var window: NSWindow!
     var web: WKWebView!
     let selfTest = CommandLine.arguments.contains("--selftest")
@@ -51,6 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         config.userContentController.addUserScript(WKUserScript(
             source: "window.GEMREV_APP = true; window.__errs = []; addEventListener('error', e => __errs.push(String(e.message)));",
             injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        config.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "gemrevSave")
 
         web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self
@@ -93,6 +95,38 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         return nil
     }
 
+    // MARK: Backups: the page has no downloads or file picker of its own here. The self-test uses a temp file, with no windows.
+
+    let testFile = FileManager.default.temporaryDirectory.appendingPathComponent("gem-revision-selftest.json")
+
+    /// The page sends {name, text}; the reply is true once it is saved, false if cancelled.
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage,
+                               replyHandler: @escaping @MainActor (Any?, String?) -> Void) {
+        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.protocol == scheme,
+              let body = message.body as? [String: Any], let name = body["name"] as? String, let text = body["text"] as? String else {
+            replyHandler(nil, "nothing to save"); return
+        }
+        func write(_ url: URL) {
+            do { try Data(text.utf8).write(to: url, options: .atomic); replyHandler(true, nil) } catch { replyHandler(nil, error.localizedDescription) }
+        }
+        if selfTest { write(testFile); return }
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = name
+        panel.allowedContentTypes = [.json]
+        panel.beginSheetModal(for: window) { answer in
+            if answer == .OK, let url = panel.url { write(url) } else { replyHandler(false, nil) }
+        }
+    }
+
+    func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters, initiatedByFrame frame: WKFrameInfo,
+                 completionHandler: @escaping @MainActor ([URL]?) -> Void) {
+        if selfTest { completionHandler([testFile]); return }
+        let panel = NSOpenPanel()
+        panel.allowsMultipleSelection = parameters.allowsMultipleSelection
+        panel.allowedContentTypes = [.json]
+        panel.beginSheetModal(for: window) { answer in completionHandler(answer == .OK ? panel.urls : nil) }
+    }
+
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -104,10 +138,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
           const fonts = [...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family))];
           return JSON.stringify({ previousRun: prev, title: document.title, heading: (document.querySelector('#view h2') || {}).innerText,
             loCards: document.querySelectorAll('.lo').length, errors: window.__errs, fontsLoaded: fonts,
-            syncNote: (document.querySelector('#sync-note') || {}).innerText || null, app: !!window.GEMREV_APP });
+            syncNote: (document.querySelector('#sync-note') || {}).innerText || null, app: !!window.GEMREV_APP, saved: window.__saved || null, loaded: (document.querySelector('#bk-note') || {}).innerText || null });
         })()
         """
+        // Saves a backup, then loads it again.
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            self.run("document.getElementById('open-progress').click(); document.querySelector('[data-bksave]').click()")
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+            self.run("window.__saved = document.querySelector('#bk-note').innerText; document.querySelector('#bk-file').click()")
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             webView.evaluateJavaScript(probe) { result, error in
                 print(result as? String ?? "error: \(String(describing: error))")
                 // give WebKit time to write localStorage to disk before quitting

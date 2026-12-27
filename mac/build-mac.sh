@@ -12,20 +12,10 @@ WORK="$(mktemp -d)"
 APP="$WORK/app/$NAME.app"  # assembled and signed outside Documents: iCloud's file provider keeps adding Finder info there
 trap 'rm -rf "$WORK"' EXIT
 
-python3 "$ROOT/build.py"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/web" "$DIST"
+python3 "$ROOT/build.py" --strict --offline "$APP/Contents/Resources/web/index.html"  # stops here if the content has a problem
 [ -f "$MAC/fonts/fonts.css" ] || python3 "$MAC/fetch_fonts.py"
 
-mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/web" "$DIST"
-
-# The page, pointed at the bundled fonts instead of Google Fonts.
-python3 - "$ROOT/lo-revision.html" "$APP/Contents/Resources/web/index.html" <<'PY'
-import re, sys
-page = open(sys.argv[1]).read()
-page = re.sub(r'<link rel="preconnect"[^>]*>\n', "", page)
-page, n = re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">', '<link rel="stylesheet" href="fonts/fonts.css">', page)
-assert n == 1, "font stylesheet link not found"
-open(sys.argv[2], "w").write(page)
-PY
 cp -R "$MAC/fonts" "$APP/Contents/Resources/web/fonts"
 
 # Universal binary (Apple silicon + Intel).

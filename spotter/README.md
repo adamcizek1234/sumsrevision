@@ -12,6 +12,8 @@
 
 - `cut.txt`: structures left out because no learning outcome covers them. `build.py` drops their questions, their pins and their numbers in the
   guides. The questions stay in the source files, so deleting a line here brings a structure back.
+- `areas.md`: the 53 organs and areas in the spotter builder, and which structures are in each, by type (muscle, nerve and so on). A new
+  structure needs a place here: `build.py` lists any without one. It also says which names mean the same structure, so each is listed once.
 - `guides.md`: every number in the university's guides to its 34 lab models (1,420), and the pin that shows it. The app uses it for
   "One model, every pin" and for the quiz setting "On the lab models", which is the default because the real spotter pins the models.
   A number our photos of the model don't show points to a stand-in: a 3D picture, or a photo of another lab model. A `-` means nothing shows
@@ -28,8 +30,8 @@
 
 ## Tests
 
-`node tests/check-quiz.js` (questions and marking) and `sh tests/check-notes.sh` (on screen; runs the notes half, `check-spotter.js` and `check-signs.js` side
-by side, about 25 seconds). The test window is off screen, so macOS runs its timers only once a second: wait with `sleep()`, not `setTimeout`.
+`node tests/check-quiz.js` (questions and marking) and `sh tests/check-notes.sh` (on screen; runs the notes half, `check-spotter.js`, `check-areas.js`
+and the others side by side, about 25 seconds). The test window is off screen, so macOS runs its timers only once a second: wait with `sleep()`, not `setTimeout`.
 
 ## Models and licences
 

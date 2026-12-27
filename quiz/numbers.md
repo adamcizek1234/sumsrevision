@@ -123,7 +123,7 @@ a-111-5 | Normal adult bladder capacity? | ~500 mL | 500 | ~150 mL; ~1000 mL; ~1
 a-111-7 | Length of the female urethra? | ~4 cm | 4 | ~1 cm; ~8 cm; ~12 cm | why: Short and straight, so UTIs are commoner in women and catheterisation is easier.
 a-111-7 | Total length of the male urethra? | ~20 cm | 20 | ~6 cm; ~10 cm; ~35 cm | why: About 18–22 cm: prostatic (3–4 cm), membranous (1–2 cm) and spongy (~15 cm) parts.
 a-112-1 | Week by which the herniated midgut has returned to the abdomen? | Week 10 | 10 | Week 4; Week 6; Week 16 | why: It herniates in week 6, rotates, and is back by the end of week 10.
-a-112-1 | Meckel's diverticulum lies about how far from the ileocaecal valve? | ~60 cm (2 feet) | 60 2 | ~6 cm (2 inches); ~150 cm (5 feet); ~3 cm (1 inch) | why: Rule of 2s: 2% of people, 2 feet from the ileocaecal valve, 2 inches long, 2 tissue types.
+a-112-1 | Meckel's diverticulum lies about how far from the ileocaecal valve? | ~60 cm (2 feet) | 60 | ~6 cm (2 inches); ~150 cm (5 feet); ~3 cm (1 inch) | why: Rule of 2s: 2% of people, 2 feet from the ileocaecal valve, 2 inches long, 2 tissue types.
 a-113-14 | Number of carpal bones in one wrist? | 8 | 8 | 5; 7; 10 | why: Proximal row: scaphoid, lunate, triquetrum, pisiform; distal row: trapezium, trapezoid, capitate, hamate.
 a-113-15 | Number of phalanges in one hand? | 14 | 14 | 10; 12; 15 | why: Two in the thumb and three in each finger.
 a-114-7 | Gestation at which the uterine fundus reaches the umbilicus? | ~20 weeks | 20 | ~12 weeks; ~28 weeks; ~36 weeks | why: It reaches the symphysis at ~12 weeks and the xiphisternum at ~36 weeks.

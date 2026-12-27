@@ -370,8 +370,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .hero.alt:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
 .hero:disabled { cursor: default; opacity: .6; }
 /* Quiz modes: grouped lists of rows. */
-.mgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; align-items: start; }
-.mcol { display: grid; gap: 20px; min-width: 0; }
 .mgrp { display: grid; gap: 8px; min-width: 0; }
 .glabel { margin: 0; font: 500 .875rem/1.4 var(--f-body); color: var(--muted); }
 .menu { background: var(--surface); border-radius: 16px; overflow: hidden; display: grid; box-shadow: var(--shadow); }
@@ -409,7 +407,9 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .resume { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--accent-soft); border-radius: 16px; padding: 12px 16px; font-size: .92rem; }
 .sync { margin: 0; font-size: .82rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
-.sync.on i { background: var(--ok); }
+.sync.on i { background: var(--ok); } .sync.bad i { background: var(--bad); } .sync.bad { color: var(--ink); }
+#psec-backup { display: grid; gap: 12px; } #psec-backup > * { margin: 0; } #bk-note:empty { display: none; }
+.bkload { position: relative; cursor: pointer; } .bkload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; } .bkload:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn { border: 0; background: var(--fill); border-radius: 10px; min-height: 40px; padding: 8px 16px; font-weight: 500; font-size: .9375rem; }
 .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 7%, var(--fill)); }
 .btn.pri:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 14%, var(--accent)); }
@@ -600,7 +600,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .pmini.none { display: block; font: 400 .8125rem var(--f-body); font-variant-numeric: tabular-nums; color: var(--muted); opacity: .7; }
 .drug-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
 .drug-foot span { font-size: .8rem; color: var(--muted); margin-right: 2px; }
-.qprogress { display: grid; gap: 12px; background: var(--surface); border-radius: 16px; padding: 16px 16px; box-shadow: var(--shadow); }
 @media (max-width: 600px) {
   .pline { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; }
   .pline .nm { grid-column: 1 / -1; }
@@ -838,7 +837,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .mtext a { color: var(--accent); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 .mfoot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: .8rem; color: var(--muted); }
 .mfoot time { font: 400 .8125rem var(--f-body); font-variant-numeric: tabular-nums; }
-.mfoot .linkbtn, .mhead-n .linkbtn { font-size: .82rem; padding: 0; }
+.mfoot .linkbtn { font-size: .82rem; padding: 0; }
 .mdel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .88rem; color: var(--ink); }
 .minc { margin: 0; font-size: .86rem; color: var(--muted); }
 .mlinks { display: grid; gap: 16px; }
@@ -941,7 +940,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .pick:not(:has(.num)) { grid-template-columns: 16px minmax(0, 1fr); }
 .pick .tick { width: 16px; height: 16px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 28%, transparent); color: transparent; }
 .pick .num { font: 400 .8125rem var(--f-mono); color: var(--muted); }
-.pick:hover { background: var(--fill); }
+.pick:has(.ct) { grid-template-columns: 16px minmax(0, 1fr) auto; } .pick .ct { font: 400 .8125rem var(--f-mono); color: var(--muted); }
+.pick:hover { background: var(--fill); } .pick:disabled { opacity: .45; background: none; cursor: default; }
 .pick[aria-pressed="true"] { background: var(--accent-soft); }
 .pick[aria-pressed="true"] .tick { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 .pick[aria-pressed="true"] .num { color: var(--ink); }
@@ -954,6 +954,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .pgtog small { font-size: .8125rem; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pghead .linkbtn { min-height: 32px; padding: 0 8px; }
 .pgrp .picks { padding-bottom: 12px; }
+.pgsub { margin-left: 16px; } .pgsub .pgtog { font-weight: 400; } .spwhere > .lvhint { margin: 0 0 4px; font-size: .875rem; line-height: 1.5; color: var(--muted); max-width: 62ch; }
 .bfil { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
 .bftog { width: calc(100% - 16px); margin: 0 8px; display: grid; grid-template-columns: 96px minmax(0, 1fr) 14px; gap: 16px; align-items: center; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 10px; background: none; color: var(--ink); text-align: left; font-size: .9375rem; }
 .bfbody { display: grid; padding-bottom: 8px; }
@@ -1057,6 +1058,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   .startbar { flex-wrap: nowrap; } .startbar .btn { flex: none; } .startbar .count { line-height: 1.3; }
   .bld .chip, .lvbar .chip { min-height: 40px; }
   .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pick { min-height: 44px; padding: 4px 8px; } .pick .num { display: none; } .pick:has(.num) { grid-template-columns: 16px minmax(0, 1fr); }
+  .spwhere .picks { grid-template-columns: 1fr; } .pgsub { margin-left: 8px; }
   .pghead .linkbtn { min-height: 40px; }
   .menu.two { grid-template-columns: minmax(0, 1fr); }
   .toast { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 64px); width: max-content; }
@@ -1126,7 +1128,12 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem("lorev:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem("lorev:" + k, JSON.stringify(v)); } catch {} }
+    // Saving can fail: storage full, or switched off in this browser. bad = what isn't saved right now; onBad tells you.
+    bad: new Set(), onBad: null,
+    set(k, v) {
+      let ok = true; try { localStorage.setItem("lorev:" + k, JSON.stringify(v)); } catch { ok = false; }
+      if (ok === this.bad.has(k)) { if (ok) this.bad.delete(k); else this.bad.add(k); if (this.onBad) this.onBad(k); }
+    }
   };
   // LO confidence, stored as {loKey: [value, time]} so it can merge across devices (value 0 = cleared).
   const nowS = () => Math.floor(Date.now() / 1000);
@@ -1518,7 +1525,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   /* ---------------- Editable notes ---------------- */
   // Your edits to any LO's notes: {loKey: [html | null, time, hash of the built-in note when edited]}; null = back to
   // the built-in note. Saved locally as you type; when synced, each edited note is its own private db document
-  // ("note-<key>") and the state document carries an index {loKey: [time, hasText]} so other devices know what to fetch.
+  // ("note-<key>") and the state document has an index {loKey: [time, hasText]} so other devices know what to fetch.
   let notesT = store.get("notes", {});
   const ED = { key: null, body: null, prev: null, changed: false, timer: null, range: null };
   const hashStr = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
@@ -1647,11 +1654,10 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     clearTimeout(ED.timer); ED.timer = null;
     if (!ED.key || !ED.body) return;
     const key = ED.key, lo = loByKey[key].lo, html = cleanNote(ED.body.innerHTML);
-    if (html.length > 200000) { edStatus("Too long to save: trim it down"); return; }
     const next = html === (lo.html0 ? cleanNote(lo.html0) : "") ? null : html;  // back to the built-in text = no personal copy
     const cur = notesT[key];
     if ((cur ? cur[0] : null) !== next) { notesT[key] = [next, nowS(), hashStr(lo.html0 || "")]; ED.changed = true; persistNote(key); }
-    edStatus("Saved");
+    edStatus(store.bad.has("notes") ? "Not saved: this browser has no room left" : sync.mode === "synced" && docSize(html) > DOC_MAX ? "Saved here, but too long to sync: trim it down" : "Saved");
   }
   function finishEdit(cancel) {
     if (!ED.key) return;
@@ -1905,83 +1911,178 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function saveSrs() { store.set("srs", srs); schedulePush("srs"); updateProgressUI(); }
   function saveMeta() { meta.t = nowS(); store.set("qmeta", meta); schedulePush("state"); }
 
+  /* ----- What is kept, and where ----- */
+  // Everything of yours is a map of {id: entry}, and each entry has the time it was made: [map, which slot the time is in], by
+  // its name in this browser's storage. Entries merge one by one and the newest wins, so your devices, two open tabs and a
+  // backup can only add to each other.
+  const KEPT = {
+    conf: () => [confT, 1], srs: () => [srs, 4], notes: () => [notesT, 1], accepted: () => [accT, 1], picks: () => [pickT, 1],
+    snooze: () => [snzT, 1], mynotes: () => [myT, 3], myq: () => [myQ, 6]
+  };
+  function mergeMap(local, remote, ti) {
+    let n = 0, remoteBehind = false;
+    for (const k in remote) { const r = remote[k]; if (!Array.isArray(r)) continue; if (!local[k] || r[ti] > local[k][ti]) { local[k] = r.slice(); n++; } }
+    for (const k in local) if (!remote[k] || local[k][ti] > remote[k][ti]) { remoteBehind = true; break; }
+    return { n, localChanged: n > 0, remoteBehind };
+  }
+  // Streaks and the sprint best: for each daily quiz the later day wins, and bests only go up.
+  const STREAKS = ["daily", "adaily", "idaily", "mdaily", "ddaily"];
+  const metaOf = m => JSON.stringify([STREAKS.map(k => { const d = m[k] || {}; return [d.last || 0, d.streak || 0, d.best || 0]; }), m.sprintBest || 0]);
+  function mergeMeta(rm) {
+    const was = metaOf(meta), num = v => Number.isFinite(v) ? v : 0;
+    for (const k of STREAKS) {
+      const a = meta[k] || {}, b = rm[k]; if (!b) continue;
+      const [al, bl, as, bs] = [a.last, b.last, a.streak, b.streak].map(num), theirs = bl > al || (bl === al && bs > as);
+      meta[k] = { last: theirs ? bl : al, streak: theirs ? bs : as, best: Math.max(num(a.best), num(b.best)) };
+    }
+    meta.sprintBest = Math.max(num(meta.sprintBest), num(rm.sprintBest));
+    return metaOf(meta) !== was;
+  }
+  // After entries came in from somewhere else: save them and bring everything worked out from them up to date.
+  function tookIn(changed) {
+    if (changed.has("conf")) rebuildConf();
+    if (changed.has("notes")) for (const k in notesT) applyNote(k);
+    if (changed.has("snooze")) snzC = null;
+    if (changed.has("mynotes") || changed.has("myq")) { myIdx = null; if (ensureQs()) { changed.add("myq"); schedulePush("mynotes", 300); } buildMyPool(true); }
+    for (const k of changed) store.set(k, k === "qmeta" ? meta : KEPT[k]()[0]);
+  }
+  // Another tab saved something, or this page was asleep: take in what's in storage, and put back what it left out.
+  function fromStore(keys = Object.keys(KEPT).concat("qmeta")) {
+    const changed = new Set(), left = [];
+    for (const k of keys) {
+      if (k === "qmeta") { const m = store.get(k, {}); if (mergeMeta(m)) changed.add(k); if (metaOf(m) !== metaOf(meta)) left.push(k); continue; }
+      const [map, ti] = KEPT[k](), r = mergeMap(map, store.get(k, {}), ti); if (r.localChanged) changed.add(k); if (r.remoteBehind) left.push(k);
+    }
+    if (!store.bad.has("qhist")) HIST = null;
+    if (changed.size) { tookIn(changed); refreshAfterSync(); }
+    for (const k of left) if (!changed.has(k)) store.set(k, k === "qmeta" ? meta : KEPT[k]()[0]);
+  }
+  { let keys = new Set(), t = null;
+    window.addEventListener("storage", e => {
+      const k = e.key && e.key.startsWith("lorev:") ? e.key.slice(6) : ""; if (k === "qhist" && !store.bad.has(k)) HIST = null; if (e.newValue == null || !(KEPT[k] || k === "qmeta")) return;
+      keys.add(k); clearTimeout(t); t = setTimeout(() => { const ks = [...keys]; keys.clear(); fromStore(ks); }, 60);
+    });
+    window.addEventListener("pageshow", e => { if (e.persisted) fromStore(); }); }
+
   /* ----- Account sync (db + user capabilities) ----- */
-  const sync = { db: null, uid: null, mode: "local", busy: {}, again: {}, timers: {}, lastPull: 0, retried: false, noteQ: new Set() };
+  // Private documents under data/users/<you>/. One holds 256 KB at most, so a group of maps is split over n of them by id
+  // (srs-0, srs-1...; n can go up later, but not down). f: field in the document -> its name in KEPT. state-0 also has the
+  // streaks and the index of edited notes, and each edited note is a document of its own. A document is read and merged just
+  // before it is written, and only written if the account lacks something. OLD: the single documents used before v66.
+  const DOCS = {
+    state: { n: 1, f: { conf: "conf" } }, srs: { n: 6, f: { items: "srs" } },
+    marks: { n: 3, f: { acc: "accepted", picks: "picks", snz: "snooze" } }, mynotes: { n: 8, f: { items: "mynotes", qs: "myq" } }
+  };
+  const OLD = { state: { conf: "conf", ...DOCS.marks.f }, srs: DOCS.srs.f, mynotes: DOCS.mynotes.f }, DOC_MAX = 250000;
+  const DOC_PARTS = Object.keys(DOCS).flatMap(g => Array.from({ length: DOCS[g].n }, (_, i) => `${g}-${i}`));
+  const docSize = x => new TextEncoder().encode(JSON.stringify(x)).length;
+  const hashN = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h >>> 0; };
+  const sync = { db: null, uid: null, mode: "local", busy: {}, again: {}, timers: {}, sig: {}, bad: new Set(), old: false, lastPull: 0, tries: 0, noteQ: new Set() };
   function queueNotePush(key) { if (sync.mode !== "synced") return; sync.noteQ.add(key); schedulePush("notes"); }
   const docRef = name => sync.db.doc("data/users/" + sync.uid + "/" + name);
-  function mergeMap(local, remote, ti) {
-    let localChanged = false, remoteBehind = false;
-    for (const k in remote) { const r = remote[k]; if (!Array.isArray(r)) continue; if (!local[k] || r[ti] > local[k][ti]) { local[k] = r.slice(); localChanged = true; } }
-    for (const k in local) if (!remote[k] || local[k][ti] > remote[k][ti]) remoteBehind = true;
-    return { localChanged, remoteBehind };
+  const readDoc = async name => { const d = await docRef(name).get(); return (d.exists && d.data()) || {}; };
+  // All the split documents in one call, however many there are ("v" is 2 in those and 1 in the notes and OLD).
+  const readParts = async () => { const q = await sync.db.collection("data/users/" + sync.uid).where("v", "==", 2).limit(1000).get(); return Object.fromEntries(q.docs.map(d => [d.id, d.data() || {}])); };
+  // A number for each document of a group that changes with its contents, so only the ones that need it are sent.
+  function sigs(g) {
+    const { n, f } = DOCS[g], out = Array(n).fill(1);
+    for (const field in f) { const [map, ti] = KEPT[f[field]](); for (const k in map) { const i = hashN(k) % n; out[i] = (out[i] + hashN(field + k + map[k][ti])) >>> 0; } }
+    return out;
+  }
+  function takeDoc(fields, data, changed) {
+    for (const f in fields) if (data[f]) { const [map, ti] = KEPT[fields[f]](); if (mergeMap(map, data[f], ti).localChanged) changed.add(fields[f]); }
+    if (data.meta && mergeMeta(data.meta)) changed.add("qmeta");
+  }
+  // What a document should hold, or null if the account's copy (data) already has all of it.
+  function docBody(name, data) {
+    const [g, i] = name.split("-"), { n, f } = DOCS[g], body = { v: 2 }; let behind = false;
+    for (const field in f) {
+      const [map, ti] = KEPT[f[field]](), theirs = data[field] || {}, mine = body[field] = {};
+      for (const k in map) if (hashN(k) % n === +i) { mine[k] = map[k]; if (!theirs[k] || map[k][ti] > theirs[k][ti]) behind = true; }
+    }
+    if (g === "state") {
+      const theirs = data.notes || {}, ix = body.notes = noteIndex(); body.meta = meta;
+      for (const k in ix) if (!theirs[k] || ix[k][0] > theirs[k][0]) behind = true;
+      for (const k in theirs) if (!ix[k] || theirs[k][0] > ix[k][0]) ix[k] = theirs[k];
+      if (!data.meta || metaOf(meta) !== metaOf(data.meta)) behind = true;
+    }
+    return behind ? body : null;
   }
   async function pull() {
     sync.lastPull = Date.now();
-    const [s, r, mn] = await Promise.all([docRef("state").get(), docRef("srs").get(), docRef("mynotes").get()]);
-    const sd = s.exists ? s.data() : {}, rd = r.exists ? r.data() : {}, md = mn.exists ? mn.data() : {};
-    const a = mergeMap(confT, sd.conf || {}, 1), b = mergeMap(srs, rd.items || {}, 4);
-    let metaChanged = false, metaBehind = !sd.meta;
-    if (sd.meta) {
-      const rm = sd.meta, rt = rm.t || 0;
-      if (rt > meta.t) { for (const k of ["daily", "adaily", "idaily", "mdaily", "ddaily"]) meta[k] = Object.assign({}, meta[k], rm[k] || {}); meta.t = rt; metaChanged = true; }
-      else if (meta.t > rt) metaBehind = true;
-      const best = Math.max(meta.sprintBest || 0, rm.sprintBest || 0);
-      if (best > (meta.sprintBest || 0)) { meta.sprintBest = best; metaChanged = true; }
-      if (best > (rm.sprintBest || 0)) metaBehind = true;
+    const olds = sync.old ? [] : Object.keys(OLD), names = [...DOC_PARTS, ...olds], got = {}, changed = new Set(), ni = {};
+    await Promise.all([readParts().then(x => { for (const k of DOC_PARTS) got[k] = x[k] || {}; }), ...olds.map(async k => { got[k] = await readDoc(k); })]);
+    sync.old = true;
+    for (const k of names) {
+      takeDoc(olds.includes(k) ? OLD[k] : DOCS[k.split("-")[0]].f, got[k], changed);
+      const ix = got[k].notes || {}; for (const lo in ix) if (Array.isArray(ix[lo]) && (!ni[lo] || ix[lo][0] > ni[lo][0])) ni[lo] = ix[lo];
     }
-    const ni = sd.notes || {}, want = Object.keys(ni).filter(k => loByKey[k] && Array.isArray(ni[k]) && k !== ED.key && (!notesT[k] || ni[k][0] > notesT[k][1]));
-    let notesChanged = false;
+    const want = Object.keys(ni).filter(k => loByKey[k] && k !== ED.key && (!notesT[k] || ni[k][0] > notesT[k][1]));
     for (let i = 0; i < want.length; i += 8) await Promise.all(want.slice(i, i + 8).map(async k => {
       const r = ni[k];
-      if (!r[1]) { notesT[k] = [null, r[0], notesT[k] ? notesT[k][2] : ""]; notesChanged = true; return; }
-      const d = await docRef("note-" + k).get(); if (!d.exists) return;
-      const x = d.data() || {};
-      if (typeof x.html === "string" && (!notesT[k] || x.t > notesT[k][1])) { notesT[k] = [cleanNote(x.html), x.t, x.base || ""]; notesChanged = true; }
+      if (!r[1]) { notesT[k] = [null, r[0], notesT[k] ? notesT[k][2] : ""]; changed.add("notes"); return; }
+      const x = await readDoc("note-" + k);
+      if (typeof x.html === "string" && (!notesT[k] || x.t > notesT[k][1])) { notesT[k] = [cleanNote(x.html), x.t, x.base || ""]; changed.add("notes"); }
     }));
     for (const k in notesT) if (!ni[k] || notesT[k][1] > ni[k][0]) sync.noteQ.add(k);
-    if (notesChanged) { store.set("notes", notesT); for (const k of want) applyNote(k); }
+    tookIn(changed);
+    for (const g in DOCS) {
+      const now = sigs(g); let behind = false;
+      now.forEach((sig, i) => { const name = `${g}-${i}`; if (docBody(name, got[name])) { behind = true; delete sync.sig[name]; } else sync.sig[name] = sig; });
+      if (behind) schedulePush(g, 300);
+    }
     if (sync.noteQ.size) schedulePush("notes", 300);
-    const ac = mergeMap(accT, sd.acc || {}, 1);
-    if (ac.localChanged) store.set("accepted", accT);
-    if (ac.remoteBehind) schedulePush("state", 300);
-    const pk = mergeMap(pickT, sd.picks || {}, 1);
-    if (pk.localChanged) store.set("picks", pickT);
-    if (pk.remoteBehind) schedulePush("state", 300);
-    const sz = mergeMap(snzT, sd.snz || {}, 1);
-    if (sz.localChanged) { snzC = null; store.set("snooze", snzT); }
-    if (sz.remoteBehind) schedulePush("state", 300);
-    const my = mergeMap(myT, md.items || {}, 3), mq = mergeMap(myQ, md.qs || {}, 6);
-    if (my.localChanged) { store.set("mynotes", myT); myIdx = null; }
-    if (my.localChanged || mq.localChanged) { if (ensureQs()) schedulePush("mynotes", 300); store.set("myq", myQ); buildMyPool(true); }
-    if (my.remoteBehind || mq.remoteBehind) schedulePush("mynotes", 300);
-    if (a.localChanged) { rebuildConf(); store.set("conf", confT); }
-    if (b.localChanged) store.set("srs", srs);
-    if (metaChanged) store.set("qmeta", meta);
-    if (a.remoteBehind || metaBehind) schedulePush("state", 300);
-    if (b.remoteBehind) schedulePush("srs", 300);
-    return a.localChanged || b.localChanged || metaChanged || notesChanged || ac.localChanged || sz.localChanged || my.localChanged || mq.localChanged;
+    return changed.size > 0;
   }
-  function schedulePush(name, delay = 1500) {
+  function schedulePush(g, delay = 1500, again = false) {
     if (sync.mode !== "synced") return;
-    clearTimeout(sync.timers[name]);
-    sync.timers[name] = setTimeout(() => push(name), delay);
+    clearTimeout(sync.timers[g]);
+    sync.timers[g] = setTimeout(() => push(g, again), delay);
   }
-  async function push(name, retry) {
-    if (sync.busy[name]) { sync.again[name] = true; return; }
-    sync.busy[name] = true;
+  // One document won't go, whatever is tried (too big, say): leave it, say so, and carry on with the rest.
+  const wontGo = e => ["invalid_argument", "transform_error"].includes(e && e.code);
+  async function sendDoc(name, body) {
+    try { if (docSize(body) > DOC_MAX) throw { code: "invalid_argument" }; await docRef(name).set(body); sync.bad.delete(name); }
+    catch (e) { if (!wontGo(e)) throw e; sync.bad.add(name); }
+  }
+  async function pushPart(name) {
+    const data = await readDoc(name), changed = new Set(), [g, i] = name.split("-");
+    takeDoc(DOCS[g].f, data, changed); if (changed.size) { tookIn(changed); refreshAfterSync(); }
+    const body = docBody(name, data), sig = sigs(g)[i];
+    if (body) await sendDoc(name, JSON.parse(JSON.stringify(body)));
+    sync.sig[name] = sig;
+  }
+  async function pushNotes() {  // then the index in state-0 follows
+    for (const k of [...sync.noteQ]) {
+      const e = notesT[k]; let sent = e;
+      if (e) {
+        const x = await readDoc("note-" + k);
+        if (x.t > e[1] && typeof x.html === "string" && notesT[k] === e && k !== ED.key) { sent = notesT[k] = [cleanNote(x.html), x.t, x.base || ""]; tookIn(new Set(["notes"])); refreshAfterSync(); }
+        else await sendDoc("note-" + k, { v: 1, html: e[0], t: e[1], base: e[2] });
+      }
+      if (notesT[k] === sent) sync.noteQ.delete(k);  // edited again while it was going: it stays in the queue
+    }
+    schedulePush("state", 200); if (sync.noteQ.size) schedulePush("notes", 400);
+  }
+  // Some faults end it: no access any more, or the account is full. Anything else passes, so true = try again.
+  function fault(e) {
+    const code = e && e.code, end = code === "quota_exceeded" ? "full" : ["revoked", "not_granted", "capability_disabled", "capability_removed"].includes(code) ? "off" : "";
+    if (end) { sync.mode = end; updateSyncNote(); }
+    return !end;
+  }
+  async function push(g, retry) {
+    if (sync.mode !== "synced") return;
+    if (sync.busy[g]) { sync.again[g] = true; return; }
+    sync.busy[g] = true; let wait = 0; const bad = sync.bad.size;
     try {
-      if (name === "notes") {  // each edited note is its own document; the index in the state document follows
-        for (const k of [...sync.noteQ]) { const e = notesT[k]; if (e) await docRef("note-" + k).set({ v: 1, html: e[0], t: e[1], base: e[2] }); sync.noteQ.delete(k); }
-        schedulePush("state", 200);
-      } else await docRef(name).set(name === "srs" ? { v: 1, items: srs } : name === "mynotes" ? { v: 1, items: myT, qs: myQ } : { v: 1, conf: confT, meta, notes: noteIndex(), acc: accT, picks: pickT, snz: snzT });
+      if (g === "notes") await pushNotes();
+      else { const now = sigs(g); for (let i = 0; i < now.length; i++) if (g === "state" || now[i] !== sync.sig[`${g}-${i}`]) await pushPart(`${g}-${i}`); }
     }
-    catch (e) {
-      const code = e && e.code;
-      if (code === "unavailable" && !retry) { sync.busy[name] = false; setTimeout(() => push(name, true), 1500 + Math.random() * 2000); return; }
-      if (code !== "unavailable") { sync.mode = code === "quota_exceeded" ? "full" : "local"; updateSyncNote(); }
-    }
-    sync.busy[name] = false;
-    if (sync.again[name]) { sync.again[name] = false; schedulePush(name, 400); }
+    catch (e) { if (fault(e)) wait = retry || (e && e.code === "resource_exhausted") ? 60000 : 1500 + Math.random() * 2000; }
+    if (bad !== sync.bad.size) updateSyncNote();
+    sync.busy[g] = false;
+    if (wait) schedulePush(g, wait, true); else if (sync.again[g]) schedulePush(g, 400);
+    sync.again[g] = false;
   }
   async function initSync() {
     if (!(window.claude && typeof window.claude.use === "function")) { autoRateAll(); return; }
@@ -1991,17 +2092,20 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       const uid = user ? await user.id() : null;
       if (!db || !uid) { sync.mode = "local"; updateSyncNote(); autoRateAll(); return; }
       sync.db = db; sync.uid = uid; sync.mode = "synced";
-      const pulled = await pull();
+      const pulled = await pull(); sync.tries = 0;
       if (autoRateAll().length || pulled) refreshAfterSync();
     } catch (e) {
-      sync.mode = "local"; autoRateAll();
-      if (!sync.retried) { sync.retried = true; setTimeout(initSync, 3000); }
+      sync.mode = "off"; autoRateAll();
+      const wait = [3000, 30000, 120000][sync.tries++]; if (wait) setTimeout(() => { if (sync.mode === "off") initSync(); }, wait);
     }
     updateSyncNote();
   }
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible" || sync.mode !== "synced" || Date.now() - sync.lastPull < 30000) return;
-    pull().then(c => { if (autoRateAll().length || c) refreshAfterSync(); }).catch(() => {});
+    if (document.visibilityState !== "visible") return;
+    fromStore();
+    if (Date.now() - sync.lastPull < 30000) return;
+    if (sync.mode === "off") { initSync(); return; }
+    if (sync.mode === "synced") pull().then(c => { if (autoRateAll().length || c) refreshAfterSync(); }).catch(fault);
   });
   function refreshAfterSync() {
     updateProgressUI(); updateMineCount();
@@ -2012,12 +2116,75 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (state.year === "quiz") { renderNav(); if (state.qscreen !== "session" || !QS || QS.done) renderQuiz(); return; }
     const m = $("#main").scrollTop, y = window.scrollY; render(); $("#main").scrollTop = m; window.scrollTo(0, y);
   }
+  const HERE = window.GEMREV_APP === "windows" ? "on this PC" : window.GEMREV_APP ? "on this Mac" : "in this browser";
+  const unsaved = () => [...store.bad].some(k => KEPT[k] || ["qmeta", "qhist", "qndraft"].includes(k));
   function syncNote() {
-    const m = sync.mode;
-    const txt = { synced: "Progress syncs to your Claude account, so it follows you between devices.", connecting: "Connecting to your account…", local: window.GEMREV_APP === "windows" ? "Progress is saved on this PC." : window.GEMREV_APP ? "Progress is saved on this Mac." : "Progress is saved in this browser.", full: "Sync paused: account storage is full. Progress is still saved in this browser." }[m];
-    return `<p class="sync${m === "synced" ? " on" : ""}" id="sync-note"><i></i>${txt}</p>`;
+    const m = sync.mode, stuck = m === "synced" && sync.bad.size > 0;
+    const txt = unsaved() ? `Not saved: there’s no room left ${HERE}, or saving is switched off. Save a backup before you close this page.` : {
+      synced: stuck ? "Progress syncs to your Claude account, apart from a note that is too long to send. Trim it down to sync it." : "Progress syncs to your Claude account, so it follows you between devices.",
+      connecting: "Connecting to your account…", local: `Progress is saved ${HERE}.`, off: `Sync has stopped. Progress is still saved ${HERE}; reload the page to try again.`,
+      full: `Sync has stopped: your account’s storage is full. Progress is still saved ${HERE}.` }[m];
+    return `<p class="sync${unsaved() || stuck || m === "off" || m === "full" ? " bad" : m === "synced" ? " on" : ""}" id="sync-note"><i></i><span>${txt}</span></p>`;
   }
   function updateSyncNote() { const el = $("#sync-note"); if (el) el.outerHTML = syncNote(); }
+
+  /* ----- Backup: a file with everything of yours, to keep or to move to another device ----- */
+  const BACKUP = "gem-revision-backup";
+  const backupText = () => JSON.stringify({ app: BACKUP, v: 1, saved: new Date().toISOString(), data: { ...Object.fromEntries(Object.keys(KEPT).map(k => [k, KEPT[k]()[0]])), qmeta: meta, qhist: histList() } });
+  // Entries that aren't the right shape are left out, so a damaged file can't break anything here.
+  const okNum = v => typeof v === "number" && Number.isFinite(v), okStr = v => typeof v === "string", okRow = r => Array.isArray(r) && r.every(v => v == null || okNum(v) || okStr(v));
+  const SHAPE = {
+    conf: e => e.length >= 2 && e.every(okNum), srs: e => e.length >= 5 && e.every(okNum), snooze: e => e.length === 2 && e.every(okNum),
+    notes: e => (e[0] === null || okStr(e[0])) && okNum(e[1]) && (e[2] == null || okStr(e[2])),
+    accepted: e => Array.isArray(e[0]) && e[0].every(r => okRow(r) && okStr(r[0])) && okNum(e[1]), picks: e => Array.isArray(e[0]) && e[0].every(okRow) && okNum(e[1]),
+    mynotes: e => (e[0] === null || okStr(e[0])) && okStr(e[1]) && okNum(e[2]) && okNum(e[3]),
+    myq: e => (e[0] === null || okStr(e[0])) && okStr(e[1]) && okStr(e[2]) && Array.isArray(e[3]) && e[3].every(okStr) && okStr(e[4]) && okNum(e[5]) && okNum(e[6])
+  };
+  const isMap = x => !!x && typeof x === "object" && !Array.isArray(x);
+  function loadBackup(text) {  // what to say about it
+    let f = null; try { f = JSON.parse(text); } catch {}
+    if (!f || f.app !== BACKUP || !isMap(f.data)) return "That isn’t a GEM Revision backup, so nothing was changed.";
+    const changed = new Set(), when = new Date(f.saved), from = `the backup${isNaN(when) ? "" : ` from ${when.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`}`; let n = 0, odd = 0;
+    for (const k in KEPT) {
+      const src = isMap(f.data[k]) ? f.data[k] : {}, good = {};
+      for (const id in src) if (Array.isArray(src[id]) && SHAPE[k](src[id])) good[id] = k === "notes" && src[id][0] != null ? [cleanNote(src[id][0]), ...src[id].slice(1)] : src[id]; else odd++;
+      const [map, ti] = KEPT[k](), r = mergeMap(map, good, ti); if (r.n) { changed.add(k); n += r.n; }
+    }
+    if (isMap(f.data.qmeta) && mergeMeta(f.data.qmeta)) changed.add("qmeta");
+    const have = new Set(histList().map(h => h.uid)), rounds = (Array.isArray(f.data.qhist) ? f.data.qhist : []).filter(h => isMap(h) && okStr(h.uid) && !have.has(h.uid) && okStr(h.title) && ["n", "right", "started", "ended", "qs", "firstRight"].every(k => okNum(h[k])) && Array.isArray(h.cards) && h.cards.every(isMap));
+    if (rounds.length) setHist(histList().concat(rounds.map(h => ({ ...h, resume: null }))).sort((a, b) => b.ended - a.ended).slice(0, 150));
+    if (changed.size) { tookIn(changed); for (const g in DOCS) schedulePush(g, 300); if (changed.has("notes") && sync.mode === "synced") { for (const k in notesT) sync.noteQ.add(k); schedulePush("notes", 300); } }
+    autoRateAll(); updateProgressUI(); updateMineCount();
+    if (unsaved()) return `Loaded, but not saved: there’s no room left ${HERE}.`;
+    return (n || rounds.length || changed.size ? `Loaded ${from}: ${[n ? plural(n, "answer, rating or note", "answers, ratings and notes") : "", rounds.length ? plural(rounds.length, "past quiz", "past quizzes") : ""].filter(Boolean).join(" and ") || "your streaks"} added.` : `Nothing to add: everything in ${from} is already here, or has a newer version here.`) + (odd ? ` ${plural(odd, "entry", "entries")} couldn’t be read.` : "");
+  }
+  async function saveBackup() {  // what to say about it
+    const d = new Date(), p = n => String(n).padStart(2, "0"), name = `GEM revision backup ${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`, text = backupText();
+    const mac = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.gemrevSave;
+    if (mac) return await mac.postMessage({ name, text }) ? "Backup saved." : "No backup was saved.";
+    if (window.claude && typeof window.claude.use === "function") {
+      const dl = await window.claude.use("downloads"); if (!dl) return "This view can’t save files. Open the page in a browser to save a backup.";
+      try { await dl.save({ filename: name, data: text }); return "Backup saved."; }
+      catch (e) { return e && e.code === "declined" ? "No backup was saved." : "The backup couldn’t be saved. Please try again in a minute."; }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    return `Backup made: look for “${name}” in your downloads.`;
+  }
+  const backupHTML = () => `<section class="psec" id="psec-backup"><h3>Backup</h3>
+        <p class="lvhint">One file with your answers, ratings, notes and questions. Loading one adds to what’s here; where both have something, the newer one stays.</p>
+        <div class="fb-actions"><button class="btn" data-bksave>Save a backup</button><label class="btn bkload">Load a backup<input type="file" id="bk-file" accept=".json,application/json"></label></div>
+        <p class="lvhint" id="bk-note" role="status"></p>${syncNote()}</section>`;
+  const bkSay = t => { const el = $("#bk-note"); if (el) el.textContent = t; else toast(esc(t)); };
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-bksave]")) saveBackup().then(bkSay, () => bkSay("The backup couldn’t be saved.")); });
+  document.addEventListener("change", e => {
+    const f = e.target.id === "bk-file" && e.target.files[0]; if (!f) return;
+    e.target.value = ""; f.text().then(loadBackup).then(msg => { if (state.year === "progress") { const m = $("#main").scrollTop, y = window.scrollY; renderProgress(); $("#main").scrollTop = m; window.scrollTo(0, y); } bkSay(msg); }, () => bkSay("That file couldn’t be opened."));
+  });
+  store.onBad = k => {
+    updateSyncNote();
+    if (store.bad.has(k) && unsaved() && !store.told) { store.told = true; toast(`Not saved: there’s no room left ${HERE}, or saving is switched off.`, `<button data-bksave>Save a backup</button>`); }
+  };
 
   /* ----- Answer matching ----- */
   const GREEK = { "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "κ": "kappa", "μ": "micro" };
@@ -2047,13 +2214,13 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return prev[b.length];
   }
   // Close spelling: same first three letters (so abduction/adduction, afferent/efferent never match), no hypo/hyper or
-  // intra/inter swap, and 1 edit from 7 letters or 2 from 10.
+  // intra/inter or peroneal/perineal swap, and 1 edit from 7 letters or 2 from 10.
   function near(a, b) {
     if (a === b) return true;
     const n = Math.min(a.length, b.length), tol = n >= 10 ? 2 : n >= 7 ? 1 : 0;
     if (!tol || a.slice(0, 3) !== b.slice(0, 3)) return false;
     const sw = (x, y, p, q) => (x.startsWith(p) && y.startsWith(q)) || (x.startsWith(q) && y.startsWith(p));
-    if (sw(a, b, "hypo", "hyper") || sw(a, b, "intra", "inter")) return false;
+    if (sw(a, b, "hypo", "hyper") || sw(a, b, "intra", "inter") || sw(a, b, "perone", "perine")) return false;
     return lev(a, b, tol) <= tol;
   }
   function altMatch(alt, A) {
@@ -2062,7 +2229,9 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const pad = " " + A.s + " ";
     if (pad.includes(" " + alt + " ")) return true;
     if (alt.length <= 3) return /^[a-z]{2,3}$/.test(alt) && pad.includes(" " + alt + "s ");  // short ones: whole word, or its plural
-    if (pad.includes(" " + alt) || (alt.length >= 8 && A.s.includes(alt))) return true;
+    if (pad.includes(" " + alt)) return true;
+    // Inside a longer word ("subendocardial" for "endocardial"), but not after a start that turns it round: unconscious, incomplete, hypothalamus.
+    if (alt.length >= 8 && A.s.includes(alt) && !new RegExp("(^| )(in|im|ir|un|non|an?|dis|de|nor|anti|contra|hypo|hyper) ?" + alt.replace(/\./g, "\\.")).test(A.s)) return true;
     const k = alt.split(" ").length;
     for (let i = 0; i + k <= A.toks.length; i++) {
       const win = A.toks.slice(i, i + k).join(" ");
@@ -2076,7 +2245,54 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const A = parseAns(ans), AJ = parseAns(joinLD(A.s));
     return !!A.s && acc.split(" + ").every(g => g.split(" / ").some(alt => { const n = norm(alt); return altMatch(n, A) || altMatch(joinLD(n), AJ); }));
   };
-  const gradeNum = (ans, nums) => { const A = parseAns(ans); return nums.every(n => A.nums.includes(Number(n))); };
+  // Typed numbers. Each unit is a kind of quantity and a size, so 0.5 mg is 500 micrograms, 120 ms is 0.12 s, and 80 g isn't 80 mg.
+  const UNIT = {};
+  for (const [kind, list] of Object.entries({
+    mass: "kg kilogram kilo:1e3|g gram gm:1|mg milligram:1e-3|mcg ug microgram:1e-6|ng nanogram:1e-9|pg picogram:1e-12", vol: "l litre liter:1|dl decilitre:.1|ml millilitre milliliter cc:1e-3|ul mcl microlitre microliter mm3:1e-6",
+    mol: "mol mole:1|mmol millimole millimol:1e-3|umol micromole micromol:1e-6|nmol nanomole nanomol:1e-9", osm: "osm:1|mosm milliosmole:1e-3", iu: "unit iu u:1|miu:1e-3",
+    time: "ms msec millisecond:1e-3|s sec second:1|min minute:60|h hr hour:3600|d day:86400|w wk week:604800|mo mth month:2629800|y yr year:31557600",
+    len: "metre meter:1|cm centimetre centimeter:.01|mm millimetre millimeter:1e-3|um micron micrometre micrometer:1e-6|ft foot feet:.3048|inch inche:.0254", area: "cm2:1e-4|mm2:1e-6",
+    press: "mmhg:1|kpa:7.50062|cmh2o:.735559", kcal: "kcal cal calorie kilocalorie:1", pc: "%:1", deg: "°:1", degf: "f fahrenheit:1", ppb: "ppb:1|ppm:1e3", event: "event:1", cell: "cell:1", big: "thousand:1e3|million:1e6|billion:1e9"
+  })) for (const x of list.split("|")) { const [names, size] = x.split(":"); for (const w of names.split(" ")) UNIT[w] = [kind, +size]; }
+  const unitOf = w => UNIT[w] || UNIT[w.replace(/s$/, "")] || (/^e\d+$/.test(w) ? ["big", 10 ** +w.slice(1)] : null);
+  // [{v: number, u: [[kind, size], ...] for "mL/kg/h" or null, end}]
+  function readNums(text) {
+    const s = String(text).toLowerCase().replace(/[µμ]/g, "u").replace(/[⁰¹²³⁴-⁹]+/g, m => "^" + [...m].map(c => SUP.indexOf(c)).join("")).replace(/[₀-₉]/g, c => SMALL.indexOf(c)).replace(/[–—−]/g, "-")
+      .replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g, w => WORDNUM[w])
+      .replace(/\bper ?cent\b/g, "%").replace(/\s+(?:per|an?|each|every)\s+(?=[a-z])/g, "/").replace(/\bcm ?(?:h2o|of water)\b/g, "cmh2o").replace(/\bmm (?:hg|of mercury)\b/g, "mmhg").replace(/\b([cm]m)\s*\^\s*([23])\b/g, "$1$2").replace(/\bsq(?:uare)? ([cm]m)\b/g, "$12")
+      .replace(/(?:°|\bdeg(?:ree)?s?)\s*(?:c(?:elsius|entigrade)?\b)?/g, "°").replace(/[x×*]\s*10\s*\^?\s*(\d+)/g, " e$1").replace(/(?<!\d\s*-?\s*)\b(week|day|month|year)s?\s+(\d+(?:\.\d+)?)/g, "$2 $1");
+    const out = []; let m; const num = /(?<![a-z\d.^])(\d+(?:\.\d+)?|\.\d+)/g, word = /\s*-?\s*(%|°|cmh2o|e\d+|[a-z]+[23]?)(?![a-z])/y, more = /\s*\/\s*([a-z]+[23]?)(?![a-z])/y;
+    while ((m = num.exec(s))) {
+      let end = num.lastIndex, u = null; word.lastIndex = end; const w = word.exec(s), k = w && unitOf(w[1]);
+      if (k) { u = [k]; end = word.lastIndex; for (;;) { more.lastIndex = end; const x = more.exec(s), y = x && unitOf(x[1]); if (!y) break; u.push(y); end = more.lastIndex; } }
+      out.push({ v: +m[1], u, at: m.index, end });
+    }
+    for (let i = out.length - 2; i >= 0; i--) if (!out[i].u && out[i + 1].u && /^\s*(-|\/|to)\s*$/.test(s.slice(out[i].end, out[i + 1].at))) out[i].u = out[i + 1].u;  // 10-18 mmol/L
+    return { s, nums: out };
+  }
+  const sameNum = (a, b) => {  // a typed number with its unit, against the answer's
+    const day = u => u[u.length - 1][0] === "time" && u[u.length - 1][1] === 86400; let au = a.u, bu = b.u;
+    if (au.length === bu.length + 1 && day(au)) au = au.slice(0, -1);  // "30 mg/day" for 30 mg daily
+    bu = bu.slice(0, au.length);  // and "mmol" for mmol/L will do
+    if (au.length !== bu.length || !au.every((x, i) => x[0] === bu[i][0])) return false;
+    if (au.every((x, i) => x[1] === bu[i][1])) return a.v === b.v;
+    const size = (v, u) => u.slice(1).reduce((t, y) => t / y[1], v * u[0][1]), p = size(a.v, au), q = size(b.v, bu); return Math.abs(p - q) <= .02 * Math.max(p, q);
+  };
+  // Every number the answer needs has to be there. A bare number will do, but a unit that's typed has to be right: it is
+  // checked against the answer shown, or the unit in the question's brackets. A vertebral level needs its letter.
+  const LEVEL = /^[CTLS]\d/i, levelsIn = t => {
+    const out = []; let L = ""; const s = String(t).toLowerCase().replace(/(\d+)(?:st|nd|rd|th) (cervical|thoracic|lumbar|sacral)/g, "$2 $1").replace(/\bvertebra[el]?\b|\blevel\b/g, "").replace(/\b(c|t|l|s)(?:ervical|horacic|umbar|acral)\b/g, "$1");
+    for (const m of s.matchAll(/(?:\b(c|th?|l|s)\s*)?(\d+)/g)) { if (m[1]) L = m[1][0]; if (L) out.push(L + m[2]); } return out;
+  };
+  function gradeNum(ans, nums, shown = "", q = "") {
+    if (LEVEL.test(shown)) { const got = levelsIn(ans); return levelsIn(shown).every(x => got.includes(x)); }
+    const got = readNums(ans).nums, want = readNums(shown).nums, asked = /\(([^()\d]+)\)/.exec(q), qu = asked && (readNums("1 " + asked[1]).nums[0] || {}).u;
+    const fits = (t, n, u) => !t.u || !u ? t.v === n || (!t.u && !!u && u[0][0] === "big" && t.v === n * u[0][1]) : sameNum(t, { v: n, u });
+    if (nums.every(n => { const w = want.find(x => x.v === +n), u = (w && w.u) || qu; return got.some(t => fits(t, +n, u)); })) return true;
+    // "≥48 mmol/mol (6.5%)": the one in brackets does too, with its unit
+    const other = nums.length === 1 && /\(([^()]+)\)\s*$/.exec(shown), o = other && readNums(other[1]), b = o && o.nums[0];
+    return !!b && b.at === 0 && !!b.u && /^( of 1:\d+)?$/.test(o.s.slice(b.end)) && got.some(t => t.u && sameNum(t, b));
+  }
 
   // Drug answers are matched on key words after mapping synonyms to one token (spellings already folded by norm).
   const CANON = [
@@ -2450,20 +2666,30 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   // other quiz, apart from Review due once answered. Marking that starts "2 of: " needs any two groups (", " = other words for one);
   // " || " parts whole other ways to answer. more: s = 1 from Rhodri's app, 2 in both sets; nm = asks for the structure's name;
   // r = region, n = name, c = reference card, where they differ from the pin's. Pin -1 = no picture. Views called ph… are lab photos.
-  // SP.ord: steps to tap into place: [id, pin, LO, region, kind (SP.okinds), title, steps, a note for each step, why].
+  // SP.ord: steps to tap into place: [id, pin, LO, region, kind (SP.okinds), title, steps, a note for each step, why, areas of its own].
   // SP.guides: the numbers in the university's guides to its lab models: [id, name, model number, region, SP.models id or "",
   // [[number, pin or -1 for no picture, name if no pin]]]. SP.lv: a digit for each pin: 2 = its structure has a number in a
   // guide, 1 = it is on another lab model, 0 = it is on none, so the real spotter can't pin it. more.l = 1 the same, with no picture.
+  // SP.areas: organs and areas, [id, name, region]. SP.at: which of them each structure is in, after a letter for its type
+  // (SP_KINDS): "a12,14". SP.same: the name a structure is listed under, if not its own.
   const SP = DATA.spot || { regs: [], views: {}, pins: [], qs: [] }, SPR = Object.fromEntries(SP.regs);
+  const SPA = (SP.areas || []).map(([id, name, reg]) => ({ id, name, reg })), SPA_BY = Object.fromEntries(SPA.map(a => [a.id, a]));
+  const SP_KINDS = [["m", "Muscles"], ["n", "Nerves"], ["a", "Arteries"], ["v", "Veins"], ["b", "Bones and cartilage"], ["j", "Joints, ligaments and membranes"], ["o", "Organs and their parts"]];
+  const SP_TOPICS = [["n", "Nerve supply"], ["b", "Blood supply and lymph"], ["x", "Action and function"], ["a", "Attachments"], ["p", "Position and parts"], ["c", "Clinical"]];
+  const areasAt = ns => ns.map(i => SPA[i].id);
+  function spPlace(name, reg) {  // {kd: type, at: areas, st: the name it is listed under}
+    const k = name.replace(/ muscle$/, ""), key = (SP.at || {})[`${k}|${reg}`] ? `${k}|${reg}` : k, v = (SP.at || {})[key] || "";
+    return { kd: v[0] || "", at: v.length > 1 ? areasAt(v.slice(1).split(",")) : [], st: v ? SP.same[key] || k : "" };
+  }
   FAM_LABEL.spot = "Anatomy spotter"; FAMN.spot = 0;
   for (const [id, p, lo, q, acc, model, why, x = {}] of SP.qs) {
     const pin = p < 0 ? ["", x.n, x.c || ""] : SP.pins[p], two = acc.startsWith("2 of: ") ? acc.slice(6).split(" / ").map(g => g.split(", ")) : null, ways = acc.includes(" || ") ? acc.split(" || ") : null;
-    addItem({ id, t: "sa", sp: pin, spn: p < 0 ? null : p, slo: lo, reg: x.r || SP.views[pin[0]][1], set: x.s || 0, nm: !!x.nm, what: x.n || pin[1], onm: p < 0 ? (x.l ? 1 : 2) : +SP.lv[p], two, ways, q, acc: two ? two.flat().join(" / ") : ways ? ways[0] : acc, model, why, grp: "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo) });
+    addItem({ id, t: "sa", sp: pin, spn: p < 0 ? null : p, slo: lo, reg: x.r || SP.views[pin[0]][1], set: x.s || 0, nm: !!x.nm, what: x.n || pin[1], onm: p < 0 ? (x.l ? 1 : 2) : +SP.lv[p], two, ways, q, acc: two ? two.flat().join(" / ") : ways ? ways[0] : acc, model, why, grp: "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo), ...spPlace(x.n || pin[1], x.r || SP.views[pin[0]][1]) });
     const it = ITEM[id]; FAMN.sa--; FAMN.spot++; it.fam = "spot"; it.sep = true;
   }
-  for (const [id, p, lo, reg, kind, title, steps, whys, why] of SP.ord || []) {
+  for (const [id, p, lo, reg, kind, title, steps, whys, why, own] of SP.ord || []) {
     const pin = p < 0 ? ["", title, ""] : SP.pins[p];
-    addItem({ id, t: "order", sp: pin, spn: p < 0 ? null : p, slo: lo, reg, set: 0, nm: false, ok: kind, what: pin[1], onm: p < 0 ? 0 : +SP.lv[p], title, steps, whys, why, grp: p < 0 ? id : "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo) });
+    addItem({ id, t: "order", sp: pin, spn: p < 0 ? null : p, slo: lo, reg, set: 0, nm: false, ok: kind, what: pin[1], onm: p < 0 ? 0 : +SP.lv[p], title, steps, whys, why, grp: p < 0 ? id : "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo), ...spPlace(p < 0 ? "" : pin[1], reg), ...(own ? { at: areasAt(own) } : {}) });
     const it = ITEM[id]; FAMN.lad--; FAMN.spot++; it.fam = "spot"; it.sep = true;
   }
   const spGrade = (it, a) => it.two ? it.two.filter(g => g.some(x => gradeSA(a, x))).length >= 2 : (it.ways || [it.acc]).some(x => gradeSA(a, x));
@@ -2556,9 +2782,23 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     fit(); addEventListener("resize", fit);
   }
 
-  let spcfg = Object.assign({ regs: [], yr: "all", n: 20, how: "practice", secs: 60, status: [], on: "lab", pics: "all", set: "all", names: "off", ask: "all", oks: [], view: "mix", mreg: "upper", mask: "one" }, store.get("spcfg", {}));
+  // What a question is about, by its wording (SP_TOPICS). Several can fit, and one that fits nothing else is about position and parts.
+  function spTopics(it) {
+    if (it.t === "order") return [{ nerve: "n", flow: "p", layer: "p" }[it.ok] || "b"];
+    // The pinned thing itself doesn't count: "What passes behind the pinned nerve?" is about position.
+    const s = it.q.toLowerCase().replace(/\bpinned (nerve|artery|vein|vessel|branch|arteries|veins|nerves)\b/g, "pinned one"), has = r => r.test(s), kind = it.kd, t = [];
+    if (has(/\bnerves?\b|innervat|\bspinal (level|segment|root|cord segment)|\bparasympath|\bsympath|\bsensations?\b|\bsensory\b|\bnumb|\bdermatome|\bcn [ivx]+\b/) || kind === "n" && has(/suppl|\broots?\b|\bbranch|\bmotor\b|\bfibres\b|\bskin\b|\bcarr(y|ies)\b/)) t.push("n");
+    if (has(/\barter(y|ies|ial)\b|\bveins?\b|\bvenous\b|\bblood\b|\bdrain(s|age|ed)?\b|\blymph|\bvessels?\b|\bperfus|\banastomos/) || (kind === "a" || kind === "v") && has(/suppl|\bbranch|\bdivides?\b|\bempt(y|ies)\b|\btributar|\bbecomes?\b|\bcomes? from\b|\bcarr(y|ies)\b/)) t.push("b");
+    if (has(/\bactions?\b|\bfunctions?\b|\bmove(s|ments?)?\b|\bpurpose\b|\bjobs?\b|\brole\b|\bsecretes?\b|(?<!turns .*)\bmakes?\b(?! up)|\bproduces?\b|\bhormones?\b|\bcontrols?\b|\bresponsible\b|\bsens(es?|ed)\b|\bdetects?\b|\bpulls?\b|\bhelps?\b|\bdoes the pinned .*\bprevents?\b|\bprotects?\b|\blimits?\b|\bresists?\b|\bstops?\b|\bcontracts?\b|\brelax|\bflex(es)?\b|\bextends?\b|\babducts?\b|\badducts?\b|\brotat|\bstraightens?\b|\bbends?\b|\blifts?\b|\braises?\b|\btilts?\b|\bhold\b.*\b(together|up|place)\b|\bused for\b|\bdo(es)? (to|when|as|at|for|during)\b|\bwhat (usually )?happens (here|to the shape)\b|\bdo\?|\bwhat (is|are) .* for\b/)) t.push("x");
+    if (has(/\battach|\borigins?\b|\binsert|\barises?\b|\barising\b|\banchor|\bproximal end\b|\bdistal end\b/)) t.push("a");
+    if (has(/patient|year-old|\bsqueez|\bpressure rises|\b(wo)?man (taking|has|with|who|cannot)\b|\bcomplication|\bcondition\b|\babscess|\bpacemaker|\bpulse\b|\bseizure|\bheadache|\bclot\b|\bprolaps|\bdeaf|\bvertigo|\bvomit|\bpregnan|\bin labour\b|\bcaesarean|injur|damag|fractur|lesion|cancer|tumou?r|\btest(ed|s|ing)?\b|palpat|\bfel[lt]\b|\bfeel\b|clinical|syndrome|palsy|\bcut\b|surg|operat|bleed|block(ed|age)|infect|inflam|\bpain|weak|paralys|\btorn\b|(?<!carry |do |the )\btears\b(?! (leave|run|drain|from|and|go|flow|reach))|\btear\b(?! (gland|film|duct))|ruptur|swell|swollen|disloc|catheter|\binject|disease|\bsigns?\b|hernia|stroke|infarct|\blost\b|\bloss\b|\bstones?\b|squeezed|trapped|compress|enlarg(?!ed microscopic)|obstruct|defect|perforat|aneurysm|x-ray|examin|symptom|\bbab(y|ies)\b|\bfails?\b|\bdanger|\brisk|puncture|\bdrip\b|hoarse|\bdrop(s|ped)?\b|\bcannot\b|\bcan't\b/)) t.push("c");
+    return t.length ? t : ["p"];
+  }
+  const spTops = it => it.tp ||= spTopics(it);
+  let spcfg = Object.assign({ regs: [], areas: [], strs: [], kinds: [], asks: [], yr: "all", n: 20, how: "practice", secs: 60, status: [], on: "lab", pics: "all", set: "all", names: "off", ask: "all", oks: [], view: "mix", mreg: "upper", mask: "one" }, store.get("spcfg", {}));
   // mix: Year 1's share of the stations, in percent; the rest are Year 2's. Rounds saved before there was a mix have yr instead.
   if (spcfg.mix == null) { spcfg.mix = spcfg.yr === "1" ? 100 : spcfg.yr === "2" ? 0 : 50; spcfg.yr = "all"; }
+  spcfg.areas = spcfg.areas.filter(a => SPA_BY[a]); spcfg.strs = spcfg.strs.filter(x => spcfg.areas.includes(x.split(":")[0]));
   const spYr = (cfg, it) => { const y = cfg.mix == null ? cfg.yr : cfg.mix === 100 ? 1 : cfg.mix === 0 ? 2 : "all"; return y === "all" || it.lvl === +y; };
   const SP_SECS = [[45, "45 s"], [60, "1 min"], [90, "1 min 30"], [120, "2 min"]];
   // An exam only has stations with a picture, unless the ones without are all that's picked.
@@ -2568,7 +2808,16 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     : a !== "order" && (cfg.names === "only" ? it.nm : cfg.names === "on" || !it.nm) && (cfg.set === "rd" ? it.set > 0 : cfg.set !== "app" || it.set !== 1); };
   // The real spotter pins the lab models, so that is all a round covers unless everything is asked for.
   const spOn = (cfg, it) => cfg.on !== "lab" || it.onm > 0;
-  const spAll = (cfg, inR = inReach("spot"), hit = hits(cfg.term)) => POOL.filter(it => it.sp && inR(it) && spOn(cfg, it) && hit(it) && inYield(cfg, it) && !isSnoozed(it) && (!cfg.regs.length || cfg.regs.includes(it.reg)) && spYr(cfg, it) && spAsk(cfg, it) && spPics(cfg, it));
+  // Where a round is from. A region counts whole until some of its areas are picked, and an area until some of its structures are
+  // (strs: "area:structure"), so each can be narrowed on its own. A structure in two areas counts for both.
+  function spFrom(cfg) {
+    const regs = cfg.regs || [], areas = (cfg.areas || []).filter(a => SPA_BY[a] && regs.includes(SPA_BY[a].reg)); if (!regs.length) return () => true;
+    const part = new Set(areas.map(a => SPA_BY[a].reg)), on = new Set(SPA.filter(a => part.has(a.reg) ? areas.includes(a.id) : regs.includes(a.reg)).map(a => a.id));
+    const strs = new Set((cfg.strs || []).filter(x => on.has(x.split(":")[0]))), some = new Set([...strs].map(x => x.split(":")[0]));
+    return it => it.at.some(a => on.has(a) && (!some.has(a) || strs.has(a + ":" + it.st)));
+  }
+  const spKind = (cfg, it) => (!(cfg.kinds || []).length || cfg.kinds.includes(it.kd)) && (!(cfg.asks || []).length || it.nm || spTops(it).some(t => cfg.asks.includes(t)));
+  const spAll = (cfg, inR = inReach("spot"), hit = hits(cfg.term), from = spFrom(cfg)) => POOL.filter(it => it.sp && from(it) && inR(it) && spOn(cfg, it) && hit(it) && inYield(cfg, it) && !isSnoozed(it) && spYr(cfg, it) && spAsk(cfg, it) && spPics(cfg, it) && spKind(cfg, it));
   const spPool = cfg => { const st = statusPick(cfg), all = spAll(cfg); return st.length ? all.filter(it => st.includes(statusOf(it))) : all; };
   // There are far fewer ordering questions than written ones, so a mixed round saves them one place in five.
   function spPicked(cfg) {
@@ -2591,6 +2840,14 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (cfg.n === "all") return `Every question that matches: ${num(a)} from Year 1 and ${num(b)} from Year 2, in this mix until one year runs out.`;
     const want = Math.max(1, Math.min(k1 + k2 - 1, Math.round((k1 + k2) * cfg.mix / 100))), text = `${k1} from Year 1 and ${k2} from Year 2.`; return k1 === want ? text : `${text} Year ${k1 < want ? 1 : 2} has no more that match.`;
   }
+  // The regions, areas and structures picked, in words: ["Upper limb", "Heart (3 structures)"].
+  function spPlaces(cfg) {
+    const areas = cfg.areas || [], strs = cfg.strs || [];
+    return SP.regs.filter(([id]) => cfg.regs.includes(id)).flatMap(([id, name]) => {
+      const some = SPA.filter(a => a.reg === id && areas.includes(a.id)); if (!some.length) return [name];
+      return some.map(a => { const x = strs.filter(y => y.startsWith(a.id + ":")); return !x.length ? a.name : x.length === 1 ? x[0].slice(a.id.length + 1) : `${a.name} (${x.length} structures)`; });
+    });
+  }
   const spCount = (cfg, pool) => { const n = cfg.n === "all" ? pool.length : Math.min(+cfg.n, pool.length); return `<button class="btn pri" id="sp-start"${n ? "" : " disabled"}>${n ? `Start ${plural(n, "station")}` : "Start"}</button><span class="count">${n ? (cfg.how === "exam" ? `About ${plural(Math.max(1, Math.round(n * cfg.secs / 60)), "minute")}` : `From ${plural(pool.length, "question")}${onTerm(cfg.term)}`) : "Nothing matches"}</span>`; };
   const spMixSay = v => `${v}% Year 1, ${100 - v}% Year 2`;
   // Moving the slider updates the page in place, so it can be dragged; letting go redraws it.
@@ -2607,7 +2864,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const k = Math.min(ord.length, Math.max(Math.round(n / 5), n - rest.length)); return shuffle(choose(ord, k, 1).concat(choose(rest, n - k, 1)));
   }
   function startSpot(cfg = { ...spcfg, yld: qcfg.yld, term: findOf("spot") }) {
-    const c = { ...cfg, yld: (cfg.yld || YLD_ALL).slice(), regs: cfg.regs.slice(), status: (cfg.status || []).slice(), oks: (cfg.oks || []).slice() }, exam = c.how === "exam", one = c.regs.length === 1 ? ": " + SPR[c.regs[0]].toLowerCase() : "";
+    const c = { ...cfg, yld: (cfg.yld || YLD_ALL).slice(), regs: cfg.regs.slice(), ...Object.fromEntries(["areas", "strs", "kinds", "asks", "status", "oks"].map(k => [k, (cfg[k] || []).slice()])) }, exam = c.how === "exam", from = spPlaces(c), one = !from.length ? "" : ": " + (from.length < 3 ? from.map(lc1).join(", ") : `${lc1(from[0])} and ${from.length - 1} more`);
     startSession({ mode: "spot", title: (exam ? "Spotter exam" : "Anatomy spotter") + one + termTitle(c.term), items: spPicked(c), exam: exam ? c.secs : 0, spec: { k: "spot", cfg: c }, back: "spot", more: () => startSpot(c), empty: "No stations match that." });
   }
   // One model at a time: every pin on it, photo by photo. SP.models are the lab's: [id, name, model number, region, photos,
@@ -2669,15 +2926,28 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function spotHTML() {
     if (spcfg.view === "one") return modelsHTML();
     const cfg = { ...spcfg, yld: qcfg.yld, term: findOf("spot") }, pool = spPool(cfg), all = spAll(cfg), exam = cfg.how === "exam", ord = cfg.ask === "order", st = statusPick(cfg), note = state.qnote, later = laterN(() => spPool(cfg).length); state.qnote = "";
-    const filters = [{ lab: "lab photos only", "3d": "3D models only", none: "without a picture" }[cfg.pics] || "", ord ? "" : { rd: "Rhodri’s questions", app: "this app’s questions" }[cfg.set] || "", ord ? "" : { on: "with naming questions", only: "naming questions only" }[cfg.names] || "", yieldText(cfg), st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())) : ""].filter(Boolean).join(", ").replace(/^./, x => x.toUpperCase());
+    // Counts for the pickers: right so far, out of the questions that fit everything else that's set.
+    const inArea = {}, inStr = {}, tally = (m, k, it) => { const c = m[k] ||= [0, 0]; c[1]++; if (srs[it.id] && srs[it.id][0] > 0) c[0]++; }, num = c => c ? c.join("/") : "0";
+    if (cfg.regs.length) for (const it of spAll({ ...cfg, regs: [], areas: [], strs: [] })) for (const a of it.at) { tally(inArea, a, it); if (it.st && cfg.areas.includes(a)) tally(inStr, a + ":" + it.st, it); }
+    const where = SP.regs.filter(([id]) => cfg.regs.includes(id)).map(([id, name]) => {
+      const as = SPA.filter(a => a.reg === id), on = as.filter(a => cfg.areas.includes(a.id));
+      return bGroup({ key: "spa-" + id, open: true, title: name, n: as.length, picked: on.length, none: `data-spareanone="${id}"`, items: as.map(a => bPick(`data-sparea="${a.id}"`, cfg.areas.includes(a.id), a.name, "", num(inArea[a.id]))).join("") })
+        + on.map(a => {
+          const mine = cfg.strs.filter(x => x.startsWith(a.id + ":")), all = [...new Set(Object.keys(inStr).filter(x => x.startsWith(a.id + ":")).concat(mine))].map(x => [x, x.slice(a.id.length + 1)]).sort((x, y) => x[1].localeCompare(y[1]));
+          return all.length > 1 || mine.length ? bGroup({ key: "sps-" + a.id, open: false, cls: " pgsub", title: `${a.name}: exact structures`, n: all.length, picked: mine.length, none: `data-spstrnone="${a.id}"`, items: all.map(([x, st]) => bPick(`data-spstr="${esc(x)}"`, cfg.strs.includes(x), st, "", num(inStr[x]))).join("") }) : "";
+        }).join("");
+    }).join("");
+    const words = (all, on) => listAnd(all.filter(x => on.includes(x[0])).map(x => x[1].toLowerCase()));
+    const filters = [words(SP_KINDS, cfg.kinds), cfg.asks.length ? `on ${words(SP_TOPICS, cfg.asks)}` : "", { lab: "lab photos only", "3d": "3D models only", none: "without a picture" }[cfg.pics] || "", ord ? "" : { rd: "Rhodri’s questions", app: "this app’s questions" }[cfg.set] || "", ord ? "" : { on: "with naming questions", only: "naming questions only" }[cfg.names] || "", yieldText(cfg), st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())) : ""].filter(Boolean).join(", ").replace(/^./, x => x.toUpperCase());
     return `<div class="qz"><header class="week-head"><h2>Anatomy spotter</h2>
       <div class="meta"><span>A pinned lab photo or 3D model at each station, and an answer to write or put in order</span></div>
       <div class="prows">${prog("row", "qspot:all", "Stations")}</div></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
       <section class="bld" aria-label="Spotter settings">
         ${findRow("spot", pool.length, later)}
-        ${bRow("Cover", `<span class="lvhint">${cfg.regs.length ? `${plural(cfg.regs.length, "region")} picked` : "Every region, or pick some"}</span>`)}
+        ${bRow("Cover", `<span class="lvhint">${cfg.regs.length ? esc(spPlaces(cfg).join(", ")) : "Every region, or pick some"}</span>`)}
         <div class="bpick">${bPicks(SP.regs.map(([id, name]) => bPick(`data-spreg="${id}"`, cfg.regs.includes(id), name)).join(""))}</div>
+        ${where ? `<div class="bpick spwhere"><p class="lvhint">Pick areas to narrow a region down, or leave them all off for the whole region. The numbers are questions you’ve got right, out of those that fit.</p>${where}</div>` : ""}
         ${(SP.ord || []).length ? bRow("Answers", bSeg(v => `data-spask="${v}"`, cfg.ask, [["all", "Both"], ["write", "Written"], ["order", "Put in order"]], "How you answer")) : ""}
         ${ord ? bRow("Orders of", bChips(v => `data-spok="${v}"`, v => cfg.oks.includes(v), SP.okinds, "What to put in order")) : ""}
         ${bRow("Structures", bSeg(v => `data-spon="${v}"`, cfg.on, [["lab", "On the lab models"], ["all", "Everything"]], "Which structures"))}
@@ -2688,7 +2958,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         ${bRow("Mode", bSeg(v => `data-sphow="${v}"`, cfg.how, [["practice", "Practice"], ["exam", "Exam"]], "Mode"))}
         ${exam ? bRow("Each station", bSeg(v => `data-spsecs="${v}"`, cfg.secs, SP_SECS, "Time at each station")) : ""}
         <p class="bnote">${cfg.on === "lab" ? "Only structures on the lab models, since those are what the real spotter pins." : "Also has structures that aren’t on any lab model, such as cross-sections of the cord."} ${exam ? `The clock moves you on when time runs out. There are no hints, and the answers come at the end.${cfg.ask === "all" ? " Every answer is written, like the real thing." : ""}` : `No clock. You see the answer after each station, and hints name the structure.${cfg.pics === "all" && !ord ? " Some questions have no picture yet, so they name the structure instead." : ""}`}</p>
-        ${bFilters(filters, [["Pictures", bSeg(v => `data-sppics="${v}"`, cfg.pics, [["all", "All"], ["lab", "Lab photos"], ["3d", "3D models"], ["none", "No picture"]], "Which pictures")], ord ? null : ["Questions", bSeg(v => `data-spset="${v}"`, cfg.set, [["all", "Both sets"], ["app", "This app’s"], ["rd", "Rhodri’s"]], "Whose questions")], ord ? null : ["Name the structure", bSeg(v => `data-spnames="${v}"`, cfg.names, [["off", "Leave out"], ["on", "Include"], ["only", "Only these"]], "Questions that ask for the structure's name")], ["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-spstat="${id}"`)]].filter(Boolean), "spot")}
+        ${bFilters(filters, [["Type", bChips(v => `data-spkd="${v}"`, v => cfg.kinds.includes(v), SP_KINDS, "Type of structure")], ["Asks about", bChips(v => `data-sptop="${v}"`, v => cfg.asks.includes(v), SP_TOPICS, "What the question is about")], ["Pictures", bSeg(v => `data-sppics="${v}"`, cfg.pics, [["all", "All"], ["lab", "Lab photos"], ["3d", "3D models"], ["none", "No picture"]], "Which pictures")], ord ? null : ["Questions", bSeg(v => `data-spset="${v}"`, cfg.set, [["all", "Both sets"], ["app", "This app’s"], ["rd", "Rhodri’s"]], "Whose questions")], ord ? null : ["Name the structure", bSeg(v => `data-spnames="${v}"`, cfg.names, [["off", "Leave out"], ["on", "Include"], ["only", "Only these"]], "Questions that ask for the structure's name")], ["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-spstat="${id}"`)]].filter(Boolean), "spot")}
       </section>
       <div class="startbar" id="sp-go">${spCount(cfg, pool)}</div>
       <p class="foot-note">The lab photos, and the ideas for most of the questions, come from <a href="https://rhodridavies7.github.io/swansea-gem-anatomy/library.html" target="_blank" rel="noopener">Rhodri Davies’s Swansea GEM anatomy app</a>. The questions are reworded here, and the pins are this app’s own. The 3D pictures show textbook bodies, so real specimens will vary. Their pale grey parts only show where you are in the body: they are always drawn behind the model, even when they would really be in front. Most 3D pictures were made for this app from the <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> models by Lluís Vinent and contributors, which are based on BodyParts3D, © The Database Center for Life Science, and are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The female pelvis and breast were made from the <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> models by Kristen Browne, Heidi Schlehlein and colleagues, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The male perineum, the arteries of the bladder, the gap under the inguinal ligament and psoas minor were made from the <a href="https://anatomytool.org/node/63844" target="_blank" rel="noopener">Pelvic Floor and Perineum</a> model by Marco DeRuiter, Eungyeol Lee, Daniël Jansma and colleagues at Leiden University Medical Center, which builds on Z-Anatomy and is shared under CC BY-SA too. The lab photos aren’t under any of these licences.</p></div>`;
@@ -2699,7 +2969,10 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (t.closest("#sp-start")) { startSpot(); return true; }
     const md = t.closest("[data-spmdl]"); if (md) { startModel(md.dataset.spmdl); return true; }
     const set = (a, fn) => { const b = t.closest(`[data-${a}]`); if (!b) return false; fn(b.dataset[a]); store.set("spcfg", spcfg); saveCfg(); return true; };
-    return set("spmreg", v => { spcfg.mreg = v; }) || set("spmask", v => { spcfg.mask = v; }) || set("spreg", v => toggleIn(spcfg.regs, v)) || set("spn", v => { spcfg.n = v === "all" ? "all" : +v; }) || set("sphow", v => { spcfg.how = v; }) || set("spsecs", v => { spcfg.secs = +v; })
+    const dropAreas = test => { const gone = spcfg.areas.filter(a => test(SPA_BY[a])); spcfg.areas = spcfg.areas.filter(a => !gone.includes(a)); spcfg.strs = spcfg.strs.filter(x => !gone.includes(x.split(":")[0])); };
+    return set("spmreg", v => { spcfg.mreg = v; }) || set("spmask", v => { spcfg.mask = v; }) || set("spreg", v => { toggleIn(spcfg.regs, v); if (!spcfg.regs.includes(v)) dropAreas(a => a.reg === v); })
+      || set("sparea", v => { if (spcfg.areas.includes(v)) dropAreas(a => a.id === v); else spcfg.areas.push(v); }) || set("spareanone", v => dropAreas(a => a.reg === v)) || set("spstr", v => toggleIn(spcfg.strs, v)) || set("spstrnone", v => { spcfg.strs = spcfg.strs.filter(x => !x.startsWith(v + ":")); })
+      || set("spkd", v => toggleIn(spcfg.kinds, v)) || set("sptop", v => toggleIn(spcfg.asks, v)) || set("spn", v => { spcfg.n = v === "all" ? "all" : +v; }) || set("sphow", v => { spcfg.how = v; }) || set("spsecs", v => { spcfg.secs = +v; })
       || set("sppics", v => { spcfg.pics = v; }) || set("spon", v => { spcfg.on = v; }) || set("spset", v => { spcfg.set = v; }) || set("spnames", v => { spcfg.names = v; }) || set("spask", v => { spcfg.ask = v; }) || set("spok", v => toggleIn(spcfg.oks, v)) || set("spstat", v => { spcfg.status = statusPick(spcfg).slice(); toggleIn(spcfg.status, v); });
   }
 
@@ -2899,7 +3172,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return snzC.s;
   }
   const isSnoozed = it => { const s = snzActive(); return s.size > 0 && (s.has(it.id) || s.has(it.tk === undefined ? (it.tk = topicKey(it)) : it.tk)); };
-  function saveSnz() { snzC = null; store.set("snooze", snzT); schedulePush("state"); }
+  function saveSnz() { snzC = null; store.set("snooze", snzT); schedulePush("marks"); }
   function setSnooze(k, days) { snzT[k] = [days < 0 ? -1 : dayNum() + days, nowS()]; saveSnz(); }
   function wake(k) { if (snzT[k]) { snzT[k] = [0, nowS()]; saveSnz(); } }
 
@@ -2918,7 +3191,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function levelPicker() {
     return `<div class="chips" role="group" aria-label="Level">${[1, 2, 3].map(l => `<button class="chip" data-qlevel="${l}" aria-pressed="${qcfg.levels.includes(l)}" title="${LEVEL_TIP[l]}">${LEVEL_LABEL[l]}</button>`).join("")}</div>`;
   }
-  const levelCounts = items => { const c = { 1: 0, 2: 0, 3: 0 }; for (const it of items) c[it.lvl]++; return c; };
   const SYSTEMS = [
     ["cardio", "Heart & vessels", "y1-105 y1-108 y1-134 y1-140 y1-147 y2-210 y2-211", "cardio"],
     ["resp", "Respiratory", "y1-103 y1-106 y1-128 y1-146 y2-204 y2-207 y2-213", "resp"],
@@ -2999,8 +3271,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
           const v = s => parseFloat((s.match(/\d+(\.\d+)?/) || [0])[0]), opts = [it.shown, ...it.wrong].sort((a, b) => v(a) - v(b));
           return { ...base, kind: "mcq", opts: opts.map(esc), right: opts.indexOf(it.shown), hint: FIFTY };
         }
-        return { ...base, kind: "typed", placeholder: "Type the number", answerHTML: () => esc(it.shown) + mineHTML(it.id),
-          grade: a => { if (gradeNum(a, it.nums)) return { ok: true }; const m = mineMatch(it, a); return { ok: m >= 0, mine: m }; },
+        return { ...base, kind: "typed", placeholder: LEVEL.test(it.shown) ? "Type the level, such as T4" : "Type the number", answerHTML: () => esc(it.shown) + mineHTML(it.id),
+          grade: a => { if (gradeNum(a, it.nums, it.shown, it.q)) return { ok: true }; const m = mineMatch(it, a); return { ok: m >= 0, mine: m }; },
           hint: { text: `It's one of these: ${shuffle([it.shown, rand(it.wrong)]).join("  or  ")}` } };
       }
       case "list": {
@@ -3154,14 +3426,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (whole >= 0 && listScore(c, p, whole) >= norm(p).length * 0.7) return [p];
     const hits = ws.map(w => listHit(c, w, new Set()));
     return hits.every(h => h >= 0) && new Set(hits).size >= 2 ? ws : [p];
-  }
-  // Positions of the longest run already in the right order; anything else in a routine is out of order.
-  function listInOrder(seq) {
-    const n = seq.length, len = Array(n).fill(1), prev = Array(n).fill(-1);
-    for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) if (seq[j] < seq[i] && len[j] + 1 > len[i]) { len[i] = len[j] + 1; prev[i] = j; }
-    let best = -1; for (let i = 0; i < n; i++) if (best < 0 || len[i] > len[best]) best = i;
-    const keep = new Set(); for (let i = best; i >= 0; i = prev[i]) keep.add(i);
-    return keep;
   }
   // Right = every item found. In a routine or path each step drops into its own place however you type them; a step given
   // after a later one is flagged out of sequence (amber ↕, "you gave it after step N") but isn't marked wrong.
@@ -3394,7 +3658,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   // LO's notes under "My additions" (where = "notes"), or onto the drug card for drug questions (where = "drug").
   let accT = store.get("accepted", {});
   const mine = id => (accT[id] && accT[id][0]) || [];
-  function saveAcc(id, list) { accT[id] = [list, nowS()]; store.set("accepted", accT); schedulePush("state"); }
+  function saveAcc(id, list) { accT[id] = [list, nowS()]; store.set("accepted", accT); schedulePush("marks"); }
   // "Apart from" questions: on a question with several right answers ("Name a…", a drug's side effects or
   // contraindications), the answer each right try used is remembered (pickT: id → [[[key, your words], … last 3], time],
   // synced). If one answer was used in 2 of the last 3 right tries, the question next asks for one apart from it; giving
@@ -3418,7 +3682,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (!multiAlts(it)) return;
     const key = pickKey(it, ans); if (!key) return;
     const list = ((pickT[it.id] && pickT[it.id][0]) || []).concat([[key, String(ans).trim().slice(0, 60)]]).slice(-3);
-    pickT[it.id] = [list, nowS()]; store.set("picks", pickT); schedulePush("state");
+    pickT[it.id] = [list, nowS()]; store.set("picks", pickT); schedulePush("marks");
   }
   function usualPick(it) {  // {key, label} of the answer used in 2 of the last 3 right tries, if any
     const alts = multiAlts(it), list = (pickT[it.id] && pickT[it.id][0]) || [];
@@ -3435,7 +3699,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return !others || !gradeSA(ans, others);
   }
   function mineMatch(it, ans) {  // index of the saved answer this one matches, or -1
-    if (it.t === "num") return mine(it.id).findIndex(([alt]) => { const n = parseAns(alt).nums; return n.length > 0 && gradeNum(ans, n); });
+    if (it.t === "num") return mine(it.id).findIndex(([alt]) => { const n = parseAns(alt).nums; return n.length > 0 && gradeNum(ans, n, alt, it.q); });
     const A = keyToks(ans);
     return mine(it.id).findIndex(([alt]) => {
       if (gradeSA(ans, alt)) return true;
@@ -3541,7 +3805,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const statusPick = cfg => cfg.status && cfg.status.length ? cfg.status : cfg.learning ? ["learning"] : [];
   const byStatus = (items, cfg) => { const st = statusPick(cfg); return st.length ? items.filter(it => st.includes(statusOf(it))) : items; };
   const statusTitle = cfg => { const st = statusPick(cfg); return st.length ? ": " + STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase()).join(" + ") : ""; };
-  const noStatus = cfg => ({ ...cfg, status: [], learning: false });
   // Search quiz: a question matches when every word of the term starts a word in its text (question, answers, hint,
   // explanation, ladder steps; for drug drills the drug card) or in its learning outcome. A plural "s" is dropped from the
   // term ("nerves" finds "nerve"), and accents and punctuation are ignored.
@@ -3631,12 +3894,12 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const bSeg = (attrs, cur, opts, label) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button ${attrs(v)} aria-pressed="${String(cur) === String(v)}">${l}</button>`).join("")}</div>`;
   const bChips = (attrs, on, opts, label) => `<div class="chips" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button class="chip" ${attrs(v)} aria-pressed="${on(v)}">${l}</button>`).join("")}</div>`;
   const N_OPTS = [[10, "10"], [20, "20"], [40, "40"], ["all", "All"]];
-  const bPick = (attrs, on, name, num) => `<button class="pick" ${attrs} aria-pressed="${on}">${TICK}${num ? `<span class="num">${num}</span>` : ""}<span class="nm">${esc(name)}</span></button>`;
+  const bPick = (attrs, on, name, num, ct) => `<button class="pick" ${attrs} aria-pressed="${on}"${ct === "0" && !on ? " disabled" : ""}>${TICK}${num ? `<span class="num">${num}</span>` : ""}<span class="nm">${esc(name)}</span>${ct ? `<span class="ct">${ct}</span>` : ""}</button>`;
   const bPicks = inner => `<div class="picks">${inner}</div>`;
   function bGroup(g) {
     const open = pgo[g.key] ??= g.open;
     const link = (attrs, word) => `<button class="linkbtn" ${attrs} aria-label="${word}: ${esc(g.title)}">${word}</button>`;
-    return `<section class="pgrp"><div class="pghead"><button class="pgtog" data-pgo="${g.key}" aria-expanded="${open}"><span>${esc(g.title)}</span><small>${g.picked ? `${g.picked} of ${g.n}` : g.n}</small></button>${g.picked < g.n ? link(g.all, "All") : ""}${g.picked ? link(g.none, "Clear") : ""}</div>${open ? bPicks(g.items) : ""}</section>`;
+    return `<section class="pgrp${g.cls || ""}"><div class="pghead"><button class="pgtog" data-pgo="${g.key}" aria-expanded="${open}"><span>${esc(g.title)}</span><small>${g.picked ? `${g.picked} of ${g.n}` : g.n}</small></button>${g.all && g.picked < g.n ? link(g.all, "All") : ""}${g.picked ? link(g.none, "Clear") : ""}</div>${open ? bPicks(g.items) : ""}</section>`;
   }
   function filterText(cfg, levels, fams) {
     const st = statusPick(cfg), on = fams.filter(f => cfg.fams.includes(f)), bits = [];
@@ -3655,7 +3918,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const bStart = (attrs, n, text) => `<button class="btn pri" ${attrs}${n ? "" : " disabled"}>${n ? `Start ${plural(n, "question")}` : "Start"}</button><span class="count">${text}</span>`;
   function resetFilters(what) {
     if (what === "quick") { qkcfg.status = []; store.set("qkcfg", qkcfg); return; }
-    if (what === "spot") { spcfg.status = []; spcfg.set = spcfg.pics = "all"; spcfg.names = "off"; spcfg.oks = []; qcfg.yld = YLD_ALL.slice(); store.set("spcfg", spcfg); return; }
+    if (what === "spot") { spcfg.status = []; spcfg.set = spcfg.pics = "all"; spcfg.names = "off"; spcfg.oks = []; spcfg.kinds = []; spcfg.asks = []; qcfg.yld = YLD_ALL.slice(); store.set("spcfg", spcfg); return; }
     const c = { custom: qcfg, exam: xcfg, ...GCFG }[what]; if (!c) return;
     c.status = []; delete c.learning; if (what === "custom") c.sf = FAMS_ALL.concat(XF); c.fams = what === "drugs" ? ["drug"] : what === "custom" ? ["sa", "num", "list", "lad", "drug"] : ["sa", "num", "list", "lad"]; qcfg.levels = [1, 2, 3]; qcfg.yld = YLD_ALL.slice();
   }
@@ -3933,7 +4196,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       case "cond": return { more: () => startCondQuiz(sp.id) };
       case "myq": return { more: () => startMyqQuiz(sp.id, sp.term || "") };
       case "aref": return { more: () => startArQuiz(sp.cfg || { k: "m", secs: [], qs: [], order: "mix", n: 20 }) };
-      case "spot": { const c = Object.assign({ regs: [], yr: "all", n: 20, how: "practice", secs: 60, status: [] }, sp.cfg); return { more: () => startSpot(c) }; }
+      case "spot": { const c = Object.assign({ regs: [], areas: [], strs: [], kinds: [], asks: [], yr: "all", n: 20, how: "practice", secs: 60, status: [] }, sp.cfg); return { more: () => startSpot(c) }; }
       case "model": return { more: () => startModel(sp.id, sp.ask) };
       case "quick": { const c = Object.assign({ tops: [], yr: "all", n: 20, how: "fire", status: [] }, sp.cfg); return { fast: true, more: () => startQuick(c) }; }
       case "signs": { const c = Object.assign({ secs: [], ask: "all", yr: "all", n: 20, status: [] }, sp.cfg); return { more: () => startSigns(c) }; }
@@ -4206,7 +4469,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const d = meta[GRP[g].p + "daily"] || {};
     return { n, due, mastered, seen, streak: d.last >= T - 1 ? d.streak || 0 : 0, best: d.best || 0, doneToday: d.last === T };
   }
-  const anatStats = () => gStats("anat");
   function startGDaily(g, extra) {
     const G = GRP[g], mode = G.p + (extra ? "extra" : "daily");
     if (!extra && QS && !QS.done && QS.mode === mode) { state.qscreen = "session"; return showQuiz(true); }
@@ -4294,7 +4556,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     else if (cfg.scope === "cats" || cfg.scope === "regions") { const cs = CATS[g].filter(c => cats.includes(c.id)); items = items.filter(it => cs.some(c => c.test(it))); }
     return byStatus(items, cfg);
   }
-  const poolForAnat = cfg => poolForG("anat", cfg);
   function gFocus(g, cfg) {
     if (!cfg) return null;
     if (cfg.scope === "weeks") { const ws = new Set(cfg.weeks); return k => ws.has(gweekOf(g, k)); }
@@ -4350,7 +4611,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const n = cfg.n === "all" ? Infinity : cfg.n, keys = examKeys(cfg), spec = { k: "iexam", cfg };
     startSession({ mode: "iexam", title: examTitle(cfg) + statusTitle(cfg), items: choose(examPool(cfg), n), spec, focus: k => keys.has(k), more: () => startExamQuiz(cfg), back: "iexam", empty: "No questions match. Pick at least one examination." });
   }
-  const ALL_EXAM_KEYS = new Set(EXAMS.flatMap(e => [...e.keys]));
   function examHTML() {
     const cfg = { ...xcfg, levels: qcfg.levels, yld: qcfg.yld, term: findOf("iexam") }, later = laterN(() => examPool(cfg).length), fams = new Set(cfg.fams), match = examPool(cfg).length, n = cfg.n === "all" ? match : Math.min(cfg.n, match), note = state.qnote; state.qnote = "";
     const at = k => v => `data-xk="${k}" data-xv="${v}"`;
@@ -4535,7 +4795,6 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   // Quiz menus: the day's main quiz as one wide button, then the other modes as rows in labelled groups.
   const CHEV = `<svg class="mchev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>`;
   const modeRow = (mode, title, badge, text, o = {}) => `<button class="mode" data-qmode="${mode}"${o.disabled ? " disabled" : ""}><span class="mt">${title}</span>${text ? `<span class="md">${text}</span>` : ""}${badge ? `<small class="mb">${badge}</small>` : ""}${CHEV}</button>`;
-  const modeGroup = (label, rows) => `<section class="mgrp"><h3 class="glabel">${label}</h3><div class="menu">${rows.filter(Boolean).join("")}</div></section>`;
   const heroMode = (mode, kicker, title, text, done) => `<button class="hero${done ? " done" : ""}" data-qmode="${mode}"><span class="hero-txt"><span class="hero-k">${kicker}</span><b>${title}</b><span class="hero-d">${text}</span></span><span class="btn${done ? "" : " pri"}">${done ? "10 more" : "Start"}</span></button>`;
   const foldBox = (title, scope, inner) => `<details class="fold"><summary>${title}${prog("pct", scope)}</summary>${inner}</details>`;
   const resumeRow = () => QS && !QS.done ? liveRow() || `<div class="resume"><span><b>${esc(QS.title)}</b> ${QS.n} answered</span><button class="btn pri" id="q-resume">Resume</button></div>` : (r => r ? `<div class="resume"><span><b>${esc(r.title)}</b> ${r.n} answered, ${r.left} left</span><button class="btn pri" data-carry="${r.uid}">Carry on</button></div>` : "")(resumable());
@@ -5468,6 +5727,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         <div class="prows">${prog("row", "quiz", "All questions")}${["sa", "num", "list", "lad", "drug"].map(f => prog("row", "qfam:" + f, FAM_LABEL[f])).join("")}${AR.secs.length ? prog("row", "qar:all", "Anatomy drills (muscles, nerves and arteries)") : ""}${SP.qs.length ? prog("row", "qspot:all", "Anatomy spotter") : ""}${QF.qs.length ? prog("row", "qqf:all", "Nerve quick-fire") : ""}${SG.items.length ? prog("row", "qsg:all", "Clinical signs") : ""}</div>
         <div class="prows">${[1, 2, 3].map(l => prog("row", "qlevel:" + l, LEVEL_LABEL[l] + " level")).join("")}</div>
         <div class="stats">${stat(s.due, "due for review")}${stat(s.streak, "day streak")}${stat(s.seen, "answers given")}${stat(meta.sprintBest || 0, "sprint best")}</div></section>
+      ${backupHTML()}
       <p class="foot-note">Tap a week or drug group to open it. Rate LOs and drugs with the Not yet / Shaky / Confident buttons on each card.</p>`;
     $("#main").scrollTop = 0;
     if (window.innerWidth <= 860) window.scrollTo(0, 0);

@@ -988,7 +988,8 @@ def parse_spotter(folder, los, ents):
     if (folder / "names.md").exists(): add_names(folder, pins, qs, issues)
     okinds, order = add_orders(folder, los, views, pins, issues)
     guides, lv = add_guides(folder, views, pins, qs, models, cut, issues)
-    return {"regs": SPOT_REGIONS, "views": views, "pins": pins, "qs": qs, "okinds": okinds, "ord": order, "models": models, "guides": guides, "lv": lv}, issues
+    areas, places, same = add_areas(folder, views, pins, qs, order, issues)
+    return {"regs": SPOT_REGIONS, "areas": areas, "at": places, "same": same, "views": views, "pins": pins, "qs": qs, "okinds": okinds, "ord": order, "models": models, "guides": guides, "lv": lv}, issues
 
 def add_rhodri(folder, los, ents, pins_at, views, pins, qs, seen, issues, read):
     """The questions ported from Rhodri Davies's anatomy app (rhodri/data.json), with his lab photos and the extra pins and
@@ -1160,6 +1161,55 @@ def add_orders(folder, los, views, pins, issues):
         head = None
     return kinds, out
 
+
+def add_areas(folder, views, pins, qs, order, issues):
+    """areas.md → [[id, name, region]], {structure: "<type letter><area numbers, split by commas>"} and {structure: the name it is
+    listed under, if another}. A structure is keyed by its name without a final " muscle", with "|<region>" after it where the
+    name means two things. An order question that has areas of its own gets them as its tenth part."""
+    regs, areas, at, own, reg, num, same = dict(SPOT_REGIONS), [], {}, {}, None, {}, {}
+    bare = lambda s: re.sub(r" muscle$", "", s)
+    def key_of(name):
+        only = re.search(r" \[(\w+)\]$", name); return bare(name[:only.start()]) + "|" + only[1] if only else bare(name)
+    for n, raw in enumerate((folder / "areas.md").read_text().split("\n"), 1):
+        line, where = raw.strip(), f"areas.md:{n}"
+        if line.startswith("## "): reg = line[3:].split(" | ")[0]; continue
+        if not reg or not line: continue
+        if reg == "same":
+            main, others = line.split(" = ")
+            for k in map(key_of, others.split(" | ")):
+                if k not in at or k in same: issues.append(f"{where}: {k} is {'there twice' if k in same else 'in no area'}")
+                same[k] = main
+            continue
+        if reg != "order" and reg not in regs: issues.append(f"{where}: unknown region {reg}"); continue
+        if line.startswith("= "): a, name = line[2:].split(" | "); num[a] = len(areas); areas.append([a, name, reg]); continue
+        if line.startswith("+ "):
+            title, ids = line[2:].rsplit(" | ", 1); ids = ids.split(", ")
+            if title in own: issues.append(f"{where}: '{title}' is there twice")
+            if any(i not in num for i in ids): issues.append(f"{where}: unknown area in '{ids}'"); continue
+            own[title] = [num[i] for i in ids]; continue
+        m = re.match(r"([mnavbjo]): (.+)$", line)
+        if not m: issues.append(f"{where}: can't read '{line[:60]}'"); continue
+        for name in m[2].split(" | "):
+            key = key_of(name); kind, its = at.setdefault(key, (m[1], []))
+            if kind != m[1]: issues.append(f"{where}: {name} has two types")
+            if len(areas) - 1 in its: issues.append(f"{where}: {name} is in this area twice")
+            its.append(len(areas) - 1)
+    used = set()
+    def place(name, r):
+        key = next((k for k in (f"{bare(name)}|{r}", bare(name)) if k in at), None); used.add(key); return key
+    for q in qs:
+        x = q[7] if len(q) > 7 else {}; name, r = (x.get("n") or pins[q[1]][1]), x.get("r") or views[pins[q[1]][0]][1]
+        if not place(name, r): issues.append(f"areas.md: {name} ({r}) has no area")
+    for o in order:
+        if o[5] in own: o.append(own.pop(o[5]))
+        elif o[1] < 0 or not place(pins[o[1]][1], o[3]): issues.append(f"areas.md: the order question '{o[5]}' has no area")
+    issues += [f"areas.md: no question is on {k}" for k in at if k not in used] + [f"areas.md: no order question is called '{t}'" for t in own]
+    for k in at:  # a muscle's attachment or tendon is the muscle
+        m = re.match(r"(?:Attachment|Tendons?) of (?:the )?(.+)$", k)
+        if m and k not in same: name = m[1][0].upper() + m[1][1:]; same[k] = same.get(name, name)
+    chain = [k for k in same if same[k] in same]
+    if chain: issues.append(f"areas.md: listed under a name that is itself listed under another: {chain}")
+    return areas, {k: kind + ",".join(map(str, its)) for k, (kind, its) in at.items()}, same
 
 if (ROOT / "spotter").is_dir():
     los = {f"{w['id']}-{l['n']}" for y in ("y1", "y2", "anat", "icm") for w in data[y] for l in w["los"]}
@@ -1399,6 +1449,11 @@ if data.get("spot"):
     print(f"web version: page {len(small.encode()) / 2**20:.1f} MiB of 16 + {len(kept) - 1} picture files")
     if len(small.encode()) > 16 * 2**20: problems.append("the web page is over claude.ai's 16 MiB limit")
 if len(page.encode()) > 25e6: problems.append("lo-revision.html is over GitHub's 25 MB upload limit")
+# The Mac and Windows apps carry their own copy of the fonts, so their page works offline: python3 build.py --offline <file>
+if "--offline" in sys.argv:
+    offline, n = re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">', '<link rel="stylesheet" href="fonts/fonts.css">', re.sub(r'<link rel="preconnect"[^>]*>\n', "", page))
+    if n != 1: problems.append("offline page: the link to Google Fonts wasn't found")
+    Path(sys.argv[sys.argv.index("--offline") + 1]).write_text(offline)
 print(f"{done}/{total} LOs have notes · page {len(page.encode()) / 1e6:.1f} MB")
 for p in problems: print("  !", p)
-if "--strict" in sys.argv and (problems or done < total): sys.exit(1)
+if "--strict" in sys.argv and problems: sys.exit(1)   # as the app builds do, so a broken question never ships
