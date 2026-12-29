@@ -24,16 +24,16 @@ Anterior cerebral artery | artery | anterior cerebral
 Anterior cruciate ligament | ligament | anterior cruciate / acl
 Anterior inferior iliac spine | structure | anterior inferior iliac / aiis
 Anterior limb of stapes | Which limb of the stapes is pinned? | anterior / front
-Anterior lobe of the pituitary gland | structure | anterior + pituitary || adenohypophysis
+Anterior lobe of the pituitary gland | gland, and say which lobe of it | anterior + pituitary / hypophysis || adenohypophysis
 Anterior scalene muscle | muscle | anterior + scalene
 Anterior superior iliac spine (ASIS) | bony landmark | anterior + superior + iliac + spine
 Anterior talofibular ligament | ligament | anterior talofibular / anterior talo fibular / atfl
 Anterior tibial artery | artery | anterior tibial
 Anterior tibiofibular ligament | ligament | anterior + tibiofibular / tibio fibular
 Aorta | vessel | aorta
-Arch of the aorta | vessel | arch + aorta
-Articular capsule | structure | capsule
-Ascending aorta | artery | ascending + aorta
+Arch of the aorta | vessel, and say which part of it | arch + aorta / aortic
+Articular capsule | covering of the joint | capsule
+Ascending aorta | artery | ascending + aorta / aortic
 Attachment of biceps brachii | Which muscle attaches to the pinned area? | biceps
 Attachment of coracobrachialis | Which muscle attaches to the pinned area? | coracobrachialis
 Attachment of deltoid | Which muscle attaches to the pinned area? | deltoid
@@ -60,7 +60,7 @@ Axillary artery | artery | axillary
 Axillary tail (of Spence) | structure | axillary tail / tail of spence / axillary process
 Azygos vein | vein | azygos
 Basilar artery | artery | basilar
-Biceps brachii (long head) | muscle | biceps + long
+Biceps brachii (long head) | muscle, and say which head it is | long + biceps
 Biceps femoris (long head) | muscle | biceps + femoris / long
 Bile duct | Which part of the biliary tree is pinned? | bile duct / cbd
 Bladder neck | Which part of the bladder is pinned? | neck
@@ -77,7 +77,7 @@ Bursa between the tendons of teres major and latissimus dorsi | structure | burs
 Calcaneal (Achilles) tendon | structure | calcaneal / achilles
 Calcaneofibular ligament | ligament | calcaneofibular / calcaneo fibular / cfl
 Calcaneus | bone | calcaneus / calcaneum
-Capsule of the glenohumeral joint | structure | capsule
+Capsule of the glenohumeral joint | covering of the joint | capsule
 Carpal bones | bones | carpal / carpus
 Cauda equina | structure | cauda equina
 Caudate nucleus | structure | caudate
@@ -108,7 +108,7 @@ Crus of stapes | Which bone is pinned, and which part of it? | stapes / stirrup 
 Cuneiform cartilage | cartilage | cuneiform
 Cuneus | structure | cuneus
 Cystic duct | duct | cystic
-Deep branch of the ulnar nerve | nerve | deep + ulnar
+Deep branch of the ulnar nerve | nerve, and say which branch of it | deep + ulnar
 Deep fibular (peroneal) nerve | nerve | deep + fibular / peroneal
 Deep palmar arch | vessel | deep palmar
 Deep plantar artery | artery | deep plantar
@@ -170,7 +170,7 @@ Flexor hallucis longus muscle | muscle | flexor hallucis longus
 Flexor hallucis longus | muscle | flexor hallucis longus
 Flexor pollicis longus | muscle | flexor pollicis longus
 Flexor retinaculum | structure | flexor retinaculum / transverse carpal ligament
-Fossa for the gallbladder | Which organ lies in the pinned hollow? | gallbladder / gall bladder
+Fossa for the gallbladder | hollow on the liver | gallbladder / gall bladder
 Frontal bone | bone | frontal
 Frontal lobe | lobe | frontal
 Frontalis (occipitofrontalis) | muscle | frontalis / occipitofrontalis / occipito frontalis
@@ -222,7 +222,7 @@ Internal carotid artery | artery | internal carotid / ica
 Internal iliac artery | artery | internal iliac
 Internal oblique | muscle | internal oblique
 Internal thoracic artery | artery | internal thoracic / internal mammary
-Intervertebral disc L4/L5 | structure | disc / disk
+Intervertebral disc L4/L5 | pad between the two bones | disc / disk
 Ischial tuberosity | structure | ischial tuberosity
 Jugular fossa | hollow | jugular
 Lacrimal gland | structure | lacrimal
@@ -243,8 +243,8 @@ Left atrium | chamber | left + atrium
 Left auricle | structure | left + auricle / appendage
 Left brachiocephalic vein | vein | left + brachiocephalic
 Left coronary artery | artery | left + coronary
-Left inferior pulmonary vein | vein | left + inferior / lower + pulmonary vein
-Left liver fissure | groove | left + fissure || umbilical + fissure || ligamentum teres + fissure
+Left inferior pulmonary vein | vein | left + inferior / lower + pulmonary
+Left liver fissure | groove on the liver, including left or right | left + fissure || umbilical || teres / venosum / round ligament
 Left main bronchus | bronchus | left + main / primary + bronch
 Left ovary | structure | ovar
 Left pulmonary artery | artery | left + pulmonary
@@ -257,8 +257,8 @@ Levator palpebrae superioris | muscle | levator palpebrae / lps
 Levator scapulae | muscle | levator scapul
 Ligamentum flavum | structure | ligamentum flavum / ligamenta flava
 Linea aspera | structure | linea aspera
-Long head of biceps femoris muscle | muscle | long + head + biceps + femoris
-Long head of triceps | muscle | long + triceps
+Long head of biceps femoris muscle | muscle, and say which head it is | long + biceps + femoris
+Long head of triceps | muscle, and say which head it is | long + triceps
 Long thoracic nerve | nerve | long thoracic
 Longissimus (erector spinae) | muscle | longissimus / erector spinae
 Lower lobe of right lung | lobe | lower lobe / inferior lobe + right
@@ -337,7 +337,7 @@ Posterior crico-arytenoid | muscle | posterior + cricoarytenoid / crico arytenoi
 Posterior cruciate ligament | ligament | posterior cruciate / pcl
 Posterior fornix (top of the vagina) | structure | posterior fornix / fornix
 Posterior inferior cerebellar artery | artery | posterior inferior cerebellar / pica
-Posterior lobe of the pituitary gland | structure | posterior + pituitary || neurohypophysis
+Posterior lobe of the pituitary gland | gland, and say which lobe of it | posterior + pituitary / hypophysis || neurohypophysis
 Posterior longitudinal ligament | ligament | posterior longitudinal
 Posterior spinocerebellar tract | tract | posterior / dorsal + spinocerebellar / spino cerebellar
 Posterior tibial artery | artery | posterior tibial
@@ -400,7 +400,7 @@ Sublingual gland | gland | sublingual
 Submandibular gland | gland | submandibular
 Subscapularis muscle | muscle | subscapularis
 Subscapularis | muscle | subscapularis
-Superficial branch of the radial nerve | nerve | superficial + radial
+Superficial branch of the radial nerve | nerve, and say which branch of it | superficial + radial
 Superficial temporal artery | artery | superficial + temporal
 Superficial transverse perineal muscle | muscle | superficial transverse perine
 Superior (upper) lobe of the left lung | lobe | upper lobe / superior lobe + left
@@ -473,7 +473,7 @@ Vagus nerve (CN X) | nerve | vagus || cn + x
 Vastus lateralis | muscle | vastus + lateralis
 Vastus medialis | muscle | vastus + medialis
 Vertebral artery | artery | vertebral
-Vestibule and semicircular canals | structure | vestibule / semicircular / labyrinth / inner ear
+Vestibule and semicircular canals | structure | vestibule / semicircular / labyrinth
 Vestibulocochlear nerve | nerve | vestibulocochlear || cn + viii
 Vitreous body | structure | vitreous
 White matter of frontal lobe | What kind of brain tissue is pinned, and in which lobe? | white + frontal

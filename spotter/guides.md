@@ -919,7 +919,7 @@ B | ph45 | Renal cortex
 12 | ph48 | Posterior meniscofemoral ligament
 13 | ph46 | Lateral meniscus
 
-= larynx | Larynx | GS7 | head | larynx
+= larynx | Larynx | GS7 | head | -
 1 | larynx-front | Body of hyoid bone
 1a | larynx-front | Body of hyoid bone
 1b | larynx-front | Greater cornu of hyoid bone
@@ -1023,30 +1023,31 @@ B | ph45 | Renal cortex
 A | bronchi | Right main bronchus
 B | bronchi | Left main bronchus
 
-= larynxandtongue | Larynx and tongue | GS4 | head | -
+= larynxandtongue | Larynx and tongue | GS4 | head | larynx
 @ Larynx
 1a | larynx-front | Body of hyoid bone
 1b | larynx-front | Greater cornu of hyoid bone
 1c | larynx-front | Lesser cornu of hyoid bone
-2 | larynx-front | Thyroid cartilage
+2 | ph50 | Thyroid cartilage
 2d | ph50 | Superior cornu of thyroid cartilage
 2e | ph50 | Inferior cornu of thyroid cartilage
-3 | larynx-front | Cricoid cartilage
+3 | ph50 | Cricoid cartilage
 4 | ph50 | Arytenoid cartilage
 5 | ph50 | Corniculate cartilage
 6 | ph50 | Cuneiform cartilage
-7 | larynx-front | Tracheal cartilage
+7 | ph50 | Tracheal cartilage
 8 | larynx-front | Thyrohyoid ligament
 9 | larynx-front | Thyrohyoid membrane
 10 | ph50 | Cricothyroid joint capsule
 11 | larynx-front | Cricothyroid ligament
-12 | ph62 | Cricotracheal ligament
+12 | ph50 | Cricotracheal ligament
 13 | ph50 | Annular ligament of trachea
-14 | parathyroid | Membranous posterior wall of the trachea
+14 | ph50 | Trachealis muscle
+also: parathyroid | Membranous posterior wall of the trachea
 15 | ph37 | Thyrohyoid muscle
 16 | larynx-front | Cricothyroid
-17 | larynx-back | Posterior crico-arytenoid
-18 | larynx-back | Transverse arytenoid
+17 | ph50 | Posterior cricoarytenoid muscle
+18 | ph50 | Transverse arytenoid muscle
 19 | ph50 | Oblique arytenoid muscle
 20 | ph72 | Superior thyroid artery
 21 | ph37 | Superior laryngeal artery

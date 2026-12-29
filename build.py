@@ -970,6 +970,7 @@ def parse_spotter(folder, los, ents):
             on = len(pins)
             pins.append([view, f[1], ref, round(at["x"]), round(at["y"]), at["d"][0], at["d"][1], at["o"], SPOT_SYS.get(f[0][:2], "structure")]); continue
         f = [x.strip() for x in line.split(" | ")]
+        was = f.pop()[5:] if len(f) == 6 and f[5].startswith("was: ") else None   # the wording a reworded question had before, so its progress stays
         if len(f) != 5: issues.append(f"{where}: needs 5 parts: '{line[:60]}'"); continue
         lo, q, acc, model, why = f
         if lo not in los: issues.append(f"{where}: no LO {lo}")
@@ -977,7 +978,7 @@ def parse_spotter(folder, los, ents):
         for k, v in SPOT_MARK.items(): acc = acc.replace(k, v)
         if "~" in acc: issues.append(f"{where}: unknown marking word in '{acc}'")
         if on is None: issues.append(f"{where}: a question with no pin"); continue
-        i = qid("sp", f"{view}|{pins[on][1]}|{q}")
+        i = qid("sp", f"{view}|{pins[on][1]}|{was or q}")
         if i in seen: issues.append(f"{where}: the same question twice on one pin")
         seen.add(i); qs.append([i, on, lo, q, acc, model, why])
     read("stations.md")
@@ -986,6 +987,8 @@ def parse_spotter(folder, los, ents):
     asked = {q[1] for q in qs}
     issues += [f"spotter: {p[1]} on {p[0]} has no question" for i, p in enumerate(pins) if i not in asked]
     if (folder / "names.md").exists(): add_names(folder, pins, qs, issues)
+    if (folder / "nouns.txt").exists(): add_nouns(folder, pins, qs, issues)
+    share_names(pins, qs)
     okinds, order = add_orders(folder, los, views, pins, issues)
     guides, lv = add_guides(folder, views, pins, qs, models, cut, issues)
     areas, places, same = add_areas(folder, views, pins, qs, order, issues)
@@ -1080,6 +1083,43 @@ def add_names(folder, pins, qs, issues):
     if set(N) - used: issues.append(f"names.md: not needed: {', '.join(sorted(set(N) - used))}")
 
 
+def share_names(pins, qs):
+    """Marks naming questions for what they ask. A word the question already says isn't asked for again ("the pinned part of the uterus":
+    "cervix" will do), the same question about the same structure takes the same answers on every picture ("ACL", "bladder",
+    "collarbone"), and a question that wants the side says so."""
+    side, by = re.compile(r"\b(left|right)\b", re.I), {}
+    def said(g, q): return not side.search(g) and any(re.search(r"\b" + re.escape(x), q, re.I) for x in g.split(" / "))
+    for q in qs:
+        if len(q) < 8 or not q[7].get("nm") or ", and " in q[3]: continue
+        q[4] = " || ".join(" + ".join([g for g in w.split(" + ") if not said(g, q[3])] or [w]) for w in q[4].split(" || "))
+        by.setdefault((re.sub(r" muscle$", "", pins[q[1]][1] if q[1] >= 0 else q[7]["n"]), q[3]), []).append(q)
+    for L in by.values():
+        ways = list(dict.fromkeys(w for q in L for w in q[4].split(" || ")))
+        for q in L:
+            q[4] = " || ".join(sorted(ways, key=lambda w: w not in q[4].split(" || ")))   # its own first
+            if not side.search(q[3]) and all(any(all(side.search(x) for x in g.split(" / ")) for g in w.split(" + ")) for w in ways): q[3] = q[3].rstrip(".") + ", including left or right."
+
+
+def add_nouns(folder, pins, qs, issues):
+    """nouns.txt: "the pinned structure" becomes "the pinned valve", "the pinned opening" and so on. Runs after the ids are made."""
+    N = {}
+    for n, raw in enumerate((folder / "nouns.txt").read_text().split("\n"), 1):
+        if not raw.strip() or raw.startswith("#"): continue
+        what, _, names = raw.partition(" | ")
+        for x in names.split("; "):
+            if not x or x in N: issues.append(f"nouns.txt:{n}: {x + ' is there twice' if x else 'needs two parts'}")
+            N[x] = what
+    def many(w):   # "lobe of the brain" -> "lobes of the brain"
+        head, of, rest = w.partition(" of "); return head + ("es" if re.search(r"(x|s|sh|ch)$", head) else "s") + of + rest
+    used = set()
+    for q in qs:
+        w = N.get(pins[q[1]][1]) if q[1] >= 0 else None
+        if not w or "pinned structure" not in q[3]: continue
+        used.add(pins[q[1]][1])
+        q[3] = re.sub(r"\bpinned structure(s?)\b", lambda m: "pinned " + (w[1:] if w[0] == "!" else many(w) if m[1] else w), q[3])
+    if set(N) - used: issues.append(f"nouns.txt: not needed: {', '.join(sorted(set(N) - used))}")
+
+
 def _sp_norm(s):
     """A structure's name without the words that differ from list to list: "Pectoralis minor muscle" and "Pectoralis minor"."""
     s = re.sub(r"[^a-z0-9 ]", " ", re.sub(r"\(.*?\)", "", s.lower()))
@@ -1129,7 +1169,7 @@ def add_orders(folder, los, views, pins, issues):
         line, where = raw.strip(), f"order.md:{n}"
         if not line or line.startswith("#"): continue
         if line.startswith("@ "): kind, name = [x.strip() for x in line[2:].split(" | ")]; kinds.append([kind, name]); continue
-        if line.startswith("= "): head, steps = [x.strip() for x in line[2:].split(" | ")], None; continue
+        if line.startswith("= "): head, steps = [x.strip() for x in line[2:].split(" | ")], None; was = head.pop()[5:] if len(head) == 5 and head[4].startswith("was: ") else None; continue
         if not line.startswith("why: "):
             steps = [re.match(r"(.*?)(?: \{(.*)\})?$", x.strip()).groups() for x in line.split(" > ")]; continue
         if not head or not steps or len(head) != 4: issues.append(f"{where}: needs a title line with 4 parts, then the steps"); continue
@@ -1141,7 +1181,7 @@ def add_orders(folder, los, views, pins, issues):
         for near, w in [(near, w) for near in (True, False) for w in want.split("; ")]:   # this region first, then any other
             hit = [i for i, p in enumerate(pins) if bare(p[1].split(" ·")[0]) == bare(w) and (views[p[0]][1] == reg or not near)]
             if hit: pin = min(hit, key=lambda i: (not re.match(r"ph\d", pins[i][0]), i)); break
-        i = qid("so", f"{reg}|{title}")
+        i = qid("so", f"{reg}|{was or title}")
         if i in seen: issues.append(f"{where}: the same question twice")
         seen.add(i); shown = title
         if pin >= 0:

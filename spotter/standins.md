@@ -12,7 +12,7 @@ a-127-13 | Which cranial nerve supplies the muscle that arises from the pinned a
 + sk: ~Pectoralis major muscle.ol | Attachment of pectoralis major
 a-107-7 | Where on the humerus does the muscle that arises from the pinned area insert? | lateral lip / intertubercular / bicipital | On the lateral lip of the intertubercular groove. | This is the clavicular head. The larger sternocostal head arises from the sternum and the upper costal cartilages.
 + sk: ~Clavicular part of deltoid muscle.ol | Attachment of deltoid
-a-107-14 | Which nerve supplies the muscle that arises from the pinned area, and which way do these front fibres swing the arm? | axillary + flex / forward | The axillary nerve (C5–C6); forwards (flexion). | Deltoid arises from the lateral third of the clavicle, the acromion and the spine of the scapula.
+a-107-14 | The front fibres of a muscle arise from the pinned area. Which nerve supplies the muscle, and which way do its front fibres swing the arm? | axillary + flex / forward | The axillary nerve (C5–C6); forwards (flexion). | Deltoid arises from the lateral third of the clavicle, the acromion and the spine of the scapula. | was: Which nerve supplies the muscle that arises from the pinned area, and which way do these front fibres swing the arm?
 + sk: ~Pectoralis minor muscle.ol | Attachment of pectoralis minor
 a-107-10 | The muscle that inserts on the pinned area crosses in front of an artery and divides it into three parts. Name the artery. | axillary | The axillary artery. | The insertion is on the coracoid process. The muscle arises from ribs 3–5.
 + sk: ~Subscapularis muscle.ol | Attachment of subscapularis
@@ -61,7 +61,7 @@ whole: sk: @chest
 frame: sk: Clavicle
 show: sk: Clavicle, ~Sternohyoid muscle.ol, ~Subclavius muscle.ol, ~Pectoralis major muscle.ol, ~Clavicular part of deltoid muscle.ol, ~Ascending part of trapezius muscle.ol
 + sk: ~Subclavius muscle.ol | Attachment of subclavius
-a-107-1 | Which large vessels lie behind the muscle that inserts on the pinned area, and are at risk when the bone breaks? | subclavian | The subclavian vessels. | The muscle lies in a groove under the middle of the clavicle and acts as a cushion.
+a-107-1 | Which large vessels lie behind the muscle that inserts on the pinned area, and are at risk when the pinned bone breaks? | subclavian | The subclavian vessels. | The muscle lies in a groove under the middle of the clavicle and acts as a cushion. | was: Which large vessels lie behind the muscle that inserts on the pinned area, and are at risk when the bone breaks?
 + sk: ~Sternohyoid muscle.ol | Attachment of sternohyoid
 a-127-1 | What does the muscle that arises from the pinned area do to the hyoid bone? | depress / lower / pull + down / down | It pulls it down (depresses it). | It also arises from the back of the manubrium. The ansa cervicalis supplies it.
 

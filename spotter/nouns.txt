@@ -1,0 +1,98 @@
+# What to call a pinned thing whose question only says "the pinned structure", so it is clear which layer, part or whole is meant.
+# noun | names of pins. build.py puts the noun in when the page is made ("structures" becomes the plural); a noun after ! is always plural.
+# The question's id is worked out before that, so nobody's progress moves. A name that isn't listed keeps "structure".
+fibrous band | A1 annular pulley and fibrous digital sheath; A3 annular pulley; Annular pulley; Cruciate pulley; Cruciform ligaments; Extensor retinaculum; Flexor retinaculum; Flexor retinaculum of the foot; Iliotibial tract; Inferior extensor retinaculum; Inferior fibular (peroneal) retinaculum; Palmar carpal ligament; Superior fibular (peroneal) retinaculum; Suspensory (Cooper's) ligaments
+ligament | Inguinal ligament; Ligamentum arteriosum; Ligamentum flavum; Median cricothyroid ligament (membrane); Median thyrohyoid ligament; Posterior longitudinal ligament
+membrane | Dura mater; Interosseous membrane; Interosseous membrane of the forearm; Lateral part of the thyrohyoid membrane; Leptomeninges; Obturator membrane; Peritoneum; Spinal dura mater; Thyrohyoid membrane; Tympanic membrane
+joint capsule | Articular capsule; Capsule of the glenohumeral joint; Cricothyroid joint capsule
+part of the joint capsule | Orbicular zone of the fibrous joint capsule
+joint | Coronal suture; Lambdoid suture; Pubic symphysis; Squamosal suture
+rim of cartilage | Acetabular labrum
+disc | Articular disc of the jaw joint; Intervertebral disc L4/L5
+cartilage | Cricoid cartilage; Epiglottis; Lateral meniscus; Medial meniscus; Septal cartilage of the nose; Thyroid cartilage
+part of the cartilage | Inferior cornu of thyroid cartilage; Superior cornu of thyroid cartilage
+bursa | Bursa between the tendons of teres major and latissimus dorsi; Subacromial bursa; Subcoracoid bursa
+tendon | Calcaneal (Achilles) tendon
+part of the tendon | Chiasma tendinum of flexor digitorum superficialis tendon
+muscle | Diaphragm; Tensor fasciae latae muscle
+band of muscle | Taenia coli
+bone | Pubis; Sacrum
+bony landmark | Adductor tubercle; Anterior inferior iliac spine; Greater tubercle of the humerus; Ischial tuberosity; Linea aspera; Mastoid process; Surgical neck of the humerus
+bony shelf | Inferior nasal concha; Middle nasal concha; Superior nasal concha
+tooth | Incisor tooth; Molar tooth
+duct | Accessory pancreatic duct; Bile duct; Common bile duct; Cystic duct; Lactiferous ducts; Main pancreatic duct; Nasolacrimal duct; Parotid duct
+tube | Auditory tube; Ductus (vas) deferens; Ductus deferens; Ureter; Urethra; Uterine tube
+coiled tube | Epididymis
+airway | Bronchi; Left main bronchus; Right lower lobe bronchus; Right main bronchus; Trachea
+channel | Cerebral aqueduct; Lacrimal canaliculi
+sac | Lacrimal sac; Superior part of the lacrimal sac
+opening | Cardiac orifice; External os of the uterus; External urethral orifice; Foramen lacerum; Foramen ovale; Foramen rotundum; Foramen spinosum; Infraorbital foramen; Internal urethral orifice; Interventricular foramen; Laryngeal inlet; Mental foramen; Oesophageal opening; Opening of the auditory tube in the middle ear; Opening of the frontal sinus; Optic canal; Oval window; Portal fissure (porta hepatis); Ureteral orifice; Ureteric orifice
+passage | External acoustic meatus; Internal acoustic meatus
+groove | Anterior interventricular sulcus; Coronary sulcus; Left liver fissure; Radial (spiral) groove
+notch | Intertragic notch
+hollow | Hypophysial fossa (sella turcica); Scapha; Triangular fossa of antihelix
+ridge | Antihelix; Crus of antihelix; Helix; Urethral crest
+space | Anterior horn of lateral ventricle; Femoral canal; Fourth ventricle; Inferior nasal meatus; Lateral ventricle; Middle nasal meatus; Nasal cavity; Nasal vestibule; Piriform recess; Posterior horn of lateral ventricle; Rectouterine pouch; Subarachnoid space; Superior nasal meatus; Third ventricle
+air sinus | Frontal sinus; Maxillary sinus; Sphenoidal sinus
+venous sinus | Cavernous sinus; Inferior sagittal sinus; Straight sinus; Superior sagittal sinus
+artery | Middle cerebral artery; Occipital artery
+vein | Anterior cardiac veins; Great cardiac vein; Middle cardiac vein; Testicular vein
+vessel | Coronary vessels; Intercostal artery and vein
+valve | Aortic valve; Ileocaecal valve; Mitral valve; Pulmonary valve; Semilunar valves; Tricuspid valve
+chamber | Left atrium; Left ventricle; Right atrium; Right ventricle
+part of the heart | Apex of the heart; Left auricle; Right auricle
+wall | Interventricular septum; Nasal septum
+!cords | Chordae tendineae
+nerve | Long and short ciliary nerves; Olfactory nerve and tract; Sciatic nerve; Vestibulocochlear and facial nerves
+nerve root | Anterior (ventral) root
+nerve plexus | Brachial plexus; Cardiac plexus; Sacral plexus
+part of the brachial plexus | Lower trunk of the brachial plexus; Posterior cord of the brachial plexus; Upper trunk of the brachial plexus
+bundle of nerve roots | Cauda equina
+nerve chain | Sympathetic trunk
+swelling on the nerve | Dorsal root ganglion; Spinal (dorsal root) ganglion; Trigeminal ganglion
+part of the spinal cord | Anterior (ventral) horn; Gracile fasciculus; Intermediolateral nucleus (lateral horn)
+lobe | Caudate lobe (segment I); Frontal lobe; Left lobe of the liver; Lower lobe of left lung; Lower lobe of right lung; Middle lobe of right lung; Middle lobe of the right lung; Occipital lobe; Parietal lobe; Quadrate lobe of the liver; Right lobe of the liver; Superior (upper) lobe of the left lung; Temporal lobe; Upper lobe of left lung; Upper lobe of right lung
+part of the brain | Amygdala; Arbor vitae; Caudate nucleus; Cerebellar hemisphere; Cerebellum; Cerebral cortex; Cerebral peduncle; Cuneus; Globus pallidus; Head of caudate nucleus; Hippocampus; Hypothalamus; Inferior colliculus; Inferior colliculus (tectum); Interthalamic adhesion; Lateral geniculate body; Mamillary body; Mammillary body; Medial thalamus; Medulla oblongata; Medullary body of the cerebellum; Midbrain; Midbrain tegmentum; Olfactory bulb; Olfactory bulb (CN I); Olfactory tract (CN I); Olive; Paracentral lobule; Pons; Putamen; Pyramid of the medulla; Red nucleus; Septum pellucidum; Superior (anterior) medullary velum; Superior colliculus; Tail of caudate nucleus; Tectum of midbrain; Thalamus; Thalamus and hypothalamus; Vermis of cerebellum; Vermis of the cerebellum
+fold of dura | Falx cerebri; Tentorium cerebelli
+fold | Aryepiglottic fold; Broad ligament of the uterus; Greater omentum; Longitudinal fold of the duodenum
+fold of skin | Labium majus; Labium minus
+layer | Mucous coat; Muscular layer; Parietal pleura
+layer of the kidney | Renal cortex; Renal medulla
+layer of the eye | Choroid; Retina; Sclera
+part of the eye | Ciliary body; Cornea; Iris; Lens; Macula; Vitreous body; Vitreous humour
+part of the ear | Antitragus; Auricle; Lobule of auricle; Tragus
+part of the inner ear | Ampulla of the anterior semicircular canal; Ampulla of the lateral semicircular canal; Ampulla of the posterior semicircular canal; Anterior semicircular canal; Apical turn (cupula) of the cochlea; Basal turn of the cochlea; Cochlea; Lateral semicircular canal; Middle turn of the cochlea; Posterior semicircular canal; Vestibule and semicircular canals; Vestibule of the inner ear
+ear bone | Incus; Malleus; Malleus and incus; Stapes
+part of the ear bone | Base of stapes; Handle of malleus; Head of malleus; Head of stapes; Lenticular process of incus; Long limb of incus; Neck of malleus
+gland | Adrenal glands; Lacrimal gland; Parotid gland; Pineal gland; Pituitary gland; Sublingual gland; Submandibular gland; Suprarenal gland
+part of the gland | Anterior lobe of the pituitary gland; Posterior lobe of the pituitary gland
+organ | Clitoris; Duodenum; Eyeball; Left ovary; Oesophagus; Ovary; Pancreas; Penis; Prostate; Rectum; Seminal vesicle; Seminal vesicles; Spleen; Stomach; Testis; Tongue; Urinary bladder; Uterus; Vagina
+lung | Left lung with bronchopulmonary segments; Right lung with bronchopulmonary segments
+part of the tongue | Apex of the tongue
+part of the palate | Soft palate
+part of the airway | Carina of the trachea; Membranous posterior wall of the trachea
+part of the breast | Areola; Axillary tail (of Spence); Glandular lobe; Lactiferous sinus; Lobe of the mammary gland; Nipple
+part of the stomach | Fundus; Pylorus
+edge of the stomach | Greater curvature; Lesser curvature
+part of the kidney | Cortical column; Minor calyx; Renal papilla and papillary ducts; Renal pelvis; Renal pyramid
+part of the bladder | Apex of the bladder; Trigone; Trigone of the bladder; Urinary fundus
+part of the urethra | Prostatic part of the urethra
+part of the penis | Corpus cavernosum; Corpus spongiosum; Glans penis
+part of the testis | Inferior end of testis; Superior end of testis
+part of the epididymis | Head of the epididymis
+part of the uterine tube | Ampulla of the uterine tube; Ampulla of uterine tube; Fimbriae of the uterine tube; Fimbriae of uterine tube; Isthmus of uterine tube
+part of the uterus | Cervix; Cervix of the uterus
+part of the vagina | Fornix of the vagina; Posterior fornix (top of the vagina)
+part of the artery | Aortic bifurcation
+fascia | Pectoral fascia; Thoracolumbar fascia
+fibre bundle | Anterior commissure; Corpus callosum; Fornix; Posterior commissure; Superior cerebellar peduncle
+part of the fibre bundle | Body of the fornix; Column of fornix; Crus of the fornix; Genu of corpus callosum; Rostrum of corpus callosum; Splenium of corpus callosum
+soft tissue | Scalp
+tissue | Fat in the renal sinus
+lump of tissue | Pharyngeal tonsil
+part of the mouth | Uvula
+ring | Tympanic annulus
+part of the nervous system | Spinal cord
+part of the visual pathway | Optic chiasm
+small bump | Areolar glands (of Montgomery)
+area of the skull | Pterion

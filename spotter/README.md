@@ -24,6 +24,8 @@
   `why:`. If a title names a side, the pin must be on that side: "from behind" views have the patient's left on the left. Changing a title
   changes the question's id, so its history starts again.
 - `names.md`: the accepted names for the "Name the pinned …" question that `build.py` adds to every pin without one.
+- `nouns.txt`: what to call a pinned thing (valve, opening, part of the brain …) where a question says "the pinned structure". `build.py` puts the word in
+  after it has made the ids. A question in `stations.md`, `rhodri.md`, `standins.md` or a title in `order.md` can end in `| was: <old wording>` to keep its id.
 - `photos/*.avif` and `rhodri/data.json`: Rhodri Davies's lab photos and his questions, reworded, with a pin on each structure in place of
   the numbers. The photos are whole, as taken, and `build.py` checks their shape against `rhodri/shapes.json`.
   Photos must have even sides: the Mac writes large AVIFs in tiles, and Chrome shows those as blank if a side is odd. `build.py` checks this.
@@ -81,12 +83,33 @@ have no university key, so they were checked against anatomy only.
   7 pins and 18 guide numbers. 137 other questions moved to an outcome that fits them better. The counts below are from before that.
 - All 1,420 numbers in the 34 guides were paired with a pin, and each pair was read against the guide's wording. 1,295 have a picture: 552 on our
   photos of that model, 743 on a stand-in. 125 have none. 16 of the models have no photos here yet: MS7, MB20, BS8/1, DS1, DS3, DS17, NS13, NS18, NS20, CS7,
-  BS9, GS4, GS5, JS5, FS3 and QS55/6.
+  BS9, GS5, GS7, JS5, FS3 and QS55/6 (the larynx photo was first filed under GS7; it is GS4, see below).
 - 75 lab pins were added. 10 whose label wasn't certain were taken off, and their questions moved to a 3D picture: trapezius (ph37), splenius capitis
   and cervicis (ph81), multifidus (ph85), long levator costarum (ph84), corpus callosum with the caudate (ph38), diaphragmatic pericardium and
   pericardial fold (ph79), greater vestibular gland (ph15), cricoid cartilage (ph82).
 - Every learning outcome was read beside the structures filed under it, and 350 questions were moved to the outcome that covers them.
 - In the guide to MH9, number 15 says right lung but is the lower lobe of the left lung (13 is the right).
+
+## Every pin against its ink again (2026-12-29)
+
+- All 762 lab pins were looked at, and the guides' number lists were compared with the university's again (no number differs). No pin was on another
+  structure's number. 19 were moved a little so they sit clearly on their structure, and the renal medulla (ph45) moved from its letter, which is
+  written on a renal column, to the pyramid beside it.
+- The larynx photo (ph50) is GS4, not GS7: the numbers on it are GS4's (31 aryepiglottic fold, 32 piriform recess). GS7 has no photo here now. 546 numbers
+  have a pin on our photos of their own model, 743 on a stand-in, 113 have no picture.
+- Under a lab photo the app now gives the number on that model only. It used to list other models' numbers for the same pin too.
+- Pins that name a whole but sit on one part of it (the larynx on the thyroid cartilage, the hip bone on the ilium) now ask for the whole, or also accept
+  the part. "3rd" and "third" are marked the same.
+- Not checked against a key: the photos of BS5/5, AS23/1 and HS21, which have none.
+
+## How the wording was checked (2026-12-29)
+
+- Every written question was read without its picture. About 280 were reworded so that each one stands on its own and says exactly what is asked, and
+  "the pinned structure" was replaced by a clearer word in about 1,300. 23 order titles now say where to start and where to end.
+- Where the new wording asks for more or less than before, the accepted answers were changed to match.
+- A naming question is marked only on what it asks. If the side, the head or the branch counts, the question says so; a word it has already said isn't
+  asked for again; and the same structure takes the same names on every picture (`share_names` in `build.py`).
+- Look-alike names no longer pass for each other: metacarpal and metatarsal, ureter and urethra, trapezium and trapezius, sternohyoid and sternothyroid.
 
 ## Known gaps in the models
 

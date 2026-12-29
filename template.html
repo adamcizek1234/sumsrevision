@@ -2201,6 +2201,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return s.replace(/\s+/g, " ").trim();
   }
   const joinLD = s => s.replace(/([a-z]) (?=\d)/g, "$1");  // "beta 2" ↔ "beta2"
+  const ORDW = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split(" "), ordWord = s => s.replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/g, (m, n) => ORDW[n - 1] || m);  // "3rd" ↔ "third"
   function parseAns(a) { const s = norm(a); return { s, toks: s ? s.split(" ") : [], nums: (s.match(/\d+(?:\.\d+)?/g) || []).map(Number) }; }
   function lev(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -2213,14 +2214,14 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     }
     return prev[b.length];
   }
-  // Close spelling: same first three letters (so abduction/adduction, afferent/efferent never match), no hypo/hyper or
-  // intra/inter or peroneal/perineal swap, and 1 edit from 7 letters or 2 from 10.
+  // Close spelling: same first three letters (so abduction/adduction, afferent/efferent never match), 1 edit from 7 letters or
+  // 2 from 10, and never one of these for the other.
+  const SWAPS = [["hypo", "hyper"], ["intra", "inter"], ["perone", "perine"], ["metacarp", "metatars"], ["interlobar", "interlobul"], ["sternohy", "sternothy"], ["ureter", "urethr"], ["trapezium", "trapezius"], ["vestibular", "vestibulo"]];
   function near(a, b) {
     if (a === b) return true;
     const n = Math.min(a.length, b.length), tol = n >= 10 ? 2 : n >= 7 ? 1 : 0;
     if (!tol || a.slice(0, 3) !== b.slice(0, 3)) return false;
-    const sw = (x, y, p, q) => (x.startsWith(p) && y.startsWith(q)) || (x.startsWith(q) && y.startsWith(p));
-    if (sw(a, b, "hypo", "hyper") || sw(a, b, "intra", "inter") || sw(a, b, "perone", "perine")) return false;
+    if (SWAPS.some(([p, q]) => (a.startsWith(p) && b.startsWith(q)) || (a.startsWith(q) && b.startsWith(p)))) return false;
     return lev(a, b, tol) <= tol;
   }
   function altMatch(alt, A) {
@@ -2231,7 +2232,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (alt.length <= 3) return /^[a-z]{2,3}$/.test(alt) && pad.includes(" " + alt + "s ");  // short ones: whole word, or its plural
     if (pad.includes(" " + alt)) return true;
     // Inside a longer word ("subendocardial" for "endocardial"), but not after a start that turns it round: unconscious, incomplete, hypothalamus.
-    if (alt.length >= 8 && A.s.includes(alt) && !new RegExp("(^| )(in|im|ir|un|non|an?|dis|de|nor|anti|contra|hypo|hyper) ?" + alt.replace(/\./g, "\\.")).test(A.s)) return true;
+    if (alt.length >= 8 && A.s.includes(alt) && !new RegExp("(^| )(in|im|ir|un|non|an?|dis|de|nor|anti|contra|hypo|hyper|vestibulo) ?" + alt.replace(/\./g, "\\.")).test(A.s)) return true;
     const k = alt.split(" ").length;
     for (let i = 0; i + k <= A.toks.length; i++) {
       const win = A.toks.slice(i, i + k).join(" ");
@@ -2242,8 +2243,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   // "a / b + c" = (a or b) and c
   const gradeSA = (ans, acc) => {
     const some = /^(\d) of: /.exec(acc); if (some) return acc.slice(6).split(" + ").filter(g => gradeSA(ans, g)).length >= +some[1];  // "2 of: a / b + c + d": any two
-    const A = parseAns(ans), AJ = parseAns(joinLD(A.s));
-    return !!A.s && acc.split(" + ").every(g => g.split(" / ").some(alt => { const n = norm(alt); return altMatch(n, A) || altMatch(joinLD(n), AJ); }));
+    const A = parseAns(ans), AJ = parseAns(joinLD(A.s)), AO = parseAns(ordWord(A.s));
+    return !!A.s && acc.split(" + ").every(g => g.split(" / ").some(alt => { const n = norm(alt); return altMatch(n, A) || altMatch(joinLD(n), AJ) || altMatch(ordWord(n), AO); }));
   };
   // Typed numbers. Each unit is a kind of quantity and a size, so 0.5 mg is 500 micrograms, 120 ms is 0.12 s, and 80 g isn't 80 mg.
   const UNIT = {};
@@ -2786,10 +2787,10 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function spTopics(it) {
     if (it.t === "order") return [{ nerve: "n", flow: "p", layer: "p" }[it.ok] || "b"];
     // The pinned thing itself doesn't count: "What passes behind the pinned nerve?" is about position.
-    const s = it.q.toLowerCase().replace(/\bpinned (nerve|artery|vein|vessel|branch|arteries|veins|nerves)\b/g, "pinned one"), has = r => r.test(s), kind = it.kd, t = [];
+    const s = it.q.toLowerCase().replace(/\bpinned (swelling on the nerve|part of the artery|bundle of nerve roots|network of veins|nerve (root|plexus|chain)|venous sinus|nerves?|artery|arteries|veins?|vessels?|branch)\b/g, "pinned one"), has = r => r.test(s), kind = it.kd, t = [];
     if (has(/\bnerves?\b|innervat|\bspinal (level|segment|root|cord segment)|\bparasympath|\bsympath|\bsensations?\b|\bsensory\b|\bnumb|\bdermatome|\bcn [ivx]+\b/) || kind === "n" && has(/suppl|\broots?\b|\bbranch|\bmotor\b|\bfibres\b|\bskin\b|\bcarr(y|ies)\b/)) t.push("n");
     if (has(/\barter(y|ies|ial)\b|\bveins?\b|\bvenous\b|\bblood\b|\bdrain(s|age|ed)?\b|\blymph|\bvessels?\b|\bperfus|\banastomos/) || (kind === "a" || kind === "v") && has(/suppl|\bbranch|\bdivides?\b|\bempt(y|ies)\b|\btributar|\bbecomes?\b|\bcomes? from\b|\bcarr(y|ies)\b/)) t.push("b");
-    if (has(/\bactions?\b|\bfunctions?\b|\bmove(s|ments?)?\b|\bpurpose\b|\bjobs?\b|\brole\b|\bsecretes?\b|(?<!turns .*)\bmakes?\b(?! up)|\bproduces?\b|\bhormones?\b|\bcontrols?\b|\bresponsible\b|\bsens(es?|ed)\b|\bdetects?\b|\bpulls?\b|\bhelps?\b|\bdoes the pinned .*\bprevents?\b|\bprotects?\b|\blimits?\b|\bresists?\b|\bstops?\b|\bcontracts?\b|\brelax|\bflex(es)?\b|\bextends?\b|\babducts?\b|\badducts?\b|\brotat|\bstraightens?\b|\bbends?\b|\blifts?\b|\braises?\b|\btilts?\b|\bhold\b.*\b(together|up|place)\b|\bused for\b|\bdo(es)? (to|when|as|at|for|during)\b|\bwhat (usually )?happens (here|to the shape)\b|\bdo\?|\bwhat (is|are) .* for\b/)) t.push("x");
+    if (has(/\bconception\b|\bactions?\b|\bfunctions?\b|\bmove(s|ments?)?\b|\bpurpose\b|\bjobs?\b|\brole\b|\bsecretes?\b|(?<!turns .*)\bmakes?\b(?! up)|\bproduces?\b|\bhormones?\b|\bcontrols?\b|\bresponsible\b|\bsens(es?|ed)\b|\bdetects?\b|\bpulls?\b|\bhelps?\b|\bdoes the pinned .*\bprevents?\b|\bprotects?\b|\blimits?\b|\bresists?\b|\bstops?\b|\bcontracts?\b|\brelax|\bflex(es)?\b|\bextends?\b|\babducts?\b|\badducts?\b|\brotat|\bstraightens?\b|\bbends?\b|\blifts?\b|\braises?\b|\btilts?\b|\bhold\b.*\b(together|up|place)\b|\bused for\b|\bdo(es)? (to|when|as|at|for|during)\b|\bwhat (usually )?happens (here|to the shape)\b|\bdo\?|\bwhat (is|are) .* for\b/)) t.push("x");
     if (has(/\battach|\borigins?\b|\binsert|\barises?\b|\barising\b|\banchor|\bproximal end\b|\bdistal end\b/)) t.push("a");
     if (has(/patient|year-old|\bsqueez|\bpressure rises|\b(wo)?man (taking|has|with|who|cannot)\b|\bcomplication|\bcondition\b|\babscess|\bpacemaker|\bpulse\b|\bseizure|\bheadache|\bclot\b|\bprolaps|\bdeaf|\bvertigo|\bvomit|\bpregnan|\bin labour\b|\bcaesarean|injur|damag|fractur|lesion|cancer|tumou?r|\btest(ed|s|ing)?\b|palpat|\bfel[lt]\b|\bfeel\b|clinical|syndrome|palsy|\bcut\b|surg|operat|bleed|block(ed|age)|infect|inflam|\bpain|weak|paralys|\btorn\b|(?<!carry |do |the )\btears\b(?! (leave|run|drain|from|and|go|flow|reach))|\btear\b(?! (gland|film|duct))|ruptur|swell|swollen|disloc|catheter|\binject|disease|\bsigns?\b|hernia|stroke|infarct|\blost\b|\bloss\b|\bstones?\b|squeezed|trapped|compress|enlarg(?!ed microscopic)|obstruct|defect|perforat|aneurysm|x-ray|examin|symptom|\bbab(y|ies)\b|\bfails?\b|\bdanger|\brisk|puncture|\bdrip\b|hoarse|\bdrop(s|ped)?\b|\bcannot\b|\bcan't\b/)) t.push("c");
     return t.length ? t : ["p"];
@@ -2884,10 +2885,12 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   // The model a round is on, if it's one of the lab's; and whether this pin is only a stand-in on it.
   const spModel = () => { let s = QS && QS.spec; while (s && s.k === "retry") s = s.parent; const m = s && s.k === "model" && MDL[s.id]; return m && mdlLab(m) ? m : null; };
   const spStand = n => { const m = n != null && spModel(); return !!m && !m.own.includes(n); };
-  // Where the pinned structure is numbered: on the model being run through, or else on up to three.
+  // Where the pinned structure is numbered: on the model being run through, or else on the model in the photo (never another's
+  // number under a lab photo), or for a 3D picture on up to three.
   function spNumber(n) {
     const by = PIN_NO[n], m = spModel(); if (!by) return "";
-    const ids = m && by[m.id] ? [m.id] : m && !m.own.includes(n) ? [] : Object.keys(by).slice(0, 3);
+    const photo = Object.values(MDL).find(x => mdlLab(x) && x.own.includes(n));
+    const ids = m && by[m.id] ? [m.id] : photo ? (by[photo.id] && !m ? [photo.id] : []) : m ? [] : Object.keys(by).slice(0, 3);
     return ids.length ? `Numbered ${listAnd(ids.map(id => `${listAnd(by[id].slice(0, 3))} on ${MDL[id].no}`))}` : "";
   }
   const MASK = [["one", "One question a pin"], ["name", "Name each pin"], ["all", "Every question"]];

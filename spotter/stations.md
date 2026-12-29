@@ -44,7 +44,7 @@ show: sk: Scapula, Humerus, Clavicle, Ulna, Radius; ne: Axillary nerve, Radial n
 a-107-14 | Name the two muscles supplied by the pinned nerve. | deltoid + teres minor | Deltoid and teres minor. | Losing it weakens abduction beyond 15° and lateral rotation.
 a-107-15 | Where would you test the skin supplied by the pinned nerve? | regimental / badge / deltoid / lateral shoulder / upper lateral arm / upper outer arm / lateral upper arm | Over the lower deltoid (the regimental badge area). | Test it before and after reducing a dislocated shoulder.
 + ne: Radial nerve | Radial nerve | n-radial-nerve | .5 .5
-a-107-15 | The pinned nerve is damaged at this point. Name the sign you would see at the wrist. | wrist drop / drop wrist / dropped wrist / cannot extend / loss of extension | Wrist drop. | The wrist and finger extensors are lost. Triceps is mostly spared, because its branches leave higher up.
+a-107-15 | The pinned nerve is damaged at the pin. Name the sign you would see at the wrist. | wrist drop / drop wrist / dropped wrist / cannot extend / loss of extension | Wrist drop. | The wrist and finger extensors are lost. Triceps is mostly spared, because its branches leave higher up. | was: The pinned nerve is damaged at this point. Name the sign you would see at the wrist.
 a-107-15 | Where on the hand would you test sensation in the territory of the pinned nerve? | web / snuff / back of the thumb / base of the thumb / dorsum of the hand / back of the hand / dorsal hand / between the thumb and index | The skin over the first dorsal web space. | The superficial branch supplies the back of the lateral hand. The first web has the least overlap with other nerves.
 + ne: Suprascapular nerve | Suprascapular nerve | n-suprascapular-nerve
 a-107-11 | From which part of the brachial plexus does the pinned nerve arise? | upper trunk / superior trunk | The upper trunk (C5–C6). | It is one of the few branches of a trunk; the nerve to subclavius is the other.
@@ -145,7 +145,7 @@ show: sk: Scapula, Humerus, Clavicle, Ulna, Radius; mu: Long head of biceps brac
 y2-220-20 | Apart from bending the elbow, name the action of the pinned muscle on the forearm. | supinat | Supination. | It is strongest with the elbow bent, as when turning a screwdriver.
 a-109-9 | Name the main spinal root tested by tapping the tendon of the pinned muscle. | 5 / 6 | C5 (with C6). | The tendon tested is at the elbow; the nerve is the musculocutaneous.
 + mu: Brachialis muscle | Brachialis | m-brachialis
-y2-220-20 | X | flex + elbow / forearm | Flexion of the elbow. | It is the strongest flexor in any forearm position, because it pulls on the ulna.
+y2-220-20 | X | flex | Flexion of the elbow. | It is the strongest flexor in any forearm position, because it pulls on the ulna.
 y2-220-22 | Name the nerve that gives the main supply to the pinned muscle. | musculocutaneous | The musculocutaneous nerve. | A small lateral part gets a branch of the radial nerve.
 + mu: Brachioradialis muscle | Brachioradialis | m-brachioradialis
 y2-220-20 | Name the nerve that supplies the pinned muscle, and its action. | radial + flex | The radial nerve; it flexes the elbow. | It is the exception: a flexor supplied by the nerve of the extensors. It works best with the forearm half pronated.
@@ -162,8 +162,8 @@ show: sk: Humerus, Ulna, Radius; mu: Brachialis muscle, Long head of biceps brac
 y2-220-21 | Name the two terminal branches of the pinned vessel. | radial + ulnar | The radial and ulnar arteries. | It divides at the neck of the radius, in the cubital fossa.
 y2-220-33 | A child breaks the lower end of the humerus and damages the pinned vessel. Name the late deformity of the forearm that may follow. | volkmann / ischaemic contracture / ischemic contracture / contracture | Volkmann's ischaemic contracture. | Supracondylar fractures can trap or tear the brachial artery, so check the radial pulse and capillary refill.
 + ne: Median nerve | Median nerve | n-median-nerve
-y2-220-31 | The pinned nerve is cut at this level. What sign appears when the patient tries to make a fist? | benediction / blessing / index | The hand of benediction: the index and middle fingers stay straight. | Flexor digitorum superficialis and the lateral half of profundus are lost. A carpal tunnel lesion does not cause this.
-y2-220-21 | Is the pinned nerve medial or lateral to the brachial artery at this level? | medial | Medial. | From lateral to medial: Tendon of biceps, brachial Artery, median Nerve (TAN).
+y2-220-31 | The pinned nerve is cut at the pin. What sign appears when the patient tries to make a fist? | benediction / blessing / index | The hand of benediction: the index and middle fingers stay straight. | Flexor digitorum superficialis and the lateral half of profundus are lost. A carpal tunnel lesion does not cause this. | was: The pinned nerve is cut at this level. What sign appears when the patient tries to make a fist?
+y2-220-21 | At the pin, is the pinned nerve medial or lateral to the brachial artery? | medial | Medial. | From lateral to medial: Tendon of biceps, brachial Artery, median Nerve (TAN). | was: Is the pinned nerve medial or lateral to the brachial artery at this level?
 + va: Median cubital vein | Median cubital vein | | .45 .1
 y2-220-27 | Name the structure that protects the brachial artery and median nerve when blood is taken from the pinned vessel. | bicipital / aponeurosis | The bicipital aponeurosis. | It runs from the biceps tendon to the deep fascia of the medial forearm.
 y2-220-26 | Name the two veins that the pinned vessel connects. | cephalic + basilic | The cephalic and basilic veins. | It is the usual site for venepuncture because it is large and well fixed.
@@ -179,7 +179,7 @@ a-113-2 | N | median | The median nerve (C6–C7). | All the superficial forearm
 a-113-13 | N | ulnar | The ulnar nerve (C7–T1). | The nerve enters the forearm between its two heads (the cubital tunnel).
 a-113-3 | Name the carpal bone on which the pinned muscle inserts. | pisiform | The pisiform. | It carries on to the hook of the hamate and the base of the fifth metacarpal as ligaments.
 + mu: Humero-ulnar head of flexor digitorum superficialis | Flexor digitorum superficialis | m-flexor-digitorum-superficialis
-a-113-8 | Name the finger joint that the pinned muscle flexes and flexor digitorum profundus passes on from. | proximal interphalangeal / pip / pipj / proximal ip | The proximal interphalangeal (PIP) joint. | Test it by holding the other fingers straight. It is supplied by the median nerve.
+a-113-8 | Flexor digitorum profundus bends the joint at the fingertip. Which finger joint does the pinned muscle mainly flex? | proximal interphalangeal / pip / pipj / proximal ip | The proximal interphalangeal (PIP) joint. | Test it by holding the other fingers straight. It is supplied by the median nerve. | was: Name the finger joint that the pinned muscle flexes and flexor digitorum profundus passes on from.
 + mu: Palmaris longus muscle | Palmaris longus | m-palmaris-longus
 a-113-8 | The tendon of the pinned muscle is often used as a graft. Which nerve lies just deep to it at the wrist? | median | The median nerve. | The muscle is missing in about 1 in 7 people, so check for it before planning a graft.
 
@@ -397,7 +397,7 @@ show: sk: @pelvis, Femur, Tibia, Fibula, Vertebra L5, Vertebra L4; mu: Gluteus m
 a-125-2 | N | inferior gluteal | The inferior gluteal nerve (L5–S2). | It leaves the pelvis below piriformis.
 a-125-2 | Name an everyday movement that becomes difficult if the pinned muscle is paralysed. | stair / climb / stand / rising / chair / sit | Climbing stairs or standing up from a chair. | It extends the bent hip with force, and is little used in walking on the flat.
 + mu: Long head of biceps femoris | Biceps femoris (long head) | m-biceps-femoris
-a-115-6 | Name the bone and the part on which the pinned muscle inserts. | fibula | The head of the fibula. | The common fibular nerve runs along its tendon.
+a-115-6 | Name the bone and the part on which the pinned muscle inserts. | fibula + head | The head of the fibula. | The common fibular nerve runs along its tendon.
 a-115-6 | N | tibial / sciatic | The tibial part of the sciatic nerve (the short head is supplied by the common fibular part). | It flexes the knee, extends the hip and rotates the bent leg laterally.
 + mu: Semitendinosus muscle | Semitendinosus | m-semitendinosus
 a-115-6 | Name the pinned muscle's action at the hip and at the knee. | extend / extens + flex | Extension of the hip and flexion of the knee. | Its tendon is often used to rebuild the anterior cruciate ligament.
@@ -411,7 +411,7 @@ whole: sk: @leg
 frame: mu: Popliteus muscle; sk: Patella; va: Superior medial genicular artery
 show: sk: Femur, Tibia, Fibula, Patella; mu: Popliteus muscle, Soleus muscle, Semimembranosus muscle, Long head of biceps femoris, Short head of biceps femoris; ne: Tibial nerve, Common fibular nerve, Sciatic nerve; va: Popliteal artery, Popliteal vein, Superior medial genicular artery, Superior lateral genicular artery, Inferior medial genicular artery, Inferior lateral genicular artery
 + ne: Tibial nerve | Tibial nerve | n-tibial-nerve
-a-125-8 | The pinned nerve is cut here. Name the movement of the ankle that is lost. | plantar | Plantarflexion (the patient cannot stand on tiptoe). | Inversion is weak, and sensation is lost on the sole.
+a-125-8 | The pinned nerve is cut at the pin. Name the movement of the ankle that is lost. | plantar | Plantarflexion (the patient cannot stand on tiptoe). | Inversion is weak, and sensation is lost on the sole. | was: The pinned nerve is cut here. Name the movement of the ankle that is lost.
 + ne: Common fibular nerve | Common fibular nerve | n-common-fibular-nerve
 a-125-8 | Name the sign seen when the pinned nerve is injured, and the bony point where this usually happens. | foot drop / footdrop / drop foot / dropped foot + fibula | Foot drop; the neck of the fibula. | Dorsiflexion and eversion are lost, so the patient lifts the knee high when walking.
 + va: Popliteal artery | Popliteal artery | a-popliteal-artery
@@ -847,7 +847,7 @@ y2-206-33 | Name the branch of the pinned vessel that is an end artery, and why 
 a-135-10 | At which vertebral level does the pinned vessel arise? | l3 / 3 | L3. | It supplies the hindgut: from the last third of the transverse colon to the upper anal canal.
 y2-206-32 | The pinned vessel is covered during repair of an aortic aneurysm. Which flexure of the colon is most at risk? | splenic / left | The splenic flexure (Griffiths' point). | It is a watershed between the superior and inferior mesenteric arteries, joined only by the marginal artery.
 + va: Superior anorectal artery | Superior rectal artery
-y2-206-39 | Name the vessel that continues as the pinned artery, and the level at which it changes name. | inferior mesenteric | The inferior mesenteric artery, as it crosses the pelvic brim. | The middle and inferior rectal arteries come from the internal iliac system.
+y2-206-39 | Name the vessel that continues as the pinned artery, and the level at which it changes name. | inferior mesenteric + brim / common iliac / iliac vessel | The inferior mesenteric artery, as it crosses the pelvic brim. | The middle and inferior rectal arteries come from the internal iliac system.
 + va: Middle colic artery | Middle colic artery | | .7 .4
 y2-206-32 | Name the vessel that gives rise to the pinned artery. | superior mesenteric / sma | The superior mesenteric artery. | It runs in the transverse mesocolon.
 
@@ -871,7 +871,7 @@ show: vi: /segment of liver/, Gallbladder, Bile duct; va: Hepatic portal vein, P
 + vi: Posterior segment of liver (I) | Caudate lobe (segment I)
 y2-229-27 | The hepatic veins clot, yet the pinned segment is spared. Name the vessel into which it drains directly. | inferior vena cava / ivc / vena cava | The inferior vena cava. | This is Budd-Chiari syndrome, and the segment enlarges to compensate.
 + vi: Gallbladder | Gallbladder
-a-132-1 | An inflamed pinned organ causes pain in the tip of the right shoulder. Name the nerve responsible. | phrenic | The right phrenic nerve (C3–C5). | The peritoneum under the diaphragm is irritated. Pain on breathing in with a hand under the ribs is Murphy's sign.
+a-132-1 | The pinned organ is inflamed and causes pain at the tip of the right shoulder. Name the nerve responsible. | phrenic | The right phrenic nerve (C3–C5). | The peritoneum under the diaphragm is irritated. Pain on breathing in with a hand under the ribs is Murphy's sign. | was: An inflamed pinned organ causes pain in the tip of the right shoulder. Name the nerve responsible.
 a-132-1 | Name the artery that supplies the pinned organ, and the triangle where a surgeon looks for it. | cystic + calot / hepatobiliary / cystohepatic | The cystic artery, in Calot's (cystohepatic) triangle. | It usually comes from the right hepatic artery.
 
 = biliary | Under the liver, from the front, duodenum and pancreas removed | abdomen | -10 0 |
@@ -1054,7 +1054,7 @@ y2-212-35 | Compared with a man's, name two differences in the shape of the pinn
 + hf: pubis compact bone | Pubis | | .3 .75
 y2-212-35 | The pinned bone and its partner form an arch. Give its usual angle in a woman, and in a man. | 80 / 85 / 90 / 100 + 50 / 55 / 60 | At least 80 to 90° in a woman; about 50 to 60° in a man. | The wide arch is U-shaped, and the narrow one is V-shaped.
 + hf: ischium compact bone> | Ischial tuberosity | | part .4 .95
-y2-212-35 | In a woman the pinned part is further from its partner than in a man. Which part of the birth canal does this widen? | outlet | The pelvic outlet. | The ischial spines also point inwards less, so the space between them is wider.
+y2-212-35 | The pinned landmark and the same one on the other side are further apart in women than in men. Which part of the birth canal does this widen? | outlet | The pelvic outlet. | The ischial spines also point inwards less, so the space between them is wider. | was: In a woman the pinned part is further from its partner than in a man. Which part of the birth canal does this widen?
 
 = bladder-open | Inside of the female bladder, front part cut away | pelvis | 0 25 |
 whole: [uncut] hf: @hfbones
@@ -1064,7 +1064,7 @@ cut: 0 0 1 -3.6
 + hf: trigone of urinary bladder | Trigone
 a-111-5 | Name the openings at the three corners of the pinned area. | ureter + urethra | The two ureteric orifices and the internal urethral orifice. | This area is smooth and does not stretch. The rest of the lining is folded when the bladder is empty.
 + hf: ureteral orifice | Ureteric orifice
-a-111-4 | What stops urine flowing back through the pinned opening when the organ squeezes? | oblique / flap / valve / slant / angle / compress / wall | The tube runs obliquely through the bladder wall, so it is squeezed shut like a flap valve. | A short or straight tunnel lets urine flow back (vesicoureteric reflux), which can lead to kidney infections.
+a-111-4 | What stops urine flowing back through the pinned opening when the bladder contracts? | oblique / flap / valve / slant / angle / compress / wall | The tube runs obliquely through the bladder wall, so it is squeezed shut like a flap valve. | A short or straight tunnel lets urine flow back (vesicoureteric reflux), which can lead to kidney infections. | was: What stops urine flowing back through the pinned opening when the organ squeezes?
 + hf: urinary bladder neck smooth muscle | Bladder neck
 a-111-7 | After a vaginal birth, a woman leaks urine when she coughs. Name the muscle group that should support the tube below the pinned part. | pelvic floor / levator / pelvic diaphragm | The pelvic floor (levator ani). | This is stress incontinence. The external urethral sphincter and the pelvic floor work together to keep the urethra closed.
 
@@ -1120,7 +1120,7 @@ frame: mu: Medial pterygoid muscle, Inferior head of lateral pterygoid muscle, S
 show: sk: /^(Parietal|Temporal|Palatine) bone\.[lr]$/, Maxilla, Sphenoid bone, Occipital bone, Frontal bone; mu: Medial pterygoid muscle, Inferior head of lateral pterygoid muscle, Superior head of lateral pterygoid muscle, Bucinator; ne: Lingual nerve, Inferior alveolar nerve, Buccal nerve, Chorda tympani; va: Maxillary artery, Middle meningeal artery, External carotid artery, Inferior alveolar artery
 + mu: Inferior head of lateral pterygoid muscle | Lateral pterygoid | m-lateral-pterygoid
 a-136-8 | X | open / protru / protrac / forward / side to side | Opening the jaw, and pushing the mandible forwards. | It is the only muscle of mastication that opens the jaw. If V3 is damaged, the jaw deviates to the weak side.
-a-136-9 | In front dislocation of the jaw, the pinned muscle holds the condyle in front of which bony landmark? | articular / eminence / tubercle | The articular eminence (tubercle) of the temporal bone. | To reduce it, press down on the molars and then backwards.
+a-136-9 | The jaw dislocates forwards. The pinned muscle then holds the condyle in front of which bony landmark? | articular / eminence / tubercle | The articular eminence (tubercle) of the temporal bone. | To reduce it, press down on the molars and then backwards. | was: In front dislocation of the jaw, the pinned muscle holds the condyle in front of which bony landmark?
 + mu: Medial pterygoid muscle | Medial pterygoid | m-medial-pterygoid
 a-136-10 | N | mandibular / v3 / trigeminal | The mandibular nerve (V3). | It mirrors masseter on the inner side of the jaw. Its nerve also sends fibres to tensor tympani and tensor veli palatini.
 + ne: Inferior alveolar nerve | Inferior alveolar nerve | | .85 .35
@@ -1237,7 +1237,7 @@ show: sk: @cspine, Mandible, Hyoid bone, Temporal bone, Occipital bone, Clavicle
 + mu: Scalenus medius muscle | Scalenus medius | m-middle-scalene
 a-127-11 | Name the two structures that pass between the pinned muscle and the muscle in front of it. | brachial plexus / plexus + subclavian artery | The brachial plexus and the subclavian artery. | The subclavian vein passes in front of scalenus anterior. An extra rib can squeeze this gap.
 + ne: Accessory nerve (XI) | Accessory nerve | n-accessory-nerve-cn-xi | .75 .65
-a-127-12 | A lymph node biopsy cuts the pinned nerve here. Name the muscle that becomes weak, and the movement lost. | trapezius + shrug / shoulder / abduct / elevat | Trapezius; shrugging the shoulder (and raising the arm above 90°). | Sternocleidomastoid is spared, because its branches leave higher up.
+a-127-12 | A lymph node biopsy cuts the pinned nerve at the pin. Name the muscle that becomes weak, and the movement lost. | trapezius + shrug / shoulder / abduct / elevat | Trapezius; shrugging the shoulder (and raising the arm above 90°). | Sternocleidomastoid is spared, because its branches leave higher up. | was: A lymph node biopsy cuts the pinned nerve here. Name the muscle that becomes weak, and the movement lost.
 + va: External jugular vein | External jugular vein
 a-127-9 | Into which vessel does the pinned vein drain, and why is it not used to measure venous pressure? | subclavian + valve / twist / tortuous / angle / kink | The subclavian vein; it has valves and takes a twisting course. | Use the internal jugular pulse, which runs straight to the right atrium.
 + ne: Superior trunk of brachial plexus | Upper trunk of the brachial plexus
@@ -1391,7 +1391,7 @@ y2-209-29 | A stroke damages the pinned area. Name the limb affected, and the ar
 + ne: Cingulate gyrus and sulcus (Middle anterior part) | Cingulate gyrus
 y2-230-15 | Name the system to which the pinned area belongs, and one of its functions. | limbic + emotion / memory / behav / motiv / pain / mood | The limbic system; emotion, motivation and memory. | A swollen frontal lobe can push this gyrus under the falx: subfalcine herniation.
 + vi: Pineal gland | Pineal gland
-a-126-6 | Name the hormone made by the pinned organ, and the sign of gaze if a tumour here presses on the midbrain. | melatonin + up / upward / upwards / upgaze / vertical | Melatonin; loss of upward gaze (Parinaud's syndrome). | It may also block the aqueduct and cause hydrocephalus.
+a-126-6 | Name the hormone made by the pinned organ, and the eye sign when a tumour of the organ presses on the midbrain. | melatonin + up / upward / upwards / upgaze / vertical | Melatonin; loss of upward gaze (Parinaud's syndrome). | It may also block the aqueduct and cause hydrocephalus. | was: Name the hormone made by the pinned organ, and the sign of gaze if a tumour here presses on the midbrain.
 
 = pituitary | Middle of the skull base, cut in the midline, seen from the right | neuro | -90 0 |
 whole: sk: @head; ne: @brainl
@@ -1574,6 +1574,6 @@ frame: ne: Posterior root of spinal nerve!, Anterior root of spinal nerve!, Spin
 show: ne: Posterior root of spinal nerve!, Anterior root of spinal nerve!, Spinal ganglion!, White matter of spinal cord
 cut: 0 1 0 140.9; 0 -1 0 -138.4
 + ne: Spinal ganglion | Spinal (dorsal root) ganglion
-a-109-4 | Name the type of nerve cell in the pinned structure, and the virus that lies dormant here after chickenpox. | sensory / afferent + varicella / zoster / vzv | Sensory neurones; varicella zoster virus. | Shingles follows the dermatome of the ganglion.
+a-109-4 | Name the type of nerve cell in the pinned structure, and the virus that lies dormant in it after chickenpox. | sensory / afferent + varicella / zoster / vzv | Sensory neurones; varicella zoster virus. | Shingles follows the dermatome of the ganglion. | was: Name the type of nerve cell in the pinned structure, and the virus that lies dormant here after chickenpox.
 + ne: Anterior root of spinal nerve | Anterior (ventral) root
 a-109-8 | Name the part of the reflex arc carried by the pinned structure, and what happens to the tendon reflex if it is cut. | motor / efferent + lost / absent / reduced / gone | The motor (efferent) limb; the reflex is lost. | Roots join just beyond the ganglion to form the mixed spinal nerve.

@@ -1,5 +1,5 @@
 # Order questions for the spotter: tap the steps into place.
-# "@ id | Name" starts a set. "= title | region | LO | pin names to try, best first (or view|name)". Then the steps, split by " > ",
+# "@ id | Name" starts a set. A title line may end in "| was: <old title>", so that a renamed question keeps its progress. "= title | region | LO | pin names to try, best first (or view|name)". Then the steps, split by " > ",
 # each with an optional {note}; then "why:". If the pin isn't one of the steps, the title says what is pinned.
 
 @ art | Arteries
@@ -27,7 +27,7 @@ why: These are the pulses you check in peripheral arterial disease, from the gro
 = Arteries from the thigh to the deep sole | lower | y2-211-19 | Posterior tibial artery
 Femoral artery > Popliteal artery > Posterior tibial artery > Lateral plantar artery > Deep plantar arch > Plantar metatarsal arteries
 why: The posterior tibial pulse is felt behind the medial malleolus.
-= Main arteries that bring blood to the head of the femur | lower | y2-210-51 | Medial circumflex femoral artery
+= Main arteries that bring blood to the head of the femur, starting in the pelvis | lower | y2-210-51 | Medial circumflex femoral artery | was: Main arteries that bring blood to the head of the femur
 External iliac artery > Femoral artery > Profunda femoris artery > Medial circumflex femoral artery > Retinacular arteries along the neck of the femur
 why: A displaced fracture inside the capsule tears the retinacular arteries, so the head can die.
 = Arteries from the thigh to the lateral side of the heel | lower | y2-210-62 | Fibular (peroneal) artery; Fibular artery
@@ -81,7 +81,7 @@ why: The uterine artery crosses above the ureter ("water under the bridge"), so 
 = Arteries from the aorta to the penis or clitoris | pelvis | y2-212-42 | Internal pudendal artery
 Common iliac artery > Internal iliac artery > Internal pudendal artery > Dorsal artery of the penis or clitoris
 why: The internal pudendal artery leaves by the greater sciatic foramen and comes back in through the lesser.
-= Course of the testicular artery | pelvis | a-141-11 | Testicular artery
+= Course of the testicular artery, from the aorta to the testis | pelvis | a-141-11 | Testicular artery | was: Course of the testicular artery
 Leaves the aorta at L2 > Runs down on psoas major, in front of the ureter > Enters the inguinal canal at the deep ring > Runs in the spermatic cord > Reaches the testis
 why: The testis starts high on the back wall of the abdomen, so its vessels and lymph go back up there.
 = Branches of the external carotid artery, from the lowest up | head | a-127-6 | External carotid artery
@@ -114,7 +114,7 @@ why: A posterior cerebral stroke causes loss of the opposite half of vision, oft
 = Arteries at the base of the brain, from the medulla up | neuro | y2-209-30 | Superior cerebellar artery; Posterior inferior cerebellar artery
 Posterior inferior cerebellar artery {from the vertebral} > Anterior inferior cerebellar artery > Superior cerebellar artery > Posterior cerebral artery
 why: The oculomotor nerve comes out between the superior cerebellar and posterior cerebral arteries.
-= Course of the vertebral artery | neuro | y2-209-28 | Vertebral artery
+= Course of the vertebral artery, from its start to the brainstem | neuro | y2-209-28 | Vertebral artery | was: Course of the vertebral artery
 Leaves the subclavian artery > Enters the hole in the transverse process of C6 > Climbs through the holes up to C1 > Curls over the back arch of the atlas > Goes through the foramen magnum > Joins its partner to form the basilar artery
 why: C7 usually has a hole in its transverse process too, but the artery passes in front of it.
 
@@ -196,58 +196,58 @@ why: The front branch of the retromandibular vein joins the facial vein instead,
 = The brachial plexus, from the neck to the arm | upper | a-107-11 | Brachial plexus
 Roots (anterior rami of C5–T1) > Trunks > Divisions > Cords > End branches
 why: The trunks are in the neck, the divisions behind the clavicle and the cords round the axillary artery.
-= Course of the median nerve | upper | a-107-13 | Median nerve
+= Course of the median nerve, from the armpit to the hand | upper | a-107-13 | Median nerve | was: Course of the median nerve
 Forms from the lateral and medial cords > Crosses the brachial artery in the arm > Lies medial to the artery in the cubital fossa > Passes between the two heads of pronator teres > Runs between flexor digitorum superficialis and profundus > Goes through the carpal tunnel > Gives the recurrent branch to the thenar muscles
 why: Its palmar skin branch passes over the retinaculum, so the palm is spared in carpal tunnel syndrome.
-= Course of the ulnar nerve | upper | a-107-13 | Ulnar nerve
+= Course of the ulnar nerve, from the armpit to the hand | upper | a-107-13 | Ulnar nerve | was: Course of the ulnar nerve
 Leaves the medial cord > Runs down the inner side of the arm > Passes behind the medial epicondyle > Goes between the two heads of flexor carpi ulnaris > Runs down the forearm beside the ulnar artery > Enters the hand through Guyon's canal > Ends as superficial and deep branches
 why: It is most often trapped behind the medial epicondyle, in the cubital tunnel.
-= Course of the radial nerve | upper | a-107-13 | Radial nerve
+= Course of the radial nerve, from the armpit to the back of the forearm | upper | a-107-13 | Radial nerve | was: Course of the radial nerve
 Leaves the posterior cord > Passes behind the humerus in the spiral groove > Comes in front of the lateral epicondyle > Divides into superficial and deep branches > Its deep branch goes through supinator > Runs down the back of the forearm as the posterior interosseous nerve
 why: A fracture of the shaft damages it in the groove: wrist drop, but triceps is mostly spared.
 = Course of the axillary nerve, from the spine to the skin | upper | a-107-13 | Axillary nerve
 C5 and C6 roots > Upper trunk > Posterior cord > Quadrangular space > Round the surgical neck of the humerus > Deltoid, then the skin over it
 why: It is at risk when the shoulder dislocates or the surgical neck breaks.
-= Course of the musculocutaneous nerve | upper | a-107-13 | Musculocutaneous nerve
+= Course of the musculocutaneous nerve, from the armpit to the forearm | upper | a-107-13 | Musculocutaneous nerve | was: Course of the musculocutaneous nerve
 Leaves the lateral cord > Pierces coracobrachialis > Runs between biceps and brachialis > Comes out lateral to the biceps tendon > Becomes the lateral cutaneous nerve of the forearm
 why: Damage weakens elbow flexion and supination, with numbness along the outer forearm.
-= Course of the sciatic nerve | lower | a-125-5 | Sciatic nerve
+= Course of the sciatic nerve, from the pelvis to the back of the thigh | lower | a-125-5 | Sciatic nerve | was: Course of the sciatic nerve
 Forms from L4–S3 in the pelvis > Leaves through the greater sciatic foramen, below piriformis > Passes deep to gluteus maximus, between the ischial tuberosity and the greater trochanter > Runs down the back of the thigh, deep to biceps femoris > Splits into the tibial and common fibular nerves
 why: Inject into the upper outer quarter of the buttock to keep clear of it.
 = Course of the femoral nerve, from the spine to the leg | lower | a-125-7 | Femoral nerve
 L2–L4 roots > Out from the lateral edge of psoas major > Under the inguinal ligament, lateral to the artery > Branches to quadriceps in the femoral triangle > Down the adductor canal as the saphenous nerve > Skin of the inner side of the leg
 why: Damage weakens knee extension and takes away the knee jerk.
-= Course of the tibial nerve | lower | a-125-7 | Tibial nerve
+= Course of the tibial nerve, from its start to the sole | lower | a-125-7 | Tibial nerve | was: Course of the tibial nerve
 Leaves the sciatic nerve above the popliteal fossa > Runs down the middle of the popliteal fossa > Passes deep to soleus > Goes behind the medial malleolus > Divides into the medial and lateral plantar nerves
 why: Trapping behind the malleolus (tarsal tunnel syndrome) causes burning in the sole.
 = The nerve route from the thigh to the first web space of the foot | lower | a-125-7 | Deep fibular (peroneal) nerve; Common fibular nerve
 Sciatic nerve > Common fibular nerve {round the neck of the fibula} > Deep fibular nerve > Under the extensor retinaculum > Skin between the big and second toes
 why: The common fibular nerve is easily hurt at the neck of the fibula, which causes foot drop.
-= Course of the obturator nerve | lower | y2-210-57 | Obturator nerve
+= Course of the obturator nerve, from the spine to the thigh | lower | y2-210-57 | Obturator nerve | was: Course of the obturator nerve
 L2–L4 roots > Out from the medial edge of psoas major > Along the side wall of the pelvis > Through the obturator canal > Divides round adductor brevis > Adductor muscles and skin of the inner thigh
 why: Pelvic disease can press on it, so pain is felt in the inner thigh.
 = Course of the pudendal nerve, which hooks round the pinned ligament | pelvis | y2-212-42 | Sacrospinous ligament
 S2–S4 roots > Out through the greater sciatic foramen > Round the ischial spine and the ligament > In through the lesser sciatic foramen > Along the pudendal canal > Perineum
 why: The ischial spine is the landmark for a pudendal nerve block.
-= Course of the phrenic nerve | thorax | a-127-19 | Phrenic nerve
+= Course of the phrenic nerve, from the neck down | thorax | a-127-19 | Phrenic nerve | was: Course of the phrenic nerve
 C3–C5 roots > Down the front of the anterior scalene > Between the subclavian artery and vein > In front of the lung root, along the pericardium > Diaphragm
 why: "C3, 4, 5 keeps the diaphragm alive." Irritation is felt at the shoulder tip.
 = Course of the vagus nerve, from the brain to the stomach | thorax | a-127-8 | Vagus nerve (CN X); Right vagus nerve
 Medulla > Jugular foramen > Carotid sheath > Behind the lung root > Oesophageal plexus > Through the diaphragm with the oesophagus {T10} > Stomach
 why: The vagus goes behind the lung root; the phrenic goes in front.
-= Course of the left recurrent laryngeal nerve | thorax | a-108-9 | Recurrent laryngeal nerve
+= Course of the left recurrent laryngeal nerve, from the chest to the larynx | thorax | a-108-9 | Recurrent laryngeal nerve | was: Course of the left recurrent laryngeal nerve
 Leaves the vagus on the arch of the aorta > Hooks under the arch, beside the ligamentum arteriosum > Climbs between the trachea and the oesophagus > Enters the larynx behind the cricothyroid joint > Intrinsic muscles of the larynx
 why: A cancer at the left lung hilum can press on it and cause a hoarse voice. The right one hooks round the subclavian artery.
 = Course of the intercostal nerve, from the spinal cord to the skin beside the sternum | thorax | a-106-6 | Intercostal nerve
 Anterior and posterior roots > Spinal nerve {in the intervertebral foramen} > Anterior ramus {the intercostal nerve} > Costal groove, between the inner two muscle layers > Lateral cutaneous branch > Anterior cutaneous branch
 why: A nerve block goes in near the lower edge of the rib, where the groove is.
-= The electrical signal through the heart | thorax | a-108-4 | Heart
+= The electrical signal through the heart, from where it starts | thorax | a-108-4 | Heart | was: The electrical signal through the heart
 Sinoatrial node > Atrial muscle > Atrioventricular node > Bundle of His > Right and left bundle branches > Purkinje fibres > Ventricular muscle
 why: The delay at the atrioventricular node (the PR interval) lets the ventricles fill.
 = Sympathetic route from the brain to the pupil | thorax | a-108-9 | Sympathetic trunk
 Hypothalamus > Down the brainstem to T1 of the cord > Sympathetic trunk, over the top of the lung > Superior cervical ganglion > Along the internal carotid artery > Dilator muscle of the pupil
 why: A tumour at the lung apex (Pancoast) breaks this route: small pupil, drooping lid and no sweating (Horner's syndrome).
-= Course of the facial nerve | neuro | y2-219-31 | Facial nerve (CN VII)
+= Course of the facial nerve, from the brainstem to the face | neuro | y2-219-31 | Facial nerve (CN VII) | was: Course of the facial nerve
 Leaves the brainstem between the pons and medulla > Internal acoustic meatus > Geniculate ganglion > Medial wall of the middle ear > Stylomastoid foramen > Parotid gland > Muscles of the face
 why: It passes through the parotid but doesn't supply it.
 = Branches of the facial nerve, from the brain outwards | head | y2-208-31 | Facial nerve (CN VII)
@@ -262,25 +262,25 @@ why: A dental block is aimed at the mandibular foramen, so the lower lip goes nu
 = Course of the maxillary nerve, from the brainstem to the skin of the cheek | neuro | a-136-14 | Maxillary nerve (CN V2)
 Pons > Trigeminal ganglion > Side wall of the cavernous sinus > Foramen rotundum > Pterygopalatine fossa > Floor of the orbit > Infraorbital foramen
 why: A fracture of the orbital floor makes the cheek numb.
-= Course of the oculomotor nerve | neuro | a-142-7 | Oculomotor nerve (CN III)
+= Course of the oculomotor nerve, from the brainstem to the eye muscles | neuro | a-142-7 | Oculomotor nerve (CN III) | was: Course of the oculomotor nerve
 Front of the midbrain > Between the posterior cerebral and superior cerebellar arteries > Side wall of the cavernous sinus > Superior orbital fissure > Eye muscles
 why: An aneurysm of the posterior communicating artery presses on it: a dilated pupil with the eye down and out.
-= Course of the trochlear nerve | neuro | a-142-7 | Trochlear nerve (CN IV)
+= Course of the trochlear nerve, from the brainstem to its muscle | neuro | a-142-7 | Trochlear nerve (CN IV) | was: Course of the trochlear nerve
 Back of the midbrain > Round the cerebral peduncle > Side wall of the cavernous sinus > Superior orbital fissure > Superior oblique
 why: It is the only cranial nerve that leaves the back of the brainstem.
-= Course of the abducens nerve | neuro | a-142-7 | Abducens nerve (CN VI)
+= Course of the abducens nerve, from the brainstem to its muscle | neuro | a-142-7 | Abducens nerve (CN VI) | was: Course of the abducens nerve
 Between the pons and the medulla > Up the clivus > Over the tip of the petrous bone > Through the cavernous sinus, beside the carotid > Superior orbital fissure > Lateral rectus
 why: Raised pressure in the skull can stretch it, so a sixth nerve palsy may not show where the problem is.
-= Course of the hypoglossal nerve | head | a-127-8 | Hypoglossal nerve; Hypoglossal nerve (CN XII)
+= Course of the hypoglossal nerve, from the brainstem to its muscles | head | a-127-8 | Hypoglossal nerve; Hypoglossal nerve (CN XII) | was: Course of the hypoglossal nerve
 Medulla, between the pyramid and the olive > Hypoglossal canal > Across the carotid arteries in the neck > Between hyoglossus and mylohyoid > Muscles of the tongue
 why: After damage the tongue points to the weak side.
 = Cranial nerves, from the top of the brainstem down | neuro | a-119-2 | Glossopharyngeal nerve (CN IX)
 Oculomotor nerve {midbrain} > Trigeminal nerve {pons} > Facial and vestibulocochlear nerves {between pons and medulla} > Glossopharyngeal nerve {medulla} > Vagus nerve > Accessory nerve
 why: Their numbers follow this order from front to back.
-= The visual pathway | neuro | a-142-10 | Optic chiasm
+= The visual pathway, from the eye to the cortex | neuro | a-142-10 | Optic chiasm | was: The visual pathway
 Retina > Optic nerve > Optic chiasm > Optic tract > Lateral geniculate body > Optic radiation > Visual cortex
 why: Damage before the chiasm affects one eye. Damage after it affects the same half of both fields.
-= The path of smell | neuro | y2-207-17 | Olfactory bulb
+= The path of smell, from the nose to the cortex | neuro | y2-207-17 | Olfactory bulb | was: The path of smell
 Olfactory epithelium > Olfactory nerves, through the cribriform plate > Olfactory bulb > Olfactory tract > Olfactory cortex in the temporal lobe
 why: Smell is the only sense that reaches the cortex without passing through the thalamus first.
 = The path of hearing, from the ear to the cortex | neuro | y2-208-34 | Inferior colliculus (tectum); Inferior colliculus
@@ -289,13 +289,13 @@ why: Signals cross early, so damage on one side above the cochlear nuclei rarely
 = The motor pathway, from the brain to a muscle | neuro | y2-231-6 | Precentral gyrus; Pyramid of the medulla
 Precentral gyrus > Posterior limb of the internal capsule > Cerebral peduncle > Pons > Pyramids, where most fibres cross > Lateral corticospinal tract > Anterior horn cell > Spinal nerve to the muscle
 why: From the cortex to the anterior horn is the upper motor neurone; after that it is the lower.
-= The path of fine touch from the foot | neuro | y2-231-7 | Gracile fasciculus
+= The path of fine touch from the foot to the cortex, starting at the first cell body | neuro | y2-231-7 | Gracile fasciculus | was: The path of fine touch from the foot
 Dorsal root ganglion > Gracile fasciculus, same side > Gracile nucleus in the medulla > Crosses to the medial lemniscus > Thalamus > Postcentral gyrus
 why: It crosses in the medulla, so damage to half the cord causes loss of fine touch on the same side.
-= The path of pain and temperature | neuro | y2-231-7 | Lateral spinothalamic tract
+= The path of pain and temperature, from the first cell body to the cortex | neuro | y2-231-7 | Lateral spinothalamic tract | was: The path of pain and temperature
 Dorsal root ganglion > Dorsal horn > Crosses in the anterior white commissure > Lateral spinothalamic tract, opposite side > Thalamus > Postcentral gyrus
 why: It crosses near where it enters, so damage to half the cord causes loss of pain on the opposite side.
-= The light reflex of the pupil | neuro | a-142-9 | Optic nerve (CN II); Optic nerve
+= The light reflex of the pupil, from the eye to the brain and back | neuro | a-142-9 | Optic nerve (CN II); Optic nerve | was: The light reflex of the pupil
 Retina > Optic nerve > Pretectal nucleus of the midbrain > Edinger–Westphal nuclei, both sides > Oculomotor nerve > Ciliary ganglion > Sphincter of the pupil
 why: Both nuclei are reached, so light in one eye makes both pupils small.
 = Parasympathetic supply of the lacrimal gland, from the brainstem | head | y2-219-32 | Lacrimal gland
@@ -505,7 +505,7 @@ why: Extradural bleeds are between skull and dura, subdural ones between dura an
 = Layers a lumbar puncture needle passes through, including the pinned one | neuro | y2-221-14 | Ligamentum flavum
 Skin and fat > Supraspinous ligament > Interspinous ligament > Ligamentum flavum > Epidural space > Dura and arachnoid mater > Subarachnoid space
 why: Go in at L3/L4 or L4/L5, below the end of the cord.
-= Parts of the pinned structure, from front to back | neuro | a-109-3 | Corpus callosum
+= Parts of the pinned fibre bundle, from front to back | neuro | a-109-3 | Corpus callosum | was: Parts of the pinned structure, from front to back
 Rostrum > Genu > Body > Splenium
 why: The splenium joins the two occipital lobes, so damage there affects reading.
 = Layers from the insula to the middle of the brain | neuro | y2-230-13 | Putamen

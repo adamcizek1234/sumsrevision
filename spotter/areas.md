@@ -428,8 +428,8 @@ Dorsal root ganglion = Spinal (dorsal root) ganglion
 + Course of the pudendal nerve, which hooks round the pinned ligament | pfloor, pbones
 + Sympathetic route from the brain to the pupil | eye, neck
 + Nerves that fan out of the pinned gland, from the top down | face, mouth
-+ The visual pathway | cranialn, eye, hemispheres
-+ The path of smell | cranialn, nose
++ The visual pathway, from the eye to the cortex | cranialn, eye, hemispheres
++ The path of smell, from the nose to the cortex | cranialn, nose
 + The path of hearing, from the ear to the cortex | ear, brainstem
 + The motor pathway, from the brain to a muscle | hemispheres, cord
 + Lymph from the big toe to the blood | foot, leg, thigh
