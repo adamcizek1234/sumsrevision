@@ -60,6 +60,7 @@ const run = async () => {
   E.goMode("spot"); await sleep(50); slide(50); click('[data-spn="10"]'); await sleep(50);
   // A lab photo: one picture, whole at first, and its close-up is the part round the pin.
   E.goMode("spot"); await sleep(50); click('[data-sphow="practice"]'); click('[data-sppics="lab"]'); click('[data-spreg="upper"]'); await sleep(50); click("#sp-start"); await sleep(150);
+  for (let i = 0; i < 40 && !/^ph/.test(E.QS().cur.it.sp[0]); i++) { E.goMode("spot"); await sleep(30); click("#sp-start"); await sleep(100); }   // the filter also has labelled photos of the lab's models
   const lab = $1(".spfig .spsvg image"), labPic = new Image(); labPic.src = lab.getAttribute("href"); await labPic.decode().catch(() => {});
   const L0 = vb(".spfig .spsvg"), box = $1(".spfig .spbox"), seen = () => { const t = tip(); return t[0] > 0 && t[0] < 1 && t[1] > 0 && t[1] < 1; };
   ok(/^ph/.test(E.QS().cur.it.sp[0]) && labPic.naturalWidth > 500 && L0[2] >= +lab.getAttribute("width") - 1 && on('[data-spto="whole"]') && seen(), "a lab photo opens whole, with a pin on it");

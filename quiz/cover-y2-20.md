@@ -160,8 +160,10 @@
 5.f8d | Name two causes of an isolated high GGT. | 2 of: alcohol + enzyme / drug / phenytoin + masld / fatty | Alcohol and enzyme-inducing drugs (also fatty liver)
 7.82c | The INR is high in a jaundiced patient. How do you tell vitamin K deficiency from liver failure? | vitamin k + correct / normal | Give IV vitamin K: the INR corrects if it was deficiency
 ## y2-230-13
+14.f8f | Which metal builds up in the lentiform nucleus in Wilson's disease? | copper | Copper
 10.759 | Do the basal ganglia send fibres straight to the spinal cord? | no | No, they act through the thalamus and cortex
 ## y2-230-14
+1.118 | Which ventricle lies between the two halves of the thalamus? | third / 3 / 3rd | The third ventricle
 6.966 | Which thalamic nuclei relay the cerebellum to the motor cortex? | va / vl / ventral anterior / ventral lateral | VL (and VA)
 7.42e | Which thalamic nucleus belongs to the memory circuit of Papez? | anterior | The anterior nucleus
 8.69c | The mediodorsal nucleus of the thalamus connects to which part of the cortex? | prefrontal | The prefrontal cortex

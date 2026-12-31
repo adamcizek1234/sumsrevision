@@ -2,7 +2,7 @@
 // Runs the page's own script as several pretend devices, with a pretend account (like claude.ai's: 256 KB a document) and
 // pretend storage. The devices' clocks for waiting run 40 times faster. Exits 1 if anything fails.
 const fs = require("fs"), path = require("path"), vm = require("vm");
-const html = fs.readFileSync(process.argv[2] || path.join(__dirname, "..", "lo-revision.html"), "utf8");
+const html = fs.readFileSync(process.argv[2] || path.join(__dirname, "..", "lo-revision.html"), "utf8").split('<script type="text/plain"')[0];
 const dataTxt = html.match(/<script id="lo-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
 const NAMES = "POOL, record, sync, pull, persistNote, loByKey, dayNum, store, histList, setHist, syncNote, ITEM, saveMyQ, saveMy, makeQs, saveMeta, saveSrs, saveAcc, setSnooze, noteIndex, KEPT, DOCS, backupText, loadBackup, saveBackup, mergeMeta, liveNotes, liveQs, hashStr";
 const js = new vm.Script(html.match(/<script>\n([\s\S]*?)<\/script>\s*$/)[1].replace("  function cleanNote(src) {", "  function cleanNote(src) { return String(src).replace(/<(script|img)[^>]*>(.*?<\\/script>)?/g, '');")  // the real one needs a browser; check-notes tests it

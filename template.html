@@ -448,6 +448,13 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 .sppin { fill: none; stroke: #14191f; stroke-width: 3; stroke-linecap: round; }
 .sphead { fill: #14191f; stroke: #fff; stroke-width: 3; }
 .sptip { fill: #14191f; stroke: #fff; stroke-width: 1.5; }
+/* A labelled picture: covers over its labels, the one asked about dark with a "?". After the answer it lifts off and leaves an outline. */
+.dgc { fill: #cfd8e3; stroke: #8794a5; stroke-width: 1; vector-effect: non-scaling-stroke; } .dgc.dga { fill: #14191f; stroke: #fff; } .dgo { fill: none; stroke: #0a8a48; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.dgq { fill: #fff; font: 600 20px var(--f-body); text-anchor: middle; dominant-baseline: central; }
+.lq { display: inline-block; min-width: 1.5em; padding: 0 .3em; border-radius: 5px; background: #14191f; color: #fff; box-shadow: 0 0 0 1px var(--line); font-weight: 600; line-height: 1.35; text-align: center; } .lq i { position: absolute; opacity: 0; font-style: normal; }
+.spbox.dgwait::after { content: "Loading the picture"; position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; background: #ebeff4; color: #3f4a57; font-size: .9375rem; } .spbox.dgbad::after { content: "The picture didn’t load. Check your connection, then open this question again."; }
+.dgpics { display: flex; flex-wrap: wrap; gap: 8px; } .dgpic { display: block; width: min(100%, calc(240px * var(--r))); padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #ebeff4; box-shadow: 0 0 0 1px var(--line); cursor: zoom-in; } .dgpic img { display: block; width: 100%; height: auto; }
+.sgfig .dgpic { width: min(100%, calc(min(44vh, 400px) * var(--r))); } .miss .dgpic, .hbody .dgpic { width: calc(72px * var(--r)); }
 /* One model at a time: a card for each. The pictures are light in both themes, and shown whole. */
 .mdls { display: grid; gap: 12px; } .mdls h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
 .mdgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
@@ -1114,6 +1121,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script id="lo-data" type="application/json">/*DATA*/</script>
+<!--DIAGRAMS-->
 <script>
 (() => {
   const DATA = JSON.parse(document.getElementById("lo-data").textContent);
@@ -2216,7 +2224,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   // Close spelling: same first three letters (so abduction/adduction, afferent/efferent never match), 1 edit from 7 letters or
   // 2 from 10, and never one of these for the other.
-  const SWAPS = [["hypo", "hyper"], ["intra", "inter"], ["perone", "perine"], ["metacarp", "metatars"], ["interlobar", "interlobul"], ["sternohy", "sternothy"], ["ureter", "urethr"], ["trapezium", "trapezius"], ["vestibular", "vestibulo"]];
+  const SWAPS = [["hypo", "hyper"], ["intra", "inter"], ["perone", "perine"], ["metacarp", "metatars"], ["interlobar", "interlobul"], ["sternohy", "sternothy"], ["ureter", "urethr"], ["trapezium", "trapezius"], ["vestibular", "vestibulo"], ["labia minora", "labia majora"]];
   function near(a, b) {
     if (a === b) return true;
     const n = Math.min(a.length, b.length), tol = n >= 10 ? 2 : n >= 7 ? 1 : 0;
@@ -2231,8 +2239,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (pad.includes(" " + alt + " ")) return true;
     if (alt.length <= 3) return /^[a-z]{2,3}$/.test(alt) && pad.includes(" " + alt + "s ");  // short ones: whole word, or its plural
     if (pad.includes(" " + alt)) return true;
-    // Inside a longer word ("subendocardial" for "endocardial"), but not after a start that turns it round: unconscious, incomplete, hypothalamus.
-    if (alt.length >= 8 && A.s.includes(alt) && !new RegExp("(^| )(in|im|ir|un|non|an?|dis|de|nor|anti|contra|hypo|hyper|vestibulo) ?" + alt.replace(/\./g, "\\.")).test(A.s)) return true;
+    // Inside a longer word ("subendocardial" for "endocardial"), but not after a start that turns it round: unconscious, incomplete, hypothalamus, suprarenal.
+    if (alt.length >= 8 && A.s.includes(alt) && !new RegExp("(^| )(in|im|ir|un|non|an?|dis|de|nor|anti|contra|hypo|hyper|vestibulo|para|supra|infra|ad|pre|post) ?" + alt.replace(/\./g, "\\.")).test(A.s)) return true;
     const k = alt.split(" ").length;
     for (let i = 0; i + k <= A.toks.length; i++) {
       const win = A.toks.slice(i, i + k).join(" ");
@@ -2240,12 +2248,20 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     }
     return false;
   }
-  // "a / b + c" = (a or b) and c
+  // "a / b + c" = (a or b) and c. " || " parts whole other ways to answer.
   const gradeSA = (ans, acc) => {
+    if (acc.includes(" || ")) return acc.split(" || ").some(x => gradeSA(ans, x));
     const some = /^(\d) of: /.exec(acc); if (some) return acc.slice(6).split(" + ").filter(g => gradeSA(ans, g)).length >= +some[1];  // "2 of: a / b + c + d": any two
     const A = parseAns(ans), AJ = parseAns(joinLD(A.s)), AO = parseAns(ordWord(A.s));
     return !!A.s && acc.split(" + ").every(g => g.split(" / ").some(alt => { const n = norm(alt); return altMatch(n, A) || altMatch(joinLD(n), AJ) || altMatch(ordWord(n), AO); }));
   };
+  // A short answer that names another kind of structure is wrong: "splenic vein" isn't the splenic artery. The patellar ligament is a tendon too.
+  const KIND = /\b(arter|vein|nerve|ligament|plexus|gland|canal|sheath|foss|foram|hiatus|muscl|tend[oi]n|node|bone|sinus|duct|gangli|cartilag)/g, allForms = it => it.forms ||= new Set(it.acc.replace(/^\d of: /, "").split(/ \|\| | \+ | \/ /).concat(it.model).map(norm));
+  function kindOk(it, a) {
+    if (/ \+ |^\d of: /.test(it.acc) || it.model.split(" ").length > 6) return true;
+    const t = norm(a), kinds = x => (x.match(KIND) || []).map(k => /^tend/.test(k) ? "muscl" : k), got = kinds(t), want = kinds(norm(it.acc + " " + it.model));
+    return !got.length || !want.length || got.some(k => want.includes(k)) || /patella/.test(t) || allForms(it).has(t);
+  }
   // Typed numbers. Each unit is a kind of quantity and a size, so 0.5 mg is 500 micrograms, 120 ms is 0.12 s, and 80 g isn't 80 mg.
   const UNIT = {};
   for (const [kind, list] of Object.entries({
@@ -2375,7 +2391,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     it.gw.med = it.drug || it.sep || it.gw.anat.length || it.gw.icm.length ? [] : it.weeks.filter(w => weeksById[w] && PARTS[weeksById[w].year] === "med");
     for (const w of new Set([...it.weeks, ...it.gw.anat, ...it.gw.icm])) WEEK_N[w] = (WEEK_N[w] || 0) + 1;
   }
-  for (const [id, lo, q, acc, model, lvl, hint, why] of QZ.sa) addItem({ id, t: "sa", lo, q, acc, model, grp: id, lvl, hint, why });
+  const noPics = new Set(window.DIAGRAMS ? [] : QZ.need || []);   // questions asked from a picture, when the pictures didn't load
+  for (const [id, lo, q, acc, model, lvl, hint, why] of QZ.sa) if (!noPics.has(id)) addItem({ id, t: "sa", lo, q, acc, model, grp: id, lvl, hint, why });
   for (const [id, lo, q, shown, nums, wrong, lvl, why] of QZ.num) addItem({ id, t: "num", lo, q, shown, nums, wrong, grp: id, lvl, why });
   for (const [id, lo, title, items, ordered, lvl, hint, why, also, labels] of QZ.list || []) addItem({ id, t: "list", lo, title, items, ordered, grp: id, lvl, hint, why, also, labels });
   for (const [id, lo, title, steps, lvl, whys, decoys] of QZ.lad) { addItem({ id: id + ":o", t: "order", lo, title, steps, whys, grp: id, lvl }); addItem({ id: id + ":x", t: "next", lo, title, steps, whys, decoys: decoys || [], grp: id, lvl }); }
@@ -2683,26 +2700,36 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     return { kd: v[0] || "", at: v.length > 1 ? areasAt(v.slice(1).split(",")) : [], st: v ? SP.same[key] || k : "" };
   }
   FAM_LABEL.spot = "Anatomy spotter"; FAMN.spot = 0;
+  function spAdd(it) {   // a written station. x: what a labelled picture's question has besides
+    const { acc, lo } = it, two = acc.startsWith("2 of: ") ? acc.slice(6).split(" / ").map(g => g.split(", ")) : null, ways = acc.includes(" || ") ? acc.split(" || ") : null;
+    addItem({ t: "sa", ...it, lo: undefined, slo: lo, two, ways, acc: two ? two.flat().join(" / ") : ways ? ways[0] : acc, lvl: loYr(lo) });
+    const x = ITEM[it.id]; FAMN.sa--; FAMN.spot++; x.fam = "spot"; x.sep = true; return x;
+  }
   for (const [id, p, lo, q, acc, model, why, x = {}] of SP.qs) {
-    const pin = p < 0 ? ["", x.n, x.c || ""] : SP.pins[p], two = acc.startsWith("2 of: ") ? acc.slice(6).split(" / ").map(g => g.split(", ")) : null, ways = acc.includes(" || ") ? acc.split(" || ") : null;
-    addItem({ id, t: "sa", sp: pin, spn: p < 0 ? null : p, slo: lo, reg: x.r || SP.views[pin[0]][1], set: x.s || 0, nm: !!x.nm, what: x.n || pin[1], onm: p < 0 ? (x.l ? 1 : 2) : +SP.lv[p], two, ways, q, acc: two ? two.flat().join(" / ") : ways ? ways[0] : acc, model, why, grp: "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo), ...spPlace(x.n || pin[1], x.r || SP.views[pin[0]][1]) });
-    const it = ITEM[id]; FAMN.sa--; FAMN.spot++; it.fam = "spot"; it.sep = true;
+    const pin = p < 0 ? ["", x.n, x.c || ""] : SP.pins[p], reg = x.r || SP.views[pin[0]][1], what = x.n || pin[1];
+    spAdd({ id, sp: pin, spn: p < 0 ? null : p, lo, reg, set: x.s || 0, nm: !!x.nm, what, onm: p < 0 ? (x.l ? 1 : 2) : +SP.lv[p], q, acc, model, why, grp: "sp:" + pin[0] + ":" + pin[1], ...spPlace(what, reg) });
   }
   for (const [id, p, lo, reg, kind, title, steps, whys, why, own] of SP.ord || []) {
     const pin = p < 0 ? ["", title, ""] : SP.pins[p];
     addItem({ id, t: "order", sp: pin, spn: p < 0 ? null : p, slo: lo, reg, set: 0, nm: false, ok: kind, what: pin[1], onm: p < 0 ? 0 : +SP.lv[p], title, steps, whys, why, grp: p < 0 ? id : "sp:" + pin[0] + ":" + pin[1], lvl: loYr(lo), ...spPlace(p < 0 ? "" : pin[1], reg), ...(own ? { at: areasAt(own) } : {}) });
     const it = ITEM[id]; FAMN.lad--; FAMN.spot++; it.fam = "spot"; it.sep = true;
   }
-  const spGrade = (it, a) => it.two ? it.two.filter(g => g.some(x => gradeSA(a, x))).length >= 2 : (it.ways || [it.acc]).some(x => gradeSA(a, x));
+  const spGrade = (it, a) => (it.two ? it.two.filter(g => g.some(x => gradeSA(a, x))).length >= 2 : (it.ways || [it.acc]).some(x => gradeSA(a, x)) && kindOk(it, a)) && !(it.dg && it.nm && dgOther(it, a));
   const spShot = it => /^ph\d/.test(it.sp[0]);
+  // A label in a question is written "labelled ?". It is drawn as the picture's own dark cover, with the punctuation it stood in for after it.
+  const spText = q => q.replace(/labelled \?(?=$| [A-Z])/g, (m, at) => `labelled “?”${at + m.length < q.length || /^(name|give|identify)\b/i.test(q) ? "." : "?"}`).replace(/labelled \?/g, "labelled “?”");
+  const spSay = q => esc(spText(q)).replace(/labelled “\?”/g, 'labelled <b class="lq"><i>“</i>?<i>”</i></b>');
   function spInst(it) {
-    const [view, , ref] = it.sp, pic = it.spn != null, base = { tag: "Spotter", src: pic ? SP.views[view][0] : "No picture for this one", lo: it.slo, fig: it.spn, what: pic ? it.what : null, ar: AE[ref] || null }, first = s => s.replace(/^(the|an?|any (one|two) of( the)?|both) /i, "")[0].toUpperCase();
+    const [view, , ref] = it.sp, pic = it.spn != null, first = s => s.replace(/^(the|an?|any (one|two) of( the)?|both) /i, "")[0].toUpperCase();
+    // A diagram's title waits for the answer if it says it, and so does its label.
+    const ttl = pic ? SP.views[view][0] : "", dg = it.dg, says = dg && (it.nm || spGrade(it, it.what)), hush = dg && (!ttl || it.gives || spGrade(it, ttl));
+    const base = { tag: "Spotter", src: !pic ? "No picture for this one" : hush ? SPR[it.reg] || "Labelled picture" : ttl, srcAfter: ttl, lo: it.slo, fig: it.spn, what: pic && !says ? it.what : null, whatIs: dg ? "Label" : "Pinned", ar: AE[ref] || null };
     if (it.t === "order") return { ...inst({ ...it, sp: null }, {}), ...base, prompt: `Put in order: <b>${esc(it.title)}</b>${pic && !/\bpinned\b/i.test(it.title) ? `<small>The pinned structure is one of the steps.</small>` : ""}`, why: esc(it.why),
       hint: { first: true, text: `${pic ? `The pin is on: ${it.what}. ` : ""}The first step is in place for you.` } };
-    return { ...base, kind: "typed", prompt: esc(it.q),
+    return { ...base, kind: "typed", prompt: spSay(it.q), pics: it.pics,
       answerText: it.model, answerHTML: () => `<b class="spans">${esc(it.model)}</b>` + mineHTML(it.id), why: esc(it.why),
       grade: a => { if (spGrade(it, a)) return { ok: true }; const m = mineMatch(it, a); return { ok: m >= 0, mine: m }; },
-      hint: { text: it.nm ? `It starts with “${first(it.model)}”.` : pic ? `The pin is on: ${it.what}.` : `The answer starts with “${first(it.model)}”.` } };
+      hint: { text: it.nm || says ? `It starts with “${first(it.model)}”.` : pic ? `${dg ? "The label is" : "The pin is on"}: ${it.what}.` : `The answer starts with “${first(it.model)}”.` } };
   }
   // The picture with its pin. Before the answer, only the kind of structure is given; after it, the name and outline.
   // Most views have two pictures on one scale: the close-up, and the whole limb or region round it. Everything is placed in
@@ -2710,13 +2737,15 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   // included, have one picture: their close-up is the part round the pin, SP_NEAR of the picture across.
   // A picture is base64 in the single-file app, or a file name in the web version.
   const SP_NEAR = .4, spSrc = d => d.includes(".") ? d : "data:image/avif;base64," + d;
+  const DGS = {};   // SP.pins number → a labelled picture and its covers, below
   const spWhole = n => { const v = SP.views[SP.pins[n][0]]; return v[6] || [0, 0, v[2], v[3]]; };
   function spSVG(n, shown) {
+    if (DGS[n]) return dgSVG(n, shown);
     const [view, name, , , , , , o, kind] = SP.pins[n], [title, , w, h, img, far] = SP.views[view], W = spWhole(n), pic = (d, x, y, a, b, c) => `<image${c} href="${spSrc(d)}" x="${x}" y="${y}" width="${a}" height="${b}"/>`;
     return `<svg class="spsvg" viewBox="${W.join(" ")}" role="img" aria-label="${esc(title)}. ${shown ? `The pin is on: ${esc(name)}.` : `A pin marks one ${kind}.`}">${far ? pic(far, ...W, "") : ""}${pic(img, 0, 0, w, h, ' class="spnear"')}${shown && o ? `<path class="spout" d="${o}"/>` : ""}<g class="spg"><path class="sppin0"/><path class="sppin"/><circle class="sphead" r="13"/><circle class="sptip" r="3.5"/></g></svg>`
       + `<svg class="sploc" viewBox="${W.join(" ")}" aria-hidden="true">${pic(far || img, ...W, "")}<rect/></svg>`;
   }
-  const spBox = (n, shown) => `<div class="spbox" data-spv="${n}" tabindex="0" role="group" aria-label="Picture. Plus and minus zoom, arrow keys move.">${spSVG(n, shown)}</div>`;
+  const spBox = (n, shown) => `<div class="spbox${DGS[n] && !dgSrc(DGS[n].i) ? " dgwait" : ""}" data-spv="${n}" tabindex="0" role="group" aria-label="Picture. Plus and minus zoom, arrow keys move.">${spSVG(n, shown)}</div>`;
   const spCtl = () => `<div class="spctl" role="group" aria-label="Zoom"><div class="seg"><button data-spto="whole">Whole</button><button data-spto="near">Close-up</button></div><div class="seg spstep"><button data-spto="out" aria-label="Zoom out">−</button><button data-spto="in" aria-label="Zoom in">+</button></div></div>`;
   const spRatio = n => { const v = SP.views[SP.pins[n][0]]; return `--r:${(v[2] / v[3]).toFixed(3)}`; };
   const spFig = (n, shown) => `<figure class="spfig" style="${spRatio(n)}">${spBox(n, shown)}<div class="spbar">${spCtl()}<button class="btn spfull" data-spzoom="${n}" data-spshown="${shown ? 1 : ""}" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Full screen</span></button></div></figure>`;
@@ -2747,8 +2776,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   const spScale = (el, f, px, py) => { const b = el._b, x = px ?? b[0] + b[2] / 2, y = py ?? b[1] + b[3] / 2; return [x - (x - b[0]) * f, y - (y - b[1]) * f, b[2] * f, b[3] * f]; };
   const spNear = el => { const [view, , , x, y] = SP.pins[+el.dataset.spv], v = SP.views[view], w = v[2] * SP_NEAR, h = v[3] * SP_NEAR; return v[5] ? [0, 0, v[2], v[3]] : [x - w / 2, y - h / 2, w, h]; };
-  // A station on a 3D model opens on the close-up; a lab photo opens whole.
-  const spLab = n => /^ph\d/.test(SP.pins[n][0]), spStart = el => spLab(+el.dataset.spv) ? spWhole(+el.dataset.spv) : spNear(el);
+  // A station on a 3D model opens on the close-up; a lab photo or a labelled picture opens whole.
+  const spLab = n => !!DGS[n] || /^ph\d/.test(SP.pins[n][0]), spStart = el => spLab(+el.dataset.spv) ? spWhole(+el.dataset.spv) : spNear(el);
   // Zooming with the buttons heads for the pin.
   const spStep = (el, f) => { const [, , , x, y] = SP.pins[+el.dataset.spv], b = el._b, w = b[2] * f, h = b[3] * f; return f < 1 ? [x - w * Math.max(.2, Math.min(.8, (x - b[0]) / b[2])), y - h * Math.max(.2, Math.min(.8, (y - b[1]) / b[3])), w, h] : spScale(el, f); };
   function spTo(el, a) { spGo(el, a === "whole" ? spWhole(+el.dataset.spv) : a === "near" ? spNear(el) : spStep(el, a === "in" ? 1 / 1.7 : 1.7)); }
@@ -2778,7 +2807,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     d.innerHTML = `${spBox(n, shown)}<div class="spbar">${spCtl()}<button class="btn spclose">Close</button></div>`;
     d.addEventListener("click", e => { const t = e.target.closest("[data-spto]"); if (t) { e.stopPropagation(); spTo(d.querySelector(".spbox"), t.dataset.spto); } else if (e.target.closest(".spclose") || e.target === d) d.close(); });
     d.addEventListener("close", () => { removeEventListener("resize", fit); d.remove(); const inp = $("#qans"); if (inp && window.innerWidth > 860) inp.focus({ preventScroll: true }); });
-    document.body.appendChild(d); d.showModal();
+    document.body.appendChild(d); d.showModal(); dgFill();
     const el = d.querySelector(".spbox"), fit = () => { cancelAnimationFrame(el._f); if (el.clientWidth) el._r = el.clientHeight / el.clientWidth; spDraw(el, el._b || (from && +from.dataset.spv === n ? from._b : spStart(el))); };
     fit(); addEventListener("resize", fit);
   }
@@ -2787,7 +2816,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function spTopics(it) {
     if (it.t === "order") return [{ nerve: "n", flow: "p", layer: "p" }[it.ok] || "b"];
     // The pinned thing itself doesn't count: "What passes behind the pinned nerve?" is about position.
-    const s = it.q.toLowerCase().replace(/\bpinned (swelling on the nerve|part of the artery|bundle of nerve roots|network of veins|nerve (root|plexus|chain)|venous sinus|nerves?|artery|arteries|veins?|vessels?|branch)\b/g, "pinned one"), has = r => r.test(s), kind = it.kd, t = [];
+    const s = it.q.toLowerCase().replace(/\bpinned (swelling on the nerve|part of the artery|bundle of nerve roots|network of veins|nerve (root|plexus|chain)|venous sinus|nerves?|artery|arteries|veins?|vessels?|branch)\b/g, "pinned one").replace(/\b(nerves?|artery|arteries|veins?|vessels?|branch|branches|muscles?|venous sinus) labelled \?/g, "one labelled"), has = r => r.test(s), kind = it.kd, t = [];
     if (has(/\bnerves?\b|innervat|\bspinal (level|segment|root|cord segment)|\bparasympath|\bsympath|\bsensations?\b|\bsensory\b|\bnumb|\bdermatome|\bcn [ivx]+\b/) || kind === "n" && has(/suppl|\broots?\b|\bbranch|\bmotor\b|\bfibres\b|\bskin\b|\bcarr(y|ies)\b/)) t.push("n");
     if (has(/\barter(y|ies|ial)\b|\bveins?\b|\bvenous\b|\bblood\b|\bdrain(s|age|ed)?\b|\blymph|\bvessels?\b|\bperfus|\banastomos/) || (kind === "a" || kind === "v") && has(/suppl|\bbranch|\bdivides?\b|\bempt(y|ies)\b|\btributar|\bbecomes?\b|\bcomes? from\b|\bcarr(y|ies)\b/)) t.push("b");
     if (has(/\bconception\b|\bactions?\b|\bfunctions?\b|\bmove(s|ments?)?\b|\bpurpose\b|\bjobs?\b|\brole\b|\bsecretes?\b|(?<!turns .*)\bmakes?\b(?! up)|\bproduces?\b|\bhormones?\b|\bcontrols?\b|\bresponsible\b|\bsens(es?|ed)\b|\bdetects?\b|\bpulls?\b|\bhelps?\b|\bdoes the pinned .*\bprevents?\b|\bprotects?\b|\blimits?\b|\bresists?\b|\bstops?\b|\bcontracts?\b|\brelax|\bflex(es)?\b|\bextends?\b|\babducts?\b|\badducts?\b|\brotat|\bstraightens?\b|\bbends?\b|\blifts?\b|\braises?\b|\btilts?\b|\bhold\b.*\b(together|up|place)\b|\bused for\b|\bdo(es)? (to|when|as|at|for|during)\b|\bwhat (usually )?happens (here|to the shape)\b|\bdo\?|\bwhat (is|are) .* for\b/)) t.push("x");
@@ -2799,11 +2828,12 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   let spcfg = Object.assign({ regs: [], areas: [], strs: [], kinds: [], asks: [], yr: "all", n: 20, how: "practice", secs: 60, status: [], on: "lab", pics: "all", set: "all", names: "off", ask: "all", oks: [], view: "mix", mreg: "upper", mask: "one" }, store.get("spcfg", {}));
   // mix: Year 1's share of the stations, in percent; the rest are Year 2's. Rounds saved before there was a mix have yr instead.
   if (spcfg.mix == null) { spcfg.mix = spcfg.yr === "1" ? 100 : spcfg.yr === "2" ? 0 : 50; spcfg.yr = "all"; }
+  if (!["all", "app", "rd"].includes(spcfg.set)) spcfg.set = "all";
   spcfg.areas = spcfg.areas.filter(a => SPA_BY[a]); spcfg.strs = spcfg.strs.filter(x => spcfg.areas.includes(x.split(":")[0]));
   const spYr = (cfg, it) => { const y = cfg.mix == null ? cfg.yr : cfg.mix === 100 ? 1 : cfg.mix === 0 ? 2 : "all"; return y === "all" || it.lvl === +y; };
   const SP_SECS = [[45, "45 s"], [60, "1 min"], [90, "1 min 30"], [120, "2 min"]];
   // An exam only has stations with a picture, unless the ones without are all that's picked.
-  const spPics = (cfg, it) => { const p = cfg.pics || "all", none = it.spn == null; return p === "all" ? !none || cfg.how !== "exam" : p === "none" ? none : !none && (p === "lab") === spShot(it); };
+  const spPics = (cfg, it) => { const p = cfg.pics || "all", none = it.spn == null; return p === "all" ? !none || cfg.how !== "exam" : p === "none" ? none : !none && p === (it.dg ? it.photo ? "lab" : "dg" : spShot(it) ? "lab" : "3d"); };
   // The filters for whose questions and for naming are about written ones. An exam is all written, unless only ordering is picked.
   const spAsk = (cfg, it) => { const a = cfg.ask || "all"; return it.t === "order" ? a === "order" ? !(cfg.oks || []).length || cfg.oks.includes(it.ok) : a === "all" && cfg.how !== "exam" && cfg.set !== "rd" && cfg.names !== "only"
     : a !== "order" && (cfg.names === "only" ? it.nm : cfg.names === "on" || !it.nm) && (cfg.set === "rd" ? it.set > 0 : cfg.set !== "app" || it.set !== 1); };
@@ -2882,6 +2912,58 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     m.pins = m.own.concat(m.extra);
     if (!m.cover && m.extra.length) { const by = {}; for (const n of m.extra) { const v = SP.pins[n][0]; by[v] = (by[v] || 0) + (/^ph\d/.test(v) ? .001 : 1); } m.cover = Object.keys(by).reduce((x, v) => by[v] > by[x] ? v : x); }
   }
+  /* ----- Labelled pictures: a label covered by a "?", and pictures that go with written questions ----- */
+  // window.DIAGRAMS is diagrams/diagrams.js, or in the page itself in the one-file version: {pics, pins, qs, with}. See parse_diagrams in
+  // build.py for a picture, a pin (a covered label) and a question. with: a written question's id → [pictures shown with it, pictures for
+  // its answer]. The pictures come in packs, each read when one of its pictures is first needed.
+  const DG = window.DIAGRAMS || null, DG_IMG = {}, DG_REQ = new Set(), DG_PIN = {}, DG_ON = {};
+  const dgSrc = i => DG_IMG[i] ? "data:image/avif;base64," + DG_IMG[i] : "";
+  window.dgPics = o => { Object.assign(DG_IMG, o); dgFill(); };
+  function dgLoad(i) {
+    const k = DG.pics[i][0]; if (DG_IMG[i] || DG_REQ.has(k)) return;
+    const here = document.querySelector(`script[data-dgpack="${k}"]`); if (here) { Object.assign(DG_IMG, JSON.parse(here.textContent)); return; }
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", dgFill, { once: true }); return; }   // the packs are at the end of the page
+    const s = document.createElement("script"); s.src = `diagrams/${k}.js`; DG_REQ.add(k);
+    s.onerror = () => { s.remove(); DG_REQ.delete(k); for (const el of document.querySelectorAll("[data-dgp]")) if (DG.pics[+el.dataset.dgp][0] === k) { const b = el.closest(".spbox"); if (b) b.classList.add("dgbad"); } };
+    document.head.appendChild(s);
+  }
+  const dgIds = it => it.dg ? [DGS[it.spn].i] : DG && DG.with[it.id] ? DG.with[it.id].flat() : [];
+  // Puts in every picture that has arrived, and asks for the ones that haven't, with the next question's too.
+  function dgFill() {
+    if (!DG) return;
+    for (const el of document.querySelectorAll("[data-dgp]")) {
+      const i = +el.dataset.dgp; if (!DG_IMG[i]) dgLoad(i); const d = dgSrc(i); if (!d) continue;
+      el.setAttribute(el.localName === "img" ? "src" : "href", d); el.removeAttribute("data-dgp"); const b = el.closest(".spbox"); if (b) b.classList.remove("dgwait", "dgbad");
+    }
+    const next = QS && !QS.done && QS.queue[0]; if (next) dgIds(next).forEach(dgLoad);
+  }
+  const dgAttr = (i, a) => { const d = dgSrc(i); return d ? `${a}="${d}"` : `data-dgp="${i}"`; };
+  const dgMid = r => { const x = r[0] + r[2] / 2, y = r[1] + r[3] / 2; if (r.length < 5) return [x, y]; const t = r[4] * Math.PI / 180, dx = x - r[5], dy = y - r[6]; return [r[5] + dx * Math.cos(t) - dy * Math.sin(t), r[6] + dx * Math.sin(t) + dy * Math.cos(t)]; };
+  function dgSVG(n, shown) {
+    const { i, r, gives } = DGS[n], [, title, w, h, , , flags, keep] = DG.pics[i], box = (c, cls) => `<rect class="${cls}" x="${c[0]}" y="${c[1]}" width="${c[2]}" height="${c[3]}" rx="${Math.min(4, c[3] / 6)}"${c.length > 4 ? ` transform="rotate(${c[4]} ${c[5]} ${c[6]})"` : ""}/>`;
+    const rest = keep.concat(r && !(flags & 2) ? DG_ON[i].filter(m => m !== n).flatMap(m => DGS[m].r) : []), own = r || [];
+    const mark = c => { const [x, y] = dgMid(c), z = Math.max(9, Math.min(c[2] * .9, c[3] * .8, w * .045)); return `<text class="dgq" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${z.toFixed(1)}px">?</text>`; };
+    return `<svg class="spsvg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(shown || r && !gives && title ? title || "Picture" : "Picture")}.${own.length ? shown ? " The label is uncovered." : " A question mark covers one label." : ""}"><image ${dgAttr(i, "href")} width="${w}" height="${h}"/>${rest.map(c => box(c, "dgc")).join("")}${own.map(c => shown ? box(c, "dgo") : box(c, "dgc dga") + mark(c)).join("")}<g class="spg" visibility="hidden"><path class="sppin0"/><path class="sppin"/><circle class="sphead" r="13"/></g></svg>`
+      + `<svg class="sploc" viewBox="0 0 ${w} ${h}" aria-hidden="true"><image ${dgAttr(i, "href")} width="${w}" height="${h}"/><rect/></svg>`;
+  }
+  // A picture as a station's pin (r: the covers on its label), or on its own to go with a question or an answer.
+  function dgPin(i, r = null, gives = 0) {
+    if (!r && DG_PIN[i] != null) return DG_PIN[i];
+    const [, title, w, h, reg] = DG.pics[i], v = "dg" + i, m = r && r.length ? dgMid(r[0]) : [w / 2, h / 2]; SP.views[v] ||= [title, reg, w, h, ""];
+    const n = SP.pins.push([v, title, "", m[0], m[1], 1, -1, "", ""]) - 1; DGS[n] = { i, r, gives }; if (r) (DG_ON[i] ||= []).push(n); else DG_PIN[i] = n; return n;
+  }
+  // Pictures to tap open. Before the answer (shown = false) their titles aren't read out.
+  const dgShow = (pics, shown = true) => pics.map(i => { const [, title, w, h] = DG.pics[i]; return `<button class="dgpic" style="--r:${(w / h).toFixed(3)}" data-spzoom="${dgPin(i)}" data-spshown="${shown ? 1 : ""}" aria-label="${esc(shown && title ? `Open the picture: ${title}` : "Open the picture")}"><img ${dgAttr(i, "src")} width="${w}" height="${h}" alt=""></button>`; }).join("");
+  const dgWith = (id, k) => { const w = DG && DG.with[id]; return w && w[k].length ? k ? w[k] : dgShow(w[k], false) : k ? [] : ""; };
+  // An answer that is word for word another label on the picture is wrong, however close it is.
+  const dgOther = (it, a) => { const t = norm(a); return !allForms(it).has(t) && DG_ON[DGS[it.spn].i].some(n => n !== it.spn && DGS[n].names.has(t)); };
+  if (DG) {
+    const at = DG.pins.map(([i, r, what, st, kd, on, gives, pics]) => { const n = dgPin(i, r, gives); DGS[n].names = new Set([norm(what)]); return { sp: SP.pins[n], spn: n, reg: DG.pics[i][4], set: 0, what, onm: on, kd, at: areasAt(DG.pics[i][5]), st, pics, dg: true, gives, photo: !!(DG.pics[i][6] & 1), grp: "sp:dg" + i }; });
+    for (const [id, p, lo, q, acc, model, why, nm, yld] of DG.qs) {
+      const it = spAdd({ id, ...at[p], lo, nm: !!nm, q, acc, model, why }); it.yld = yld;
+      if (nm && !/ \+ |^\d of: /.test(acc)) for (const x of allForms(it)) DGS[it.spn].names.add(x);
+    }
+  }
   // The model a round is on, if it's one of the lab's; and whether this pin is only a stand-in on it.
   const spModel = () => { let s = QS && QS.spec; while (s && s.k === "retry") s = s.parent; const m = s && s.k === "model" && MDL[s.id]; return m && mdlLab(m) ? m : null; };
   const spStand = n => { const m = n != null && spModel(); return !!m && !m.own.includes(n); };
@@ -2941,9 +3023,9 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         }).join("");
     }).join("");
     const words = (all, on) => listAnd(all.filter(x => on.includes(x[0])).map(x => x[1].toLowerCase()));
-    const filters = [words(SP_KINDS, cfg.kinds), cfg.asks.length ? `on ${words(SP_TOPICS, cfg.asks)}` : "", { lab: "lab photos only", "3d": "3D models only", none: "without a picture" }[cfg.pics] || "", ord ? "" : { rd: "Rhodri’s questions", app: "this app’s questions" }[cfg.set] || "", ord ? "" : { on: "with naming questions", only: "naming questions only" }[cfg.names] || "", yieldText(cfg), st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())) : ""].filter(Boolean).join(", ").replace(/^./, x => x.toUpperCase());
+    const filters = [words(SP_KINDS, cfg.kinds), cfg.asks.length ? `on ${words(SP_TOPICS, cfg.asks)}` : "", { lab: "lab photos only", "3d": "3D models only", dg: "diagrams only", none: "without a picture" }[cfg.pics] || "", ord ? "" : { rd: "Rhodri’s questions", app: "this app’s questions" }[cfg.set] || "", ord ? "" : { on: "with naming questions", only: "naming questions only" }[cfg.names] || "", yieldText(cfg), st.length ? listAnd(STATUS.filter(x => st.includes(x[0])).map(x => x[1].toLowerCase())) : ""].filter(Boolean).join(", ").replace(/^./, x => x.toUpperCase());
     return `<div class="qz"><header class="week-head"><h2>Anatomy spotter</h2>
-      <div class="meta"><span>A pinned lab photo or 3D model at each station, and an answer to write or put in order</span></div>
+      <div class="meta"><span>A pinned lab photo, 3D model or labelled picture at each station, and an answer to write or put in order</span></div>
       <div class="prows">${prog("row", "qspot:all", "Stations")}</div></header>
       ${note ? `<p class="pending-note">${esc(note)}</p>` : ""}
       <section class="bld" aria-label="Spotter settings">
@@ -2961,10 +3043,10 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
         ${bRow("Mode", bSeg(v => `data-sphow="${v}"`, cfg.how, [["practice", "Practice"], ["exam", "Exam"]], "Mode"))}
         ${exam ? bRow("Each station", bSeg(v => `data-spsecs="${v}"`, cfg.secs, SP_SECS, "Time at each station")) : ""}
         <p class="bnote">${cfg.on === "lab" ? "Only structures on the lab models, since those are what the real spotter pins." : "Also has structures that aren’t on any lab model, such as cross-sections of the cord."} ${exam ? `The clock moves you on when time runs out. There are no hints, and the answers come at the end.${cfg.ask === "all" ? " Every answer is written, like the real thing." : ""}` : `No clock. You see the answer after each station, and hints name the structure.${cfg.pics === "all" && !ord ? " Some questions have no picture yet, so they name the structure instead." : ""}`}</p>
-        ${bFilters(filters, [["Type", bChips(v => `data-spkd="${v}"`, v => cfg.kinds.includes(v), SP_KINDS, "Type of structure")], ["Asks about", bChips(v => `data-sptop="${v}"`, v => cfg.asks.includes(v), SP_TOPICS, "What the question is about")], ["Pictures", bSeg(v => `data-sppics="${v}"`, cfg.pics, [["all", "All"], ["lab", "Lab photos"], ["3d", "3D models"], ["none", "No picture"]], "Which pictures")], ord ? null : ["Questions", bSeg(v => `data-spset="${v}"`, cfg.set, [["all", "Both sets"], ["app", "This app’s"], ["rd", "Rhodri’s"]], "Whose questions")], ord ? null : ["Name the structure", bSeg(v => `data-spnames="${v}"`, cfg.names, [["off", "Leave out"], ["on", "Include"], ["only", "Only these"]], "Questions that ask for the structure's name")], ["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-spstat="${id}"`)]].filter(Boolean), "spot")}
+        ${bFilters(filters, [["Type", bChips(v => `data-spkd="${v}"`, v => cfg.kinds.includes(v), SP_KINDS, "Type of structure")], ["Asks about", bChips(v => `data-sptop="${v}"`, v => cfg.asks.includes(v), SP_TOPICS, "What the question is about")], ["Pictures", bSeg(v => `data-sppics="${v}"`, cfg.pics, [["all", "All"], ["lab", "Lab photos"], ["3d", "3D models"], ["dg", "Diagrams"], ["none", "No picture"]], "Which pictures")], ord ? null : ["Questions", bSeg(v => `data-spset="${v}"`, cfg.set, [["all", "Both sets"], ["app", "This app’s"], ["rd", "Rhodri’s"]], "Whose questions")], ord ? null : ["Name the structure", bSeg(v => `data-spnames="${v}"`, cfg.names, [["off", "Leave out"], ["on", "Include"], ["only", "Only these"]], "Questions that ask for the structure's name")], ["Progress", statusHTML(cfg, id => all.filter(it => statusOf(it) === id).length, id => `data-spstat="${id}"`)]].filter(Boolean), "spot")}
       </section>
       <div class="startbar" id="sp-go">${spCount(cfg, pool)}</div>
-      <p class="foot-note">The lab photos, and the ideas for most of the questions, come from <a href="https://rhodridavies7.github.io/swansea-gem-anatomy/library.html" target="_blank" rel="noopener">Rhodri Davies’s Swansea GEM anatomy app</a>. The questions are reworded here, and the pins are this app’s own. The 3D pictures show textbook bodies, so real specimens will vary. Their pale grey parts only show where you are in the body: they are always drawn behind the model, even when they would really be in front. Most 3D pictures were made for this app from the <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> models by Lluís Vinent and contributors, which are based on BodyParts3D, © The Database Center for Life Science, and are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The female pelvis and breast were made from the <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> models by Kristen Browne, Heidi Schlehlein and colleagues, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The male perineum, the arteries of the bladder, the gap under the inguinal ligament and psoas minor were made from the <a href="https://anatomytool.org/node/63844" target="_blank" rel="noopener">Pelvic Floor and Perineum</a> model by Marco DeRuiter, Eungyeol Lee, Daniël Jansma and colleagues at Leiden University Medical Center, which builds on Z-Anatomy and is shared under CC BY-SA too. The lab photos aren’t under any of these licences.</p></div>`;
+      <p class="foot-note">The lab photos, and the ideas for most of the questions, come from <a href="https://rhodridavies7.github.io/swansea-gem-anatomy/library.html" target="_blank" rel="noopener">Rhodri Davies’s Swansea GEM anatomy app</a>. The questions are reworded here, and the pins are this app’s own. The 3D pictures show textbook bodies, so real specimens will vary. Their pale grey parts only show where you are in the body: they are always drawn behind the model, even when they would really be in front. Most 3D pictures were made for this app from the <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> models by Lluís Vinent and contributors, which are based on BodyParts3D, © The Database Center for Life Science, and are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The female pelvis and breast were made from the <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> models by Kristen Browne, Heidi Schlehlein and colleagues, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The male perineum, the arteries of the bladder, the gap under the inguinal ligament and psoas minor were made from the <a href="https://anatomytool.org/node/63844" target="_blank" rel="noopener">Pelvic Floor and Perineum</a> model by Marco DeRuiter, Eungyeol Lee, Daniël Jansma and colleagues at Leiden University Medical Center, which builds on Z-Anatomy and is shared under CC BY-SA too. The labelled pictures, and the written questions that go with them, started as revision cards shared between Swansea GEM students. Most of those pictures belong to the textbooks and websites named on them. Neither they nor the lab photos are under any of these licences.</p></div>`;
   }
   function spClick(t) {
     const to = t.closest("[data-spto]"); if (to) { spTo(to.closest(".spfig").querySelector(".spbox"), to.dataset.spto); return true; }
@@ -3265,8 +3347,8 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     if (it.sg) return sgInst(it);
     const d = it.drug, src = it.lo ? loTag(it.lo) : d ? catById[it.cat].title : "";
     switch (it.t) {
-      case "sa": return { kind: "typed", tag: "Short answer", src, prompt: esc(it.q), lo: it.lo, answerText: it.model, answerHTML: () => esc(it.model) + mineHTML(it.id), why: esc(it.why || ""),
-        grade: a => { if (gradeSA(a, it.acc)) return { ok: true }; const m = mineMatch(it, a); return { ok: m >= 0, mine: m }; },
+      case "sa": return { kind: "typed", tag: "Short answer", src, prompt: esc(it.q), lo: it.lo, pic: dgWith(it.id, 0), answerText: it.model, answerHTML: () => esc(it.model) + mineHTML(it.id), why: esc(it.why || ""),
+        grade: a => { if (gradeSA(a, it.acc) && kindOk(it, a)) return { ok: true }; const m = mineMatch(it, a); return { ok: m >= 0, mine: m }; },
         hint: { text: it.hint || `It starts with “${it.model.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)}…”.` } };
       case "num": {
         const base = { tag: "Key number", src, prompt: esc(it.q), lo: it.lo, answerText: it.shown, why: esc(it.why || "") };
@@ -4077,7 +4159,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   const snzFor = d => d < 0 ? "until you turn it back on" : d === 7 ? "for a week" : "for a month";
   function snoozeBoxHTML(c) {
     const tk = topicKey(c.it), n = tk ? topicItems(tk).length : 0, scope = n > 1 && QS.snzScope === "t" ? "t" : "q", h = c.it.lo && loByKey[c.it.lo];
-    const all = tk && tk.startsWith("drug:") ? `All ${n} on ${esc(c.it.drug.name)}` : tk && tk.startsWith("ar:") ? `All ${n} on ${esc(c.it.ar.name)}` : c.it.sp ? `All ${n} on this ${c.it.spn == null ? "structure" : "pin"}` : c.it.sg ? `All ${n} on this sign` : `All ${n} on this LO`;
+    const all = tk && tk.startsWith("drug:") ? `All ${n} on ${esc(c.it.drug.name)}` : tk && tk.startsWith("ar:") ? `All ${n} on ${esc(c.it.ar.name)}` : c.it.sp ? `All ${n} on this ${c.it.spn == null ? "structure" : c.it.dg ? "picture" : "pin"}` : c.it.sg ? `All ${n} on this sign` : `All ${n} on this LO`;
     return `<section class="snzbox" aria-label="Snooze">
       <div class="snzrow"><span class="lbl">Snooze</span>${n > 1 ? `<div class="seg" role="group">${[["q", "This question"], ["t", all]].map(([v, l]) => `<button data-snzscope="${v}" aria-pressed="${scope === v}">${l}</button>`).join("")}</div>` : `<span>This question</span>`}</div>
       ${scope === "t" && h ? `<p class="snzlo">${esc(h.lo.text)}</p>` : ""}
@@ -4086,11 +4168,11 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     </section>`;
   }
   function snzMsgHTML(u) {
-    const what = u.key.startsWith("lo:") ? `all ${u.n} questions on that LO` : u.key.startsWith("drug:") ? `all ${u.n} questions on that drug` : u.key.startsWith("sp:") ? `all ${u.n} questions on that pin` : u.key.startsWith("sg:") ? `all ${u.n} questions on that sign` : u.key.startsWith("ar:") ? `all ${u.n} questions on that ${(AE[u.key.slice(3)] ? AR_ONE[AE[u.key.slice(3)].k] : "card").toLowerCase()}` : "that question";
+    const what = u.key.startsWith("lo:") ? `all ${u.n} questions on that LO` : u.key.startsWith("drug:") ? `all ${u.n} questions on that drug` : u.key.startsWith("sp:") ? `all ${u.n} questions on that ${u.key.startsWith("sp:dg") ? "picture" : "pin"}` : u.key.startsWith("sg:") ? `all ${u.n} questions on that sign` : u.key.startsWith("ar:") ? `all ${u.n} questions on that ${(AE[u.key.slice(3)] ? AR_ONE[AE[u.key.slice(3)].k] : "card").toLowerCase()}` : "that question";
     return `<p class="snzmsg" role="status">Snoozed ${what} ${snzFor(u.days)}. <button class="linkbtn" id="q-unsnz">Undo</button></p>`;
   }
   // Snoozed (Quiz menu): everything snoozed now, newest first, with when it's back.
-  const itemText = it => (it.sg ? (it.sk === "n" ? `Name the sign: ${it.sg.name}` : it.sk === "c" ? it.q : `${it.sg.name}: ${it.q}`) : it.sp && it.t === "order" ? `Put in order: ${lc1(it.title)}` : it.sp ? (it.spn == null ? it.q : `${it.what}: ${it.q}`) : it.q || it.title || (it.drug ? `${it.drug.name}: ${{ duse: "what it's used for", dhow: "how it works", dse: "side effects", dci: "contraindications", dwhy: "why it's avoided" }[it.t] || "drug drill"}` : it.id)).replace(/<[^>]+>/g, "");
+  const itemText = it => (it.sg ? (it.sk === "n" ? `Name the sign: ${it.sg.name}` : it.sk === "c" ? it.q : `${it.sg.name}: ${it.q}`) : it.sp && it.t === "order" ? `Put in order: ${lc1(it.title)}` : it.sp ? (it.spn == null ? it.q : `${it.what}: ${spText(it.q)}`) : it.q || it.title || (it.drug ? `${it.drug.name}: ${{ duse: "what it's used for", dhow: "how it works", dse: "side effects", dci: "contraindications", dwhy: "why it's avoided" }[it.t] || "drug drill"}` : it.id)).replace(/<[^>]+>/g, "");
   function snoozedHTML() {
     const T = dayNum(), on = Object.entries(snzT).filter(([, e]) => e[0] === -1 || e[0] > T).sort((a, b) => b[1][1] - a[1][1]);
     const when = e => e[0] === -1 ? "Until you turn it back on" : "Back on " + new Date(e[0] * 86400000).toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
@@ -4099,7 +4181,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       if (k.startsWith("lo:")) { const h = loByKey[k.slice(3)]; if (!h) return ""; t = `All ${topicItems(k).length} questions on this LO`; sub = `${loTagOf(h)}: ${h.lo.text}`; }
       else if (k.startsWith("drug:")) { const d = drugById[k.slice(5)]; if (!d) return ""; t = `All ${topicItems(k).length} questions on ${d.name}`; sub = catById[d.cat] ? catById[d.cat].title : ""; }
       else if (k.startsWith("ar:")) { const x = AE[k.slice(3)]; if (!x) return ""; t = `All ${topicItems(k).length} questions on ${x.name}`; sub = `Anatomy drills · ${ARS[x.sec].title}`; }
-      else if (k.startsWith("sp:")) { const x = topicItems(k); if (!x.length) return ""; t = `All ${x.length} questions on ${x[0].sp[1]}`; sub = "Anatomy spotter"; }
+      else if (k.startsWith("sp:")) { const x = topicItems(k); if (!x.length) return ""; t = `All ${x.length} questions on ${x[0].dg ? SP.views[x[0].sp[0]][0] || "a labelled picture" : x[0].sp[1]}`; sub = "Anatomy spotter"; }
       else if (k.startsWith("sg:")) { const s = SGN[k.slice(3)]; if (!s) return ""; t = `All ${s.its.length} questions on ${lc1(s.name)}`; sub = "Clinical signs"; }
       else { const it = ITEM[k]; if (!it) return ""; t = itemText(it); const h = it.lo && loByKey[it.lo]; sub = h ? loTagOf(h) : it.drug ? "Drug drill" : it.ar ? "Anatomy drill" : it.sp ? "Anatomy spotter" : it.sg || it.qf ? FAM_LABEL[it.fam] : ""; }
       return `<li><div><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}<span class="when">${when(e)}</span></div><button class="btn" data-wake="${esc(k)}">Bring back</button></li>`;
@@ -4252,10 +4334,11 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     let keep = 0; for (const x of h) if (x.resume && ++keep > 6) x.resume = null;
     setHist(h.slice(0, 150));
   }
-  const leftIn = s => s.queue.length + (s.cur && !s.cur.answered ? 1 : 0);
+  // How many are left in a round, not counting questions that a newer version of the app has taken out.
+  const leftIn = s => s.queue.filter(x => x.id || ITEM[x]).length + (s.cur && !s.cur.answered && (s.cur.it || ITEM[s.cur.id]) ? 1 : 0), canCarry = e => !!e.resume && leftIn(e.resume) > 0;
   function carryOn(uid) {
     if (uid === "live") { if (QS && !QS.done) { state.qscreen = "session"; showQuiz(true); } return; }
-    const e = histList().find(x => x.uid === uid); if (!e || !e.resume) return;
+    const e = histList().find(x => x.uid === uid); if (!e || !canCarry(e)) return;
     if (QS && !QS.done && !QS.timed && QS.n > 0 && QS.uid !== uid) addHistory(QS, snapSession(QS), true);
     stopTimer();
     setHist(histList().filter(x => x.uid !== uid));
@@ -4264,18 +4347,18 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     state.qscreen = QS.done ? "home" : "session"; showQuiz(true);
   }
   const resumable = () => QS && !QS.done && !QS.timed && (QS.n > 0 || QS.cur && QS.cur.answered) ? { live: true, title: QS.title, n: QS.n, right: QS.right, left: leftIn(QS) }
-    : (e => e ? { uid: e.uid, title: e.title, n: e.n, right: e.right, left: leftIn(e.resume), when: e.ended } : null)(histList().find(x => x.resume));
+    : (e => e ? { uid: e.uid, title: e.title, n: e.n, right: e.right, left: leftIn(e.resume), when: e.ended } : null)(histList().find(canCarry));
   function whenText(ts) {
     const d = new Date(ts), day = Math.floor((d - d.getTimezoneOffset() * 60000) / 86400000), T = dayNum();
     const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
     return day === T ? `Today ${time}` : day === T - 1 ? `Yesterday ${time}` : `${d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}, ${time}`;
   }
   const histScore = e => e.timed ? `${e.right} right in ${e.timed} s` : e.exam ? `${e.firstRight} of ${plural(e.qs, "station")} right` : `${e.firstRight} of ${e.qs} right first time`;
-  const histStatus = e => e.paused ? `Paused · ${leftIn(e.resume || { queue: [] })} left` : e.early ? (e.resume ? `Ended early · ${leftIn(e.resume)} left` : "Ended early") : "Finished";
+  const histStatus = e => e.paused ? `Paused · ${leftIn(e.resume || { queue: [] })} left` : e.early ? (canCarry(e) ? `Ended early · ${leftIn(e.resume)} left` : "Ended early") : "Finished";
   const histPct = e => e.timed ? "" : e.qs ? Math.round(e.firstRight / e.qs * 100) + "%" : "";
   function histRow(e) {
     const mins = Math.max(1, Math.round((e.ended - e.started) / 60000));
-    return `<div class="hrow"><button class="dlink hlink" data-hist="${e.uid}"><span class="dl-name">${esc(e.title)}</span><span class="dl-sub">${whenText(e.ended)} · ${histScore(e)} · ${mins} min · ${histStatus(e)}</span><span class="hpct">${histPct(e)}</span></button>${e.resume ? `<button class="btn" data-carry="${e.uid}">Carry on</button>` : ""}</div>`;
+    return `<div class="hrow"><button class="dlink hlink" data-hist="${e.uid}"><span class="dl-name">${esc(e.title)}</span><span class="dl-sub">${whenText(e.ended)} · ${histScore(e)} · ${mins} min · ${histStatus(e)}</span><span class="hpct">${histPct(e)}</span></button>${canCarry(e) ? `<button class="btn" data-carry="${e.uid}">Carry on</button>` : ""}</div>`;
   }
   function liveRow() {
     const r = resumable(); if (!r || !r.live) return "";
@@ -4302,12 +4385,12 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       const q = instSeeded(it, S, c.s);
       const yours = c.k ? "Didn't know" : typeof c.g === "string" ? c.g : q.kind === "mcq" && c.c != null && q.opts[c.c] != null ? plain(q.opts[c.c]) : q.kind === "order" ? (c.o ? "Right order" : "Wrong order") : "";
       const mark = c.o ? (c.h ? "½" : "✓") : "✗";
-      return `<div class="hq ${c.o ? (c.h ? "hint" : "ok") : "no"}"><span class="hmark" aria-label="${c.o ? (c.h ? "right with a hint" : "right") : "wrong"}">${mark}</span><div class="hbody">${q.pic || ""}${q.what ? `<span class="spwas">Pinned: ${esc(q.what)}</span>` : ""}<b>${i + 1}. ${plain(q.prompt)}${c.a ? `<span class="hagain">2nd try</span>` : ""}</b>${yours ? `<span class="hyours">Your answer: ${esc(yours)}</span>` : ""}<span class="hans">${esc(q.answerText || "")}</span><span class="qyr">${yearTag(it)}</span>${q.lo && loByKey[q.lo] ? loLink("Open the notes", q.lo) : ""}</div></div>`;
+      return `<div class="hq ${c.o ? (c.h ? "hint" : "ok") : "no"}"><span class="hmark" aria-label="${c.o ? (c.h ? "right with a hint" : "right") : "wrong"}">${mark}</span><div class="hbody">${q.pic || ""}${q.what ? `<span class="spwas">${q.whatIs}: ${esc(q.what)}</span>` : ""}<b>${i + 1}. ${plain(q.prompt)}${c.a ? `<span class="hagain">2nd try</span>` : ""}</b>${yours ? `<span class="hyours">Your answer: ${esc(yours)}</span>` : ""}<span class="hans">${esc(q.answerText || "")}</span><span class="qyr">${yearTag(it)}</span>${q.lo && loByKey[q.lo] ? loLink("Open the notes", q.lo) : ""}</div></div>`;
     }).join("");
     const mins = Math.max(1, Math.round((e.ended - e.started) / 60000)), more = sessionHooks(e.spec).more;
     return `<div class="qz"><header class="week-head"><div class="eyebrow">Quiz history · ${whenText(e.ended)}</div><h2>${esc(e.title)}</h2>
       <div class="meta"><span><b>${histScore(e)}</b></span><span>${e.n} answers · ${mins} min</span><span>${histStatus(e)}</span></div></header>
-      <div class="fb-actions">${e.resume ? `<button class="btn pri" data-carry="${e.uid}">Carry on · ${leftIn(e.resume)} left</button>` : ""}${missed.length ? `<button class="btn${e.resume ? "" : " pri"}" id="h-retry">Retry the ${missed.length} I missed or needed a hint for</button>` : ""}${more ? `<button class="btn ghost" id="h-again">Another round like this</button>` : ""}<button class="btn ghost" data-qmode="hist">All quiz history</button></div>
+      <div class="fb-actions">${canCarry(e) ? `<button class="btn pri" data-carry="${e.uid}">Carry on · ${leftIn(e.resume)} left</button>` : ""}${missed.length ? `<button class="btn${canCarry(e) ? "" : " pri"}" id="h-retry">Retry the ${missed.length} I missed or needed a hint for</button>` : ""}${more ? `<button class="btn ghost" id="h-again">Another round like this</button>` : ""}<button class="btn ghost" data-qmode="hist">All quiz history</button></div>
       <section class="hqs">${rows}</section></div>`;
   }
   function histRetry() {
@@ -4898,7 +4981,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   function feedbackHTML(c, review) {
     const q = c.q, ok = c.ok;
     let body = "";
-    if (q.what) body = `<p class="spwhat"><span class="lbl">Pinned structure</span>${esc(q.what)}${spNumber(q.fig) ? `<small>${esc(spNumber(q.fig))}</small>` : ""}</p>`;
+    if (q.what) body = `<p class="spwhat"><span class="lbl">${q.whatIs === "Label" ? "The label" : "Pinned structure"}</span>${esc(q.what)}${spNumber(q.fig) ? `<small>${esc(spNumber(q.fig))}</small>` : ""}</p>`;
     if (q.kind === "typed") body += `${!c.skipped ? `<div class="yours">Your answer: ${esc(c.given)}</div>` : ""}<div class="model">${q.answerHTML(c.hit)}</div>`;
     else if (q.kind === "list") body = listResultHTML(c);
     else if (q.kind === "order") body += `<div class="model"><span class="lbl">Correct order${q.whys.some(Boolean) ? ", and why" : ""}</span><ol class="ladder">${q.steps.map((s, i) => { const good = c.given[i] === i; return `<li class="${good ? "ok" : "bad"}">${c.it.sp ? `<b>${esc(s)}</b>` : esc(s)}${q.whys[i] ? `<span class="lw">${esc(q.whys[i])}</span>` : ""}${good ? "" : `<span class="yp">${c.given[i] == null ? "you left this one out" : `you put: ${esc(q.steps[c.given[i]])}`}</span>`}</li>`; }).join("")}</ol></div>`;
@@ -4906,6 +4989,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     body += learnedHTML(c);
     if (c.firstFixed) body += `<div class="learned">Your first try was the same answer, so it counts as right too.</div>`;
     if (q.why) body += `<div class="why"><span class="lbl">Why</span>${q.why}</div>`;
+    const pics = q.pics && q.pics.length ? q.pics : dgWith(c.it.id, 1); if (pics.length) body += `<div class="dgpics">${dgShow(pics)}</div>`;
     if (q.kind === "mcq" && q.notes && q.notes.some(Boolean)) body += `<div class="others"><span class="lbl">The other options</span><ul>${q.opts.map((h, i) => i === q.right || !q.notes[i] ? "" : `<li><b>${optPlain(h)}</b>${q.notes[i][0] === ":" ? "" : " "}${q.notes[i]}</li>`).join("")}</ul></div>`;
     const links = [];
     if (q.lo && loByKey[q.lo]) links.push(loLink("Open the notes", q.lo, "linkbtn lolink"));
@@ -4949,7 +5033,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   }
   function cardInner(c, q) {
     const opts = c.answered && q.kind === "mcq" && QS.view != null ? `<div class="opts">${q.opts.map((h, i) => `<button class="opt${i === q.right ? " right" : i === c.choice ? " wrong" : " dim"}" disabled><kbd>${i + 1}</kbd><span>${h}</span></button>`).join("")}</div>` : "";
-    return `<div class="qtag"><span>${esc(q.tag)}</span>${q.src ? `<span>${esc(q.src)}</span>` : ""}${spStand(q.fig) ? `<span>Stand-in for ${esc(spModel().no)}</span>` : ""}${c.again ? `<span class="again">Second try</span>` : ""}<span class="qlv"><b class="lvl lvl-${c.it.lvl}">${yearTag(c.it)}</b> · ${YLD_NAME[c.it.yld]} yield</span></div>
+    return `<div class="qtag"><span>${esc(q.tag)}</span>${q.src ? `<span>${esc(c.answered && q.srcAfter || q.src)}</span>` : ""}${spStand(q.fig) ? `<span>Stand-in for ${esc(spModel().no)}</span>` : ""}${c.again ? `<span class="again">Second try</span>` : ""}<span class="qlv"><b class="lvl lvl-${c.it.lvl}">${yearTag(c.it)}</b> · ${YLD_NAME[c.it.yld]} yield</span></div>
       <p class="qprompt">${q.prompt}</p>${c.excl ? `<p class="apart">Apart from <b>${esc(c.excl.label)}</b>, which you've given the last few times.</p>` : ""}${c.hinted ? `<div class="hintbox"><b>Hint</b><span>${esc(q.hint.text)}</span></div>` : ""}${opts}`;
   }
   function ratedHTML() {
@@ -4977,7 +5061,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
       ${saved ? `<div class="resume"><span>${leftIn(saved.resume)} questions left. They're saved in your quiz history.</span><button class="btn pri" data-carry="${QS.uid}">Carry on</button></div>` : ""}
       <div class="fb-actions">${miss.length ? `<button class="btn pri" id="q-retry">Retry ${miss.length === 1 ? "the 1" : `the ${miss.length}`} I missed or needed a hint for</button>` : ""}${QS.more ? `<button class="btn${miss.length ? "" : " pri"}" id="q-more">${/^[aimd]?(daily|extra)$/.test(QS.mode) ? "10 more" : "Another round"}</button>` : ""}${QS.past.length > 1 && !QS.timed ? `<button class="btn ghost" id="q-review">Review all ${QS.past.length} ${QS.mode === "spot" ? "stations" : "questions"}</button>` : ""}<button class="btn ghost" id="q-home">${homeOf()[1]}</button></div>
       ${ratedHTML()}
-      ${miss.length ? `<section class="misses"><h3 class="subhead">Worth another look</h3>${miss.map(it => { const r = QS.results.find(x => x.it === it); const hinted = QS.results.some(x => x.it === it && x.hinted) && !QS.results.some(x => x.it === it && !x.ok); return `<div class="miss">${r.q.pic || ""}${r.q.what ? `<span class="spwas">Pinned: ${esc(r.q.what)}</span>` : ""}<b>${plain(r.q.prompt)}${hinted ? `<span class="hinted">hint used</span>` : ""}</b><span>${esc(r.q.answerText)}</span>${r.q.why ? `<span class="mwhy">${r.q.why}</span>` : ""}<span class="qyr">${yearTag(it)}</span>${r.q.lo && loByKey[r.q.lo] ? loLink("Open the notes", r.q.lo) : ""}</div>`; }).join("")}</section>` : `<p class="pending-note">Clean sweep: nothing to repeat.</p>`}
+      ${miss.length ? `<section class="misses"><h3 class="subhead">Worth another look</h3>${miss.map(it => { const r = QS.results.find(x => x.it === it); const hinted = QS.results.some(x => x.it === it && x.hinted) && !QS.results.some(x => x.it === it && !x.ok); return `<div class="miss">${r.q.pic || ""}${r.q.what ? `<span class="spwas">${r.q.whatIs}: ${esc(r.q.what)}</span>` : ""}<b>${plain(r.q.prompt)}${hinted ? `<span class="hinted">hint used</span>` : ""}</b><span>${esc(r.q.answerText)}</span>${r.q.why ? `<span class="mwhy">${r.q.why}</span>` : ""}<span class="qyr">${yearTag(it)}</span>${r.q.lo && loByKey[r.q.lo] ? loLink("Open the notes", r.q.lo) : ""}</div>`; }).join("")}</section>` : `<p class="pending-note">Clean sweep: nothing to repeat.</p>`}
     </div>`;
   }
   function quizPage() {
@@ -4999,7 +5083,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const v = $("#view"), pic = QS && !top && state.qscreen === "session" ? v.querySelector(".spfig") : null;
     if (state.qscreen === "session" && QS) { v.innerHTML = QS.done && QS.view == null ? endHTML() : sessionHTML(); spSwap(pic, v.querySelector(".spfig")); }
     else v.innerHTML = quizPage();
-    logView(); saveRound();
+    dgFill(); logView(); saveRound();
     if (state.qscreen === "session" && QS) spReady(QS.view != null ? QS.past[QS.view] : QS.cur);
     if (state.qscreen === "session" && QS && QS.exam && !QS.done && !tick) startTimer();
     if (top) { $("#main").scrollTop = 0; if (window.innerWidth <= 860) window.scrollTo(0, 0); }
@@ -5857,7 +5941,7 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
     const recent = histList().slice(0, 4);
     const histCard = !recent.length ? "" : `<section class="dcard">
         <h3>Recent quizzes</h3>
-        ${recent.length ? `<div class="dweeks">${recent.map(e => `<button class="dlink hlink" data-hist="${e.uid}"><span class="dl-name">${esc(e.title)}</span><span class="dl-sub">${whenText(e.ended)} · ${histScore(e)}${e.resume ? " · unfinished" : ""}</span><span class="hpct">${histPct(e)}</span></button>`).join("")}</div>`
+        ${recent.length ? `<div class="dweeks">${recent.map(e => `<button class="dlink hlink" data-hist="${e.uid}"><span class="dl-name">${esc(e.title)}</span><span class="dl-sub">${whenText(e.ended)} · ${histScore(e)}${canCarry(e) ? " · unfinished" : ""}</span><span class="hpct">${histPct(e)}</span></button>`).join("")}</div>`
           : `<p class="dnote">Your quizzes will show here once you've done one, with the score and every question.</p>`}
         <div class="fb-actions">${btn(`data-qmode="hist"`, "Quiz history")}</div>
       </section>`;
@@ -6181,3 +6265,4 @@ a.lolink:hover, a.arlink:hover, .linkbtn:hover { text-decoration-color: currentC
   if (weeksById[fromHash]) openWeek(fromHash); else openHome();
 })();
 </script>
+<!--PACKS-->

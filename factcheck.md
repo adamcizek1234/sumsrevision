@@ -41,6 +41,17 @@ fairly and 12 off topic. The facts below were corrected in the notes, questions 
   QT, BMI thresholds by ethnicity, long COVID terms, varicocele imaging, L5 root and common fibular palsy, asthma reliever use, sinusitis steroid
   spray, cephalosporins in penicillin allergy (BNF 0.5 to 6.5%), detemir being withdrawn, marginal mandibular nerve injury.
 
+## Third round (2026-12-31)
+
+1,454 written questions and 5,153 questions on labelled pictures were added from revision cards shared between students. Each was read against its
+learning outcome before it went in. Cards that repeated a question the app already had were left out, and so were labels whose place in the picture wasn't certain.
+
+- Corrected on the way in: ON and OFF bipolar cells were swapped; Rigler's sign is free air from a perforation, not a sign of large bowel obstruction;
+  most prostaglandin in semen comes from the seminal vesicles; coronary angiography now usually goes in through the radial artery; bronchi have
+  irregular plates of cartilage, not C-shaped rings.
+- Left out as uncertain: how the threshold of the Golgi tendon organ compares with the muscle spindle's.
+- Judged from general knowledge and the app's own notes, not looked up line by line.
+
 ## Limits
 - Looked up in current sources: the main guideline and law changes. Judged from general knowledge, not looked up line by line: anatomy,
   signs, quick-fire, order questions and most mechanism questions.

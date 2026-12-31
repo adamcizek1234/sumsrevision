@@ -92,6 +92,7 @@
 ## y2-208-34
 5.49d | Which part of the inner ear senses balance? | vestibul / semicircular / utricle | The vestibular apparatus
 ## y2-208-35
+2.d5c | What are the crystals on top of the otolithic membrane made of? | calcium | Calcium carbonate
 5.da9 | What happens when hair cells bend towards the kinocilium? | depolar / fir | They depolarise and fire faster
 5.da9 | How can one vestibular nerve signal movement in both directions? | baseline / tonic / resting / rest | It fires at rest, so the rate can go up or down
 ## y2-208-36

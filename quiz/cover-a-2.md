@@ -30,6 +30,8 @@
 7.076 | What fills the cervix during pregnancy? | mucus / plug | A mucus plug
 8.013 | How much blood flows to the uterus each minute at term? | 500 / 600 / 700 / 750 | About 500–750 mL
 9.f99 | How long does the uterus take to shrink back after birth? | 6 / six | About 6 weeks
+## a-114-8
+1.975 | Which wall of the vagina is shorter: the front or the back? | front / anterior | The front (anterior) wall
 ## a-114-9
 2.436 | Which erectile tissue do the clitoris and penis both have? | cavernos | Corpora cavernosa
 ## a-114-11

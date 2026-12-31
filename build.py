@@ -1257,6 +1257,53 @@ if (ROOT / "spotter").is_dir():
     print(f"spotter: {len(data['spot']['views'])} pictures · {len(data['spot']['pins'])} pins · {len(data['spot']['qs'])} questions, {sum(q[1] < 0 for q in data['spot']['qs'])} without a picture · {len(data['spot']['ord'])} order questions")
     problems += spot_issues
 
+# Labelled pictures (diagrams/): textbook diagrams, scans and photos with a label covered up. pictures.jsonl has a line for each
+# file in diagrams/pictures: [name, title, width, height, region, areas (spotter/areas.md), flags (1 = a photo of a lab model, 2 = only
+# the label asked about is covered), covers that always stay on]. labels.jsonl has a line for each covered label: [picture, covers,
+# label, structure, type (SP_KINDS in template.html), how close to the real spotter (as SP.lv), 1 if the title gives the label away,
+# pictures for the answer, questions], and a question is [id, LO, question, marking, answer, why, 1 if it asks for the name, yield].
+# A cover is [x, y, width, height], then [degrees, centre x, centre y] if it's tilted. quiz/pictures.txt adds pictures to written questions.
+def parse_diagrams(folder, los, areas, known):
+    issues, pics, at, pins, qs, seen, used = [], [], {}, [], [], set(), set()
+    rows = lambda f: [(f"{f}:{i}", json.loads(l)) for i, l in enumerate((folder / f).read_text().splitlines(), 1) if l.strip()]
+    area = {a[0]: i for i, a in enumerate(areas)}; regs = {a[2] for a in areas}
+    for where, (name, title, w, h, reg, ars, flags, keep) in rows("pictures.jsonl"):
+        if name in at: issues.append(f"{where}: {name} is listed twice")
+        if not (folder / "pictures" / f"{name}.avif").exists(): issues.append(f"{where}: there's no pictures/{name}.avif")
+        if ars and reg not in regs or any(a not in area for a in ars): issues.append(f"{where}: unknown region or area in {reg} {ars}")
+        at[name] = len(pics); pics.append([0, title, w, h, reg, [area[a] for a in ars if a in area], flags, keep])
+    def pic(name, where):
+        if name not in at: issues.append(f"{where}: {name} isn't in pictures.jsonl"); return 0
+        used.add(name); return at[name]
+    for where, (name, covers, label, st, kind, on, gives, ans, asks) in rows("labels.jsonl"):
+        i = pic(name, where); w, h = pics[i][2:4]
+        if any(not (0 <= c[0] + c[2] / 2 <= w and 0 <= c[1] + c[3] / 2 <= h) for c in covers if len(c) == 4): issues.append(f"{where}: a cover is off the picture")
+        if not asks: issues.append(f"{where}: {label} has no question")
+        for ident, lo, q, acc, model, why, nm, yl in asks:
+            if ident in seen or ident in known: issues.append(f"{where}: {ident} is used twice")
+            if lo not in los: issues.append(f"{where}: {lo} is not an LO")
+            if not (q and acc and model) or yl not in ("h", "m", "l"): issues.append(f"{where}: {ident} needs a question, marking, answer and yield")
+            seen.add(ident); qs.append([ident, len(pins), lo, q, acc, model, why, nm, {"h": 3, "m": 2, "l": 1}[yl]])
+        pins.append([i, covers, label, st, kind, on, gives, [pic(a, where) for a in ans]])
+    extra, need = {}, []
+    for n, line in enumerate((folder.parent / "quiz" / "pictures.txt").read_text().splitlines(), 1):
+        if not line.strip() or line.startswith("#"): continue
+        ident, *ps = line.split(); where = f"pictures.txt:{n}"
+        if ident not in known or ident in extra: issues.append(f"{where}: {ident} is {'listed twice' if ident in extra else 'not a question'}")
+        extra[ident] = [[pic(p.lstrip("?"), where) for p in ps if (p[0] == "?") == ask] for ask in (True, False)]
+        if extra[ident][0]: need.append(ident)
+    if len(used) < len(at): issues.append(f"pictures.jsonl: nothing uses {', '.join(sorted(set(at) - used)[:8])}")
+    stray = {f.stem for f in (folder / "pictures").iterdir()} - set(at)
+    if stray: issues.append(f"diagrams/pictures: not in pictures.jsonl: {', '.join(sorted(stray)[:8])}")
+    # The pictures travel in packs of about a third of a megabyte, in the order they're listed, so one lot covers a run of questions.
+    packs, size = [{}], 0
+    for name, i in at.items():
+        b = base64.b64encode((folder / "pictures" / f"{name}.avif").read_bytes()).decode() if (folder / "pictures" / f"{name}.avif").exists() else ""
+        if packs[-1] and size + len(b) > 340_000: packs.append({}); size = 0
+        packs[-1][i] = b; size += len(b); pics[i][0] = len(packs) - 1
+    print(f"diagrams: {len(pics)} pictures in {len(packs)} packs · {len(pins)} labels · {len(qs)} questions · pictures with {len(extra)} written questions, {len(need)} asked from one")
+    return {"pics": pics, "pins": pins, "qs": qs, "with": extra}, need, packs, issues
+
 QF_CN = {1: "olfactory", 2: "optic", 3: "oculomotor", 4: "trochlear", 5: "trigeminal", 6: "abducens / abducent", 7: "facial", 8: "vestibulocochlear / vestibulo cochlear / auditory", 9: "glossopharyngeal", 10: "vagus", 11: "accessory", 12: "hypoglossal"}
 QF_ROM = "i ii iii iv v vi vii viii ix x xi xii".split()
 QF_ORD = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split()
@@ -1467,33 +1514,50 @@ if "quiz" in data:
     print(f"cover: {sum(map(len, NOTE_LINES.values())):,} note lines, " + (f"!! {sum(map(len, left.values())):,} in {len(left)} LOs not asked about yet: python3 build.py left <file> lists them" if left else "every one asked about"))
     if "left" in sys.argv: Path(sys.argv[sys.argv.index("left") + 1]).write_text(json.dumps({"left": left, "lines": NOTE_LINES}, ensure_ascii=False))  # for writing questions
 
-def make_page(): return (ROOT / "template.html").read_text().replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+dg, packs = None, []
+if (ROOT / "diagrams").is_dir():
+    known = {r[0] for k in ("sa", "num", "list") for r in data["quiz"].get(k, [])} | {r[0] for r in data["spot"]["qs"] + data["spot"]["ord"] + data["quick"]["qs"]}
+    dg, data["quiz"]["need"], packs, dg_issues = parse_diagrams(ROOT / "diagrams", los, data["spot"]["areas"], known)
+    problems += dg_issues
+js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+DG_FILES = {"diagrams.js": f"window.DIAGRAMS={js(dg)};", **{f"{k}.js": f"dgPics({js(p)});" for k, p in enumerate(packs)}} if dg else {}
+# The labelled pictures sit beside the page, in diagrams/, or inside it when it has to be one file. There they're plain text, read when needed.
+def make_page(inside=False):
+    html = (ROOT / "template.html").read_text().replace("/*DATA*/", js(data))
+    html = html.replace("<!--DIAGRAMS-->", "" if not dg else f"<script>{DG_FILES['diagrams.js']}</script>" if inside else '<script src="diagrams/diagrams.js"></script>')
+    return html.replace("<!--PACKS-->", "\n".join(f'<script type="text/plain" data-dgpack="{k}">{js(p)}</script>' for k, p in enumerate(packs)) if inside else "")
 # claude.ai adds these two lines to the web version itself. Without them a phone shows the single file as a shrunken desktop page.
-page = '<!doctype html>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + make_page()
-(ROOT / "lo-revision.html.new").write_text(page); os.replace(ROOT / "lo-revision.html.new", ROOT / "lo-revision.html")   # one file with everything in it: the Mac and Windows apps, and GitHub
+HEAD = '<!doctype html>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+page = HEAD + make_page(True); offline = HEAD + make_page()
+(ROOT / "lo-revision.html.new").write_text(page); os.replace(ROOT / "lo-revision.html.new", ROOT / "lo-revision.html")   # one file with everything in it
 # The web version (dist/web): claude.ai takes pages up to 16 MiB, so the lab photos and the pictures drawn for them are files beside it.
 if data.get("spot"):
-    web = ROOT / "dist" / "web"; (web / "photos").mkdir(parents=True, exist_ok=True); kept = set()
-    def put(f, b):   # only write what changed: Documents is synced, and rewriting every file leaves "name 2.avif" copies behind
-        kept.add(f.name)
+    web = ROOT / "dist" / "web"
+    kept = {"photos": set(), "diagrams": set()}
+    def put(folder, name, b):   # only write what changed: Documents is synced, and rewriting every file leaves "name 2.avif" copies behind
+        f = web / folder / name; f.parent.mkdir(parents=True, exist_ok=True)
+        if folder: kept[folder].add(name)
         if not f.exists() or f.read_bytes() != b: f.write_bytes(b)
     mine = {l[2:].split(" | ")[0].strip() for l in (ROOT / "spotter" / "stations.md").read_text().split("\n") if l.startswith("= ")}
     for k, v in data["spot"]["views"].items():
         if k in mine: continue
         for i, name in ((4, k), (5, k + "-whole")):
-            if len(v) > i: put(web / "photos" / f"{name}.avif", base64.b64decode(v[i])); v[i] = f"photos/{name}.avif"
-    for k, v in data.get("signs", {}).get("imgs", {}).items(): put(web / "photos" / f"sign-{k}.jpeg", base64.b64decode(v[2].split(",")[1])); v[2] = f"photos/sign-{k}.jpeg"
-    for f in (web / "photos").iterdir():
-        if f.name not in kept: f.unlink()
-    small = make_page(); put(web / "index.html", small.encode())
-    print(f"web version: page {len(small.encode()) / 2**20:.1f} MiB of 16 + {len(kept) - 1} picture files")
+            if len(v) > i: put("photos", f"{name}.avif", base64.b64decode(v[i])); v[i] = f"photos/{name}.avif"
+    for k, v in data.get("signs", {}).get("imgs", {}).items(): put("photos", f"sign-{k}.jpeg", base64.b64decode(v[2].split(",")[1])); v[2] = f"photos/sign-{k}.jpeg"
+    for name, text in DG_FILES.items(): put("diagrams", name, text.encode())
+    for folder, names in kept.items():
+        for f in (web / folder).iterdir() if (web / folder).is_dir() else []:
+            if f.name not in names: f.unlink()
+    small = make_page(); put("", "index.html", small.encode())
+    print(f"web version: page {len(small.encode()) / 2**20:.1f} MiB of 16 + {len(kept['photos'])} picture files + {len(DG_FILES)} files of labelled pictures")
     if len(small.encode()) > 16 * 2**20: problems.append("the web page is over claude.ai's 16 MiB limit")
-if len(page.encode()) > 25e6: problems.append("lo-revision.html is over GitHub's 25 MB upload limit")
-# The Mac and Windows apps carry their own copy of the fonts, so their page works offline: python3 build.py --offline <file>
+# The Mac and Windows apps carry their own copy of the fonts and the labelled pictures, so their page works offline: python3 build.py --offline <file>
 if "--offline" in sys.argv:
-    offline, n = re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">', '<link rel="stylesheet" href="fonts/fonts.css">', re.sub(r'<link rel="preconnect"[^>]*>\n', "", page))
+    offline, n = re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">', '<link rel="stylesheet" href="fonts/fonts.css">', re.sub(r'<link rel="preconnect"[^>]*>\n', "", offline))
     if n != 1: problems.append("offline page: the link to Google Fonts wasn't found")
-    Path(sys.argv[sys.argv.index("--offline") + 1]).write_text(offline)
+    out = Path(sys.argv[sys.argv.index("--offline") + 1]); out.write_text(offline)
+    (out.parent / "diagrams").mkdir(exist_ok=True)
+    for name, text in DG_FILES.items(): (out.parent / "diagrams" / name).write_text(text)
 print(f"{done}/{total} LOs have notes · page {len(page.encode()) / 1e6:.1f} MB")
 for p in problems: print("  !", p)
 if "--strict" in sys.argv and problems: sys.exit(1)   # as the app builds do, so a broken question never ships

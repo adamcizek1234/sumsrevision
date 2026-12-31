@@ -67,6 +67,7 @@
 ## a-104-3
 - 1.6e8
 ## a-104-4
+8.1b7 | Which great vessel does the right sympathetic trunk run behind in the abdomen? | inferior vena cava / vena cava / ivc | The inferior vena cava
 9.86a | Which nerve plexus is blocked to relieve pancreatic cancer pain? | coeliac | The coeliac plexus
 ## a-104-5
 5.16f | Why does appendicitis pain start around the umbilicus? | t10 / visceral | Visceral pain from the appendix travels to T10

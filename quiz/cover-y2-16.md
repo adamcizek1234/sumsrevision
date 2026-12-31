@@ -219,4 +219,5 @@
 5.38a | Which block is topped up during labour? | epidural | An epidural
 6.11f | Which works faster: a spinal or an epidural? | spinal | A spinal
 ## y2-221-15
+9.b4f | Which two operations let the CSF drain in obstructive hydrocephalus? | shunt + ventriculostomy / etv | A ventriculoperitoneal shunt and an endoscopic third ventriculostomy
 10.e73 | Which danger makes a lumbar puncture unsafe in obstructive hydrocephalus? | coning / herniat | Coning

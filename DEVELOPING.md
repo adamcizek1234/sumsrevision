@@ -26,6 +26,8 @@ The build needs only Python 3, on a Mac or Linux. It stops, or lists the problem
 | `notes/` | Notes, one file per week or topic, in `y1`, `y2`, `anat` and `icm` |
 | `quiz/` | Short-answer (`sa-*.md`), number, put-in-order (`ladders.md`) and list questions |
 | `quiz/cover-*.md` | Short answers tied to a line of the notes, so that every line has a question. After editing notes, run `python3 build.py pin`; `python3 build.py left <file>` lists lines with no question |
+| `quiz/pictures.txt` | Pictures that go with written questions: `<question id> <picture> …`. A `?` before a picture shows it with the question; the rest come with the answer |
+| `diagrams/` | Labelled pictures: `pictures/*.avif`, `pictures.jsonl` (title, size, region, areas) and `labels.jsonl` (each label, where it sits, and its questions). The format is above `parse_diagrams` in `build.py` |
 | `drugs.md` | The drug reference; drug questions are made from it |
 | `conditions.md` | The MLA content map conditions used by My notes |
 | `calendar.md` | The year's dates, for the countdown on the home page (format at the top of the file) |
@@ -42,6 +44,7 @@ The build needs only Python 3, on a Mac or Linux. It stops, or lists the problem
 
 - Progress is stored against a question's id, which is made from its wording. Changing an answer, hint or explanation is safe. Changing the wording of a question, or the title of a list or put-in-order question, starts its history again.
 - Changing the wording of a question also drops its tag in `quiz/yield.txt`; the build lists tags that no longer match.
+- Questions on a labelled picture have their own ids in `diagrams/labels.jsonl`, so rewording one is safe. Write `labelled ?` where the question points at the label; the app draws the “?” and puts the full stop or question mark after it.
 - For the lab photo questions, add the old wording to `was` in `spotter/rhodri/data.json` to keep the id.
 - Learning outcomes are referred to as `<week id>-<number>`, for example `y1-102-1`. Renumbering one breaks its links and drops its saved rating.
 - The same fact is often in several places. When guidance changes, search the notes, questions and drugs together.

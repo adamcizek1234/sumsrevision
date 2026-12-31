@@ -30,6 +30,9 @@
   the numbers. The photos are whole, as taken, and `build.py` checks their shape against `rhodri/shapes.json`.
   Photos must have even sides: the Mac writes large AVIFs in tiles, and Chrome shows those as blank if a side is odd. `build.py` checks this.
 
+- The labelled pictures are in `../diagrams/`. Before the answer every label on one is covered, and the one asked about has a “?”. A picture with flag 2
+  covers only that label, for tables and slides where the rest is needed to make sense of it.
+
 ## Tests
 
 `node tests/check-quiz.js` (questions and marking) and `sh tests/check-notes.sh` (on screen; runs the notes half, `check-spotter.js`, `check-areas.js`
@@ -39,6 +42,8 @@ and the others side by side, about 25 seconds). The test window is off screen, s
 
 - Lab photos and the questions based on them: Rhodri Davies, Swansea GEM anatomy app
   (https://rhodridavies7.github.io/swansea-gem-anatomy/). The models shown belong to the medical school.
+- Labelled pictures (`../diagrams/`): from revision cards shared between Swansea GEM students. Most belong to the textbooks and websites named on
+  them and are not openly licensed.
 - Z-Anatomy 3D atlas by Lluis Vinent and contributors, CC BY-SA 4.0 (https://www.z-anatomy.com). The meshes in `tools/mesh/` were
   extracted from its FBX files with `tools/extract.js`. It is based on BodyParts3D.
 - BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0: the spleen mesh, and the second opinion on the labels.

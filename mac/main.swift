@@ -138,9 +138,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
           const fonts = [...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family))];
           return JSON.stringify({ previousRun: prev, title: document.title, heading: (document.querySelector('#view h2') || {}).innerText,
             loCards: document.querySelectorAll('.lo').length, errors: window.__errs, fontsLoaded: fonts,
-            syncNote: (document.querySelector('#sync-note') || {}).innerText || null, app: !!window.GEMREV_APP, saved: window.__saved || null, loaded: (document.querySelector('#bk-note') || {}).innerText || null });
+            syncNote: (document.querySelector('#sync-note') || {}).innerText || null, app: !!window.GEMREV_APP, picture: window.__pic || null, saved: window.__saved || null, loaded: (document.querySelector('#bk-note') || {}).innerText || null });
         })()
         """
+        // Loads one pack of labelled pictures and draws the first: `picture` above is its width, or null if that failed.
+        run("{ const was = window.dgPics; window.dgPics = o => { was(o); const im = new Image(); im.onload = () => window.__pic = im.naturalWidth; im.src = 'data:image/avif;base64,' + Object.values(o)[0]; }; const s = document.createElement('script'); s.src = 'diagrams/0.js'; document.head.append(s); }")
         // Saves a backup, then loads it again.
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             self.run("document.getElementById('open-progress').click(); document.querySelector('[data-bksave]').click()")

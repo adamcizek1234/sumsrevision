@@ -92,6 +92,8 @@ function createWindow() {
 
   if (selfTest) win.webContents.on("did-finish-load", () => setTimeout(async () => {
     fs.rmSync(kept, { force: true });
+    // Loads one pack of labelled pictures and draws the first: `picture` below is its width, or null if that failed.
+    await win.webContents.executeJavaScript(`{ const was = window.dgPics; window.dgPics = o => { was(o); const im = new Image(); im.onload = () => window.__pic = im.naturalWidth; im.src = 'data:image/avif;base64,' + Object.values(o)[0]; }; const s = document.createElement('script'); s.src = 'diagrams/0.js'; document.head.append(s); }`).catch(() => {});
     await win.webContents.executeJavaScript(`location.hash = ""; document.getElementById("open-progress").click(); document.querySelector("[data-bksave]").click()`, true).catch(() => {});
     await new Promise(r => setTimeout(r, 1500)); let backup = null; try { backup = JSON.parse(fs.readFileSync(kept, "utf8")).app; } catch {}
     const out = await win.webContents.executeJavaScript(`(() => {
@@ -100,7 +102,7 @@ function createWindow() {
       const fonts = [...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family))];
       return JSON.stringify({ previousRun: prev, title: document.title, heading: (document.querySelector('#view h2') || {}).innerText,
         errors: window.GEMREV_ERRORS ? window.GEMREV_ERRORS() : null, fontsLoaded: fonts,
-        syncNote: (document.querySelector('#sync-note') || {}).innerText || null, app: window.GEMREV_APP || null });
+        syncNote: (document.querySelector('#sync-note') || {}).innerText || null, app: window.GEMREV_APP || null, picture: window.__pic || null });
     })()`).catch(e => JSON.stringify({ error: String(e) }));
     console.log(JSON.stringify({ ...JSON.parse(out), backup, onScreen: screen.getAllDisplays().some(({ bounds: a }) => { const b = win.getBounds(); return b.x < a.x + a.width && b.x + b.width > a.x && b.y < a.y + a.height && b.y >= a.y; }) }));
     await session.defaultSession.flushStorageData();

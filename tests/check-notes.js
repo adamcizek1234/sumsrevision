@@ -122,6 +122,12 @@ ok(E.mine(sa.id).length === 0 && /Removed/.test(document.querySelector(".learned
   ok(!JSON.parse(localStorage.getItem("lorev:qround")), "a finished round is no longer kept as in progress");
   E.startSession({ mode: "custom", title: "Ended round", items: items.slice(0, 3) }); E.submit({ text: "zzz" }); document.getElementById("q-end").click();
   ok(E.histList()[0].title === "Ended round" && E.histList()[0].early && E.histList()[0].resume, "ending early keeps what's left to carry on");
+  { const e = E.histList()[0], was = e.resume;  // an update can take out every question that was left
+    e.resume = { ...was, queue: ["gone-1", "gone-2"], cur: null }; E.goMode("hist");
+    ok(!document.querySelector('.hrow [data-carry="' + e.uid + '"]'), "no Carry on when none of the questions left are in the app any more");
+    e.resume = { ...was, queue: ["gone-1", ...was.queue] }; E.goMode("hist");
+    ok(!!document.querySelector('.hrow [data-carry="' + e.uid + '"]'), "Carry on stays while some of them are");
+    e.resume = was; }
   E.goMode("hist");
   ok(document.querySelectorAll(".hrow").length >= 2 && !!document.querySelector('.hrow [data-carry]'), "Quiz history lists the rounds, with Carry on for unfinished ones");
   document.querySelector('[data-hist="' + h1.uid + '"]').click();
